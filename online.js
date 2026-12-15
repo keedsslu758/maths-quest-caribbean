@@ -71,6 +71,7 @@ const MQC_API = (() => {
     if (students.length) return { role: "student", id: me.id, name: students[0].display_name, classId: students[0].class_id };
     return { role: "new", id: me.id, name: "" };
   }
+  async function verifyStudentCode(code) { return rpc('mqc_verify_student_class', { p_code: code }); }
   async function enroll(role, name, code) {
     if (role === "teacher") await rpc("mqc_setup_teacher", { p_name: name });
     else await rpc("mqc_join_student", { p_name: name, p_code: code.toUpperCase().trim() });
@@ -90,5 +91,5 @@ const MQC_API = (() => {
       p_substrand: sub || "", p_mode: mode, p_answers: answers });
   }
   return { register, signIn, signOut, user, profile, enroll, report, submit,
-    hasSession: () => !!session?.access_token };
+    verifyStudentCode, hasSession: () => !!session?.access_token };
 })();
