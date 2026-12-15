@@ -289,6 +289,11 @@ function updateJourneySummary(results) {
     '🏆 Island champion! You reached every journey milestone. Keep practising!';
   $('journey').textContent=message+' '+badges+' perfect-round star badge'+(badges===1?'':'s')+' earned.';
 }
+const BLOOM_SCORE_LEVELS=["Remember","Understand","Apply","Analyse","Evaluate"];
+function bloomDetail(scores){
+  if(!scores)return "Not recorded (earlier assessment)";
+  return BLOOM_SCORE_LEVELS.map(level=>level+": "+(Number(scores[level])||0)+"/4").join(" · ");
+}
 async function dashboard(){
   if(!profile)return;
   const data=await MQC_API.report(profile.role,profile.role==='teacher'?profile.classId:profile.id);
@@ -300,7 +305,7 @@ async function dashboard(){
   if(profile.role==='teacher'){
     const names=new Map(data.students.map(x=>[x.id,x.display_name]));
     for(const x of h){const tr=document.createElement('tr');
-      for(const val of [names.get(x.student_id)||'Student',x.grade==='K'?'Kindergarten':'Grade '+x.grade,x.topic,x.mode==='test'?'Formal':'Game',x.correct+'/'+x.total,Math.round(100*x.correct/x.total)+'%',new Date(x.completed_at).toLocaleDateString()]){
+      for(const val of [names.get(x.student_id)||'Student',x.grade==='K'?'Kindergarten':'Grade '+x.grade,x.topic,x.mode==='test'?'Formal':'Game',x.correct+'/'+x.total,Math.round(100*x.correct/x.total)+'%',bloomDetail(x.bloom_scores),new Date(x.completed_at).toLocaleDateString()]){
         const td=document.createElement('td');td.textContent=val;tr.append(td);
       }tbody.append(tr);
     }
@@ -315,8 +320,8 @@ async function dashboard(){
 function exportReport(){
   if(profile?.role!=='teacher')return;
   const names=new Map(reportCache.students.map(x=>[x.id,x.display_name]));
-  const rows=[['Class code','Student','Date','Grade','Strand','Assessment','Mode','Correct','Total'],
-    ...reportCache.results.map(x=>[profile.classCode,names.get(x.student_id)||'Student',x.completed_at,x.grade,x.strand,x.topic,x.mode,x.correct,x.total])];
+  const rows=[['Class code','Student','Date','Grade','Strand','Assessment','Mode','Correct','Total','Percentage','Remember /4','Understand /4','Apply /4','Analyse /4','Evaluate /4'],
+    ...reportCache.results.map(x=>[profile.classCode,names.get(x.student_id)||'Student',x.completed_at,x.grade,x.strand,x.topic,x.mode,x.correct,x.total,Math.round(100*x.correct/x.total),...BLOOM_SCORE_LEVELS.map(level=>x.bloom_scores?.[level]??"")])];
   const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/^[=+@-]/,m=>"'"+m).replaceAll('"','""')+'"').join(',')).join('\n');
   const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
   const a=document.createElement('a');a.href=url;a.download='maths-quest-'+profile.classCode+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
