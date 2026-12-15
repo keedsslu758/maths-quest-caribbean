@@ -219,7 +219,7 @@ function buildExtra(existing,strand,sub,g){
  return result;
 }
 function extendBank(source,isSubstrand){
- const bank=structuredClone(source);
+ const bank=JSON.parse(JSON.stringify(source));
  const keyed=new Map();
  for(const q of bank.questions){
   const key=q.grade+"|"+q.strand+"|"+(q.substrand||"");
