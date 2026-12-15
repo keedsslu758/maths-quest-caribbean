@@ -80,10 +80,10 @@ const MQC_API = (() => {
   async function report(role, id) {
     if (role === "teacher") {
       const students = await get("mqc_students?select=id,display_name&class_id=eq." + encodeURIComponent(id));
-      const results = await get("mqc_results?select=id,student_id,grade,strand,topic,mode,correct,total,completed_at&order=completed_at.desc&limit=1000");
+      const results = await get("mqc_results?select=id,student_id,grade,strand,topic,mode,correct,total,bloom_scores,completed_at&order=completed_at.desc&limit=1000");
       return { students, results: results.filter(x => students.some(s => s.id === x.student_id)) };
     }
-    const results = await get("mqc_results?select=id,student_id,grade,strand,topic,mode,correct,total,completed_at&order=completed_at.desc&limit=1000");
+    const results = await get("mqc_results?select=id,student_id,grade,strand,topic,mode,correct,total,bloom_scores,completed_at&order=completed_at.desc&limit=1000");
     return { students: [], results };
   }
   async function submit(grade, strand, sub, mode, answers) {
