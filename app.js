@@ -145,7 +145,8 @@ async function saveRound(){
     $('points').textContent=String(score);
     $('feedback').textContent='Verified score: '+verified+'/10 ('+verified*10+'%).';
     $('standardCode').textContent='Assessment saved securely to your class.';
-    saved=true;await dashboard();
+    saved=true;
+    try{await dashboard();}catch(error){$('standardCode').textContent='Score saved online. The progress panel could not refresh: '+error.message;}
   }catch(error){
     $('standardCode').textContent='Save failed: '+error.message;
     $('next').disabled=false;$('next').textContent='Retry saving →';
