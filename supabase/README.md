@@ -28,12 +28,18 @@ The limits are currently catalogue metadata. They are **not enforced at class en
 
 **A merchant-supplied PayPal payment link is shown on the website, but no automated payment provider integration is connected.** Never activate subscriptions based on client-side JavaScript, an unsigned browser return URL or an unverified webhook. A future backend must validate payment provider signatures, prevent duplicate event processing and set entitlement validity from verified payments.
 
-## PayPal manual-payment option
-**Teacher PayPal link:** https://www.paypal.com/ncp/payment/F4UV3YD5WZ8RY is assigned to the **EC$125 annual Teacher plan, up to 35 students**. The previously supplied link (https://www.paypal.com/ncp/payment/6EYCQ5NAGJEWN) remains unassigned to a specific plan and appears on the website only as an expressly labelled general-purpose option. **School PayPal link:** https://www.paypal.com/ncp/payment/LGMNRY8V6KK9U is assigned to the **EC$500 annual School plan, up to 400 students**. The Student plan does not yet have a dedicated payment link. All payment links require merchant-side verification, and payments do not activate subscriptions automatically.
+## PayPal payment links (manual verification)
+Each annual subscription plan has a dedicated merchant-supplied PayPal payment URL:
 
-The annual pricing page links to the merchant-supplied PayPal checkout page: https://www.paypal.com/ncp/payment/6EYCQ5NAGJEWN. This is **one shared payment link**: selecting a plan in Maths Quest Caribbean does **not** prefill the PayPal amount. We could not verify the payment-page amount/currency from the available tooling. Customers must confirm that the PayPal screen displays their intended amount and currency before paying, and should stop if it differs.
+| Plan | Annual price (XCD) | Students | PayPal |
+| --- | ---: | ---: | --- |
+| Student | EC$50.00 | 1 | https://www.paypal.com/ncp/payment/6EYCQ5NAGJEWN |
+| Teacher | EC$125.00 | 35 | https://www.paypal.com/ncp/payment/F4UV3YD5WZ8RY |
+| School | EC$500.00 | 400 | https://www.paypal.com/ncp/payment/LGMNRY8V6KK9U |
 
-The link currently supports **manual payment and follow-up verification only**. A completed PayPal payment does not create, confirm, renew or activate a subscription in Supabase automatically. Staff must validate transactions from a trustworthy PayPal merchant record before any manual subscription activation. Do not rely on screenshots or user-supplied transaction IDs alone; do not request passwords, card details or financial account credentials. Live automated activation requires a verified PayPal API/webhook integration, account linkage, idempotent event handling, cancellation, renewal, and protection against duplicate transactions.
+The Student link was formerly shown as an unassigned general link; it is **now exclusively displayed in the Student pricing card**. Plan selection on the website is a link to a PayPal hosted payment page, not an automatic exchange of amount or currency. Users must verify that the PayPal page matches the intended amount and currency before paying. The PayPal-hosted prices have not been independently verified from the site.
+
+**Payment status:** These are manual-payment links. No payment webhook/merchant API, automated receipt validation, subscription activation, renewal, or access enforcement is connected. A merchant administrator must confirm payment independently through a trusted PayPal account before access is granted. Do not activate from customer screenshots or unverified transaction IDs; never ask for passwords or card details. Future automatic activation requires authenticated, signature-verified, replay-safe payment confirmation and secure account linking.
 
 ## Security and outstanding production work
 
