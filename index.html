@@ -7,7 +7,8 @@
   <meta name="description" content="Maths Quest Caribbean: primary mathematics practice for Kindergarten to Grade 6.">
   <title>Maths Quest Caribbean</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js?v=4.1" defer></script>
+  <script src="online.js?v=5" defer></script>
+  <script src="app.js?v=5" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -16,7 +17,7 @@
       <div><p class="eyebrow">LEARN • PLAY • ACHIEVE</p><h1>Maths Quest Caribbean</h1><p class="tagline">Mathematics practice for young learners across Saint Lucia and the Eastern Caribbean</p></div>
     </div>
   </header>
-  <main><section id="loginView" class="panel login-panel"><p class="eyebrow">WELCOME TO YOUR ISLAND ADVENTURE</p><h2>Sign in to Maths Quest</h2><p>Local demonstration only — use a fictional name, not real student information.</p><label for="loginName">Test profile name</label><input id="loginName" maxlength="60" autocomplete="off" placeholder="e.g. Student A"><label for="loginCode">Class code</label><input id="loginCode" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="e.g. SL7K29"><p class="muted">Students: enter your teacher’s code. New teachers: leave blank to create a class. Returning teachers: enter your existing code.</p><div class="mode-buttons"><button id="loginStudent" class="primary-button" type="button">Student login</button><button id="loginTeacher" class="secondary-button" type="button">Teacher login</button></div><p id="loginNotice" aria-live="polite"></p></section><div id="workspace" class="hidden"><div class="session-bar"><strong id="signedIn"></strong><button id="logout" class="secondary-button" type="button">Log out</button></div>
+  <main><section id="loginView" class="panel login-panel"><p class="eyebrow">WELCOME TO YOUR ISLAND ADVENTURE</p><h2>Sign in to Maths Quest</h2><p>Online test version. Use fictional student names and test accounts until the school privacy and security review is complete.</p><label for="authAction">Account action</label><select id="authAction"><option value="signin">Sign in</option><option value="signup">Create account</option></select><label for="loginName">Display name (required when creating an account)</label><input id="loginName" maxlength="80" autocomplete="nickname" placeholder="e.g. Student A"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"><label for="loginCode">Class code</label><input id="loginCode" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="e.g. SL7K29"><p class="muted">Students: enter your teacher’s six-character class code every time you sign in. Teachers: your code is created when your account is set up.</p><div class="mode-buttons"><button id="loginStudent" class="primary-button" type="button">Student login</button><button id="loginTeacher" class="secondary-button" type="button">Teacher login</button></div><p id="loginNotice" aria-live="polite"></p></section><div id="workspace" class="hidden"><div class="session-bar"><strong id="signedIn"></strong><button id="logout" class="secondary-button" type="button">Log out</button></div>
     <nav hidden class="role-switch" aria-label="Choose workspace">
       <button id="roleStudent" class="role-button active" type="button">Student practice</button>
       <button id="roleTeacher" class="role-button" type="button">Teacher corner</button>
@@ -56,8 +57,8 @@
     </div>
 
     <section id="teacherView" class="panel teacher-panel hidden">
-      <p class="eyebrow">FOR EDUCATORS</p><h2>Teacher corner</h2><div class="class-code-box"><p>Your class code</p><strong id="classCodeDisplay"></strong><button id="copyClassCode" class="secondary-button" type="button">Copy class code</button><p id="copyNotice" aria-live="polite"></p><p>Share this code with your test students using this browser.</p></div>
-      <p class="muted">Use this preview to prepare a practice activity. Completed rounds are saved on this browser only. No secure accounts or shared database are connected.</p>
+      <p class="eyebrow">FOR EDUCATORS</p><h2>Teacher corner</h2><div class="class-code-box"><p>Your class code</p><strong id="classCodeDisplay"></strong><button id="copyClassCode" class="secondary-button" type="button">Copy class code</button><p id="copyNotice" aria-live="polite"></p><p>Share this code with students so they can join your class from any supported device.</p></div>
+      <p class="muted">Use this preview to prepare a practice activity. Completed rounds are saved to the online classroom database and linked to authenticated student accounts.</p>
       <div class="teacher-grid">
         <label>Assessment title<input id="assessTitle" type="text" value="Mathematics practice" maxlength="80"></label>
         <label>Grade<select id="assessGrade"><option>Kindergarten</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option></select></label>
@@ -65,7 +66,7 @@
       </div>
       <button id="previewAssessment" class="primary-button" type="button">Preview activity</button>
       <p id="assignmentNotice" class="feedback" aria-live="polite"></p>
-      <section class="local-report"><h3>Local learning report</h3><p id="reportSummary"></p><div id="report"></div><h3>Student assessment records</h3><p id="studentCounts"></p><div class="report-scroll"><table class="assessment-table"><thead><tr><th>Student name</th><th>Grade</th><th>Assessment</th><th>Mode</th><th>Score</th><th>Percentage</th><th>Date</th></tr></thead><tbody id="assessmentRows"></tbody></table></div><button id="exportReport" class="secondary-button" type="button">Download CSV report</button></section><div class="notice"><strong>Prototype limitation</strong><p>Local demonstration profiles are not secure accounts. Results are stored on this browser only; class codes are not secure credentials and can be inspected by anyone with browser access. Use fictional names only.</p></div>
+      <section class="local-report"><h3>Local learning report</h3><p id="reportSummary"></p><div id="report"></div><h3>Student assessment records</h3><p id="studentCounts"></p><div class="report-scroll"><table class="assessment-table"><thead><tr><th>Student name</th><th>Grade</th><th>Assessment</th><th>Mode</th><th>Score</th><th>Percentage</th><th>Date</th></tr></thead><tbody id="assessmentRows"></tbody></table></div><button id="exportReport" class="secondary-button" type="button">Download CSV report</button></section><div class="notice"><strong>Prototype limitation</strong><p>Online results are stored in Supabase. Email/password login controls identity; class codes establish student membership. Teacher self-registration is available for pilot testing only. Do not enrol real children until school approval and privacy review.</p></div>
     </section>
   </div></main>
   <footer><p>Maths Quest Caribbean · OECS Mathematics · Kindergarten–Grade 6</p><p>Four content strands supported by five mathematical processes.</p></footer>
