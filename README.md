@@ -31,6 +31,17 @@ The historic-site photographs shown in Game Practice are **separate and unchange
 - Question-bank generator: `scripts/expand-bloom-v6.js`. Student-facing question diagrams: `question-visuals.js`.
 - Since answer keys are included in public JSON for immediate learning feedback, students can inspect them; this is **practice software, not a secure exam platform**.
 
+## Annual subscription plans (prepared, not yet on sale)
+The official one-year prices are:
+
+| Plan | Price (XCD) | Term |
+| --- | ---: | --- |
+| Student | EC$50.00 | 12 months |
+| Teacher | EC$125.00 | 12 months |
+| School | EC$500.00 | 12 months |
+
+These prices are displayed on the homepage and registered in Supabase tables `mqc_subscription_plans` and `mqc_subscriptions`, with RLS protecting customers' subscription records. Browser accounts have read-only access to their own subscription status; creating paid entitlements requires a future trusted server/payment-webhook integration. This project does **not yet take payment**, automatically restrict trial users, renew subscriptions or activate paid access. The user has not yet specified institution seat limits, renewal conditions or school administrative features, so those have not been invented.
+
 ## Learning content
 - **560 whole-strand questions plus 2,280 sub-strand questions = 2,840 items across 142 twenty-question sets.**
 - Select grade, strand, whole-strand or an age-appropriate sub-strand; choose game or formal practice.
