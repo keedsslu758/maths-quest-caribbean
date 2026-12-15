@@ -6,11 +6,12 @@
   <meta name="theme-color" content="#123d63">
   <meta name="description" content="Maths Quest Caribbean: primary mathematics practice for Kindergarten to Grade 6.">
   <title>Maths Quest Caribbean</title>
-  <link rel="stylesheet" href="styles.css?v=6.4">
-  <script src="online.js?v=6" defer></script>
+  <link rel="stylesheet" href="styles.css?v=7">
+  <script src="online.js?v=7" defer></script>
   <script src="question-visuals.js?v=6" defer></script>
-  <script src="app.js?v=6" defer></script>
-  <script src="cpea-practice.js?v=1" defer></script>
+  <script src="app.js?v=7" defer></script>
+  <script src="cpea-diagrams.js?v=1" defer></script>
+  <script src="cpea-practice.js?v=2" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -65,8 +66,8 @@
 <section id="cpeaPractice" class="panel cpea-practice" aria-labelledby="cpeaHeading">
   <div class="cpea-intro">
     <p class="eyebrow">PAST-PAPER MATHEMATICS REVIEW</p>
-    <h2 id="cpeaHeading">CPEA Practice</h2>
-    <p>Practice maths questions grouped by the four OECS strands. Choose an answer by clicking A, B, C or D. Receive immediate feedback and an explanation.</p>
+    <h2 id="cpeaHeading">CPEA Practice <span class="cpea-paid-label">Paid membership</span></h2>
+    <p>Available only to accounts with an active verified Student, Teacher or School annual subscription. Practice maths questions grouped by the four OECS strands. Choose an answer by clicking A, B, C or D. Receive immediate feedback and an explanation.</p>
     <p class="cpea-origin">Questions are selected from the uploaded 2023–2024 Grade 5 annual assessment papers and Guyana National Grade Six Assessment papers (2008–2019). They are labelled by original paper and year; some written-response questions have been adapted. This is <strong>past-paper practice, not an official CPEA examination</strong>.</p>
   </div>
   <div class="cpea-controls">
@@ -93,11 +94,12 @@
     <h3 id="cpeaPrompt" class="cpea-prompt"></h3>
     <p id="cpeaSource" class="cpea-source"></p>
     <p id="cpeaAdaptation" class="cpea-adaptation"></p>
+    <div id="cpeaFigure" class="cpea-figure" hidden></div>
     <div id="cpeaChoices" class="cpea-choices" role="group" aria-label="Answer options"></div>
     <div id="cpeaFeedback" class="cpea-feedback" aria-live="polite"></div>
     <button id="cpeaNext" class="primary-button" type="button" hidden>Next question</button>
   </div>
-  <p class="cpea-footnote">CPEA Practice results are stored only for the current browser round. They are not yet included in the teacher dashboard or graded online assessments.</p>
+  <p class="cpea-footnote">Completed CPEA Practice scores are verified and saved online. Teachers can view their enrolled students’ scores in the class dashboard. Payment receipts alone do not grant access: subscription activation requires administrator verification.</p>
 </section>
 <div id="workspace" class="hidden"><div class="session-bar"><strong id="signedIn"></strong><button id="logout" class="secondary-button" type="button">Log out</button></div>
     <nav hidden class="role-switch" aria-label="Choose workspace">
@@ -167,7 +169,7 @@
       </div>
       <button id="previewAssessment" class="primary-button" type="button">Preview activity</button>
       <p id="assignmentNotice" class="feedback" aria-live="polite"></p>
-      <section class="local-report"><h3>Online class performance report</h3><button id="refreshReport" class="secondary-button" type="button">Refresh class results</button><p id="reportSummary"></p><div id="report"></div><h3>Student assessment records</h3><p id="studentCounts"></p><div class="report-scroll"><table class="assessment-table"><thead><tr><th>Student name</th><th>Grade</th><th>Assessment</th><th>Mode</th><th>Score</th><th>Percentage</th><th>Bloom levels (each /4)</th><th>Date</th></tr></thead><tbody id="assessmentRows"></tbody></table></div><button id="exportReport" class="secondary-button" type="button">Download CSV report</button></section><div class="notice"><strong>Prototype limitation</strong><p>Online results are stored in Supabase. Email/password login controls identity; class codes establish student membership. Teacher self-registration is available for pilot testing only. Do not enrol real children until school approval and privacy review.</p></div>
+      <section class="local-report"><h3>Online class performance report</h3><button id="refreshReport" class="secondary-button" type="button">Refresh class results</button><p id="reportSummary"></p><div id="report"></div><h3>Student assessment records</h3><p id="studentCounts"></p><div class="report-scroll"><table class="assessment-table"><thead><tr><th>Student name</th><th>Grade</th><th>Assessment</th><th>Mode</th><th>Score</th><th>Percentage</th><th>Bloom levels (each /4)</th><th>Date</th></tr></thead><tbody id="assessmentRows"></tbody></table></div><button id="exportReport" class="secondary-button" type="button">Download CSV report</button><section class="cpea-teacher-results"><h3>CPEA Practice results</h3><p id="cpeaReportSummary" aria-live="polite">Loading completed practice results…</p><div class="report-scroll"><table class="assessment-table"><thead><tr><th>Student</th><th>Strand</th><th>Correct</th><th>Percentage</th><th>Date</th></tr></thead><tbody id="cpeaAssessmentRows"></tbody></table></div></section></section><div class="notice"><strong>Prototype limitation</strong><p>Online results are stored in Supabase. Email/password login controls identity; class codes establish student membership. Teacher self-registration is available for pilot testing only. Do not enrol real children until school approval and privacy review.</p></div>
     </section>
   </div></main>
   <footer><p>Maths Quest Caribbean · OECS Mathematics · Kindergarten–Grade 6</p><p>Four content strands supported by five mathematical processes.</p></footer>
