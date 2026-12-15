@@ -24,3 +24,125 @@ body{background:linear-gradient(180deg,#bceef3 0,#e9f9f5 420px,#fff4d8 100%)}
 .login-panel{max-width:560px;margin:30px auto;padding:24px}.login-panel input{display:block;width:100%;box-sizing:border-box;padding:14px;border:1px solid #87bdb5;border-radius:12px;margin:10px 0 20px;font:inherit}.session-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0}.report-scroll{overflow-x:auto}.assessment-table{border-collapse:collapse;width:100%;font-size:.9rem}.assessment-table th,.assessment-table td{text-align:left;padding:10px;border-bottom:1px solid #b8ded6}.assessment-table th{background:#d1eee2}.hidden,[hidden]{display:none!important}.substrand-panel{display:block;width:100%;box-sizing:border-box}
 
 .login-panel select,.login-panel input{display:block;width:100%;box-sizing:border-box;padding:13px;border:1px solid #87bdb5;border-radius:12px;margin:7px 0 14px;font:inherit;background:#fff;color:#123e46}.login-panel label{display:block;font-weight:650}.login-panel #loginNotice{color:#a43f30;font-weight:650;min-height:1.5em}.class-code-box{background:#e3f5ed;border:2px solid #98cebd;border-radius:16px;padding:16px;margin-bottom:14px}.class-code-box strong{display:block;font-size:2rem;letter-spacing:.16em;margin:8px 0}.class-code-box button{margin:8px 0}@media(max-width:540px){.login-panel{margin:12px auto}.session-bar{flex-wrap:wrap}}
+
+
+/* === Version 5.1: Caribbean illustrated island-adventure interface === */
+:root { --island-ink:#123e46; --lagoon:#0a857f; --coral:#e88a64; --sand:#ffe6a4; }
+.site-header {
+  background:linear-gradient(112deg,#063f5c 0%,#075b75 52%,#0f8d91 100%);
+  border-bottom:7px solid #f5cd71;
+  padding:33px 20px 35px;
+  min-height:unset;
+}
+.site-header:after{display:none}
+.header-inner{display:flex;max-width:1120px;align-items:center;gap:20px;padding-right:0}
+.header-copy{flex:1;min-width:0;z-index:1}
+.site-header h1{font-size:clamp(2rem,3.8vw,3.25rem);line-height:1.07;letter-spacing:-.035em;max-width:510px}
+.site-header .tagline{font-size:1rem;line-height:1.55;max-width:560px;margin-top:15px;color:#f0ffff}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hero-badges span{display:inline-flex;align-items:center;border-radius:50px;padding:8px 11px;background:#ffffff1d;border:1px solid #ffffff59;font-size:.78rem;font-weight:750;color:white;line-height:1.35}
+.hero-map-picture{width:44%;max-width:490px;margin:0;flex-shrink:0;position:relative;transform:rotate(-2deg);background:#56bfc5;border:4px solid #fff8d9;border-radius:20px;overflow:hidden;box-shadow:0 16px 30px #02343c88}
+.hero-map-picture img{display:block;width:100%;height:auto;aspect-ratio:1280/550;object-fit:cover}
+.hero-map-picture figcaption{font-weight:800;color:#0f4752;background:#ffe3a1;padding:10px;text-align:center;font-size:.77rem}
+main{max-width:1120px}
+.login-panel{border-top:6px solid #f2cb73}
+.login-panel h2:before{content:"🧭 ";font-size:.9em}
+.panel{box-shadow:0 8px 24px #0d687016}
+.setup-panel{background:linear-gradient(165deg,#fff 45%,#f2fff9 100%)}
+.setup-panel .strand-heading{margin-top:15px}
+.strands{gap:15px}
+.strand,.strand.active{
+  position:relative;display:flex;flex-direction:column;align-items:stretch;
+  min-height:285px;padding:10px 10px 13px;
+  border:2px solid #b6ddd2;border-radius:20px;
+  text-align:left;box-shadow:0 4px 0 #0d6e6515;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  overflow:hidden;color:#143c43
+}
+.strand:hover{transform:translateY(-4px);box-shadow:0 12px 24px #0d6e6526}
+.strand:focus-visible{outline:3px solid #e3a52d;outline-offset:3px}
+.strand.active{border-color:#0a7770;box-shadow:0 0 0 3px #6abfa568,0 10px 18px #0d6e6526}
+.strand .strand-picture{
+  display:flex;align-items:flex-end;justify-content:flex-end;
+  width:100%;height:102px;margin-bottom:4px;border-radius:12px;
+  background-image:linear-gradient(125deg,#00486720,#53dfac10),url('assets/caribbean-map.svg');
+  background-size:cover;position:relative;overflow:hidden;
+}
+.strand .picture-number{background-position:86% 55%}
+.strand .picture-measurement{background-position:72% 40%}
+.strand .picture-geometry{background-position:92% 25%}
+.strand .picture-data{background-position:55% 65%}
+.strand .strand-emblem{
+  display:grid;place-items:center;width:47px;height:47px;margin:8px;
+  border-radius:15px;background:#fffbe7ec;border:2px solid #ffffffc9;
+  font-size:1.65rem;box-shadow:0 4px 10px #05546348
+}
+.strand .strand-place{font-size:.66rem;letter-spacing:.045em;font-weight:850;color:#08796f;line-height:1.5}
+.strand b{font-size:1rem;line-height:1.24;margin-top:1px}
+.strand small{color:#365c65;line-height:1.45;font-size:.78rem;flex:1}
+.strand .island-mission-badge{font-size:.73rem;letter-spacing:0;font-weight:800;color:#075d58;border-radius:25px;background:#ffffffb5;padding:7px 11px;align-self:flex-start;margin-top:7px}
+.strand .island-mission-badge span{font-size:.9rem}
+.strand[data-strand=number]{background:#ddf8eb}
+.strand[data-strand=measurement]{background:#fff2c8}
+.strand[data-strand=geometry]{background:#e6f1ff}
+.strand[data-strand=data]{background:#ffe8dc}
+.substrand-panel{margin-top:12px;border:1px solid #b4dccd}
+.journey-panel{padding:25px;overflow:hidden}
+.journey-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px}
+.journey-heading .muted{margin:5px 0 13px}
+.journey-passport{border:1px dashed #169687;background:#e7fff2;border-radius:9px;padding:8px 12px;font-size:.77rem;letter-spacing:.1em;font-weight:900;color:#087467;transform:rotate(-3deg)}
+.journey-map-art{
+  height:220px;position:relative;overflow:hidden;border-radius:19px;
+  background:#11889b url('assets/caribbean-map.svg') center / 100% 100% no-repeat;
+  border:4px solid #dff6e4;box-shadow:inset 0 0 15px #0b454c5e;
+}
+.journey-map-label{position:absolute;left:15px;bottom:13px;border-radius:100px;padding:8px 12px;background:#fff1cde8;color:#174d51;font-size:.8rem;font-weight:800}
+.journey-stops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:19px 0 20px;padding:0;list-style:none}
+.journey-stop{position:relative;min-width:0;text-align:center;border:1px solid #c9e3d8;background:#f5fbf7;border-radius:15px;padding:15px 7px 12px;color:#52716a;filter:saturate(.65)}
+.journey-stop:not(:last-child):after{content:"";position:absolute;top:30px;left:calc(100% - 1px);width:12px;height:4px;background:#8ccec2}
+.journey-stop strong,.journey-stop small{display:block}
+.journey-stop strong{font-size:.85rem;margin:4px 0}
+.journey-stop small{font-size:.72rem}
+.journey-island{display:block;font-size:1.65rem;line-height:1.4}
+.journey-stop.completed{background:#e4f8eb;border-color:#40b59b;color:#135e52;filter:none}
+.journey-stop.current{background:#fff4cb;border-color:#e4b452;color:#6d4d0f;box-shadow:0 0 0 3px #ffe08a4d;filter:none}
+.journey-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.summary-card{display:flex;align-items:center;gap:13px;background:#f1fbf8;border:1px solid #c7e9df;border-radius:16px;padding:14px 17px}
+.summary-card > span{font-size:1.9rem}
+.summary-card small{display:block;color:#486c67;font-size:.74rem;line-height:1.45}
+.summary-card strong{display:block;color:#08746a;font-size:1.7rem;font-variant-numeric:tabular-nums}
+.journey-announcement{margin:15px 0 0;color:#426b62;font-size:.86rem}
+.journey-panel .eyebrow{color:#0a766b}
+.teacher-panel{background-image:linear-gradient(100deg,#ebfaf4 0%,transparent 45%),url('assets/caribbean-map.svg');background-repeat:no-repeat;background-size:100% 190px,320px auto;background-position:top,top right;background-color:#fff}
+@media(max-width:880px){
+ .header-inner{flex-wrap:wrap}
+ .header-copy{flex:1 1 400px}
+ .hero-map-picture{flex:1 1 320px;width:100%;max-width:650px;transform:none}
+ .strands{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .strand,.strand.active{min-height:254px}
+}
+@media(max-width:560px){
+ .site-header{padding:24px 15px}
+ .site-header h1{font-size:2rem}
+ .hero-badges{gap:7px}
+ .hero-badges span{font-size:.69rem}
+ .hero-map-picture{border-width:3px}
+ .hero-map-picture figcaption{font-size:.7rem}
+ .strands{gap:9px}
+ .strand,.strand.active{padding:7px 7px 11px;min-height:255px}
+ .strand .strand-picture{height:80px}
+ .strand b{font-size:.88rem}
+ .strand small{font-size:.72rem}
+ .strand .strand-place{font-size:.58rem}
+ .strand .strand-emblem{width:37px;height:37px;font-size:1.25rem}
+ .strand .island-mission-badge{font-size:.64rem}
+ .journey-panel{padding:17px}
+ .journey-map-art{height:140px}
+ .journey-map-label{font-size:.68rem;bottom:7px;left:7px;padding:6px 8px}
+ .journey-stops{display:flex;overflow-x:auto;gap:8px;padding:2px 2px 12px;scroll-snap-type:x mandatory}
+ .journey-stop{flex:0 0 104px;scroll-snap-align:start}
+ .journey-stop:not(:last-child):after{display:none}
+ .journey-summary{grid-template-columns:1fr}
+ .summary-card{padding:10px 14px}
+}
+@media(prefers-reduced-motion:reduce){.strand{transition:none}.strand:hover{transform:none}}
