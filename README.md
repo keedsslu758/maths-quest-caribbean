@@ -1,4 +1,4 @@
-# Maths Quest Caribbean — V5.4 Lesser Antilles map edition
+# Maths Quest Caribbean — V6.0 Twenty-Question Bloom Assessment Edition
 
 A Caribbean-themed mathematics practice app for Kindergarten through Grade 6, with four OECS content strands and teacher-specific online classrooms.
 
@@ -25,17 +25,25 @@ The historic-site photographs shown in Game Practice are **separate and unchange
 - Changing grade, strand, sub-strand or practice mode updates the presentation immediately. Formal Practice retains its plain background.
 - Site illustrations are bundled in `assets/sites/`, so no additional image service or image-host account is required.
 
+## V6 academic content and grading
+- The additional question text and standards inherited from the previous draft banks are **automatically generated pilot material**. Teachers should review wording, answer accuracy, Bloom classification, local curriculum-standard mappings and appropriateness for each grade before formal assessment use. Evaluating a suggested method is not a substitute for written mathematical justification.
+- Some original draft items contained duplicates; the expansion script repairs repeated prompts and a duplicated distractor. Review all updated questions before using them with pupils.
+- Question-bank generator: `scripts/expand-bloom-v6.js`. Student-facing question diagrams: `question-visuals.js`.
+- Since answer keys are included in public JSON for immediate learning feedback, students can inspect them; this is **practice software, not a secure exam platform**.
+
 ## Learning content
-- 280 whole-strand questions plus 1,140 sub-strand questions = 1,420 items across 142 ten-question sets.
+- **560 whole-strand questions plus 2,280 sub-strand questions = 2,840 items across 142 twenty-question sets.**
 - Select grade, strand, whole-strand or an age-appropriate sub-strand; choose game or formal practice.
-- Three answer options, immediate explanations, Bloom labels, EC currency and interactive learning models.
+- Exactly four questions at each level of **Remember, Understand, Apply, Analyse and Evaluate** for every available grade/strand/sub-strand set.
+- Three answer options, immediate explanations, EC currency and interactive learning models. Where relevant, questions include original, responsive diagrams (number lines, arrays, clocks, bar charts, shapes, rulers, compass diagrams and more).
 - Draft curriculum mappings and content: **teacher review is required before any formal or graded school use**.
 
 ## Online classroom pilot
 - Supabase email/password authentication and email verification (when enabled).
 - A six-character class code for each new teacher account.
 - Students must enter a valid class code every time they sign in; student accounts belong to one class.
-- Assessment answers are checked and scores calculated by the database.
+- All 20 assessment answers are graded by the database. Scores are recorded **out of 20**, and percentages are calculated as correct/20 × 100.
+- Each new record stores per-Bloom-level marks (each **out of four**) for teacher reports and CSV exports; previous 10-question scores remain stored as scores out of 10, without a breakdown.
 - Teachers see only students and results in their own classroom; download CSV reports.
 - Data is synchronised through Supabase across internet-connected devices.
 
@@ -45,7 +53,7 @@ The historic-site photographs shown in Game Practice are **separate and unchange
 3. Choose **Create account**; create an adult-controlled test teacher account. Use a fictional display name and verify the test email if asked.
 4. Sign in as the teacher and copy your class code.
 5. Create a separate test student account with another test email and the teacher's class code.
-6. Complete a 10-question practice assessment, log out, log in as teacher, and click **Refresh class results** to see the saved score.
+6. Complete a 20-question practice assessment, log out, log in as teacher, and click **Refresh class results** to see the saved score.
 7. Try the same flow from another device to verify cloud synchronisation.
 
 The connected Supabase project also serves another application. Maths Quest uses isolated `mqc_` database tables. Read [supabase/README.md](supabase/README.md) before changing backend settings.
