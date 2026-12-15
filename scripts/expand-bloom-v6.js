@@ -231,6 +231,23 @@ function extendBank(source,isSubstrand){
   if(existing.length!==10)throw Error("Expected ten original questions: "+key);
   const [grade,strand,sub]=key.split("|");
   const num=grade==="K"?0:Number(grade);
+  // Pilot question banks contain repeated prompts in some original ten-question
+  // sets. Replace only repeated occurrences with fresh matching-level tasks.
+  const prior=new Set();
+  for(let n=0;n<existing.length;n++){
+    const original=existing[n];
+    let prompt=original.question.trim().toLowerCase();
+    if(prior.has(prompt)){
+      const available=sub?[sub]:WHOLE[strand].filter(t=>!(t==="PR"&&num<2)&&!(t==="UA"&&num<3));
+      const topic=available[n%available.length];
+      const exercise=transformScenario(scenario(topic,num,20+n),original.bloomLevel,20+n);
+      const opt=makeOptions(exercise.correct,exercise.wrongA,exercise.wrongB,n+num*5);
+      Object.assign(original,{question:exercise.question,...opt,explanation:exercise.explanation,...(exercise.visual?{visual:exercise.visual}:{})});
+      prompt=original.question.trim().toLowerCase();
+      if(prior.has(prompt))throw Error("Unable to repair duplicate "+key);
+    }
+    prior.add(prompt);
+  }
   const extras=buildExtra(existing,strand,sub,num);
   const hist={};
   for(const q of [...existing,...extras]){
