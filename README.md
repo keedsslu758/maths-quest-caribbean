@@ -31,6 +31,11 @@ The historic-site photographs shown in Game Practice are **separate and unchange
 - Question-bank generator: `scripts/expand-bloom-v6.js`. Student-facing question diagrams: `question-visuals.js`.
 - Since answer keys are included in public JSON for immediate learning feedback, students can inspect them; this is **practice software, not a secure exam platform**.
 
+## PayPal manual-payment option
+The annual pricing page links to the merchant-supplied PayPal checkout page: https://www.paypal.com/ncp/payment/6EYCQ5NAGJEWN. This is **one shared payment link**: selecting a plan in Maths Quest Caribbean does **not** prefill the PayPal amount. We could not verify the payment-page amount/currency from the available tooling. Customers must confirm that the PayPal screen displays their intended amount and currency before paying, and should stop if it differs.
+
+The link currently supports **manual payment and follow-up verification only**. A completed PayPal payment does not create, confirm, renew or activate a subscription in Supabase automatically. Staff must validate transactions from a trustworthy PayPal merchant record before any manual subscription activation. Do not rely on screenshots or user-supplied transaction IDs alone; do not request passwords, card details or financial account credentials. Live automated activation requires a verified PayPal API/webhook integration, account linkage, idempotent event handling, cancellation, renewal, and protection against duplicate transactions.
+
 ## Annual subscription plans (prepared, not yet on sale)
 The official one-year prices are:
 
@@ -40,7 +45,7 @@ The official one-year prices are:
 | Teacher | EC$125.00 | 12 months | 35 |
 | School | EC$500.00 | 12 months | 400 |
 
-These prices are displayed on the homepage and registered in Supabase tables `mqc_subscription_plans` and `mqc_subscriptions`, with RLS protecting customers' subscription records. Browser accounts have read-only access to their own subscription status; creating paid entitlements requires a future trusted server/payment-webhook integration. This project does **not yet take payment**, automatically restrict trial users, renew subscriptions or activate paid access. Student-account entitlements are configured as 1, 35 and 400 respectively. Limits are currently catalogue metadata only: payment checkout, school-to-class grouping and secure seat enforcement have **not yet** been implemented. Renewal conditions and school administrative features remain to be designed.
+These prices are displayed on the homepage and registered in Supabase tables `mqc_subscription_plans` and `mqc_subscriptions`, with RLS protecting customers' subscription records. Browser accounts have read-only access to their own subscription status; creating paid entitlements requires a future trusted server/payment-webhook integration. This project provides a **merchant-supplied PayPal payment link** but does not automatically verify payments, restrict trial users, renew subscriptions or activate paid access. Student-account entitlements are configured as 1, 35 and 400 respectively. Limits are currently catalogue metadata only: payment checkout, school-to-class grouping and secure seat enforcement have **not yet** been implemented. Renewal conditions and school administrative features remain to be designed.
 
 ## Learning content
 - **560 whole-strand questions plus 2,280 sub-strand questions = 2,840 items across 142 twenty-question sets.**
