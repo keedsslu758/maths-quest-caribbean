@@ -247,3 +247,11 @@ main{max-width:1120px}
   .journey-map-art{min-height:210px}
   .teacher-panel{background-size:100% 155px,150px auto,150px auto}
 }
+
+/* V6: accessible diagram area for maths questions in both practice modes. */
+.question-visual{max-width:100%;margin:0 0 18px;background:#f3fff7;border:2px solid #b9e0d6;border-radius:16px;padding:10px 14px;overflow:hidden;}
+.question-visual[hidden]{display:none!important}
+.question-visual svg{display:block;width:100%;height:auto;max-height:220px}
+.practice-panel.game-background-mode .question-visual{background:#f6fffaed;border-color:#c6efdf}
+.practice-panel.game-background-mode .question-visual text{fill:#153b45}
+@media(max-width:560px){.question-visual{padding:6px;margin-bottom:12px}.question-visual svg{max-height:178px}}
