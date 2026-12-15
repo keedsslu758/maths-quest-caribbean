@@ -1,0 +1,64 @@
+name: Install supplied Lesser Antilles map
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "maths-quest-map-upload.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: maths-quest-map-import
+  cancel-in-progress: false
+
+jobs:
+  install-map:
+    if: github.repository == 'keedsslu758/maths-quest-caribbean'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Verify source image and install map
+        run: |
+          python3 - <<'PY'
+          import pathlib, zipfile
+
+          archive = pathlib.Path("maths-quest-map-upload.zip")
+          if not archive.exists():
+              print("Map archive already installed or missing.")
+              raise SystemExit(0)
+          with zipfile.ZipFile(archive) as z:
+              files = [item for item in z.infolist() if not item.is_dir()]
+              if len(files) != 1 or files[0].filename != "assets/caribbean-map-user.webp":
+                  raise SystemExit("ZIP must contain exactly assets/caribbean-map-user.webp")
+              item = files[0]
+              if item.file_size > 2_000_000:
+                  raise SystemExit("Uploaded image exceeds the safety size limit.")
+              payload = z.read(item)
+              if not (payload.startswith(b"RIFF") and payload[8:12] == b"WEBP"):
+                  raise SystemExit("Uploaded file is not a valid WebP image.")
+          destination = pathlib.Path("assets/caribbean-map-user.webp")
+          destination.parent.mkdir(parents=True,exist_ok=True)
+          destination.write_bytes(payload)
+          archive.unlink()
+          print(f"Installed supplied Lesser Antilles map: {len(payload)} bytes")
+          PY
+
+      - name: Commit website map
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/caribbean-map-user.webp
+          git add -u -- maths-quest-map-upload.zip
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Install user-supplied Lesser Antilles map across website"
+            git push
+          fi
