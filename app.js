@@ -8,6 +8,131 @@ const strandNames = {
   data: "Data Handling"
 };
 
+
+// Original, illustrated Caribbean heritage locations for Game Practice.
+// Each sub-strand has its own scene. Whole-strand practice uses one scene
+// from that strand. The artwork is interpretive, not a historical photograph.
+const gameBackgrounds = {
+  "number": {
+    "UN": {
+      "site": "Pigeon Island National Landmark",
+      "island": "Saint Lucia",
+      "image": "assets/sites/pigeon-island.svg"
+    },
+    "OS": {
+      "site": "Brimstone Hill Fortress",
+      "island": "Saint Kitts",
+      "image": "assets/sites/brimstone-hill.svg"
+    },
+    "PR": {
+      "site": "Nelson’s Dockyard",
+      "island": "Antigua",
+      "image": "assets/sites/nelsons-dockyard.svg"
+    },
+    "NP": {
+      "site": "St. Nicholas Abbey",
+      "island": "Barbados",
+      "image": "assets/sites/st-nicholas-abbey.svg"
+    }
+  },
+  "measurement": {
+    "LM": {
+      "site": "Fort Shirley, Cabrits",
+      "island": "Dominica",
+      "image": "assets/sites/fort-shirley.svg"
+    },
+    "MA": {
+      "site": "Port Royal",
+      "island": "Jamaica",
+      "image": "assets/sites/port-royal.svg"
+    },
+    "MC": {
+      "site": "Fort George",
+      "island": "Grenada",
+      "image": "assets/sites/fort-george-grenada.svg"
+    },
+    "MM": {
+      "site": "Fort George",
+      "island": "Trinidad",
+      "image": "assets/sites/fort-george-trinidad.svg"
+    },
+    "UT": {
+      "site": "Castillo San Felipe del Morro",
+      "island": "Puerto Rico",
+      "image": "assets/sites/el-morro-puerto-rico.svg"
+    },
+    "MW": {
+      "site": "Alcázar de Colón",
+      "island": "Dominican Republic",
+      "image": "assets/sites/alcazar-de-colon.svg"
+    }
+  },
+  "geometry": {
+    "PL": {
+      "site": "Castillo del Morro",
+      "island": "Cuba",
+      "image": "assets/sites/castillo-del-morro-cuba.svg"
+    },
+    "UA": {
+      "site": "Citadelle Laferrière",
+      "island": "Haiti",
+      "image": "assets/sites/citadelle-laferriere.svg"
+    },
+    "PS": {
+      "site": "Saint-Pierre Ruins",
+      "island": "Martinique",
+      "image": "assets/sites/saint-pierre-ruins.svg"
+    },
+    "SS": {
+      "site": "Fort Delgrès",
+      "island": "Guadeloupe",
+      "image": "assets/sites/fort-delgres.svg"
+    },
+    "DS": {
+      "site": "Fort Fincastle",
+      "island": "Bahamas",
+      "image": "assets/sites/fort-fincastle.svg"
+    }
+  },
+  "data": {
+    "DC": {
+      "site": "Plymouth Ruins",
+      "island": "Montserrat",
+      "image": "assets/sites/plymouth-ruins.svg"
+    },
+    "DR": {
+      "site": "Fort Zoutman",
+      "island": "Aruba",
+      "image": "assets/sites/fort-zoutman.svg"
+    },
+    "DI": {
+      "site": "Morne Fortune",
+      "island": "Saint Lucia",
+      "image": "assets/sites/morne-fortune.svg"
+    }
+  }
+};
+
+function applyGameBackground() {
+  const panel = document.querySelector(".practice-panel");
+  const caption = $("gameSceneCaption");
+  if (!panel || !caption) return;
+  const isGame = mode === "game";
+  panel.classList.toggle("game-background-mode", isGame);
+  caption.hidden = !isGame;
+  if (!isGame) {
+    panel.style.removeProperty("--game-scene");
+    caption.textContent = "";
+    return;
+  }
+  const scenes = gameBackgrounds[strand] || {};
+  const fallback = Object.values(scenes)[0];
+  const chosen = scenes[sub] || fallback;
+  if (!chosen) return;
+  panel.style.setProperty("--game-scene", 'url("' + chosen.image + '")');
+  caption.textContent = "🏛️ " + chosen.site + " · " + chosen.island + " — illustrated heritage scene";
+}
+
 let bank = [];
 let focused = [], groups = {}, sub = '';
 function refreshTopics(){const el=$('substrand');el.replaceChildren(new Option('Whole-strand practice',''));for(const [code,name,min] of groups[strand]||[]){if(Number(gradeCode(grade)==='K'?0:gradeCode(grade))>=min)el.add(new Option(name,code));}el.value=sub; if(el.selectedIndex<0){sub='';el.value='';}}
@@ -201,6 +326,7 @@ function gradeCode(value) {
 }
 
 function selectRound() {
+  applyGameBackground();
   if (!bank.length) return;
   const code = gradeCode(grade);
   items = (sub ? focused : bank).filter((question) => question.grade === code && question.strand === strand && (!sub || question.substrand === sub));
@@ -235,6 +361,7 @@ function render() {
   finished = false;
   $("strandTitle").textContent = roundTitle();
   $("modeKicker").textContent = mode === "game" ? "GAME PRACTICE" : "FORMAL PRACTICE";
+  applyGameBackground();
   $("qMeta").textContent = grade + " • Question " + (pos + 1) + " of " + items.length + " • " + question.bloomLevel;
   $("points").textContent = String(score);
   updateProgress((pos / items.length) * 100);
