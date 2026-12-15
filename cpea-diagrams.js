@@ -83,6 +83,57 @@ function renderCpeaIllustration(spec,host){
     label(284,y+21,name,15);
     label(452,y+21,values[i]+" kg",15);
   });
+
+ }else if(kind==="clock"){
+  const cx=350,cy=111,r=84;
+  node("circle",{cx,cy,r,fill:"#f8fff9",stroke:"#1b6470","stroke-width":4});
+  for(let hour=1;hour<=12;hour++){
+   const t=hour*Math.PI/6;label(cx+68*Math.sin(t),cy+5-68*Math.cos(t),hour,13);
+  }
+  const hour=Number(spec.hour)||2,minute=Number(spec.minute)||30;
+  const a=(hour+minute/60)*Math.PI/6,m=minute*Math.PI/30;
+  line(cx,cy,cx+45*Math.sin(a),cy-45*Math.cos(a));
+  line(cx,cy,cx+67*Math.sin(m),cy-67*Math.cos(m));
+  node("circle",{cx,cy,r:5,fill:"#174f5a"});
+ }else if(kind==="angleLine"){
+  line(220,171,525,171);line(380,171,380,39);
+  line(380,171,480,48);
+  label(290,158,"90°",16);label(463,158,String(spec.angle||63)+"°",17);label(405,88,"x°",17);
+ }else if(kind==="triangleAngles"){
+  node("polygon",{points:"142,179 586,179 275,45",fill:"#effaf6",stroke:"#1a6370","stroke-width":4});
+  label(203,161,String(spec.a||60)+"°",19);label(282,88,String(spec.b||80)+"°",19);label(535,162,"?",22);
+ }else if(kind==="tallyTable"||kind==="moneyTable"){
+  const names=spec.labels||[],values=spec.values||[];
+  const col=Math.min(5,names.length),cell=600/col;
+  label(360,29,spec.title||"Values from the source table");
+  names.forEach((name,i)=>{
+   const x=60+i*cell;
+   box(x,60,cell-4,55,i%2?"#fff6db":"#e7f7ef");
+   label(x+(cell-4)/2,83,name,Math.min(16,135/(name.length+1)+7));
+   label(x+(cell-4)/2,103,values[i],17);
+  });
+ }else if(kind==="priceCards"){
+  const names=spec.labels||["Cupcake","Juice"],values=spec.values||["$300","$150"];
+  names.forEach((name,i)=>{
+   const x=160+i*250;
+   box(x,54,180,100,i?"#fff1c9":"#e5f7f0");
+   label(x+90,91,name,21);label(x+90,127,values[i],24);
+  });
+ }else if(kind==="multGrid"){
+  const x=240,y=51,sz=64,nums=[["×","?","?"],["7","56","42"],["?","72","54"]];
+  for(let row=0;row<3;row++)for(let col=0;col<3;col++){
+   box(x+col*sz,y+row*45,sz-2,43,row===0||col===0?"#e5f5ea":"#fff");
+   label(x+col*sz+31,y+row*45+28,nums[row][col],20);
+  }
+ }else if(kind==="solidPair"){
+  // Sketches are schematic: a cuboid and a square-based pyramid.
+  node("polygon",{points:"120,93 220,93 251,67 153,67",fill:"#d5f0df",stroke:"#256471","stroke-width":3});
+  node("polygon",{points:"220,93 251,67 251,164 220,188",fill:"#96cbbc",stroke:"#256471","stroke-width":3});
+  node("polygon",{points:"120,93 220,93 220,188 120,188",fill:"#f4fbef",stroke:"#256471","stroke-width":3});
+  label(186,217,"A: cuboid",17);
+  node("polygon",{points:"485,43 407,170 561,170",fill:"#d0eae6",stroke:"#266a76","stroke-width":3});
+  line(485,43,485,186);line(407,170,485,186);line(561,170,485,186);
+  label(485,215,"B: square pyramid",17);
  }else return;
  host.append(svg);host.hidden=false;
 }
