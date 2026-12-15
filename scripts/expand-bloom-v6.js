@@ -265,7 +265,7 @@ function extendBank(source,isSubstrand){
   for(const q of [...existing,...extras]){
    if(new Set(q.options).size!==3){
       const fixed=[];for(const option of q.options){if(!fixed.includes(option))fixed.push(option);}
-      while(fixed.length<3)fixed.push(String(fixed[0])+" (not the same value)"+fixed.length);
+      while(fixed.length<3){const proposed=Number(fixed[0]);fixed.push(Number.isFinite(proposed)?String(proposed+10*fixed.length):"Another unrelated choice "+fixed.length);}
       const correct=q.options[q.answer];q.options=fixed;q.answer=fixed.indexOf(correct);
    }
    hist[q.bloomLevel]=(hist[q.bloomLevel]||0)+1;
