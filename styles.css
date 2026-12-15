@@ -146,3 +146,57 @@ main{max-width:1120px}
  .summary-card{padding:10px 14px}
 }
 @media(prefers-reduced-motion:reduce){.strand{transition:none}.strand:hover{transform:none}}
+
+
+/* V5.2: change historical-site scene with selected game sub-strand */
+.practice-panel{position:relative;overflow:hidden}
+.practice-panel.game-background-mode{
+  background-color:#0a5162;
+  background-image:linear-gradient(105deg,rgba(5,31,45,.92),rgba(5,44,55,.78)),var(--game-scene);
+  background-position:center,center;
+  background-repeat:no-repeat;
+  background-size:cover;
+  color:#fff;
+  border-color:#b8ded6;
+}
+.practice-panel.game-background-mode .practice-top h2,
+.practice-panel.game-background-mode #modeKicker,
+.practice-panel.game-background-mode .question-meta,
+.practice-panel.game-background-mode #topic,
+.practice-panel.game-background-mode .question-text,
+.practice-panel.game-background-mode .feedback,
+.practice-panel.game-background-mode .explanation{color:#fff}
+.practice-panel.game-background-mode .progress-track{background:#ffffff48}
+.practice-panel.game-background-mode .progress-track div{background:#ffe08a}
+.practice-panel.game-background-mode .standard-code{
+  color:#e4fbfc;background:#022d3fc4;border-color:#ffe0a4;
+}
+.practice-panel.game-background-mode .answer{
+  background:#fffdf4;color:#153b45;border:2px solid #e9f3e9;
+  font-weight:750;box-shadow:0 3px 8px #082c3544;
+}
+.practice-panel.game-background-mode .answer:hover:not(:disabled){
+  border-color:#ffd474;background:#fff7d9;
+}
+.practice-panel.game-background-mode .answer.correct{
+  background:#baf3cf;border-color:#268c62;color:#164638;
+}
+.practice-panel.game-background-mode .answer.wrong{
+  background:#ffd8cc;border-color:#be554c;color:#682e29;
+}
+.practice-panel.game-background-mode .secondary-button{
+  background:#f9fcf8;color:#20535b;border-color:#dde8e4;
+}
+.game-scene-caption{
+  display:inline-block;max-width:100%;margin:14px 0 12px;
+  background:#ffedc9;color:#164a52;padding:9px 13px;border-radius:15px;
+  font-weight:800;font-size:.79rem;line-height:1.4;
+  box-shadow:0 2px 6px #062b3540;
+}
+.game-scene-caption[hidden]{display:none!important}
+@media(max-width:560px){
+ .practice-panel.game-background-mode{
+   background-image:linear-gradient(105deg,rgba(5,31,45,.93),rgba(5,44,55,.84)),var(--game-scene);
+ }
+ .game-scene-caption{font-size:.72rem}
+}
