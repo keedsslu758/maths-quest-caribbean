@@ -328,7 +328,7 @@ async function saveRound(){
     const verified=await MQC_API.submit(gradeCode(grade),strand,sub,mode,answersSelected);
     score=mode==='game'?verified*10:verified;
     $('points').textContent=String(score);
-    $('feedback').textContent='Verified score: '+verified+'/10 ('+verified*10+'%).';
+    $('feedback').textContent='Verified score: '+verified+'/'+items.length+' ('+Math.round(verified/items.length*100)+'%).';
     $('standardCode').textContent='Assessment saved securely to your class.';
     saved=true;
     try{await dashboard();}catch(error){$('standardCode').textContent='Score saved online. The progress panel could not refresh: '+error.message;}
@@ -375,6 +375,7 @@ function selectRound() {
     $("topic").textContent = "No questions available";
     $("question").textContent = "There are no questions for this grade and strand yet.";
     $("answers").replaceChildren();
+    renderQuestionVisual(null);
     $("feedback").textContent = "Please choose another grade or strand.";
     $("explain").textContent = "";
     $("standardCode").textContent = "";
@@ -387,7 +388,7 @@ function selectRound() {
 
 function updateProgress(value) {
   $("meterFill").style.width = value + "%";
-  $("progressBar").setAttribute("aria-valuenow", String(Math.min(10, Math.max(0, Math.round(value / 10)))));
+  $("progressBar").setAttribute("aria-valuenow", String(Math.min(20, Math.max(0, Math.round(value / 5)))));
 }
 
 function render() {
@@ -403,6 +404,7 @@ function render() {
   updateProgress((pos / items.length) * 100);
   $("topic").textContent = question.topic;
   $("question").textContent = question.question;
+  renderQuestionVisual(question);
   $("answers").replaceChildren();
   $("feedback").textContent = "";
   $("feedback").className = "feedback";
@@ -454,6 +456,7 @@ function next() {
   $('topic').textContent='Round complete!';
   $('question').textContent='You have completed all '+items.length+' questions in '+roundTitle()+'.';
   $('answers').replaceChildren();
+  renderQuestionVisual(null);
   $('feedback').textContent='Checking your answers...';
   $('feedback').className='feedback good';
   $('explain').textContent='Your final score is verified by the online classroom.';
