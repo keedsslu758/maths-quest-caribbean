@@ -35,10 +35,16 @@ function renderCpeaIllustration(spec,host){
    for(let i=0;i<n;i++){
     const x=ox+i*40;
     if(kind==="matchstick"){
-     // Alternating connected up/down triangles: each new shares one full edge.
-     const p0=[x,cy+20],p1=[x+20,cy-15],p2=[x+40,cy+20];
-     line(...p0,...p1);line(...p1,...p2);line(...p0,...p2);
-     if(i>0)line(x,cy+20,x+20,cy-15);
+     // Triangles share their complete boundary edge, adding only two sticks.
+     if(i===0){
+      const A=[ox,cy+20],B=[ox+32,cy-20],C=[ox+64,cy+20];
+      line(...A,...B);line(...B,...C);line(...C,...A);
+     }else{
+      const a=[ox+32*i,cy+(i%2? -20:20)];
+      const b=[ox+32*(i+1),cy+((i+1)%2?-20:20)];
+      const next=[ox+32*(i+2),cy+((i+2)%2?-20:20)];
+      line(...a,...next);line(...b,...next);
+     }
     } else {
      line(x,cy+20,x+20,cy-15);line(x+20,cy-15,x+40,cy+20);line(x,cy+20,x+40,cy+20);
     }
@@ -70,13 +76,13 @@ function renderCpeaIllustration(spec,host){
   });
  }else if(kind==="massTable"){
   const names=spec.labels||[],values=spec.values||[];
-  const max=Math.max(1,...values);
+  label(360,27,"Children's mass table");
   names.forEach((name,i)=>{
-    const x=45+i*133,h=100*values[i]/max;
-    box(x,155-h,65,h,i%2?"#f5ce8a":"#83cdbc");
-    label(x+32,172,name,13);label(x+32,188,values[i]+" kg",13);
+    const y=41+i*31;
+    box(193,y,333,31,i%2?"#f4faf4":"#e5f7f2");
+    label(284,y+21,name,15);
+    label(452,y+21,values[i]+" kg",15);
   });
-  label(360,25,"Mass in kilograms");
  }else return;
  host.append(svg);host.hidden=false;
 }
