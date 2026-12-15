@@ -1,3 +1,34 @@
-# Online backend preparation
+# Maths Quest Caribbean V5 online classroom backend
 
-The existing local prototype is unchanged. Apply 001_initial_schema.sql to a new test Supabase project only after review. Configure authentication and provision teachers via an administrator, not self-selected roles. Class codes are invitations, not passwords. Student membership is tied to an authenticated user ID. A trusted server-side grading endpoint, frontend integration, join rate limiting, privacy review, and cross-account authorization tests remain required. No client writes to assessment results are permitted yet. Do not use real student data until these controls are verified. Never commit a service-role key. Existing local results are not migrated automatically.
+**Project deployed:** Supabase project `szuszyrcnyfpjhgdlhmm` (shared with an existing application). Maths Quest tables all use the `mqc_` prefix so unrelated project data is untouched.
+
+## Already deployed
+
+- `mqc_teachers`, `mqc_classes`, `mqc_students`, `mqc_results`, `mqc_answer_keys`
+- 1,420 private answer keys across 142 ten-question assessments
+- Authenticated RPCs: `mqc_setup_teacher`, `mqc_join_student`, `mqc_verify_student_class`, `mqc_submit_round`
+- Row-level access policies for students (own records) and teachers (only their own class)
+- Browser code in `online.js` uses the public **publishable** Supabase key. Never embed a secret/service-role key in this repository.
+
+## How to test (fictional profiles only)
+
+1. Open the website using VS Code Live Server. A network connection to Supabase is required.
+2. Choose **Create account**, enter an adult-controlled test email, an appropriate test password, and a fictional teacher display name. Press **Teacher login**.
+3. If email confirmation is enabled, verify the email, return to the site, choose **Sign in**, and enter the email and password. Provide the same display name if this is the first confirmed login.
+4. Copy the teacher's six-character code.
+5. Sign out. Create a separate student test account (another reachable test email), enter a fictional student name and the teacher's code, and press **Student login**.
+6. Complete a ten-question strand or sub-strand activity, then finish the round to submit it to the online database.
+7. Sign out and sign in as the teacher. Press **Refresh class results**. The student and graded assessment should appear.
+8. Repeat from a different device to verify that classroom results synchronise.
+
+## Security and outstanding production work
+
+- Teacher signup is self-serve during this pilot. School administrators must verify/approve teacher accounts before real students are enrolled.
+- Minors must **not** use this pilot with real identifying information until parental/school consent, privacy review, retention/deletion controls, abuse prevention, email deliverability and authentication testing are completed.
+- Class codes are invitations **not authentication secrets**. Email/password authentication and database policies restrict access.
+- The question bank currently ships answer indices in public JSON files for immediate learning feedback. Therefore this is a **practice** product, not an anti-cheat secure formal examination.
+- The initial `001_initial_schema.sql` was a draft **and has not been applied**. Do **not** apply it to this shared project; use the deployed `mqc_` tables instead.
+- Existing local-browser results are not imported into online accounts.
+- Scores are computed in the database from submitted answer selections. Direct table writes are denied to web clients.
+- Assessments are not yet assigned or published by teachers. The assessment creator is a preview.
+- Supabase project has unrelated existing security-advisor warnings; review separately without changing the other application's schema.
