@@ -17,120 +17,156 @@ const gameBackgrounds = {
     "UN": {
       "site": "Pigeon Island National Landmark",
       "island": "Saint Lucia",
-      "image": "assets/sites/pigeon-island.svg"
+      "image": "assets/sites/pigeon-island.svg",
+      "photo": "assets/sites/photos/pigeon-island.webp"
     },
     "OS": {
       "site": "Brimstone Hill Fortress",
       "island": "Saint Kitts",
-      "image": "assets/sites/brimstone-hill.svg"
+      "image": "assets/sites/brimstone-hill.svg",
+      "photo": "assets/sites/photos/brimstone-hill.webp"
     },
     "PR": {
       "site": "Nelson’s Dockyard",
       "island": "Antigua",
-      "image": "assets/sites/nelsons-dockyard.svg"
+      "image": "assets/sites/nelsons-dockyard.svg",
+      "photo": "assets/sites/photos/nelsons-dockyard.webp"
     },
     "NP": {
       "site": "St. Nicholas Abbey",
       "island": "Barbados",
-      "image": "assets/sites/st-nicholas-abbey.svg"
+      "image": "assets/sites/st-nicholas-abbey.svg",
+      "photo": "assets/sites/photos/st-nicholas-abbey.webp"
     }
   },
   "measurement": {
     "LM": {
       "site": "Fort Shirley, Cabrits",
       "island": "Dominica",
-      "image": "assets/sites/fort-shirley.svg"
+      "image": "assets/sites/fort-shirley.svg",
+      "photo": "assets/sites/photos/fort-shirley.webp"
     },
     "MA": {
       "site": "Port Royal",
       "island": "Jamaica",
-      "image": "assets/sites/port-royal.svg"
+      "image": "assets/sites/port-royal.svg",
+      "photo": "assets/sites/photos/port-royal.webp"
     },
     "MC": {
       "site": "Fort George",
       "island": "Grenada",
-      "image": "assets/sites/fort-george-grenada.svg"
+      "image": "assets/sites/fort-george-grenada.svg",
+      "photo": "assets/sites/photos/fort-george-grenada.webp"
     },
     "MM": {
       "site": "Fort George",
       "island": "Trinidad",
-      "image": "assets/sites/fort-george-trinidad.svg"
+      "image": "assets/sites/fort-george-trinidad.svg",
+      "photo": "assets/sites/photos/fort-george-trinidad.webp"
     },
     "UT": {
       "site": "Castillo San Felipe del Morro",
       "island": "Puerto Rico",
-      "image": "assets/sites/el-morro-puerto-rico.svg"
+      "image": "assets/sites/el-morro-puerto-rico.svg",
+      "photo": "assets/sites/photos/el-morro-puerto-rico.webp"
     },
     "MW": {
       "site": "Alcázar de Colón",
       "island": "Dominican Republic",
-      "image": "assets/sites/alcazar-de-colon.svg"
+      "image": "assets/sites/alcazar-de-colon.svg",
+      "photo": "assets/sites/photos/alcazar-de-colon.webp"
     }
   },
   "geometry": {
     "PL": {
       "site": "Castillo del Morro",
       "island": "Cuba",
-      "image": "assets/sites/castillo-del-morro-cuba.svg"
+      "image": "assets/sites/castillo-del-morro-cuba.svg",
+      "photo": "assets/sites/photos/castillo-del-morro-cuba.webp"
     },
     "UA": {
       "site": "Citadelle Laferrière",
       "island": "Haiti",
-      "image": "assets/sites/citadelle-laferriere.svg"
+      "image": "assets/sites/citadelle-laferriere.svg",
+      "photo": "assets/sites/photos/citadelle-laferriere.webp"
     },
     "PS": {
       "site": "Saint-Pierre Ruins",
       "island": "Martinique",
-      "image": "assets/sites/saint-pierre-ruins.svg"
+      "image": "assets/sites/saint-pierre-ruins.svg",
+      "photo": "assets/sites/photos/saint-pierre-ruins.webp"
     },
     "SS": {
       "site": "Fort Delgrès",
       "island": "Guadeloupe",
-      "image": "assets/sites/fort-delgres.svg"
+      "image": "assets/sites/fort-delgres.svg",
+      "photo": "assets/sites/photos/fort-delgres.webp"
     },
     "DS": {
       "site": "Fort Fincastle",
       "island": "Bahamas",
-      "image": "assets/sites/fort-fincastle.svg"
+      "image": "assets/sites/fort-fincastle.svg",
+      "photo": "assets/sites/photos/fort-fincastle.webp"
     }
   },
   "data": {
     "DC": {
       "site": "Plymouth Ruins",
       "island": "Montserrat",
-      "image": "assets/sites/plymouth-ruins.svg"
+      "image": "assets/sites/plymouth-ruins.svg",
+      "photo": "assets/sites/photos/plymouth-ruins.webp"
     },
     "DR": {
       "site": "Fort Zoutman",
       "island": "Aruba",
-      "image": "assets/sites/fort-zoutman.svg"
+      "image": "assets/sites/fort-zoutman.svg",
+      "photo": "assets/sites/photos/fort-zoutman.webp"
     },
     "DI": {
       "site": "Morne Fortune",
       "island": "Saint Lucia",
-      "image": "assets/sites/morne-fortune.svg"
+      "image": "assets/sites/morne-fortune.svg",
+      "photo": "assets/sites/photos/morne-fortune.webp"
     }
   }
 };
 
+// Preload photos and retain existing bundled SVG scenery if a photo is absent.
+// The incrementing token prevents slow image loads from overriding a newly selected topic.
+let gameSceneRequest = 0;
 function applyGameBackground() {
   const panel = document.querySelector(".practice-panel");
   const caption = $("gameSceneCaption");
   if (!panel || !caption) return;
-  const isGame = mode === "game";
-  panel.classList.toggle("game-background-mode", isGame);
-  caption.hidden = !isGame;
-  if (!isGame) {
+  const requestId = ++gameSceneRequest;
+  if (mode !== "game") {
+    panel.classList.remove("game-background-mode");
     panel.style.removeProperty("--game-scene");
     caption.textContent = "";
+    caption.hidden = true;
     return;
   }
   const scenes = gameBackgrounds[strand] || {};
-  const fallback = Object.values(scenes)[0];
-  const chosen = scenes[sub] || fallback;
-  if (!chosen) return;
-  panel.style.setProperty("--game-scene", 'url("' + chosen.image + '")');
-  caption.textContent = "🏛️ " + chosen.site + " · " + chosen.island + " — illustrated heritage scene";
+  const chosen = scenes[sub] || Object.values(scenes)[0];
+  if (!chosen) {
+    panel.classList.remove("game-background-mode");
+    panel.style.removeProperty("--game-scene");
+    caption.hidden = true;
+    return;
+  }
+  const setScene = (path, isPhoto) => {
+    if (requestId !== gameSceneRequest || mode !== "game") return;
+    panel.style.setProperty("--game-scene", 'url("' + path + '")');
+    caption.textContent = "🏛️ " + chosen.site + " · " + chosen.island +
+      (isPhoto ? " — historical-site photograph" : " — illustrated heritage scene");
+    caption.hidden = false;
+  };
+  panel.classList.add("game-background-mode");
+  setScene(chosen.image, false);
+  const testImage = new Image();
+  testImage.onload = () => setScene(chosen.photo, true);
+  testImage.onerror = () => setScene(chosen.image, false);
+  testImage.src = chosen.photo;
 }
 
 let bank = [];
