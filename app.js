@@ -21,18 +21,136 @@ let score = 0;
 let locked = false;
 let finished = false;
 let correctCount=0;
-const storageKey='mqc-progress-v4';
 let profile=null;
-const classKey='mqc-classes-v1';
-function classes(){try{return JSON.parse(localStorage.getItem(classKey)||'[]')}catch{return []}}
-function newCode(existing){const letters='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let code;do{code=Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>letters[v%32]).join('')}while(existing.some(c=>c.code===code)||!/[A-Z]/.test(code)||!/[0-9]/.test(code));return code}
-function login(role){const name=$('loginName').value.trim(), entered=$('loginCode').value.trim().toUpperCase(), notice=$('loginNotice');notice.textContent='';if(!name){notice.textContent='Enter a fictional test profile name.';return;}const list=classes();let cls;if(role==='teacher'){cls=list.find(c=>c.teacher.toLowerCase()===name.toLowerCase());if(cls&&entered!==cls.code){notice.textContent='Enter your existing class code to reopen this class.';return;}if(!cls){if(entered){notice.textContent='Leave the code blank when creating a new teacher class.';return;}cls={teacher:name,code:newCode(list)};try{localStorage.setItem(classKey,JSON.stringify([...list,cls]))}catch{notice.textContent='Class could not be saved. Enable browser storage.';return;}}}else{cls=list.find(c=>c.code===entered);if(!cls){notice.textContent='Enter a valid class code provided by your teacher.';return;}}profile={name,role,classCode:cls.code};$('loginView').classList.add('hidden');$('workspace').classList.remove('hidden');$('signedIn').textContent=name+' · '+role+' · Class '+cls.code;$('classCodeDisplay').textContent=cls.code;showView(role);dashboard();if(role==='student')selectRound();}
-function logout(){profile=null;locked=true;$('workspace').classList.add('hidden');$('loginView').classList.remove('hidden');$('studentView').classList.add('hidden');$('teacherView').classList.add('hidden');$('loginName').value='';$('loginCode').value='';$('loginNotice').textContent='';}
-function visualTools(){const v=$('visualTool');v.replaceChildren();const type=$('toolChoice').value;const range=document.createElement('input');range.type='range';range.min=1;range.max=type==='clock'?12:type==='fraction'?8:10;range.value=3;range.setAttribute('aria-label','Change model');const display=document.createElement('div');display.className='visual-display';function draw(){const n=Number(range.value);display.replaceChildren();const label=document.createElement('p');label.textContent=type==='clock'?n+':00':type==='fraction'?n+'/8':type==='money'?'EC dollars: '+n:n+' counters';display.append(label);if(type==='clock'){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 160 160');svg.setAttribute('width','160');svg.innerHTML='<circle cx="80" cy="80" r="73" fill="white" stroke="#08776c" stroke-width="4"/>';for(let i=1;i<=12;i++){const t=document.createElementNS(svg.namespaceURI,'text');t.setAttribute('x',80+58*Math.sin(i*Math.PI/6));t.setAttribute('y',85-58*Math.cos(i*Math.PI/6));t.setAttribute('text-anchor','middle');t.textContent=i;svg.append(t)}for(const [len,angle,width] of [[38,n*Math.PI/6,5],[53,0,3]]){const l=document.createElementNS(svg.namespaceURI,'line');for(const [k,val] of Object.entries({x1:80,y1:80,x2:80+len*Math.sin(angle),y2:80-len*Math.cos(angle),stroke:'#123e46','stroke-width':width}))l.setAttribute(k,val);svg.append(l)}display.append(svg)}else for(let i=0;i<(type==='fraction'?8:n);i++){const cell=document.createElement('span');cell.className='model-cell '+(type==='fraction'&&i>=n?'unfilled':'');cell.textContent=type==='money'?'$1':type==='fraction'?'':'●';display.append(cell)}}range.addEventListener('input',draw);v.append(range,display);draw();}
-function history(){try{return JSON.parse(localStorage.getItem(storageKey)||'[]')}catch{return []}}
-function saveRound(){const h=history();if(!profile||profile.role!=='student')return false;h.push({classCode:profile.classCode,student:profile.name,date:new Date().toISOString(),grade,strand:strandNames[strand],topic:roundTitle(),mode,correct:correctCount,total:items.length});try{localStorage.setItem(storageKey,JSON.stringify(h));return true}catch{return false}}
-function dashboard(){const h=history().filter(x=>profile && x.classCode===profile.classCode && (profile.role==='teacher'||x.student===profile.name));const total=h.reduce((a,b)=>a+b.total,0), correct=h.reduce((a,b)=>a+b.correct,0);$('journey').textContent=`🏝️ ${h.length} missions completed · ${correct} correct answers · ${h.filter(x=>x.correct===x.total).length} perfect-round badges`;const out=$('report');out.replaceChildren();const tbody=$('assessmentRows');tbody.replaceChildren();if(profile?.role==='teacher'){for(const x of h.slice().reverse()){const tr=document.createElement('tr');for(const val of [x.student,x.grade,x.topic,x.mode==='test'?'Formal':'Game',x.correct+'/'+x.total,Math.round(100*x.correct/x.total)+'%',new Date(x.date).toLocaleDateString()]){const td=document.createElement('td');td.textContent=val;tr.append(td)}tbody.append(tr)}$('studentCounts').textContent=[...new Set(h.map(x=>x.student))].map(name=>name+': '+h.filter(x=>x.student===name).length+' completed').join(' • ')||'No student results yet.';}for(const name of Object.values(strandNames)){const rows=h.filter(x=>x.strand===name), n=rows.reduce((a,b)=>a+b.total,0), c=rows.reduce((a,b)=>a+b.correct,0);const p=document.createElement('p');p.textContent=name+': '+(n?`${c}/${n} correct (${Math.round(c/n*100)}%)`:'No completed rounds');out.append(p)}$('reportSummary').textContent=total?`${correct} of ${total} answers correct (${Math.round(correct/total*100)}%).`:'No completed rounds yet.';}
-function exportReport(){if(profile?.role!=='teacher')return;const rows=[['Class code','Student','Date','Grade','Strand','Topic','Mode','Correct','Total'],...history().filter(x=>x.classCode===profile.classCode).map(x=>[x.classCode,x.student,x.date,x.strand,x.topic,x.mode,x.correct,x.total])];const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/^[=+@-]/,m=>"'"+m).replaceAll('"','""')+'"').join(',')).join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download='maths-quest-'+profile.classCode+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+let reportCache={students:[],results:[]};
+let answersSelected=[];
+let saved=false,saving=false;
+function decorateQuestions(questions) {
+  const counters=new Map();
+  return questions.map(q=>{
+    const k=q.grade+":"+q.strand+":"+(q.substrand||"all");
+    const index=counters.get(k)||0;counters.set(k,index+1);
+    return {...q,qid:k+":"+index};
+  });
+}
+async function login(role){
+  const email=$('loginEmail').value.trim(),password=$('loginPassword').value;
+  const name=$('loginName').value.trim(),code=$('loginCode').value.trim().toUpperCase();
+  const notice=$('loginNotice');
+  notice.textContent='';
+  if(!email||!password){notice.textContent='Enter your account email and password.';return;}
+  if(role==='student'&&!/^[A-Z0-9]{6}$/.test(code)){notice.textContent='Students must enter their six-character class code.';return;}
+  $('loginStudent').disabled=true;$('loginTeacher').disabled=true;
+  try{
+    if($('authAction').value==='signup'){
+      if(!name)throw Error('Enter a display name when creating an account.');
+      const authenticated=await MQC_API.register(email,password);
+      if(!authenticated){notice.textContent='Account created. Verify your email, then select Sign in and enter your details again.';return;}
+    }else await MQC_API.signIn(email,password);
+    let p=await MQC_API.profile();
+    if(p.role==='new'){
+      if(!name)throw Error('Enter a display name to set up your profile.');
+      p=await MQC_API.enroll(role,name,code);
+    }else if(p.role!==role){
+      throw Error('This account belongs to a '+p.role+'. Select the correct login.');
+    }
+    if(role==='student' && !(await MQC_API.verifyStudentCode(code))){
+      throw Error('This class code does not match your student account.');
+    }
+    profile=p;
+    $('loginView').classList.add('hidden');
+    $('workspace').classList.remove('hidden');
+    $('signedIn').textContent=profile.name+' · '+role+(role==='teacher'?' · Class '+profile.classCode:'');
+    $('classCodeDisplay').textContent=role==='teacher'?profile.classCode:'';
+    showView(role);
+    if(role==='student')selectRound();
+    await dashboard();
+  }catch(error){
+    notice.textContent=error.message;
+    profile=null;
+    $('workspace').classList.add('hidden');$('loginView').classList.remove('hidden');
+  }finally{$('loginStudent').disabled=false;$('loginTeacher').disabled=false;}
+}
+async function logout(){
+  profile=null;locked=true;
+  $('workspace').classList.add('hidden');$('loginView').classList.remove('hidden');
+  $('studentView').classList.add('hidden');$('teacherView').classList.add('hidden');
+  $('loginPassword').value='';$('loginCode').value='';$('loginNotice').textContent='';
+  try{await MQC_API.signOut();}catch(error){$('loginNotice').textContent='Local session cleared. '+error.message;}
+}
+function visualTools(){
+  const v=$('visualTool');v.replaceChildren();
+  const type=$('toolChoice').value;
+  const range=document.createElement('input');range.type='range';range.min=1;
+  range.max=type==='clock'?12:type==='fraction'?8:10;range.value=3;range.setAttribute('aria-label','Change model');
+  const display=document.createElement('div');display.className='visual-display';
+  function draw(){
+    const n=Number(range.value);display.replaceChildren();
+    const label=document.createElement('p');
+    label.textContent=type==='clock'?n+':00':type==='fraction'?n+'/8':type==='money'?'EC dollars: '+n:n+' counters';
+    display.append(label);
+    if(type==='clock'){
+      const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+      svg.setAttribute('viewBox','0 0 160 160');svg.setAttribute('width','160');
+      const circle=document.createElementNS(ns,'circle');
+      for(const [k,val] of Object.entries({cx:80,cy:80,r:73,fill:'white',stroke:'#08776c','stroke-width':4}))circle.setAttribute(k,val);
+      svg.append(circle);
+      for(let i=1;i<=12;i++){const t=document.createElementNS(ns,'text');t.setAttribute('x',80+58*Math.sin(i*Math.PI/6));t.setAttribute('y',85-58*Math.cos(i*Math.PI/6));t.setAttribute('text-anchor','middle');t.textContent=i;svg.append(t);}
+      for(const [len,angle,width] of [[38,n*Math.PI/6,5],[53,0,3]]){const line=document.createElementNS(ns,'line');for(const [k,val] of Object.entries({x1:80,y1:80,x2:80+len*Math.sin(angle),y2:80-len*Math.cos(angle),stroke:'#123e46','stroke-width':width}))line.setAttribute(k,val);svg.append(line);}
+      display.append(svg);
+    }else{
+      for(let i=0;i<(type==='fraction'?8:n);i++){const cell=document.createElement('span');cell.className='model-cell '+(type==='fraction'&&i>=n?'unfilled':'');cell.textContent=type==='money'?'$1':type==='fraction'?'':'●';display.append(cell);}
+    }
+  }
+  range.addEventListener('input',draw);v.append(range,display);draw();
+}
+async function dashboard(){
+  if(!profile)return;
+  const data=await MQC_API.report(profile.role,profile.role==='teacher'?profile.classId:profile.id);
+  reportCache=data;
+  const h=data.results,total=h.reduce((a,b)=>a+b.total,0),correct=h.reduce((a,b)=>a+b.correct,0);
+  $('journey').textContent='🏝️ '+h.length+' missions completed · '+correct+' correct answers · '+h.filter(x=>x.correct===x.total).length+' perfect-round badges';
+  const out=$('report');out.replaceChildren();
+  const tbody=$('assessmentRows');tbody.replaceChildren();
+  if(profile.role==='teacher'){
+    const names=new Map(data.students.map(x=>[x.id,x.display_name]));
+    for(const x of h){const tr=document.createElement('tr');
+      for(const val of [names.get(x.student_id)||'Student',x.grade==='K'?'Kindergarten':'Grade '+x.grade,x.topic,x.mode==='test'?'Formal':'Game',x.correct+'/'+x.total,Math.round(100*x.correct/x.total)+'%',new Date(x.completed_at).toLocaleDateString()]){
+        const td=document.createElement('td');td.textContent=val;tr.append(td);
+      }tbody.append(tr);
+    }
+    $('studentCounts').textContent=data.students.length+' students enrolled · '+h.length+' completed assessments.';
+  }
+  for(const [key,name] of Object.entries(strandNames)){
+    const rows=h.filter(x=>x.strand===key),n=rows.reduce((a,b)=>a+b.total,0),c=rows.reduce((a,b)=>a+b.correct,0);
+    const p=document.createElement('p');p.textContent=name+': '+(n?c+'/'+n+' correct ('+Math.round(c/n*100)+'%)':'No completed rounds');out.append(p);
+  }
+  $('reportSummary').textContent=total?correct+' of '+total+' answers correct ('+Math.round(correct/total*100)+'%).':'No completed rounds yet.';
+}
+function exportReport(){
+  if(profile?.role!=='teacher')return;
+  const names=new Map(reportCache.students.map(x=>[x.id,x.display_name]));
+  const rows=[['Class code','Student','Date','Grade','Strand','Assessment','Mode','Correct','Total'],
+    ...reportCache.results.map(x=>[profile.classCode,names.get(x.student_id)||'Student',x.completed_at,x.grade,x.strand,x.topic,x.mode,x.correct,x.total])];
+  const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/^[=+@-]/,m=>"'"+m).replaceAll('"','""')+'"').join(',')).join('\n');
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='maths-quest-'+profile.classCode+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+async function saveRound(){
+  if(saved||saving||!profile||profile.role!=='student')return;
+  saving=true;$('next').disabled=true;$('standardCode').textContent='Saving assessment to the online classroom...';
+  try{
+    const verified=await MQC_API.submit(gradeCode(grade),strand,sub,mode,answersSelected);
+    score=mode==='game'?verified*10:verified;
+    $('points').textContent=String(score);
+    $('feedback').textContent='Verified score: '+verified+'/10 ('+verified*10+'%).';
+    $('standardCode').textContent='Assessment saved securely to your class.';
+    saved=true;await dashboard();
+  }catch(error){
+    $('standardCode').textContent='Save failed: '+error.message;
+    $('next').disabled=false;$('next').textContent='Retry saving →';
+  }finally{saving=false;}
+}
 
 async function init() {
   try {
@@ -40,10 +158,10 @@ async function init() {
     if (!response.ok) throw new Error("Question bank request failed (" + response.status + ")");
     const data = await response.json();
     if (!data || !Array.isArray(data.questions)) throw new Error("The question bank has an invalid format.");
-    bank = data.questions;
+    bank = decorateQuestions(data.questions);
     const extra = await fetch('data/substrand-bank.json');
     if (!extra.ok) throw new Error('Sub-strand bank unavailable');
-    const additional = await extra.json(); focused=additional.questions; groups=additional.groups; refreshTopics();
+    const additional = await extra.json(); focused=decorateQuestions(additional.questions); groups=additional.groups; refreshTopics();
     selectRound();
   } catch (error) {
     $("question").textContent = "We could not load the question bank. Please check your connection and refresh the page.";
@@ -63,7 +181,7 @@ function selectRound() {
   items = (sub ? focused : bank).filter((question) => question.grade === code && question.strand === strand && (!sub || question.substrand === sub));
   pos = 0;
   score = 0;
-  correctCount=0;
+  correctCount=0;answersSelected=[];saved=false;saving=false;
   finished = false;
   $("scoreUnit").textContent = mode === "game" ? "stars" : "points";
   if (!items.length) {
@@ -120,6 +238,7 @@ function answer(selectedIndex) {
   const question = items[pos];
   if (!question || !Array.isArray(question.options) || selectedIndex < 0 || selectedIndex >= question.options.length) return;
   locked = true;
+  answersSelected[pos]={id:question.qid,choice:selectedIndex};
   const correct = selectedIndex === question.answer;
   document.querySelectorAll(".answer").forEach((button, index) => {
     button.disabled = true;
@@ -156,6 +275,7 @@ function next() {
   $("next").disabled = true;
   $("next").textContent = "Round completed";
   updateProgress(100);
+  saveRound();
 }
 
 function setMode(nextMode) {
