@@ -16,3 +16,5 @@ body{background:linear-gradient(180deg,#bceef3 0,#e9f9f5 420px,#fff4d8 100%)}
 .progress-track div{background:linear-gradient(90deg,#08776c,#54b96c)}
 .process-note{background:#fff0c4}.answer{border-radius:15px}.substrand-panel{grid-column:1/-1;padding:12px 0}.substrand-panel select{width:100%;padding:12px;border:1px solid #87bdb5;border-radius:12px;font:inherit;background:white;color:#123e46}
 @media(max-width:480px){.site-header:after{font-size:65px;opacity:.45}.header-inner{padding-right:0}}
+
+.site-header{background:linear-gradient(90deg,#004b59 0%,#005665ed 38%,#00566500 78%),url('assets/island-scene.svg') center right/cover no-repeat;min-height:180px;color:white}.site-header:after{display:none}.site-header .eyebrow{color:#ffe28a}.site-header .tagline{color:#fff}.strand{transition:transform .15s ease}.strand:hover{transform:translateY(-3px)}.substrand-panel{background:#e6f7ef;padding:16px;border-radius:16px;margin:8px 0}.substrand-panel label{display:block;margin-bottom:8px}.score-pill{background:#fff0b5;color:#634700}@media(prefers-reduced-motion:reduce){.strand{transition:none}.strand:hover{transform:none}}
