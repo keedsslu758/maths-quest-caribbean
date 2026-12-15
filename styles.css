@@ -291,3 +291,42 @@ main{max-width:1120px}
 .pricing-plan .plan-payment-qr img{display:block;width:100%;max-width:220px;height:auto;aspect-ratio:1/1;object-fit:contain;image-rendering:crisp-edges;margin:auto}
 .pricing-plan .plan-payment-qr figcaption{font-size:.8rem;color:#466b6d;font-weight:750;margin-top:8px;line-height:1.4}
 @media(max-width:680px){.pricing-plan .plan-payment-qr{max-width:220px}}
+
+/* CPEA Practice: independent, public, source-attributed multiple-choice review. */
+.cpea-header-link{display:inline-block;margin-top:15px;padding:9px 17px;border-radius:999px;border:1px solid #baf1d8;background:#ffffff20;color:#f9ffec;text-decoration:none;font-size:.9rem;font-weight:850}
+.cpea-header-link:hover,.cpea-header-link:focus-visible{background:#ffffff35;outline-offset:3px}
+.cpea-practice{border:2px solid #abd6bc;background:linear-gradient(155deg,#ffffff 55%,#effcf5)}
+.cpea-practice .eyebrow{color:#297c5e}
+.cpea-intro h2{color:#145c55;font-size:clamp(1.5rem,3vw,2rem)}
+.cpea-intro>p:not(.eyebrow){line-height:1.6;max-width:850px;color:#345b5e}
+.cpea-intro .cpea-origin{font-size:.86rem;color:#5d7171}
+.cpea-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.cpea-controls label{display:flex;flex-direction:column;gap:8px;font-size:.85rem;color:#244d50;font-weight:780}
+.cpea-controls select,.cpea-controls input{padding:11px 12px;border-radius:10px;border:1px solid #b5d6cf;background:white;color:#174c53;font:inherit;font-weight:500;max-width:100%;min-width:0}
+.cpea-controls select:focus,.cpea-controls input:focus{outline:2px solid #248e83;outline-offset:2px}
+.cpea-action-row{margin:18px 0;display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.cpea-action-row p{margin:0;color:#466d6e;font-size:.87rem}
+.cpea-quiz{background:#f8fffa;border:1px solid #b5e1cc;padding:22px;border-radius:16px}
+.cpea-quiz[hidden]{display:none!important}
+.cpea-quiz-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.cpea-quiz-top .question-meta{margin:0;font-weight:750}
+.cpea-score{color:#086c61;background:#dbf4e8;padding:5px 12px;border-radius:30px;white-space:nowrap}
+.cpea-quiz .progress-track{margin:16px 0 20px;height:10px}
+.cpea-quiz .progress-track>div{background:#229576;transition:width .18s ease}
+.cpea-prompt{font-size:1.25rem!important;line-height:1.48;color:#123d44;margin:12px 0!important}
+.cpea-source{margin:6px 0;color:#4d7380;font-size:.82rem;font-weight:650}
+.cpea-adaptation{color:#87642e;font-size:.81rem;margin:8px 0}
+.cpea-adaptation:empty{display:none}
+.cpea-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 16px}
+.cpea-option{border:1px solid #a6ceca;border-radius:12px;background:#fff;color:#194b55;text-align:left;padding:14px 16px;font:inherit;font-weight:650;min-height:58px;cursor:pointer;transition:border-color .15s,background .15s}
+.cpea-option:hover:not(:disabled){background:#e0f8f0;border-color:#0f8879}
+.cpea-option:focus-visible{outline:3px solid #0a7e8f;outline-offset:2px}
+.cpea-option:disabled{cursor:default;opacity:1}
+.cpea-option.is-correct{background:#d5f2d9;border-color:#218155;color:#174f39}
+.cpea-option.is-incorrect{background:#ffefec;border-color:#d06b5e;color:#833e35}
+.cpea-feedback{min-height:17px;line-height:1.5;margin:0 0 15px}
+.cpea-feedback p{margin:5px 0;color:#3c6171}
+.cpea-result-good{color:#146c45}.cpea-result-wrong{color:#a34133}
+.cpea-footnote{font-size:.8rem;color:#547073;margin:20px 0 0}
+@media(max-width:900px){.cpea-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cpea-controls{grid-template-columns:1fr}.cpea-choices{grid-template-columns:1fr}.cpea-quiz{padding:15px}.cpea-prompt{font-size:1.11rem!important}}
