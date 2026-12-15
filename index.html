@@ -14,7 +14,7 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-mark" aria-hidden="true">∑</div>
-      <div><p class="eyebrow">LEARN • PLAY • ACHIEVE</p><h1>Maths Quest Caribbean</h1><p class="tagline">Mathematics practice for young learners across Saint Lucia and the Eastern Caribbean</p></div>
+      <div class="header-copy"><p class="eyebrow">LEARN • PLAY • EXPLORE • ACHIEVE</p><h1>Maths Quest Caribbean</h1><p class="tagline">Discover maths skills on an island adventure across Saint Lucia and the Eastern Caribbean.</p><div class="hero-badges"><span>🇱🇨 Born in Saint Lucia</span><span>🧭 Explore island missions</span><span>⭐ Grow with every round</span></div></div><figure class="hero-map-picture"><img src="assets/caribbean-map.svg" width="1280" height="550" alt="Illustrated Caribbean islands map highlighting Saint Lucia, with neighbouring islands and a dotted journey across the Lesser Antilles." fetchpriority="high"><figcaption>Explore our Caribbean learning map</figcaption></figure>
     </div>
   </header>
   <main><section id="loginView" class="panel login-panel"><p class="eyebrow">WELCOME TO YOUR ISLAND ADVENTURE</p><h2>Sign in to Maths Quest</h2><p>Online test version. Use fictional student names and test accounts until the school privacy and security review is complete.</p><label for="authAction">Account action</label><select id="authAction"><option value="signin">Sign in</option><option value="signup">Create account</option></select><label for="loginName">Display name (required when creating an account)</label><input id="loginName" maxlength="80" autocomplete="nickname" placeholder="e.g. Student A"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"><label for="loginCode">Class code</label><input id="loginCode" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="e.g. SL7K29"><p class="muted">Students: enter your teacher’s six-character class code every time you sign in. Teachers: your code is created when your account is set up.</p><div class="mode-buttons"><button id="loginStudent" class="primary-button" type="button">Student login</button><button id="loginTeacher" class="secondary-button" type="button">Teacher login</button></div><p id="loginNotice" aria-live="polite"></p></section><div id="workspace" class="hidden"><div class="session-bar"><strong id="signedIn"></strong><button id="logout" class="secondary-button" type="button">Log out</button></div>
@@ -23,20 +23,20 @@
       <button id="roleTeacher" class="role-button" type="button">Teacher corner</button>
     </nav>
 
-    <div id="studentView"><aside class="panel journey" id="journey" aria-live="polite"></aside>
+    <div id="studentView">
       <section class="panel setup-panel">
-        <div><p class="eyebrow">YOUR LEARNING JOURNEY</p><h2>Choose your maths mission</h2><p class="muted">Pick your grade, a strand and a practice style. Each round has 10 questions.</p></div>
+        <div><p class="eyebrow">PICK YOUR NEXT ISLAND MISSION</p><h2>Choose your maths adventure</h2><p class="muted">Select your grade, a maths strand and an island-themed practice mission. Every round has 10 questions.</p></div>
         <label class="grade-label" for="grade">Select grade
           <select id="grade">
             <option value="Kindergarten">Kindergarten</option><option value="Grade 1">Grade 1</option><option value="Grade 2">Grade 2</option><option value="Grade 3" selected>Grade 3</option><option value="Grade 4">Grade 4</option><option value="Grade 5">Grade 5</option><option value="Grade 6">Grade 6</option>
           </select>
         </label>
-        <div class="strand-heading"><h3>Choose a content strand</h3><span class="muted">Four OECS strands</span></div>
+        <div class="strand-heading"><h3>🧭 Explore four island missions</h3><span class="muted">Four OECS mathematics strands</span></div>
         <div class="strands">
-          <button class="strand active" data-strand="number" type="button"><span>🔢</span><b>Number Sense</b><small>Numbers and operations</small></button>
-          <button class="strand" data-strand="measurement" type="button"><span>📏</span><b>Understanding Measurement</b><small>Length, time, money and more</small></button>
-          <button class="strand" data-strand="geometry" type="button"><span>🔷</span><b>Geometric Thinking</b><small>Shapes, space and position</small></button>
-          <button class="strand" data-strand="data" type="button"><span>📊</span><b>Data Handling</b><small>Collecting and interpreting data</small></button>
+          <button class="strand active" data-strand="number" type="button" aria-pressed="true"><span class="strand-picture picture-number" aria-hidden="true"><span class="strand-emblem">🔢</span></span><span class="strand-place">🇱🇨 SAINT LUCIA MISSION</span><b>Number Sense</b><small>Explore numbers, operations and patterns.</small><span class="island-mission-badge">Start exploring <span aria-hidden="true">↗</span></span></button>
+          <button class="strand" data-strand="measurement" type="button" aria-pressed="false"><span class="strand-picture picture-measurement" aria-hidden="true"><span class="strand-emblem">📏</span></span><span class="strand-place">🏝️ DOMINICA MISSION</span><b>Understanding Measurement</b><small>Discover time, length, mass, area and money.</small><span class="island-mission-badge">Start exploring <span aria-hidden="true">↗</span></span></button>
+          <button class="strand" data-strand="geometry" type="button" aria-pressed="false"><span class="strand-picture picture-geometry" aria-hidden="true"><span class="strand-emblem">🔷</span></span><span class="strand-place">🏝️ BARBADOS MISSION</span><b>Geometric Thinking</b><small>Navigate shapes, angles and direction.</small><span class="island-mission-badge">Start exploring <span aria-hidden="true">↗</span></span></button>
+          <button class="strand" data-strand="data" type="button" aria-pressed="false"><span class="strand-picture picture-data" aria-hidden="true"><span class="strand-emblem">📊</span></span><span class="strand-place">🏝️ GRENADA MISSION</span><b>Data Handling</b><small>Collect, display and interpret information.</small><span class="island-mission-badge">Start exploring <span aria-hidden="true">↗</span></span></button>
         </div>
         <div class="substrand-panel"><label for="substrand"><strong>Choose a sub-strand or whole-strand practice</strong></label><select id="substrand"><option value="">Whole-strand practice</option></select><p class="muted">Explore the whole strand or focus on one sub-strand.</p></div><div class="mode-row"><h3>Practice style</h3><div class="mode-buttons"><button id="gameMode" class="mode-button active" type="button">⭐ Game practice</button><button id="testMode" class="mode-button" type="button">✍️ Formal practice</button></div></div>
       </section>
@@ -53,11 +53,28 @@
         <p id="standardCode" class="standard-code"></p>
         <div class="action-row"><button id="next" class="primary-button" type="button" disabled>Next question →</button><button id="restart" class="secondary-button" type="button">Restart round</button></div>
       </section>
+      <section class="panel journey-panel" aria-labelledby="journeyHeading">
+        <div class="journey-heading"><div><p class="eyebrow">COLLECT ISLAND STAMPS</p><h2 id="journeyHeading">Your Caribbean learning journey</h2><p class="muted">Each completed round moves your island adventure forward. Perfect rounds earn star badges!</p></div><span class="journey-passport">🏝️ ISLAND PASSPORT</span></div>
+        <div class="journey-map-art" role="img" aria-label="Decorative map of the Caribbean, including Saint Lucia and neighbouring islands"><div class="journey-map-label">Adventure awaits across the islands</div></div>
+        <ol class="journey-stops" id="journeyStops" aria-label="Island progress milestones">
+          <li class="journey-stop completed" data-milestone="0"><span class="journey-island">🇱🇨</span><strong>Saint Lucia</strong><small>Start here</small></li>
+          <li class="journey-stop" data-milestone="1"><span class="journey-island">🌺</span><strong>Dominica</strong><small>1 round</small></li>
+          <li class="journey-stop" data-milestone="3"><span class="journey-island">⛵</span><strong>Grenada</strong><small>3 rounds</small></li>
+          <li class="journey-stop" data-milestone="5"><span class="journey-island">🐢</span><strong>Barbados</strong><small>5 rounds</small></li>
+          <li class="journey-stop" data-milestone="8"><span class="journey-island">🏆</span><strong>Antigua</strong><small>8 rounds</small></li>
+        </ol>
+        <div class="journey-summary" aria-label="Your learning progress">
+          <div class="summary-card"><span aria-hidden="true">🧭</span><div><small>Completed rounds</small><strong id="completedRounds">0</strong></div></div>
+          <div class="summary-card"><span aria-hidden="true">✅</span><div><small>Correct answers</small><strong id="correctAnswers">0</strong></div></div>
+          <div class="summary-card"><span aria-hidden="true">⭐</span><div><small>Perfect-round badges</small><strong id="badgesEarned">0</strong></div></div>
+        </div>
+        <p id="journey" class="journey-announcement" role="status" aria-live="polite">Your island adventure begins here!</p>
+      </section>
       <section class="panel visual-lab"><h2>🔎 Maths discovery lab</h2><label for="toolChoice">Explore a visual model</label><select id="toolChoice"><option value="clock">Clock</option><option value="fraction">Fraction strip</option><option value="money">EC dollar model</option><option value="count">Counters</option></select><div id="visualTool"></div></section><aside class="process-note"><strong>Maths is more than getting an answer!</strong><span>Problem Solving • Reasoning • Communicating • Connecting • Representing</span></aside>
     </div>
 
     <section id="teacherView" class="panel teacher-panel hidden">
-      <p class="eyebrow">FOR EDUCATORS</p><h2>Teacher corner</h2><div class="class-code-box"><p>Your class code</p><strong id="classCodeDisplay"></strong><button id="copyClassCode" class="secondary-button" type="button">Copy class code</button><p id="copyNotice" aria-live="polite"></p><p>Share this code with students so they can join your class from any supported device.</p></div>
+      <p class="eyebrow">YOUR CARIBBEAN CLASSROOM</p><h2>🏝️ Teacher island headquarters</h2><div class="class-code-box"><p>Your class code</p><strong id="classCodeDisplay"></strong><button id="copyClassCode" class="secondary-button" type="button">Copy class code</button><p id="copyNotice" aria-live="polite"></p><p>Share this code with students so they can join your class from any supported device.</p></div>
       <p class="muted">This is a reporting dashboard with a separate, non-publishing activity preview. Completed rounds are saved to the online classroom database and linked to authenticated student accounts.</p>
       <div class="teacher-grid">
         <label>Assessment title<input id="assessTitle" type="text" value="Mathematics practice" maxlength="80"></label>
