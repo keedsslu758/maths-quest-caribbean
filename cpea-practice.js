@@ -114,7 +114,7 @@
  }
  function init(){
   if(!$("cpeaPractice"))return;
-  window.MQC_CPEA={refresh,reset,onSaved:null};
+  window.MQC_CPEA={refresh,reset,onSaved:async()=>{if(typeof dashboard==="function"&&typeof profile!=="undefined"&&profile)await dashboard();}};
   $("cpeaStart").addEventListener("click",start);
   $("cpeaNext").addEventListener("click",()=>{if(!state.answered)return;if(state.pos===state.items.length-1)finish();else{state.pos++;render();}});
   for(const id of ["cpeaStrand","cpeaYear","cpeaLength","cpeaSearch"]){
