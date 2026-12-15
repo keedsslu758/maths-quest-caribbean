@@ -258,22 +258,19 @@ function answer(selectedIndex) {
 }
 
 function next() {
-  if (!locked || finished) return;
-  if (pos < items.length - 1) {
-    pos += 1;
-    render();
-    return;
-  }
-  finished = true;
-  $("topic").textContent = "Round complete!";
-  $("question").textContent = "You have completed all " + items.length + " questions in " + roundTitle() + ".";
-  $("answers").replaceChildren();
-  $("feedback").textContent = "Your score: " + score + (mode === "game" ? " stars." : " correct point(s).");
-  $("feedback").className = "feedback good";
-  $("explain").textContent = "Great effort. Restart the round or choose another strand to keep practising.";
-  $("standardCode").textContent = saveRound()?"Assessment saved on this browser.":"Assessment could not be saved.";dashboard();
-  $("next").disabled = true;
-  $("next").textContent = "Round completed";
+  if(!profile || profile.role!=='student')return;
+  if(finished){if(!saved)saveRound();return;}
+  if(!locked)return;
+  if(pos < items.length-1){pos+=1;render();return;}
+  finished=true;
+  $('topic').textContent='Round complete!';
+  $('question').textContent='You have completed all '+items.length+' questions in '+roundTitle()+'.';
+  $('answers').replaceChildren();
+  $('feedback').textContent='Checking your answers...';
+  $('feedback').className='feedback good';
+  $('explain').textContent='Your final score is verified by the online classroom.';
+  $('standardCode').textContent='Preparing submission...';
+  $('next').disabled=true;$('next').textContent='Round completed';
   updateProgress(100);
   saveRound();
 }
@@ -319,7 +316,7 @@ function bindEvents() {
   $("roleTeacher").addEventListener("click", () => showView("teacher"));
   $("previewAssessment").addEventListener("click", () => {
     const title = $("assessTitle").value.trim() || "Untitled practice activity";
-    $("assignmentNotice").textContent = "Preview prepared: " + title + " • " + $("assessGrade").value + " • " + $("assessStrand").value + ". Publishing requires teacher accounts and a connected backend.";
+    $("assignmentNotice").textContent = "Preview prepared: " + title + " • " + $("assessGrade").value + " • " + $("assessStrand").value + ". This is a preview only; assignment publishing is not yet enabled.";
   });
 }
 
