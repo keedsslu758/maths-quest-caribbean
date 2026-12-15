@@ -293,6 +293,7 @@ function showView(view) {
 }
 
 function bindEvents() {
+  $('refreshReport').addEventListener('click',async()=>{try{await dashboard();$('assignmentNotice').textContent='Class results updated.';}catch(error){$('assignmentNotice').textContent='Could not refresh: '+error.message;}});
   $('copyClassCode').addEventListener('click',async()=>{if(profile?.role!=='teacher')return;try{await navigator.clipboard.writeText(profile.classCode);$('copyNotice').textContent='Class code copied.'}catch{$('copyNotice').textContent='Select and copy the displayed code manually.'}});
   $('loginStudent').addEventListener('click',()=>login('student'));$('loginTeacher').addEventListener('click',()=>login('teacher'));$('logout').addEventListener('click',logout);$('toolChoice').addEventListener('change',visualTools);$('exportReport').addEventListener('click',exportReport);visualTools();
   $("substrand").addEventListener("change",event=>{sub=event.target.value;selectRound();});
