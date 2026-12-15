@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#123d63">
   <meta name="description" content="Maths Quest Caribbean: primary mathematics practice for Kindergarten to Grade 6.">
   <title>Maths Quest Caribbean</title>
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=6.1">
   <script src="online.js?v=6" defer></script>
   <script src="question-visuals.js?v=6" defer></script>
   <script src="app.js?v=6" defer></script>
@@ -18,7 +18,39 @@
       <div class="header-copy"><p class="eyebrow">LEARN • PLAY • EXPLORE • ACHIEVE</p><h1>Maths Quest Caribbean</h1><p class="tagline">Discover maths skills on an island adventure across Saint Lucia and the Eastern Caribbean.</p><div class="hero-badges"><span>🇱🇨 Born in Saint Lucia</span><span>🧭 Explore island missions</span><span>⭐ Grow with every round</span></div></div><figure class="hero-map-picture"><img src="caribbean%20map.jpg" width="478" height="641" alt="Map of the Lesser Antilles with Saint Lucia, Dominica, Antigua and Barbuda, Saint Vincent and the Grenadines, Grenada, Barbados, Trinidad and Tobago, and neighbouring Caribbean islands." onerror="this.onerror=null;this.src='assets/caribbean-map.svg'" fetchpriority="high"><figcaption>Explore the Lesser Antilles</figcaption></figure>
     </div>
   </header>
-  <main><section id="loginView" class="panel login-panel"><p class="eyebrow">WELCOME TO YOUR ISLAND ADVENTURE</p><h2>Sign in to Maths Quest</h2><p>Online test version. Use fictional student names and test accounts until the school privacy and security review is complete.</p><label for="authAction">Account action</label><select id="authAction"><option value="signin">Sign in</option><option value="signup">Create account</option></select><label for="loginName">Display name (required when creating an account)</label><input id="loginName" maxlength="80" autocomplete="nickname" placeholder="e.g. Student A"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"><label for="loginCode">Class code</label><input id="loginCode" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="e.g. SL7K29"><p class="muted">Students: enter your teacher’s six-character class code every time you sign in. Teachers: your code is created when your account is set up.</p><div class="mode-buttons"><button id="loginStudent" class="primary-button" type="button">Student login</button><button id="loginTeacher" class="secondary-button" type="button">Teacher login</button></div><p id="loginNotice" aria-live="polite"></p></section><div id="workspace" class="hidden"><div class="session-bar"><strong id="signedIn"></strong><button id="logout" class="secondary-button" type="button">Log out</button></div>
+  <main><section id="loginView" class="panel login-panel"><p class="eyebrow">WELCOME TO YOUR ISLAND ADVENTURE</p><h2>Sign in to Maths Quest</h2><p>Online test version. Use fictional student names and test accounts until the school privacy and security review is complete.</p><label for="authAction">Account action</label><select id="authAction"><option value="signin">Sign in</option><option value="signup">Create account</option></select><label for="loginName">Display name (required when creating an account)</label><input id="loginName" maxlength="80" autocomplete="nickname" placeholder="e.g. Student A"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"><label for="loginCode">Class code</label><input id="loginCode" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="e.g. SL7K29"><p class="muted">Students: enter your teacher’s six-character class code every time you sign in. Teachers: your code is created when your account is set up.</p><div class="mode-buttons"><button id="loginStudent" class="primary-button" type="button">Student login</button><button id="loginTeacher" class="secondary-button" type="button">Teacher login</button></div><p id="loginNotice" aria-live="polite"></p></section>
+<section id="annualPricing" class="panel subscription-pricing" aria-labelledby="pricingHeading">
+  <div class="pricing-heading">
+    <p class="eyebrow">MATHS QUEST CARIBBEAN MEMBERSHIP</p>
+    <h2 id="pricingHeading">Annual subscription plans</h2>
+    <p>Simple one-year access plans, priced in Eastern Caribbean dollars (EC$).</p>
+  </div>
+  <div class="pricing-grid">
+    <article class="pricing-plan">
+      <div class="plan-icon" aria-hidden="true">🎒</div>
+      <h3>Student</h3>
+      <p class="plan-price"><span>EC$</span>50.00</p>
+      <p class="plan-term">for 1 year</p>
+      <p class="plan-description">Individual student subscription.</p>
+    </article>
+    <article class="pricing-plan">
+      <div class="plan-icon" aria-hidden="true">🍎</div>
+      <h3>Teacher</h3>
+      <p class="plan-price"><span>EC$</span>125.00</p>
+      <p class="plan-term">for 1 year</p>
+      <p class="plan-description">Teacher subscription.</p>
+    </article>
+    <article class="pricing-plan">
+      <div class="plan-icon" aria-hidden="true">🏫</div>
+      <h3>School</h3>
+      <p class="plan-price"><span>EC$</span>500.00</p>
+      <p class="plan-term">for 1 year</p>
+      <p class="plan-description">School subscription.</p>
+    </article>
+  </div>
+  <p class="pricing-status"><strong>Subscriptions are not yet for sale.</strong> Online payment checkout and subscription activation are being prepared. Pilot access remains unchanged.</p>
+</section>
+<div id="workspace" class="hidden"><div class="session-bar"><strong id="signedIn"></strong><button id="logout" class="secondary-button" type="button">Log out</button></div>
     <nav hidden class="role-switch" aria-label="Choose workspace">
       <button id="roleStudent" class="role-button active" type="button">Student practice</button>
       <button id="roleTeacher" class="role-button" type="button">Teacher corner</button>
