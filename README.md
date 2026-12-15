@@ -10,7 +10,7 @@ A Caribbean-themed mathematics practice app for Kindergarten through Grade 6, wi
 
 ## Historical-site photographs in game practice
 - The app now prefers **user-supplied historical-site photographs** for all 18 OECS sub-strands, with the existing original SVG scenes as a fallback when a photograph is unavailable.
-- Photographs are packaged separately in the downloadable archive `maths-quest-caribbean-heritage-photos-v5.3.zip`; extract its `assets/sites/photos` directory into the project and commit it alongside the code for the hosted website.
+- Photographs are packaged in `maths-quest-caribbean-heritage-photos-v5.3.zip`. To import without extracting manually: open the GitHub repository, click **Add file → Upload files**, upload the ZIP to the **repository root** of `main`, and commit it. The [GitHub Actions photograph importer](.github/workflows/import-heritage-photos.yml) will validate and extract all 18 required photographs plus the optional alternative image, commit them to `assets/sites/photos/` and remove the ZIP. In **Actions**, check that the **Import Maths Quest heritage photographs** run succeeds. The repository's GitHub Actions workflow token must have **Read and write permissions** (Settings → Actions → General → Workflow permissions).
 - Review the rights and any required credits for uploaded photographs before public distribution.
 
 ## Previous illustrated heritage backgrounds
