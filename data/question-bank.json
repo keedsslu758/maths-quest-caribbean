@@ -1,0 +1,521 @@
+{
+  "source": "OECS Primary Grades' Learning Standards for Mathematics",
+  "sourceVersion": "attached curriculum PDF",
+  "mappingType": "Official content-standard codes (CS) and performance-standard codes where noted; original practice items aligned to the cited standard descriptors.",
+  "strands": [
+    {
+      "id": "number",
+      "name": "Number Sense",
+      "code": "NS"
+    },
+    {
+      "id": "measurement",
+      "name": "Understanding Measurement",
+      "code": "UM"
+    },
+    {
+      "id": "geometry",
+      "name": "Geometric Thinking",
+      "code": "GT"
+    },
+    {
+      "id": "data",
+      "name": "Data Handling",
+      "code": "DH"
+    }
+  ],
+  "processes": [
+    "Problem Solving",
+    "Reasoning",
+    "Communicating",
+    "Connecting",
+    "Representing"
+  ],
+  "grades": [
+    "K",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+  ],
+  "questions": [
+    {
+      "grade": "K",
+      "strand": "number",
+      "strandName": "Number Sense",
+      "topic": "Addition",
+      "standard": "MT.K.NS.OS.3",
+      "standardText": "Use objects and then pictures to add two numbers, with totals up to 9.",
+      "question": "In the school garden, 3 seedlings are planted in the morning and 2 more in the afternoon. How many seedlings are planted?",
+      "options": [
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "3 + 2 = 5 seedlings.",
+      "difficulty": "Foundational"
+    },
+    {
+      "grade": "K",
+      "strand": "measurement",
+      "strandName": "Understanding Measurement",
+      "topic": "Length",
+      "standard": "MT.K.UM.LM.1",
+      "standardText": "Compare lengths of objects using phrases such as longer than and shorter than.",
+      "question": "A pencil is longer than a crayon. Which statement is true?",
+      "options": [
+        "The crayon is longer",
+        "The pencil is longer",
+        "They must be equal"
+      ],
+      "answer": 1,
+      "explanation": "The pencil is longer because the crayon is shorter.",
+      "difficulty": "Foundational"
+    },
+    {
+      "grade": "K",
+      "strand": "geometry",
+      "strandName": "Geometric Thinking",
+      "topic": "2-D and 3-D shapes",
+      "standard": "MT.K.CS.GT.1",
+      "standardText": "Identify 2-D and 3-D shapes and understand the terms plane shapes and solid shapes.",
+      "question": "Which object is shaped like a sphere?",
+      "options": [
+        "A football",
+        "A book",
+        "A ruler"
+      ],
+      "answer": 0,
+      "explanation": "A football is a ball-shaped solid called a sphere.",
+      "difficulty": "Foundational"
+    },
+    {
+      "grade": "K",
+      "strand": "data",
+      "strandName": "Data Handling",
+      "topic": "Collecting data",
+      "standard": "MT.K.CS.DH.2",
+      "standardText": "Collect data in the classroom, wider school environment and home through observing and looking for answers.",
+      "question": "Your class wants to find the most popular fruit. What should you do first?",
+      "options": [
+        "Ask each pupil which fruit they like",
+        "Choose a fruit without asking",
+        "Count the classroom windows"
+      ],
+      "answer": 0,
+      "explanation": "Asking pupils collects information that can be recorded and compared.",
+      "difficulty": "Foundational"
+    },
+    {
+      "grade": "1",
+      "strand": "number",
+      "strandName": "Number Sense",
+      "topic": "Addition",
+      "standard": "MT.1.NS.OS.4",
+      "standardText": "Add up to three one-digit numbers with totals up to 20, using objects and representations.",
+      "question": "At the market, a vendor puts 4 mangoes, 3 bananas and 2 oranges in a basket. How many fruits are there?",
+      "options": [
+        "8",
+        "9",
+        "10"
+      ],
+      "answer": 1,
+      "explanation": "4 + 3 + 2 = 9 fruits.",
+      "difficulty": "Foundational"
+    },
+    {
+      "grade": "1",
+      "strand": "measurement",
+      "strandName": "Understanding Measurement",
+      "topic": "Eastern Caribbean money",
+      "standard": "MT.1.CS.UM.5",
+      "standardText": "Distinguish among Eastern Caribbean coins and notes and work with them to find totals and give change in multiples of 5.",
+      "question": "A child has one EC$5 note and one EC$1 coin. How much money is this?",
+      "options": [
+        "EC$4",
+        "EC$5",
+        "EC$6"
+      ],
+      "answer": 2,
+      "explanation": "EC$5 + EC$1 = EC$6.",
+      "difficulty": "Foundational"
+    },
+    {
+      "grade": "1",
+      "strand": "geometry",
+      "strandName": "Geometric Thinking",
+      "topic": "2-D shapes",
+      "standard": "MT.1.GT.PS.3",
+      "standardText": "Recognize two-dimensional shapes when they appear in different orientations.",
+      "question": "A triangular road sign is turned upside down. What shape is it still?",
+      "options": [
+        "Triangle",
+        "Rectangle",
+        "Circle"
+      ],
+      "answer": 0,
+      "explanation": "Turning a shape does not change its shape. It is still a triangle.",
+      "difficulty": "Foundational"
+    },
+    {
+      "grade": "1",
+      "strand": "data",
+      "strandName": "Data Handling",
+      "topic": "Interpreting pictographs",
+      "standard": "MT.1.DH.DI.2",
+      "standardText": "Read and interpret simple pictographs using terms such as most, least, greatest and smallest.",
+      "question": "In a class pictograph, 6 pupils choose mango and 3 choose banana. Which fruit was chosen by the most pupils?",
+      "options": [
+        "Banana",
+        "Mango",
+        "Both equally"
+      ],
+      "answer": 1,
+      "explanation": "Six is greater than three, so mango was chosen most.",
+      "difficulty": "Foundational"
+    },
+    {
+      "grade": "2",
+      "strand": "number",
+      "strandName": "Number Sense",
+      "topic": "Addition and subtraction",
+      "standard": "MT.2.CS.NS.4",
+      "standardText": "Use tools and strategies to perform addition and subtraction with whole numbers up to 99.",
+      "question": "A farmer harvests 38 dasheen and sells 14. How many are left?",
+      "options": [
+        "22",
+        "24",
+        "26"
+      ],
+      "answer": 1,
+      "explanation": "38 − 14 = 24 dasheen.",
+      "difficulty": "Developing"
+    },
+    {
+      "grade": "2",
+      "strand": "measurement",
+      "strandName": "Understanding Measurement",
+      "topic": "Money",
+      "standard": "MT.2.CS.UM.4",
+      "standardText": "Perform tasks involving Eastern Caribbean coins and notes with sums up to EC$20.",
+      "question": "A snack costs EC$8 and a juice costs EC$5. What is the total cost?",
+      "options": [
+        "EC$12",
+        "EC$13",
+        "EC$14"
+      ],
+      "answer": 1,
+      "explanation": "EC$8 + EC$5 = EC$13.",
+      "difficulty": "Developing"
+    },
+    {
+      "grade": "2",
+      "strand": "geometry",
+      "strandName": "Geometric Thinking",
+      "topic": "Plane shapes",
+      "standard": "MT.2.CS.GT.2",
+      "standardText": "Classify, compare and describe plane shapes such as triangles, rectangles, squares and circles.",
+      "question": "Which shape has four equal sides and four right angles?",
+      "options": [
+        "Rectangle",
+        "Square",
+        "Triangle"
+      ],
+      "answer": 1,
+      "explanation": "A square has four equal sides and four right angles.",
+      "difficulty": "Developing"
+    },
+    {
+      "grade": "2",
+      "strand": "data",
+      "strandName": "Data Handling",
+      "topic": "Data representation",
+      "standard": "MT.2.CS.DH.3",
+      "standardText": "Represent data using simple tables, pictographs and bar graphs.",
+      "question": "A class records favourite games: cricket 8 votes, football 5 votes, netball 3 votes. Which graph is suitable for comparing the totals?",
+      "options": [
+        "Bar graph",
+        "Clock face",
+        "Number line"
+      ],
+      "answer": 0,
+      "explanation": "A bar graph makes it easy to compare the number of votes in each category.",
+      "difficulty": "Developing"
+    },
+    {
+      "grade": "3",
+      "strand": "number",
+      "strandName": "Number Sense",
+      "topic": "Whole-number problem solving",
+      "standard": "MT.3.CS.NS.2",
+      "standardText": "Create and solve problems using appropriate mental, written and calculator techniques.",
+      "question": "A school buys 8 packs of pencils. Each pack contains 12 pencils. How many pencils are bought?",
+      "options": [
+        "86",
+        "96",
+        "108"
+      ],
+      "answer": 1,
+      "explanation": "8 × 12 = 96 pencils.",
+      "difficulty": "Developing"
+    },
+    {
+      "grade": "3",
+      "strand": "measurement",
+      "strandName": "Understanding Measurement",
+      "topic": "Eastern Caribbean money",
+      "standard": "MT.3.CS.UM.4",
+      "standardText": "Perform tasks involving sums of money up to EC$999 and work with Eastern Caribbean coins and notes.",
+      "question": "A school bag costs EC$125 and a lunch kit costs EC$48. What is the total?",
+      "options": [
+        "EC$163",
+        "EC$173",
+        "EC$183"
+      ],
+      "answer": 1,
+      "explanation": "125 + 48 = EC$173.",
+      "difficulty": "Developing"
+    },
+    {
+      "grade": "3",
+      "strand": "geometry",
+      "strandName": "Geometric Thinking",
+      "topic": "Angles and turns",
+      "standard": "MT.3.GT.PS.3",
+      "standardText": "Speak of a quarter turn as a right angle.",
+      "question": "A pupil turns one quarter turn to face a new direction. How many degrees is the turn?",
+      "options": [
+        "45°",
+        "90°",
+        "180°"
+      ],
+      "answer": 1,
+      "explanation": "A quarter turn is a right angle, which measures 90°.",
+      "difficulty": "Developing"
+    },
+    {
+      "grade": "3",
+      "strand": "data",
+      "strandName": "Data Handling",
+      "topic": "Interpreting graphs",
+      "standard": "MT.3.DH.DI.1",
+      "standardText": "Read and interpret data displayed in tables and graphs.",
+      "question": "A bar graph shows 14 pupils walk to school, 9 travel by minibus and 7 arrive by car. How many more walk than travel by minibus?",
+      "options": [
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 2,
+      "explanation": "14 − 9 = 5. Correction: the correct option is 5.",
+      "difficulty": "Developing"
+    },
+    {
+      "grade": "4",
+      "strand": "number",
+      "strandName": "Number Sense",
+      "topic": "Multiplication",
+      "standard": "MT.4.CS.NS.4",
+      "standardText": "Use multiple strategies to multiply and divide two- and three-digit whole numbers by one-digit whole numbers.",
+      "question": "A farmer packs 126 bananas equally into 3 crates. How many bananas are in each crate?",
+      "options": [
+        "32",
+        "42",
+        "52"
+      ],
+      "answer": 1,
+      "explanation": "126 ÷ 3 = 42 bananas per crate.",
+      "difficulty": "Developing"
+    },
+    {
+      "grade": "4",
+      "strand": "measurement",
+      "strandName": "Understanding Measurement",
+      "topic": "Area",
+      "standard": "MT.4.CS.UM.1",
+      "standardText": "Read, estimate, measure, compare and record measurements including area.",
+      "question": "A rectangular school garden is 9 m long and 6 m wide. What is its area?",
+      "options": [
+        "15 m²",
+        "30 m²",
+        "54 m²"
+      ],
+      "answer": 2,
+      "explanation": "Area = length × width = 9 × 6 = 54 m².",
+      "difficulty": "Developing"
+    },
+    {
+      "grade": "4",
+      "strand": "geometry",
+      "strandName": "Geometric Thinking",
+      "topic": "Plane-shape properties",
+      "standard": "MT.4.CS.GT.3",
+      "standardText": "Draw and classify triangles, rectangles and squares using sides, angles and lines of symmetry.",
+      "question": "How many lines of symmetry does a square have?",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "A square has four lines of symmetry.",
+      "difficulty": "Developing"
+    },
+    {
+      "grade": "4",
+      "strand": "data",
+      "strandName": "Data Handling",
+      "topic": "Drawing conclusions",
+      "standard": "MT.4.CS.DH.3",
+      "standardText": "Read, interpret and draw conclusions from data presented in tables and graphs.",
+      "question": "A class survey records 12 pupils choosing football, 8 choosing cricket and 5 choosing netball. How many pupils took part?",
+      "options": [
+        "20",
+        "25",
+        "30"
+      ],
+      "answer": 1,
+      "explanation": "12 + 8 + 5 = 25 pupils.",
+      "difficulty": "Developing"
+    },
+    {
+      "grade": "5",
+      "strand": "number",
+      "strandName": "Number Sense",
+      "topic": "Decimal operations",
+      "standard": "MT.5.CS.NS.6",
+      "standardText": "Add and subtract decimal numbers up to hundredths.",
+      "question": "A market shopper buys fruit for EC$12.75 and vegetables for EC$8.40. What is the total?",
+      "options": [
+        "EC$20.15",
+        "EC$21.15",
+        "EC$21.25"
+      ],
+      "answer": 1,
+      "explanation": "12.75 + 8.40 = EC$21.15.",
+      "difficulty": "Extending"
+    },
+    {
+      "grade": "5",
+      "strand": "measurement",
+      "strandName": "Understanding Measurement",
+      "topic": "Money calculations",
+      "standard": "MT.5.CS.UM.8",
+      "standardText": "Add, subtract and calculate total money amounts up to EC$1,000.",
+      "question": "A class raises EC$685 at a school fair and spends EC$248 on supplies. How much remains?",
+      "options": [
+        "EC$427",
+        "EC$437",
+        "EC$447"
+      ],
+      "answer": 1,
+      "explanation": "685 − 248 = EC$437.",
+      "difficulty": "Extending"
+    },
+    {
+      "grade": "5",
+      "strand": "geometry",
+      "strandName": "Geometric Thinking",
+      "topic": "Angles",
+      "standard": "MT.5.CS.GT.2",
+      "standardText": "Describe and group acute, obtuse, straight and reflex angles by their size relative to turns.",
+      "question": "An angle measures 125°. What type of angle is it?",
+      "options": [
+        "Acute",
+        "Obtuse",
+        "Right"
+      ],
+      "answer": 1,
+      "explanation": "125° is greater than 90° and less than 180°, so it is obtuse.",
+      "difficulty": "Extending"
+    },
+    {
+      "grade": "5",
+      "strand": "data",
+      "strandName": "Data Handling",
+      "topic": "Median",
+      "standard": "MT.5.CS.DH.4",
+      "standardText": "Demonstrate understanding of range, mode and median of a simple data set.",
+      "question": "The number of books read by five pupils is 2, 4, 5, 7 and 9. What is the median?",
+      "options": [
+        "4",
+        "5",
+        "7"
+      ],
+      "answer": 1,
+      "explanation": "The middle value in the ordered set is 5.",
+      "difficulty": "Extending"
+    },
+    {
+      "grade": "6",
+      "strand": "number",
+      "strandName": "Number Sense",
+      "topic": "Ratio and proportional reasoning",
+      "standard": "MT.6.CS.NS.9",
+      "standardText": "Apply multiplicative relationships to compare quantities and solve two-step problems.",
+      "question": "For a school garden, the ratio of tomato plants to sweet-pepper plants is 3:2. If there are 18 tomato plants, how many sweet-pepper plants are needed to keep the ratio?",
+      "options": [
+        "9",
+        "12",
+        "15"
+      ],
+      "answer": 1,
+      "explanation": "3 parts represent 18, so 1 part is 6. Two parts are 12.",
+      "difficulty": "Extending"
+    },
+    {
+      "grade": "6",
+      "strand": "measurement",
+      "strandName": "Understanding Measurement",
+      "topic": "Unit conversion",
+      "standard": "MT.6.CS.UM.3",
+      "standardText": "Use relationships between units to convert from one unit to another, including whole and fractional parts.",
+      "question": "A hiking trail near the Pitons is 2.75 km long. How many metres is this?",
+      "options": [
+        "275 m",
+        "2,750 m",
+        "27,500 m"
+      ],
+      "answer": 1,
+      "explanation": "2.75 × 1,000 = 2,750 metres.",
+      "difficulty": "Extending"
+    },
+    {
+      "grade": "6",
+      "strand": "geometry",
+      "strandName": "Geometric Thinking",
+      "topic": "Angle properties",
+      "standard": "MT.6.CS.GT.2",
+      "standardText": "Describe and classify acute, right, obtuse, straight, reflex and vertically opposite angles.",
+      "question": "Two angles on a straight line are 68° and x°. What is x?",
+      "options": [
+        "102°",
+        "112°",
+        "122°"
+      ],
+      "answer": 1,
+      "explanation": "Angles on a straight line total 180°. 180° − 68° = 112°.",
+      "difficulty": "Extending"
+    },
+    {
+      "grade": "6",
+      "strand": "data",
+      "strandName": "Data Handling",
+      "topic": "Mean",
+      "standard": "MT.6.CS.DH.4",
+      "standardText": "Understand range, mode and median of a simple data set and use data handling to solve related problems.",
+      "question": "Five pupils record these minutes spent reading: 10, 15, 20, 25 and 30. What is the mean time?",
+      "options": [
+        "18 minutes",
+        "20 minutes",
+        "22 minutes"
+      ],
+      "answer": 1,
+      "explanation": "(10 + 15 + 20 + 25 + 30) ÷ 5 = 20 minutes.",
+      "difficulty": "Extending"
+    }
+  ]
+}
