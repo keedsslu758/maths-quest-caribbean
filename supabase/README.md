@@ -21,6 +21,11 @@
 7. Sign out and sign in as the teacher. Press **Refresh class results**. The student and graded assessment should appear.
 8. Repeat from a different device to verify that classroom results synchronise.
 
+## Subscription catalogue (December 2026)
+The subscription plans are `student` EC$50, `teacher` EC$125 and `school` EC$500, each for 12 months, stored as 5000, 12500 and 50000 XCD cents in `mqc_subscription_plans`. The `mqc_subscriptions` table is ready for verified, admin/server-managed payments and entitlement periods. It enables row-level security with a read-only policy for the account owner; anonymous users cannot read individual subscription rows, and browser clients cannot create or update subscriptions.
+
+**No payment provider or checkout is connected.** Never activate subscriptions based on client-side JavaScript, an unsigned browser return URL or an unverified webhook. A future backend must validate payment provider signatures, prevent duplicate event processing and set entitlement validity from verified payments.
+
 ## Security and outstanding production work
 
 - Teacher signup is self-serve during this pilot. School administrators must verify/approve teacher accounts before real students are enrolled.
