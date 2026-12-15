@@ -104,12 +104,36 @@ function visualTools(){
   }
   range.addEventListener('input',draw);v.append(range,display);draw();
 }
+function updateJourneySummary(results) {
+  const completed = results.length;
+  const correct = results.reduce((sum,record)=>sum+Number(record.correct||0),0);
+  const badges = results.filter(record=>record.total>0&&record.correct===record.total).length;
+  const counts={completedRounds:completed,correctAnswers:correct,badgesEarned:badges};
+  for(const [id,value] of Object.entries(counts)){
+    const element=$(id);
+    if(element)element.textContent=String(value);
+  }
+  const stops=[...document.querySelectorAll('#journeyStops .journey-stop')];
+  const nextStop=stops.find(stop=>completed<Number(stop.dataset.milestone));
+  stops.forEach(stop=>{
+    const required=Number(stop.dataset.milestone);
+    const achieved=completed>=required;
+    stop.classList.toggle('completed',achieved);
+    stop.classList.toggle('current',nextStop===stop);
+    if(nextStop===stop)stop.setAttribute('aria-current','step');
+    else stop.removeAttribute('aria-current');
+  });
+  const message=completed===0?'Your island adventure begins in Saint Lucia. Finish a round to collect your first stamp.':
+    nextStop?'🏝️ '+completed+' completed round'+(completed===1?'':'s')+'! '+(Number(nextStop.dataset.milestone)-completed)+' more to reach '+nextStop.querySelector('strong').textContent+'.':
+    '🏆 Island champion! You reached every journey milestone. Keep practising!';
+  $('journey').textContent=message+' '+badges+' perfect-round star badge'+(badges===1?'':'s')+' earned.';
+}
 async function dashboard(){
   if(!profile)return;
   const data=await MQC_API.report(profile.role,profile.role==='teacher'?profile.classId:profile.id);
   reportCache=data;
   const h=data.results,total=h.reduce((a,b)=>a+b.total,0),correct=h.reduce((a,b)=>a+b.correct,0);
-  $('journey').textContent='🏝️ '+h.length+' missions completed · '+correct+' correct answers · '+h.filter(x=>x.correct===x.total).length+' perfect-round badges';
+  if(profile.role==='student')updateJourneySummary(h);
   const out=$('report');out.replaceChildren();
   const tbody=$('assessmentRows');tbody.replaceChildren();
   if(profile.role==='teacher'){
@@ -306,7 +330,8 @@ function bindEvents() {
   });
   document.querySelectorAll(".strand").forEach((button) => {
     button.addEventListener("click", () => {
-      document.querySelectorAll(".strand").forEach((item) => item.classList.remove("active"));
+      document.querySelectorAll(".strand").forEach((item) => {item.classList.remove("active");item.setAttribute("aria-pressed","false");});
+      button.setAttribute("aria-pressed","true");
       button.classList.add("active");
       strand = button.dataset.strand; sub=""; refreshTopics();
       selectRound();
