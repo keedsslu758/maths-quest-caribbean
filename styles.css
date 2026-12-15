@@ -330,3 +330,12 @@ main{max-width:1120px}
 .cpea-footnote{font-size:.8rem;color:#547073;margin:20px 0 0}
 @media(max-width:900px){.cpea-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.cpea-controls{grid-template-columns:1fr}.cpea-choices{grid-template-columns:1fr}.cpea-quiz{padding:15px}.cpea-prompt{font-size:1.11rem!important}}
+
+/* Paid CPEA Practice and faithful redrawn diagrams */
+.cpea-paid-label{font-size:.74rem;font-weight:800;vertical-align:middle;white-space:nowrap;padding:5px 10px;border-radius:999px;color:#69481c;background:#fff0c7;border:1px solid #efcd82}
+.cpea-figure{border:2px solid #c1e1d9;background:#fff;border-radius:16px;max-width:850px;margin:17px auto;padding:12px;overflow:hidden}
+.cpea-figure[hidden]{display:none!important}
+.cpea-figure svg{width:100%;height:auto;max-height:245px;display:block}
+.cpea-teacher-results{margin:24px 0 0;padding:16px;border:1px solid #bcdfd1;border-radius:14px;background:#f4fff7}
+.cpea-teacher-results h3{margin:0 0 12px;color:#165e58}
+.cpea-teacher-results .assessment-table{min-width:510px}
