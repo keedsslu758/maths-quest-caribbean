@@ -58,7 +58,7 @@
 
     <section id="teacherView" class="panel teacher-panel hidden">
       <p class="eyebrow">FOR EDUCATORS</p><h2>Teacher corner</h2><div class="class-code-box"><p>Your class code</p><strong id="classCodeDisplay"></strong><button id="copyClassCode" class="secondary-button" type="button">Copy class code</button><p id="copyNotice" aria-live="polite"></p><p>Share this code with students so they can join your class from any supported device.</p></div>
-      <p class="muted">Use this preview to prepare a practice activity. Completed rounds are saved to the online classroom database and linked to authenticated student accounts.</p>
+      <p class="muted">This is a reporting dashboard with a separate, non-publishing activity preview. Completed rounds are saved to the online classroom database and linked to authenticated student accounts.</p>
       <div class="teacher-grid">
         <label>Assessment title<input id="assessTitle" type="text" value="Mathematics practice" maxlength="80"></label>
         <label>Grade<select id="assessGrade"><option>Kindergarten</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option></select></label>
@@ -66,7 +66,7 @@
       </div>
       <button id="previewAssessment" class="primary-button" type="button">Preview activity</button>
       <p id="assignmentNotice" class="feedback" aria-live="polite"></p>
-      <section class="local-report"><h3>Local learning report</h3><p id="reportSummary"></p><div id="report"></div><h3>Student assessment records</h3><p id="studentCounts"></p><div class="report-scroll"><table class="assessment-table"><thead><tr><th>Student name</th><th>Grade</th><th>Assessment</th><th>Mode</th><th>Score</th><th>Percentage</th><th>Date</th></tr></thead><tbody id="assessmentRows"></tbody></table></div><button id="exportReport" class="secondary-button" type="button">Download CSV report</button></section><div class="notice"><strong>Prototype limitation</strong><p>Online results are stored in Supabase. Email/password login controls identity; class codes establish student membership. Teacher self-registration is available for pilot testing only. Do not enrol real children until school approval and privacy review.</p></div>
+      <section class="local-report"><h3>Online class performance report</h3><button id="refreshReport" class="secondary-button" type="button">Refresh class results</button><p id="reportSummary"></p><div id="report"></div><h3>Student assessment records</h3><p id="studentCounts"></p><div class="report-scroll"><table class="assessment-table"><thead><tr><th>Student name</th><th>Grade</th><th>Assessment</th><th>Mode</th><th>Score</th><th>Percentage</th><th>Date</th></tr></thead><tbody id="assessmentRows"></tbody></table></div><button id="exportReport" class="secondary-button" type="button">Download CSV report</button></section><div class="notice"><strong>Prototype limitation</strong><p>Online results are stored in Supabase. Email/password login controls identity; class codes establish student membership. Teacher self-registration is available for pilot testing only. Do not enrol real children until school approval and privacy review.</p></div>
     </section>
   </div></main>
   <footer><p>Maths Quest Caribbean · OECS Mathematics · Kindergarten–Grade 6</p><p>Four content strands supported by five mathematical processes.</p></footer>
