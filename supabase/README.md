@@ -22,7 +22,9 @@
 8. Repeat from a different device to verify that classroom results synchronise.
 
 ## Subscription catalogue (December 2026)
-The subscription plans are `student` EC$50, `teacher` EC$125 and `school` EC$500, each for 12 months, stored as 5000, 12500 and 50000 XCD cents in `mqc_subscription_plans`. The `mqc_subscriptions` table is ready for verified, admin/server-managed payments and entitlement periods. It enables row-level security with a read-only policy for the account owner; anonymous users cannot read individual subscription rows, and browser clients cannot create or update subscriptions.
+The subscription plans are `student` EC$50 (1 student), `teacher` EC$125 (35 students), and `school` EC$500 (400 students), each for 12 months, stored as 5000, 12500 and 50000 XCD cents in `mqc_subscription_plans`. The `student_limit` column holds respectively 1, 35 and 400. The `mqc_subscriptions` table is ready for verified, admin/server-managed payments and entitlement periods. It enables row-level security with a read-only policy for the account owner; anonymous users cannot read individual subscription rows, and browser clients cannot create or update subscriptions.
+
+The limits are currently catalogue metadata. They are **not enforced at class enrolment** until payment verification, school-wide class membership and secure subscription checks are implemented; this preserves current pilot enrolment behaviour.
 
 **No payment provider or checkout is connected.** Never activate subscriptions based on client-side JavaScript, an unsigned browser return URL or an unverified webhook. A future backend must validate payment provider signatures, prevent duplicate event processing and set entitlement validity from verified payments.
 
