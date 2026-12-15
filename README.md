@@ -3,11 +3,9 @@
 A Caribbean-themed mathematics practice app for Kindergarten through Grade 6, with four OECS content strands and teacher-specific online classrooms.
 
 ## Lesser Antilles map asset
-The user-supplied **Lesser Antilles** image replaces the decorative Caribbean SVG map in the website hero, all four strand map thumbnails, the student island-progress map and the teacher-area map decoration.
+The user's supplied **Lesser Antilles map** is now stored directly at the repository root as `caribbean map.jpg`. The site references this actual JPG in the header, four strand cards, student progress journey and teacher-area decoration. No separate ZIP import is required. The former SVG map is kept as a fallback.
 
-To install the exact uploaded map into the hosted site, upload `maths-quest-map-upload.zip` at the root of the GitHub repository on `main`. The included GitHub Actions workflow `.github/workflows/install-caribbean-map.yml` validates the archive, extracts `assets/caribbean-map-user.webp` and commits it. It automatically deletes the temporary ZIP. The old `assets/caribbean-map.svg` remains as a fallback during installation.
-
-The photographic historic-site Game Practice backgrounds are separate and are **not changed** by this map update.
+The historic-site photographs shown in Game Practice are **separate and unchanged**.
 
 ## Caribbean visual experience
 - Illustrated regional Caribbean map with highlighted Saint Lucia in the header, welcoming students before login.
