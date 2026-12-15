@@ -34,13 +34,13 @@ The historic-site photographs shown in Game Practice are **separate and unchange
 ## Annual subscription plans (prepared, not yet on sale)
 The official one-year prices are:
 
-| Plan | Price (XCD) | Term |
-| --- | ---: | --- |
-| Student | EC$50.00 | 12 months |
-| Teacher | EC$125.00 | 12 months |
-| School | EC$500.00 | 12 months |
+| Plan | Price (XCD) | Term | Student accounts included |
+| --- | ---: | --- | ---: |
+| Student | EC$50.00 | 12 months | 1 |
+| Teacher | EC$125.00 | 12 months | 35 |
+| School | EC$500.00 | 12 months | 400 |
 
-These prices are displayed on the homepage and registered in Supabase tables `mqc_subscription_plans` and `mqc_subscriptions`, with RLS protecting customers' subscription records. Browser accounts have read-only access to their own subscription status; creating paid entitlements requires a future trusted server/payment-webhook integration. This project does **not yet take payment**, automatically restrict trial users, renew subscriptions or activate paid access. The user has not yet specified institution seat limits, renewal conditions or school administrative features, so those have not been invented.
+These prices are displayed on the homepage and registered in Supabase tables `mqc_subscription_plans` and `mqc_subscriptions`, with RLS protecting customers' subscription records. Browser accounts have read-only access to their own subscription status; creating paid entitlements requires a future trusted server/payment-webhook integration. This project does **not yet take payment**, automatically restrict trial users, renew subscriptions or activate paid access. Student-account entitlements are configured as 1, 35 and 400 respectively. Limits are currently catalogue metadata only: payment checkout, school-to-class grouping and secure seat enforcement have **not yet** been implemented. Renewal conditions and school administrative features remain to be designed.
 
 ## Learning content
 - **560 whole-strand questions plus 2,280 sub-strand questions = 2,840 items across 142 twenty-question sets.**
