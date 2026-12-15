@@ -1,44 +1,40 @@
-# Maths Quest Caribbean
+# Maths Quest Caribbean — V5 online classroom pilot
 
-A responsive, browser-based primary mathematics practice prototype for Kindergarten–Grade 6, using the four OECS mathematics content strands.
+A Caribbean-themed mathematics practice app for Kindergarten through Grade 6, with four OECS content strands and teacher-specific online classrooms.
 
-## Features
-- Grade selection from Kindergarten to Grade 6.
-- Four content strands: Number Sense, Understanding Measurement, Geometric Thinking and Data Handling.
-- Game practice (stars) and formal practice (points).
-- Immediate answer feedback and explanations.
-- Bloom-level labels: Remember, Understand, Apply and Analyse.
-- Eastern Caribbean examples and EC$ currency.
-- Teacher activity preview (demonstration only).
+## Learning content
+- 280 whole-strand questions plus 1,140 sub-strand questions = 1,420 items across 142 ten-question sets.
+- Select grade, strand, whole-strand or an age-appropriate sub-strand; choose game or formal practice.
+- Three answer options, immediate explanations, Bloom labels, EC currency and interactive learning models.
+- Draft curriculum mappings and content: **teacher review is required before any formal or graded school use**.
 
-## Question bank
-- 280 original multiple-choice practice items.
-- 10 questions for each of the four strands at each of the seven grade levels.
-- Three answer choices, answer key, explanation, Bloom level and draft OECS standard mapping for each item.
-- The five mathematical processes are treated as cross-strand processes, not additional content strands.
+## Online classroom pilot
+- Supabase email/password authentication and email verification (when enabled).
+- A six-character class code for each new teacher account.
+- Students must enter a valid class code every time they sign in; student accounts belong to one class.
+- Assessment answers are checked and scores calculated by the database.
+- Teachers see only students and results in their own classroom; download CSV reports.
+- Data is synchronised through Supabase across internet-connected devices.
 
-The questions and standard mappings are draft practice resources. Teachers should review accuracy, age suitability and alignment against the full OECS standards before using them for graded assessment.
+## Getting started
+1. Download the repository and extract its files.
+2. Open the folder in Visual Studio Code, then launch `index.html` using **Live Server** (do not use `file://`).
+3. Choose **Create account**; create an adult-controlled test teacher account. Use a fictional display name and verify the test email if asked.
+4. Sign in as the teacher and copy your class code.
+5. Create a separate test student account with another test email and the teacher's class code.
+6. Complete a 10-question practice assessment, log out, log in as teacher, and click **Refresh class results** to see the saved score.
+7. Try the same flow from another device to verify cloud synchronisation.
 
-## Run locally
-The app loads `data/question-bank.json` using the browser Fetch API. For that reason, do not open `index.html` directly as a `file://` page. Start a local web server from the project folder instead:
+The connected Supabase project also serves another application. Maths Quest uses isolated `mqc_` database tables. Read [supabase/README.md](supabase/README.md) before changing backend settings.
 
-```bash
-python -m http.server 8000
-```
+## Hosting
+GitHub Pages can host the static website. Enable Pages under repository Settings → Pages and deploy the `main` branch root, if it is not already enabled. Set the appropriate Supabase Auth redirect URLs when publishing a permanent address.
 
-Then open [http://localhost:8000](http://localhost:8000).
-
-Alternatively, use the Live Server extension in Visual Studio Code.
-
-## Publish with GitHub Pages
-1. Open the repository's **Settings → Pages**.
-2. Under **Build and deployment**, select **Deploy from a branch**.
-3. Select the `main` branch and `/(root)`, then save.
-4. Wait for GitHub Pages to finish publishing. The published URL will be shown in the Pages settings.
-
-## Prototype limitations
-- No student or teacher authentication.
-- No database or saved student progress; scores exist only for the current round.
-- Teacher activity preview does not publish assignments.
-- No live class roster or reporting.
-- Do not enter identifiable student information during a supervised test.
+## Pilot security and privacy limitations
+- **Use fictional student names and adult-controlled test email accounts only.** Do not enrol real children until school/parental consent, privacy, security and data retention reviews are completed.
+- Teacher account creation is currently self-serve for pilot testing; approval and school provisioning need to be added for real deployment.
+- Class codes are join invitations, not passwords. Access to results is enforced using authenticated user IDs and row-level security.
+- Public question JSON still contains answer keys for immediate learning feedback; this is not anti-cheat exam software.
+- Account sign-up/sign-in and multi-device end-to-end tests must be completed before a school rollout.
+- Online results do not automatically import older local-browser results.
+- Assignment publishing and detailed administrative controls are not yet available.
