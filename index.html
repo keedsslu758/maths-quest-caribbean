@@ -22,7 +22,7 @@
       <button id="roleTeacher" class="role-button" type="button">Teacher corner</button>
     </nav>
 
-    <div id="studentView">
+    <div id="studentView"><aside class="panel journey" id="journey" aria-live="polite"></aside>
       <section class="panel setup-panel">
         <div><p class="eyebrow">YOUR LEARNING JOURNEY</p><h2>Choose your maths mission</h2><p class="muted">Pick your grade, a strand and a practice style. Each round has 10 questions.</p></div>
         <label class="grade-label" for="grade">Select grade
@@ -52,12 +52,12 @@
         <p id="standardCode" class="standard-code"></p>
         <div class="action-row"><button id="next" class="primary-button" type="button" disabled>Next question →</button><button id="restart" class="secondary-button" type="button">Restart round</button></div>
       </section>
-      <aside class="process-note"><strong>Maths is more than getting an answer!</strong><span>Problem Solving • Reasoning • Communicating • Connecting • Representing</span></aside>
+      <section class="panel visual-lab"><h2>🔎 Maths discovery lab</h2><label for="toolChoice">Explore a visual model</label><select id="toolChoice"><option value="clock">Clock</option><option value="fraction">Fraction strip</option><option value="money">EC dollar model</option><option value="count">Counters</option></select><div id="visualTool"></div></section><aside class="process-note"><strong>Maths is more than getting an answer!</strong><span>Problem Solving • Reasoning • Communicating • Connecting • Representing</span></aside>
     </div>
 
     <section id="teacherView" class="panel teacher-panel hidden">
       <p class="eyebrow">FOR EDUCATORS</p><h2>Teacher corner</h2>
-      <p class="muted">Use this preview to prepare a practice activity. This prototype does not yet publish assignments or store class records.</p>
+      <p class="muted">Use this preview to prepare a practice activity. Completed rounds are saved on this browser only. No student accounts or class records are connected.</p>
       <div class="teacher-grid">
         <label>Assessment title<input id="assessTitle" type="text" value="Mathematics practice" maxlength="80"></label>
         <label>Grade<select id="assessGrade"><option>Kindergarten</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option></select></label>
@@ -65,7 +65,7 @@
       </div>
       <button id="previewAssessment" class="primary-button" type="button">Preview activity</button>
       <p id="assignmentNotice" class="feedback" aria-live="polite"></p>
-      <div class="notice"><strong>Prototype limitation</strong><p>Teacher accounts, class lists, assignment publishing and saved student results are not connected yet. Avoid entering identifiable student information during testing.</p></div>
+      <section class="local-report"><h3>Local learning report</h3><p id="reportSummary"></p><div id="report"></div><button id="exportReport" class="secondary-button" type="button">Download CSV report</button></section><div class="notice"><strong>Prototype limitation</strong><p>Teacher accounts, class lists, assignment publishing and saved student results are not connected yet. Avoid entering identifiable student information during testing.</p></div>
     </section>
   </main>
   <footer><p>Maths Quest Caribbean · OECS Mathematics · Kindergarten–Grade 6</p><p>Four content strands supported by five mathematical processes.</p></footer>
