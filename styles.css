@@ -272,3 +272,12 @@ main{max-width:1120px}
 .plan-description{color:#55716f;font-size:.88rem;line-height:1.55}
 .pricing-status{font-size:.88rem;text-align:center;color:#6a5524;background:#fff5db;border:1px solid #efdbad;border-radius:12px;padding:12px 16px;margin:19px 0 0;line-height:1.5}
 @media(max-width:680px){.pricing-grid{grid-template-columns:1fr}.pricing-plan{padding:17px 19px}.plan-price{font-size:1.85rem}}
+
+/* PayPal manual payment link: merchant approval and amount verified outside the app. */
+.pricing-payment{text-align:center;border-top:1px solid #b9d9d0;margin-top:22px;padding:22px 12px 2px}
+.pricing-payment h3{color:#15595b;font-size:1.16rem;margin:0 0 10px}
+.pricing-payment>p{max-width:690px;margin:0 auto 18px;line-height:1.55;color:#385a5e}
+.pricing-payment .paypal-payment-button{display:inline-block;text-decoration:none;background:#005ea6;border-color:#005ea6;margin:0 auto 16px;min-height:48px;align-content:center}
+.pricing-payment .paypal-payment-button:hover{background:#004b86;border-color:#004b86}
+.pricing-payment .payment-caution{font-size:.89rem;background:#fff8e8;border:1px solid #f2dda3;border-radius:12px;padding:13px;color:#6e511d;text-align:left}
+@media(max-width:520px){.pricing-payment .paypal-payment-button{display:block;width:100%;max-width:330px}.pricing-payment{padding-left:0;padding-right:0}}
