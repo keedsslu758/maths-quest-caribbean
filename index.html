@@ -1,2 +1,73 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maths Quest Caribbean</title><link rel="stylesheet" href="styles.css"></head><body><header><h1>Maths Quest Caribbean</h1><p>Learn • Play • Achieve | Saint Lucia & Eastern Caribbean</p></header><main><section><h2>Choose your maths mission</h2><label>Grade <select id="grade"><option>Kindergarten</option><option>Grade 1</option><option>Grade 2</option><option selected>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option></select></label><div class="strands"><button data-strand="number">🔢 Number Sense</button><button data-strand="measurement">📏 Understanding Measurement</button><button data-strand="geometry">🔷 Geometric Thinking</button><button data-strand="data">📊 Data Handling</button></div></section><section class="card"><p id="mode">GAME PRACTICE</p><h2 id="topic">Number Sense</h2><p id="question"></p><div id="answers"></div><p id="feedback" aria-live="polite"></p><p id="explain"></p><button id="next" disabled>Next question</button><button id="restart">Restart</button><button id="toggle">Switch to formal practice</button></section><section><h2>Five mathematical processes</h2><p>Problem Solving • Reasoning • Communicating • Connecting • Representing</p></section></main><footer>OECS Mathematics • Four content strands • Kindergarten–Grade 6</footer><script src="app.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d63">
+  <meta name="description" content="Maths Quest Caribbean: primary mathematics practice for Kindergarten to Grade 6.">
+  <title>Maths Quest Caribbean</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-mark" aria-hidden="true">∑</div>
+      <div><p class="eyebrow">LEARN • PLAY • ACHIEVE</p><h1>Maths Quest Caribbean</h1><p class="tagline">Mathematics practice for young learners across Saint Lucia and the Eastern Caribbean</p></div>
+    </div>
+  </header>
+  <main>
+    <nav class="role-switch" aria-label="Choose workspace">
+      <button id="roleStudent" class="role-button active" type="button">Student practice</button>
+      <button id="roleTeacher" class="role-button" type="button">Teacher corner</button>
+    </nav>
+
+    <div id="studentView">
+      <section class="panel setup-panel">
+        <div><p class="eyebrow">YOUR LEARNING JOURNEY</p><h2>Choose your maths mission</h2><p class="muted">Pick your grade, a strand and a practice style. Each round has 10 questions.</p></div>
+        <label class="grade-label" for="grade">Select grade
+          <select id="grade">
+            <option value="Kindergarten">Kindergarten</option><option value="Grade 1">Grade 1</option><option value="Grade 2">Grade 2</option><option value="Grade 3" selected>Grade 3</option><option value="Grade 4">Grade 4</option><option value="Grade 5">Grade 5</option><option value="Grade 6">Grade 6</option>
+          </select>
+        </label>
+        <div class="strand-heading"><h3>Choose a content strand</h3><span class="muted">Four OECS strands</span></div>
+        <div class="strands">
+          <button class="strand active" data-strand="number" type="button"><span>🔢</span><b>Number Sense</b><small>Numbers and operations</small></button>
+          <button class="strand" data-strand="measurement" type="button"><span>📏</span><b>Understanding Measurement</b><small>Length, time, money and more</small></button>
+          <button class="strand" data-strand="geometry" type="button"><span>🔷</span><b>Geometric Thinking</b><small>Shapes, space and position</small></button>
+          <button class="strand" data-strand="data" type="button"><span>📊</span><b>Data Handling</b><small>Collecting and interpreting data</small></button>
+        </div>
+        <div class="mode-row"><h3>Practice style</h3><div class="mode-buttons"><button id="gameMode" class="mode-button active" type="button">⭐ Game practice</button><button id="testMode" class="mode-button" type="button">✍️ Formal practice</button></div></div>
+      </section>
+
+      <section class="panel practice-panel" aria-labelledby="topic">
+        <div class="practice-top"><div><p class="eyebrow" id="modeKicker">GAME MODE</p><h2 id="strandTitle">Number Sense</h2></div><div class="score-pill">⭐ <span id="points">0</span> <small id="scoreUnit">stars</small></div></div>
+        <div class="progress-track" role="progressbar" aria-label="Question progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1" id="progressBar"><div id="meterFill"></div></div>
+        <p class="question-meta" id="qMeta">Grade 3 • Question 1 of 10 • Remember</p>
+        <h3 id="topic">Your question will appear here</h3>
+        <p class="question-text" id="question" aria-live="polite">Loading your maths mission…</p>
+        <div id="answers" class="answers"></div>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+        <p id="explain" class="explanation"></p>
+        <p id="standardCode" class="standard-code"></p>
+        <div class="action-row"><button id="next" class="primary-button" type="button" disabled>Next question →</button><button id="restart" class="secondary-button" type="button">Restart round</button></div>
+      </section>
+      <aside class="process-note"><strong>Maths is more than getting an answer!</strong><span>Problem Solving • Reasoning • Communicating • Connecting • Representing</span></aside>
+    </div>
+
+    <section id="teacherView" class="panel teacher-panel hidden">
+      <p class="eyebrow">FOR EDUCATORS</p><h2>Teacher corner</h2>
+      <p class="muted">Use this preview to prepare a practice activity. This prototype does not yet publish assignments or store class records.</p>
+      <div class="teacher-grid">
+        <label>Assessment title<input id="assessTitle" type="text" value="Mathematics practice" maxlength="80"></label>
+        <label>Grade<select id="assessGrade"><option>Kindergarten</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option></select></label>
+        <label>Content strand<select id="assessStrand"><option>Number Sense</option><option>Understanding Measurement</option><option>Geometric Thinking</option><option>Data Handling</option></select></label>
+      </div>
+      <button id="previewAssessment" class="primary-button" type="button">Preview activity</button>
+      <p id="assignmentNotice" class="feedback" aria-live="polite"></p>
+      <div class="notice"><strong>Prototype limitation</strong><p>Teacher accounts, class lists, assignment publishing and saved student results are not connected yet. Avoid entering identifiable student information during testing.</p></div>
+    </section>
+  </main>
+  <footer><p>Maths Quest Caribbean · OECS Mathematics · Kindergarten–Grade 6</p><p>Four content strands supported by five mathematical processes.</p></footer>
+</body>
+</html>
