@@ -1,0 +1,2013 @@
+{
+  "title": "CPEA Practice",
+  "intro": "Practice from uploaded Grade 5 annual assessment papers and Guyana Grade Six assessment papers. These are not all official CPEA papers. Paper 2 items are adapted to four-choice format.",
+  "sourceNotes": "Each item identifies its source, year, original page and item; some prompts are lightly edited for standalone clarity. Verify diagram-dependent questions against originals; only checked text questions have been included.",
+  "sources": {
+    "A24": {
+      "title": "National Annual Assessment 2024, Grade 5, Mathematics Paper 1",
+      "year": 2024,
+      "paper": 1,
+      "region": "Grade 5 annual assessment"
+    },
+    "A23": {
+      "title": "National Annual Assessment 2023, Grade 5, Mathematics Paper 1",
+      "year": 2023,
+      "paper": 1,
+      "region": "Grade 5 annual assessment"
+    },
+    "B24": {
+      "title": "National Annual Assessment 2024, Grade 5, Mathematics Paper 2",
+      "year": 2024,
+      "paper": 2,
+      "region": "Grade 5 annual assessment"
+    },
+    "B23": {
+      "title": "National Annual Assessment 2023, Grade 5, Mathematics Paper 2",
+      "year": 2023,
+      "paper": 2,
+      "region": "Grade 5 annual assessment"
+    },
+    "G08": {
+      "title": "Guyana National Grade Six Assessment 2008, Mathematics Paper 2",
+      "year": 2008,
+      "paper": 2,
+      "region": "Guyana NGSA"
+    },
+    "G09": {
+      "title": "Guyana National Grade Six Assessment 2009, Mathematics Paper 1",
+      "year": 2009,
+      "paper": 1,
+      "region": "Guyana NGSA"
+    },
+    "G10": {
+      "title": "Guyana National Grade Six Assessment 2010, Mathematics Paper 2",
+      "year": 2010,
+      "paper": 2,
+      "region": "Guyana NGSA"
+    },
+    "G12": {
+      "title": "Guyana National Grade Six Assessment 2012, Mathematics Paper 1",
+      "year": 2012,
+      "paper": 1,
+      "region": "Guyana NGSA"
+    },
+    "G13": {
+      "title": "Guyana National Grade Six Assessment 2013, Mathematics Paper 1",
+      "year": 2013,
+      "paper": 1,
+      "region": "Guyana NGSA"
+    },
+    "G13B": {
+      "title": "Guyana National Grade Six Assessment 2013, Mathematics Paper 2",
+      "year": 2013,
+      "paper": 2,
+      "region": "Guyana NGSA"
+    },
+    "G17": {
+      "title": "Guyana National Grade Six Assessment 2017, Mathematics Paper 1",
+      "year": 2017,
+      "paper": 1,
+      "region": "Guyana NGSA"
+    },
+    "G18": {
+      "title": "Guyana National Grade Six Assessment 2018, Mathematics Paper 1",
+      "year": 2018,
+      "paper": 1,
+      "region": "Guyana NGSA"
+    },
+    "G19": {
+      "title": "Guyana National Grade Six Assessment 2019, Mathematics Paper 1",
+      "year": 2019,
+      "paper": 1,
+      "region": "Guyana NGSA"
+    }
+  },
+  "questions": [
+    {
+      "id": "A24-1",
+      "strand": "number",
+      "topic": "Place value",
+      "question": "Which expanded form represents 6 781?",
+      "options": [
+        "60 + 70 + 8 + 1",
+        "600 + 700 + 80 + 10",
+        "6 000 + 70 + 80 + 10",
+        "6 000 + 700 + 80 + 1"
+      ],
+      "answer": 3,
+      "explanation": "The thousands, hundreds, tens and ones are 6 000, 700, 80 and 1.",
+      "sourceCode": "A24",
+      "page": 2,
+      "originalQuestion": "1",
+      "adapted": false
+    },
+    {
+      "id": "A24-2",
+      "strand": "number",
+      "topic": "Place value",
+      "question": "What is the value of 2 in 3 250?",
+      "options": [
+        "2",
+        "20",
+        "200",
+        "2 000"
+      ],
+      "answer": 2,
+      "explanation": "The 2 is in the hundreds place.",
+      "sourceCode": "A24",
+      "page": 2,
+      "originalQuestion": "2",
+      "adapted": false
+    },
+    {
+      "id": "A24-3",
+      "strand": "number",
+      "topic": "Multiples",
+      "question": "Which is a common multiple of 3 and 7?",
+      "options": [
+        "21",
+        "24",
+        "28",
+        "32"
+      ],
+      "answer": 0,
+      "explanation": "21 = 3 × 7.",
+      "sourceCode": "A24",
+      "page": 2,
+      "originalQuestion": "3",
+      "adapted": false
+    },
+    {
+      "id": "A24-4",
+      "strand": "number",
+      "topic": "Factors",
+      "question": "Which group contains only common factors of 18 and 27?",
+      "options": [
+        "1, 3, 6",
+        "1, 3, 9",
+        "3, 9, 18",
+        "3, 18, 27"
+      ],
+      "answer": 1,
+      "explanation": "The common factors are 1, 3 and 9.",
+      "sourceCode": "A24",
+      "page": 2,
+      "originalQuestion": "4",
+      "adapted": false
+    },
+    {
+      "id": "A24-5",
+      "strand": "number",
+      "topic": "Divisibility",
+      "question": "Which number is exactly divisible by 4?",
+      "options": [
+        "15",
+        "26",
+        "45",
+        "60"
+      ],
+      "answer": 3,
+      "explanation": "60 ÷ 4 = 15.",
+      "sourceCode": "A24",
+      "page": 3,
+      "originalQuestion": "5",
+      "adapted": false
+    },
+    {
+      "id": "A24-8",
+      "strand": "number",
+      "topic": "Properties of operations",
+      "question": "Which number sentence is correct?",
+      "options": [
+        "6 ÷ 7 = 6 × 7",
+        "6 × 7 = 7 × 6",
+        "7 + 6 = 7 − 6",
+        "7 − 6 = 6 − 7"
+      ],
+      "answer": 1,
+      "explanation": "Multiplication is commutative.",
+      "sourceCode": "A24",
+      "page": 4,
+      "originalQuestion": "8",
+      "adapted": false
+    },
+    {
+      "id": "A24-12",
+      "strand": "data",
+      "topic": "Average",
+      "question": "The average of a set of numbers is 12 and their sum is 48. How many numbers are in the set?",
+      "options": [
+        "3",
+        "4",
+        "12",
+        "28"
+      ],
+      "answer": 1,
+      "explanation": "Number of values = sum ÷ average = 48 ÷ 12.",
+      "sourceCode": "A24",
+      "page": 6,
+      "originalQuestion": "12",
+      "adapted": false
+    },
+    {
+      "id": "A24-13",
+      "strand": "number",
+      "topic": "Subtraction",
+      "question": "What is 5 510 − 298?",
+      "options": [
+        "212",
+        "5 298",
+        "5 212",
+        "5 808"
+      ],
+      "answer": 2,
+      "explanation": "5 510 − 300 + 2 = 5 212.",
+      "sourceCode": "A24",
+      "page": 6,
+      "originalQuestion": "13",
+      "adapted": false
+    },
+    {
+      "id": "A24-15",
+      "strand": "number",
+      "topic": "Order of operations",
+      "question": "What is 24 ÷ 2 + 5 × 2?",
+      "options": [
+        "22",
+        "33",
+        "34",
+        "58"
+      ],
+      "answer": 0,
+      "explanation": "Divide and multiply before adding: 12 + 10 = 22.",
+      "sourceCode": "A24",
+      "page": 7,
+      "originalQuestion": "15",
+      "adapted": false
+    },
+    {
+      "id": "A24-30",
+      "strand": "measurement",
+      "topic": "Length",
+      "question": "A 5 m ribbon is cut into pieces 20 cm long. How many pieces can be cut?",
+      "options": [
+        "1",
+        "5",
+        "10",
+        "25"
+      ],
+      "answer": 3,
+      "explanation": "Convert 5 m to 500 cm, then 500 ÷ 20 = 25. The missing length was verified from the source page.",
+      "sourceCode": "A24",
+      "page": 14,
+      "originalQuestion": "30",
+      "adapted": true
+    },
+    {
+      "id": "A24-32",
+      "strand": "measurement",
+      "topic": "Area",
+      "question": "A grid has 12 square tiles, each 10 cm by 10 cm. What is the total area?",
+      "options": [
+        "100 cm²",
+        "120 cm²",
+        "1 200 cm²",
+        "2 000 cm²"
+      ],
+      "answer": 2,
+      "explanation": "Each tile covers 100 cm², and 12 × 100 = 1 200 cm².",
+      "sourceCode": "A24",
+      "page": 15,
+      "originalQuestion": "32",
+      "adapted": false
+    },
+    {
+      "id": "A24-34",
+      "strand": "number",
+      "topic": "Profit",
+      "question": "Jane bought a backpack for $4 000 and sold it for $4 800. What was her profit?",
+      "options": [
+        "$200",
+        "$800",
+        "$4 000",
+        "$8 800"
+      ],
+      "answer": 1,
+      "explanation": "Profit = selling price − cost price = $800.",
+      "sourceCode": "A24",
+      "page": 16,
+      "originalQuestion": "34",
+      "adapted": false
+    },
+    {
+      "id": "A24-35",
+      "strand": "number",
+      "topic": "Loss",
+      "question": "Roy bought a bicycle for $15 000 and sold it for $12 580. What was his loss?",
+      "options": [
+        "$1 000",
+        "$1 580",
+        "$2 420",
+        "$3 420"
+      ],
+      "answer": 2,
+      "explanation": "Loss = $15 000 − $12 580.",
+      "sourceCode": "A24",
+      "page": 16,
+      "originalQuestion": "35",
+      "adapted": false
+    },
+    {
+      "id": "A23-1",
+      "strand": "number",
+      "topic": "Place value",
+      "question": "What is the value of the 8 in 48 196?",
+      "options": [
+        "80",
+        "800",
+        "8 000",
+        "80 000"
+      ],
+      "answer": 2,
+      "explanation": "The 8 is in the thousands place.",
+      "sourceCode": "A23",
+      "page": 2,
+      "originalQuestion": "1",
+      "adapted": false
+    },
+    {
+      "id": "A23-2",
+      "strand": "number",
+      "topic": "Number names",
+      "question": "Five thousand, six hundred seventy-three, written in numerals, is",
+      "options": [
+        "5 573",
+        "5 673",
+        "5 763",
+        "5 773"
+      ],
+      "answer": 1,
+      "explanation": "Five thousand + six hundred + seventy + three = 5 673.",
+      "sourceCode": "A23",
+      "page": 2,
+      "originalQuestion": "2",
+      "adapted": false
+    },
+    {
+      "id": "A23-3",
+      "strand": "number",
+      "topic": "Properties of operations",
+      "question": "Which number sentence is incorrect?",
+      "options": [
+        "5 × 4 = 4 × 5",
+        "2 + 7 = 10 − 1",
+        "10 − 3 = 3 − 10",
+        "3 + 10 = 10 + 3"
+      ],
+      "answer": 2,
+      "explanation": "10 − 3 = 7 but 3 − 10 = −7.",
+      "sourceCode": "A23",
+      "page": 2,
+      "originalQuestion": "3",
+      "adapted": false
+    },
+    {
+      "id": "A23-4",
+      "strand": "number",
+      "topic": "Factors",
+      "question": "Which number is a factor of both 12 and 15?",
+      "options": [
+        "2",
+        "3",
+        "5",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "3 divides both 12 and 15.",
+      "sourceCode": "A23",
+      "page": 2,
+      "originalQuestion": "4",
+      "adapted": false
+    },
+    {
+      "id": "A23-5",
+      "strand": "number",
+      "topic": "Rounding",
+      "question": "367 rounded to the nearest hundred is",
+      "options": [
+        "300",
+        "360",
+        "370",
+        "400"
+      ],
+      "answer": 3,
+      "explanation": "The tens digit is at least 5, so round up.",
+      "sourceCode": "A23",
+      "page": 3,
+      "originalQuestion": "5",
+      "adapted": false
+    },
+    {
+      "id": "A23-6",
+      "strand": "number",
+      "topic": "Expanded form",
+      "question": "Which is the expanded form of 7 458?",
+      "options": [
+        "70 + 400 + 50 + 8",
+        "700 + 400 + 50 + 8",
+        "7 000 + 4 + 500 + 8",
+        "7 000 + 400 + 50 + 8"
+      ],
+      "answer": 3,
+      "explanation": "7 thousands, 4 hundreds, 5 tens and 8 ones.",
+      "sourceCode": "A23",
+      "page": 3,
+      "originalQuestion": "6",
+      "adapted": false
+    },
+    {
+      "id": "A23-9",
+      "strand": "number",
+      "topic": "Sets",
+      "question": "Let E = {1, 2, 3, 4, 5}. Which description fits this set?",
+      "options": [
+        "The first five counting numbers",
+        "Odd numbers less than six",
+        "Even numbers from 1 to 10",
+        "Prime numbers less than six"
+      ],
+      "answer": 0,
+      "explanation": "Counting numbers start at 1.",
+      "sourceCode": "A23",
+      "page": 4,
+      "originalQuestion": "9",
+      "adapted": false
+    },
+    {
+      "id": "A23-12",
+      "strand": "data",
+      "topic": "Average",
+      "question": "What is the average of 18, 21 and 24?",
+      "options": [
+        "3",
+        "21",
+        "45",
+        "63"
+      ],
+      "answer": 1,
+      "explanation": "(18 + 21 + 24) ÷ 3 = 21.",
+      "sourceCode": "A23",
+      "page": 6,
+      "originalQuestion": "12",
+      "adapted": false
+    },
+    {
+      "id": "A23-13",
+      "strand": "number",
+      "topic": "Divisibility",
+      "question": "Which number is exactly divisible by 3?",
+      "options": [
+        "1 042",
+        "2 350",
+        "3 400",
+        "4 125"
+      ],
+      "answer": 3,
+      "explanation": "The digits of 4 125 total 12, a multiple of 3.",
+      "sourceCode": "A23",
+      "page": 6,
+      "originalQuestion": "13",
+      "adapted": false
+    },
+    {
+      "id": "A23-15",
+      "strand": "measurement",
+      "topic": "Time",
+      "question": "Akeelah travelled for 80 minutes, then another 105 minutes. What was the total travel time?",
+      "options": [
+        "1 hour 25 minutes",
+        "2 hours 5 minutes",
+        "2 hours 25 minutes",
+        "3 hours 5 minutes"
+      ],
+      "answer": 3,
+      "explanation": "80 + 105 = 185 minutes = 3 hours 5 minutes.",
+      "sourceCode": "A23",
+      "page": 7,
+      "originalQuestion": "15",
+      "adapted": false
+    },
+    {
+      "id": "A23-16",
+      "strand": "number",
+      "topic": "Order of operations",
+      "question": "Simplify 15 + 9 ÷ 3.",
+      "options": [
+        "15",
+        "18",
+        "24",
+        "27"
+      ],
+      "answer": 1,
+      "explanation": "9 ÷ 3 = 3, then 15 + 3 = 18.",
+      "sourceCode": "A23",
+      "page": 7,
+      "originalQuestion": "16",
+      "adapted": false
+    },
+    {
+      "id": "A23-26",
+      "strand": "geometry",
+      "topic": "Polygons",
+      "question": "Which polygon has five sides?",
+      "options": [
+        "Triangle",
+        "Hexagon",
+        "Pentagon",
+        "Quadrilateral"
+      ],
+      "answer": 2,
+      "explanation": "A pentagon has five sides.",
+      "sourceCode": "A23",
+      "page": 13,
+      "originalQuestion": "26",
+      "adapted": false
+    },
+    {
+      "id": "A23-29",
+      "strand": "measurement",
+      "topic": "Metric conversion",
+      "question": "4 km is equal to",
+      "options": [
+        "40 m",
+        "400 m",
+        "4 000 m",
+        "40 000 m"
+      ],
+      "answer": 2,
+      "explanation": "1 km = 1 000 m.",
+      "sourceCode": "A23",
+      "page": 14,
+      "originalQuestion": "29",
+      "adapted": false
+    },
+    {
+      "id": "B24-1b",
+      "strand": "number",
+      "topic": "Number patterns",
+      "question": "The rule produces values 3, 5, 7, 9, 11 for terms 1 to 5. What is the value at term 3?",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": 2,
+      "explanation": "The sequence increases by 2 each time.",
+      "sourceCode": "B24",
+      "page": 3,
+      "originalQuestion": "1b",
+      "adapted": true
+    },
+    {
+      "id": "B24-1b2",
+      "strand": "number",
+      "topic": "Number patterns",
+      "question": "The table shows term n: 1→3, 2→5, 3→7, 4→9. Which rule fits?",
+      "options": [
+        "y = n + 1",
+        "y = 2n + 1",
+        "y = 3n",
+        "y = n × n"
+      ],
+      "answer": 1,
+      "explanation": "Double the term number then add one.",
+      "sourceCode": "B24",
+      "page": 3,
+      "originalQuestion": "1b2",
+      "adapted": true
+    },
+    {
+      "id": "B23-2a",
+      "strand": "number",
+      "topic": "Addition",
+      "question": "Pupils contribute $160, $100, $85 and $225. How much do they contribute altogether?",
+      "options": [
+        "$470",
+        "$550",
+        "$570",
+        "$670"
+      ],
+      "answer": 2,
+      "explanation": "160 + 100 + 85 + 225 = 570.",
+      "sourceCode": "B23",
+      "page": 4,
+      "originalQuestion": "2a",
+      "adapted": true
+    },
+    {
+      "id": "B23-2b",
+      "strand": "number",
+      "topic": "Subtraction",
+      "question": "The pupils contribute $570 towards a $1 000 meal. How much is left to pay?",
+      "options": [
+        "$330",
+        "$430",
+        "$470",
+        "$570"
+      ],
+      "answer": 1,
+      "explanation": "1 000 − 570 = 430.",
+      "sourceCode": "B23",
+      "page": 4,
+      "originalQuestion": "2b",
+      "adapted": true
+    },
+    {
+      "id": "B23-2c",
+      "strand": "number",
+      "topic": "Money",
+      "question": "John pays $85 using only $5 coins. How many coins does he use?",
+      "options": [
+        "15",
+        "16",
+        "17",
+        "18"
+      ],
+      "answer": 2,
+      "explanation": "85 ÷ 5 = 17.",
+      "sourceCode": "B23",
+      "page": 4,
+      "originalQuestion": "2c",
+      "adapted": true
+    },
+    {
+      "id": "B23-2d",
+      "strand": "number",
+      "topic": "Division",
+      "question": "A farmer packs 144 eggs into trays of 10. How many trays can he fill completely?",
+      "options": [
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "answer": 2,
+      "explanation": "14 trays use 140 eggs, leaving 4.",
+      "sourceCode": "B23",
+      "page": 5,
+      "originalQuestion": "2d",
+      "adapted": true
+    },
+    {
+      "id": "B23-2e",
+      "strand": "number",
+      "topic": "Division",
+      "question": "The farmer has 4 eggs remaining after filling trays of 10. How many more eggs complete another tray?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "8"
+      ],
+      "answer": 2,
+      "explanation": "10 − 4 = 6.",
+      "sourceCode": "B23",
+      "page": 5,
+      "originalQuestion": "2e",
+      "adapted": true
+    },
+    {
+      "id": "B23-3a",
+      "strand": "measurement",
+      "topic": "Time",
+      "question": "John leaves for the market at 8:30 a.m. and returns two and a half hours later. When does he return?",
+      "options": [
+        "10:00 a.m.",
+        "10:30 a.m.",
+        "11:00 a.m.",
+        "11:30 a.m."
+      ],
+      "answer": 2,
+      "explanation": "8:30 a.m. + 2 hours 30 minutes = 11:00 a.m.",
+      "sourceCode": "B23",
+      "page": 6,
+      "originalQuestion": "3a",
+      "adapted": true
+    },
+    {
+      "id": "B23-5a",
+      "strand": "number",
+      "topic": "Decimals",
+      "question": "Find 1.38 − 0.7.",
+      "options": [
+        "0.61",
+        "0.68",
+        "0.71",
+        "1.31"
+      ],
+      "answer": 1,
+      "explanation": "1.38 − 0.70 = 0.68.",
+      "sourceCode": "B23",
+      "page": 11,
+      "originalQuestion": "5a",
+      "adapted": true
+    },
+    {
+      "id": "B23-6a",
+      "strand": "data",
+      "topic": "Reading tables",
+      "question": "A table lists favourite games: Cricket 18, Football 12, Basketball 15, Hopscotch 16, Jump rope 9. What is the least popular game?",
+      "options": [
+        "Football",
+        "Basketball",
+        "Jump rope",
+        "Hopscotch"
+      ],
+      "answer": 2,
+      "explanation": "9 is the smallest tally.",
+      "sourceCode": "B23",
+      "page": 12,
+      "originalQuestion": "6a",
+      "adapted": true
+    },
+    {
+      "id": "B23-6b",
+      "strand": "data",
+      "topic": "Average",
+      "question": "For the game counts 18, 12, 15, 16 and 9, what is the mean count?",
+      "options": [
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "answer": 2,
+      "explanation": "Total = 70, divided by 5 categories = 14.",
+      "sourceCode": "B23",
+      "page": 12,
+      "originalQuestion": "6b",
+      "adapted": true
+    },
+    {
+      "id": "B23-6c",
+      "strand": "data",
+      "topic": "Interpreting tables",
+      "question": "Cricket 18, Football 12 and Basketball 15 are ball games. How many pupils chose ball games altogether?",
+      "options": [
+        "35",
+        "40",
+        "45",
+        "50"
+      ],
+      "answer": 2,
+      "explanation": "18 + 12 + 15 = 45.",
+      "sourceCode": "B23",
+      "page": 12,
+      "originalQuestion": "6c",
+      "adapted": true
+    },
+    {
+      "id": "G09-2",
+      "strand": "number",
+      "topic": "Factors",
+      "question": "Which is NOT a factor of 12?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "12"
+      ],
+      "answer": 2,
+      "explanation": "12 is not divisible by 5.",
+      "sourceCode": "G09",
+      "page": 2,
+      "originalQuestion": "2",
+      "adapted": false
+    },
+    {
+      "id": "G09-3",
+      "strand": "number",
+      "topic": "Palindromes",
+      "question": "Which number reads the same forwards and backwards?",
+      "options": [
+        "151",
+        "231",
+        "312",
+        "511"
+      ],
+      "answer": 0,
+      "explanation": "151 reads the same in both directions.",
+      "sourceCode": "G09",
+      "page": 2,
+      "originalQuestion": "3",
+      "adapted": false
+    },
+    {
+      "id": "G09-12",
+      "strand": "data",
+      "topic": "Median",
+      "question": "Find the median of 65, 40, 32, 21 and 10.",
+      "options": [
+        "12",
+        "32",
+        "34",
+        "45"
+      ],
+      "answer": 1,
+      "explanation": "Sorted values: 10, 21, 32, 40, 65. The middle is 32.",
+      "sourceCode": "G09",
+      "page": 3,
+      "originalQuestion": "12",
+      "adapted": false
+    },
+    {
+      "id": "G09-14",
+      "strand": "number",
+      "topic": "Patterns",
+      "question": "What comes next in the sequence 1, 2, 4, 7, 11?",
+      "options": [
+        "12",
+        "14",
+        "16",
+        "25"
+      ],
+      "answer": 2,
+      "explanation": "Differences increase 1, 2, 3, 4, then 5.",
+      "sourceCode": "G09",
+      "page": 3,
+      "originalQuestion": "14",
+      "adapted": false
+    },
+    {
+      "id": "G09-20",
+      "strand": "geometry",
+      "topic": "Area of squares",
+      "question": "The perimeter of a square is 12 cm. What is its area?",
+      "options": [
+        "3 cm²",
+        "4 cm²",
+        "9 cm²",
+        "24 cm²"
+      ],
+      "answer": 2,
+      "explanation": "Each side = 12 ÷ 4 = 3 cm. Area = 3 × 3 = 9 cm².",
+      "sourceCode": "G09",
+      "page": 4,
+      "originalQuestion": "20",
+      "adapted": false
+    },
+    {
+      "id": "G09-24",
+      "strand": "number",
+      "topic": "Percentages",
+      "question": "What is 20% of 150?",
+      "options": [
+        "10",
+        "30",
+        "20",
+        "40"
+      ],
+      "answer": 1,
+      "explanation": "One fifth of 150 is 30.",
+      "sourceCode": "G09",
+      "page": 5,
+      "originalQuestion": "24",
+      "adapted": false
+    },
+    {
+      "id": "G09-29",
+      "strand": "number",
+      "topic": "Rounding decimals",
+      "question": "15.45 rounded to one decimal place is",
+      "options": [
+        "15.0",
+        "15.4",
+        "15.5",
+        "16.0"
+      ],
+      "answer": 2,
+      "explanation": "The hundredths digit is 5, so round up the tenths.",
+      "sourceCode": "G09",
+      "page": 7,
+      "originalQuestion": "29",
+      "adapted": false
+    },
+    {
+      "id": "G09-30",
+      "strand": "number",
+      "topic": "Decimals",
+      "question": "Which number, multiplied by 10, gives 1?",
+      "options": [
+        "0.01",
+        "0.1",
+        "1",
+        "10"
+      ],
+      "answer": 1,
+      "explanation": "0.1 × 10 = 1.",
+      "sourceCode": "G09",
+      "page": 7,
+      "originalQuestion": "30",
+      "adapted": false
+    },
+    {
+      "id": "G09-37",
+      "strand": "geometry",
+      "topic": "Area scaling",
+      "question": "A rectangle has area 36 cm². If both side lengths are halved, what is its new area?",
+      "options": [
+        "9 cm²",
+        "18 cm²",
+        "36 cm²",
+        "54 cm²"
+      ],
+      "answer": 0,
+      "explanation": "Halving both sides divides area by four.",
+      "sourceCode": "G09",
+      "page": 8,
+      "originalQuestion": "37",
+      "adapted": false
+    },
+    {
+      "id": "G10-2a",
+      "strand": "measurement",
+      "topic": "Distance",
+      "question": "After travelling 60 km, a motorist still has 50% of the journey left. What was the full distance?",
+      "options": [
+        "60 km",
+        "90 km",
+        "120 km",
+        "180 km"
+      ],
+      "answer": 2,
+      "explanation": "60 km represents the first half; double it.",
+      "sourceCode": "G10",
+      "page": 3,
+      "originalQuestion": "2a",
+      "adapted": true
+    },
+    {
+      "id": "G10-2b",
+      "strand": "measurement",
+      "topic": "Speed",
+      "question": "A motorist travels 120 km in 3 hours. What is the average speed?",
+      "options": [
+        "30 km/h",
+        "40 km/h",
+        "60 km/h",
+        "90 km/h"
+      ],
+      "answer": 1,
+      "explanation": "120 ÷ 3 = 40 km/h.",
+      "sourceCode": "G10",
+      "page": 3,
+      "originalQuestion": "2b",
+      "adapted": true
+    },
+    {
+      "id": "G10-3a",
+      "strand": "measurement",
+      "topic": "Mass",
+      "question": "Sunita has a mass of 50 kg and Nancy 35 kg. What is the difference?",
+      "options": [
+        "10 kg",
+        "15 kg",
+        "20 kg",
+        "25 kg"
+      ],
+      "answer": 1,
+      "explanation": "50 − 35 = 15 kg.",
+      "sourceCode": "G10",
+      "page": 4,
+      "originalQuestion": "3a",
+      "adapted": true
+    },
+    {
+      "id": "G10-3c",
+      "strand": "measurement",
+      "topic": "Mass",
+      "question": "From the table, whose masses total 85 kg? (Sunita 50, Sean 38, Ruel 26, Jeremy 40, Nancy 35)",
+      "options": [
+        "Sunita and Nancy",
+        "Sean and Jeremy",
+        "Ruel and Nancy",
+        "Jeremy and Sunita"
+      ],
+      "answer": 0,
+      "explanation": "50 + 35 = 85 kg.",
+      "sourceCode": "G10",
+      "page": 4,
+      "originalQuestion": "3c",
+      "adapted": true
+    },
+    {
+      "id": "G08-1b",
+      "strand": "number",
+      "topic": "Decimals",
+      "question": "What is 4.65 − 2.27?",
+      "options": [
+        "2.28",
+        "2.38",
+        "2.42",
+        "2.82"
+      ],
+      "answer": 1,
+      "explanation": "4.65 − 2.27 = 2.38.",
+      "sourceCode": "G08",
+      "page": 2,
+      "originalQuestion": "1b",
+      "adapted": true
+    },
+    {
+      "id": "G08-5a",
+      "strand": "number",
+      "topic": "Ratios",
+      "question": "A farmer plants 70 packets of lettuce and 110 packets of boulanger. What is the ratio of lettuce to boulanger?",
+      "options": [
+        "7:11",
+        "11:7",
+        "7:18",
+        "11:18"
+      ],
+      "answer": 0,
+      "explanation": "70:110 reduces to 7:11.",
+      "sourceCode": "G08",
+      "page": 6,
+      "originalQuestion": "5a",
+      "adapted": true
+    },
+    {
+      "id": "G08-5c",
+      "strand": "number",
+      "topic": "Addition",
+      "question": "A farmer plants 70 packets of lettuce and 110 packets of boulanger. How many packets altogether?",
+      "options": [
+        "140",
+        "160",
+        "170",
+        "180"
+      ],
+      "answer": 3,
+      "explanation": "70 + 110 = 180.",
+      "sourceCode": "G08",
+      "page": 6,
+      "originalQuestion": "5c",
+      "adapted": true
+    },
+    {
+      "id": "G08-6a",
+      "strand": "data",
+      "topic": "Reading tables",
+      "question": "The after-school activity table lists Watching Television 60, Reading 50, Sleeping 40, Playing Games 150 and Helping Parents 100. Which is most popular?",
+      "options": [
+        "Watching television",
+        "Reading",
+        "Playing games",
+        "Helping parents"
+      ],
+      "answer": 2,
+      "explanation": "Playing games has the highest count, 150.",
+      "sourceCode": "G08",
+      "page": 7,
+      "originalQuestion": "6a",
+      "adapted": true
+    },
+    {
+      "id": "G08-6b",
+      "strand": "data",
+      "topic": "Reading tables",
+      "question": "Using the activity table (TV 60, Reading 50, Games 150), how many children chose those three activities?",
+      "options": [
+        "160",
+        "210",
+        "250",
+        "260"
+      ],
+      "answer": 3,
+      "explanation": "60 + 50 + 150 = 260.",
+      "sourceCode": "G08",
+      "page": 7,
+      "originalQuestion": "6b",
+      "adapted": true
+    },
+    {
+      "id": "G08-6c",
+      "strand": "data",
+      "topic": "Totals",
+      "question": "The table lists 60 watching television, 50 reading, 40 sleeping, 150 playing games and 100 helping parents. How many children in total?",
+      "options": [
+        "350",
+        "400",
+        "450",
+        "500"
+      ],
+      "answer": 1,
+      "explanation": "Sum of all five categories = 400.",
+      "sourceCode": "G08",
+      "page": 7,
+      "originalQuestion": "6c",
+      "adapted": true
+    },
+    {
+      "id": "G12-2",
+      "strand": "number",
+      "topic": "Prime numbers",
+      "question": "What is the prime number between 20 and 25?",
+      "options": [
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "answer": 2,
+      "explanation": "23 has exactly two factors.",
+      "sourceCode": "G12",
+      "page": 2,
+      "originalQuestion": "2",
+      "adapted": false
+    },
+    {
+      "id": "G12-4",
+      "strand": "number",
+      "topic": "Factors",
+      "question": "Which of these is a factor of 12?",
+      "options": [
+        "36",
+        "24",
+        "13",
+        "6"
+      ],
+      "answer": 3,
+      "explanation": "12 ÷ 6 = 2.",
+      "sourceCode": "G12",
+      "page": 2,
+      "originalQuestion": "4",
+      "adapted": false
+    },
+    {
+      "id": "G12-13",
+      "strand": "measurement",
+      "topic": "Time units",
+      "question": "How many decades are there in a millennium?",
+      "options": [
+        "10",
+        "500",
+        "100",
+        "1 000"
+      ],
+      "answer": 2,
+      "explanation": "A millennium is 1 000 years; a decade is 10 years.",
+      "sourceCode": "G12",
+      "page": 4,
+      "originalQuestion": "13",
+      "adapted": false
+    },
+    {
+      "id": "G12-14",
+      "strand": "number",
+      "topic": "Numerals",
+      "question": "One hundred twenty-one million twelve thousand is",
+      "options": [
+        "121 000 012",
+        "121 012 000",
+        "121 001 200",
+        "121 120 000"
+      ],
+      "answer": 1,
+      "explanation": "121 million plus 12 thousand.",
+      "sourceCode": "G12",
+      "page": 4,
+      "originalQuestion": "14",
+      "adapted": false
+    },
+    {
+      "id": "G12-17",
+      "strand": "number",
+      "topic": "Expanded form",
+      "question": "What is 60 000 + 7 000 + 80 + 3?",
+      "options": [
+        "670 083",
+        "67 083",
+        "67 803",
+        "6 783"
+      ],
+      "answer": 1,
+      "explanation": "60 000 + 7 000 + 80 + 3 = 67 083.",
+      "sourceCode": "G12",
+      "page": 5,
+      "originalQuestion": "17",
+      "adapted": false
+    },
+    {
+      "id": "G12-20",
+      "strand": "measurement",
+      "topic": "Metric conversion",
+      "question": "2 300 cm is equal to how many metres?",
+      "options": [
+        "2.3 m",
+        "23 m",
+        "230 m",
+        "2 300 m"
+      ],
+      "answer": 1,
+      "explanation": "100 cm = 1 m.",
+      "sourceCode": "G12",
+      "page": 6,
+      "originalQuestion": "20",
+      "adapted": false
+    },
+    {
+      "id": "G12-24",
+      "strand": "number",
+      "topic": "Percentages",
+      "question": "2.7 expressed as a percentage is",
+      "options": [
+        "27%",
+        "270%",
+        "100%",
+        "2 700%"
+      ],
+      "answer": 1,
+      "explanation": "Multiply decimals by 100 to obtain percentages.",
+      "sourceCode": "G12",
+      "page": 7,
+      "originalQuestion": "24",
+      "adapted": false
+    },
+    {
+      "id": "G12-25",
+      "strand": "number",
+      "topic": "Percentages",
+      "question": "If 400 increases by 20%, the new number is",
+      "options": [
+        "380",
+        "80",
+        "420",
+        "480"
+      ],
+      "answer": 3,
+      "explanation": "20% of 400 is 80; 400 + 80 = 480.",
+      "sourceCode": "G12",
+      "page": 7,
+      "originalQuestion": "25",
+      "adapted": false
+    },
+    {
+      "id": "G12-30",
+      "strand": "measurement",
+      "topic": "Time",
+      "question": "Roy arrives at sports at 09:50 and spends 4 hours 25 minutes. When does he leave?",
+      "options": [
+        "10:30",
+        "13:45",
+        "13:30",
+        "14:15"
+      ],
+      "answer": 3,
+      "explanation": "09:50 + 4:25 = 14:15.",
+      "sourceCode": "G12",
+      "page": 8,
+      "originalQuestion": "30",
+      "adapted": false
+    },
+    {
+      "id": "G13-16",
+      "strand": "number",
+      "topic": "Decimals",
+      "question": "What is 1.900 − 0.149?",
+      "options": [
+        "0.751",
+        "1.751",
+        "1.851",
+        "1.811"
+      ],
+      "answer": 1,
+      "explanation": "1.900 − 0.149 = 1.751.",
+      "sourceCode": "G13",
+      "page": 4,
+      "originalQuestion": "16",
+      "adapted": false
+    },
+    {
+      "id": "G13-18",
+      "strand": "number",
+      "topic": "Lowest common multiple",
+      "question": "What is the LCM of 12, 18 and 24?",
+      "options": [
+        "6",
+        "54",
+        "24",
+        "72"
+      ],
+      "answer": 3,
+      "explanation": "72 is divisible by 12, 18 and 24.",
+      "sourceCode": "G13",
+      "page": 4,
+      "originalQuestion": "18",
+      "adapted": false
+    },
+    {
+      "id": "G13-22",
+      "strand": "geometry",
+      "topic": "Surface area",
+      "question": "One face of a cube has area 12 cm². What is the total surface area?",
+      "options": [
+        "72 cm²",
+        "48 cm²",
+        "24 cm²",
+        "12 cm²"
+      ],
+      "answer": 0,
+      "explanation": "A cube has six equal faces.",
+      "sourceCode": "G13",
+      "page": 5,
+      "originalQuestion": "22",
+      "adapted": false
+    },
+    {
+      "id": "G13-23",
+      "strand": "number",
+      "topic": "Sets",
+      "question": "How many subsets can be formed from {x, y, z}, including the empty set?",
+      "options": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "answer": 3,
+      "explanation": "A set with three elements has 2³ = 8 subsets.",
+      "sourceCode": "G13",
+      "page": 5,
+      "originalQuestion": "23",
+      "adapted": false
+    },
+    {
+      "id": "G13-26",
+      "strand": "number",
+      "topic": "Percentages",
+      "question": "What is 20% of 900?",
+      "options": [
+        "450",
+        "225",
+        "180",
+        "80"
+      ],
+      "answer": 2,
+      "explanation": "0.20 × 900 = 180.",
+      "sourceCode": "G13",
+      "page": 6,
+      "originalQuestion": "26",
+      "adapted": false
+    },
+    {
+      "id": "G13-27",
+      "strand": "number",
+      "topic": "Percent discount",
+      "question": "A pair of shoes costs $6 000 and is reduced by 40%. What is the new price?",
+      "options": [
+        "$2 400",
+        "$3 600",
+        "$5 960",
+        "$8 400"
+      ],
+      "answer": 1,
+      "explanation": "The customer pays 60% of $6 000 = $3 600.",
+      "sourceCode": "G13",
+      "page": 6,
+      "originalQuestion": "27",
+      "adapted": false
+    },
+    {
+      "id": "G13-28",
+      "strand": "number",
+      "topic": "Proportions",
+      "question": "12:8 = 36:x. Find x.",
+      "options": [
+        "8",
+        "12",
+        "24",
+        "30"
+      ],
+      "answer": 2,
+      "explanation": "36 is three times 12, so x is three times 8.",
+      "sourceCode": "G13",
+      "page": 6,
+      "originalQuestion": "28",
+      "adapted": false
+    },
+    {
+      "id": "G13-30",
+      "strand": "number",
+      "topic": "Square-number patterns",
+      "question": "What comes after 1, 4, 9, 16, 25?",
+      "options": [
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "answer": 3,
+      "explanation": "The next square is 6² = 36.",
+      "sourceCode": "G13",
+      "page": 6,
+      "originalQuestion": "30",
+      "adapted": false
+    },
+    {
+      "id": "G13-35",
+      "strand": "measurement",
+      "topic": "Elapsed time",
+      "question": "Fazil studies from 17:05 to 19:35. How many minutes does he study?",
+      "options": [
+        "150",
+        "120",
+        "90",
+        "65"
+      ],
+      "answer": 0,
+      "explanation": "Two hours thirty minutes = 150 minutes.",
+      "sourceCode": "G13",
+      "page": 7,
+      "originalQuestion": "35",
+      "adapted": false
+    },
+    {
+      "id": "G13B-1a",
+      "strand": "number",
+      "topic": "Division",
+      "question": "What is 4.8 ÷ 1.2?",
+      "options": [
+        "0.4",
+        "4",
+        "6",
+        "40"
+      ],
+      "answer": 1,
+      "explanation": "Both values divided by 1.2 give 4.",
+      "sourceCode": "G13B",
+      "page": 2,
+      "originalQuestion": "1a",
+      "adapted": true
+    },
+    {
+      "id": "G13B-1b",
+      "strand": "number",
+      "topic": "Rounding",
+      "question": "Calculate 68 × 2.4, then round to the nearest whole number.",
+      "options": [
+        "162",
+        "163",
+        "164",
+        "165"
+      ],
+      "answer": 1,
+      "explanation": "68 × 2.4 = 163.2, rounding to 163.",
+      "sourceCode": "G13B",
+      "page": 2,
+      "originalQuestion": "1b",
+      "adapted": true
+    },
+    {
+      "id": "G13B-3a",
+      "strand": "number",
+      "topic": "Subtraction",
+      "question": "Of 40 tomatoes, 18 are green. How many are red?",
+      "options": [
+        "18",
+        "20",
+        "22",
+        "24"
+      ],
+      "answer": 2,
+      "explanation": "40 − 18 = 22.",
+      "sourceCode": "G13B",
+      "page": 4,
+      "originalQuestion": "3a",
+      "adapted": true
+    },
+    {
+      "id": "G13B-3b",
+      "strand": "number",
+      "topic": "Fractions",
+      "question": "Of 40 tomatoes, 22 are red. What fraction is red in simplest form?",
+      "options": [
+        "9/20",
+        "11/20",
+        "18/40",
+        "22/18"
+      ],
+      "answer": 1,
+      "explanation": "22/40 simplifies to 11/20.",
+      "sourceCode": "G13B",
+      "page": 4,
+      "originalQuestion": "3b",
+      "adapted": true
+    },
+    {
+      "id": "G13B-3c",
+      "strand": "number",
+      "topic": "Ratios",
+      "question": "A farmer has 22 red and 18 green tomatoes. What is the red-to-green ratio in simplest form?",
+      "options": [
+        "9:11",
+        "11:9",
+        "22:40",
+        "18:22"
+      ],
+      "answer": 1,
+      "explanation": "22:18 reduces to 11:9.",
+      "sourceCode": "G13B",
+      "page": 4,
+      "originalQuestion": "3c",
+      "adapted": true
+    },
+    {
+      "id": "G17-3",
+      "strand": "number",
+      "topic": "Factors",
+      "question": "Which number has 6 as a factor?",
+      "options": [
+        "26",
+        "36",
+        "46",
+        "56"
+      ],
+      "answer": 1,
+      "explanation": "36 ÷ 6 = 6.",
+      "sourceCode": "G17",
+      "page": 3,
+      "originalQuestion": "3",
+      "adapted": false
+    },
+    {
+      "id": "G17-4",
+      "strand": "measurement",
+      "topic": "Altitude",
+      "question": "A plane flies at 2 550 feet. Another aircraft passes 760 feet above it. What is the higher altitude?",
+      "options": [
+        "760 feet",
+        "1 790 feet",
+        "2 310 feet",
+        "3 310 feet"
+      ],
+      "answer": 3,
+      "explanation": "2 550 + 760 = 3 310 feet.",
+      "sourceCode": "G17",
+      "page": 3,
+      "originalQuestion": "4",
+      "adapted": false
+    },
+    {
+      "id": "G17-19",
+      "strand": "number",
+      "topic": "Odd-number patterns",
+      "question": "What two numbers complete 41, 43, 45, __, __, 51, 53?",
+      "options": [
+        "46 and 47",
+        "46 and 50",
+        "47 and 49",
+        "48 and 49"
+      ],
+      "answer": 2,
+      "explanation": "Add 2 each step.",
+      "sourceCode": "G17",
+      "page": 4,
+      "originalQuestion": "19",
+      "adapted": false
+    },
+    {
+      "id": "G17-20",
+      "strand": "number",
+      "topic": "Decimals",
+      "question": "What is 0.91 + 27.1 + 1.907?",
+      "options": [
+        "2.9917",
+        "29.917",
+        "299.17",
+        "2 991.7"
+      ],
+      "answer": 1,
+      "explanation": "Align decimal places: 0.910 + 27.100 + 1.907 = 29.917.",
+      "sourceCode": "G17",
+      "page": 4,
+      "originalQuestion": "20",
+      "adapted": false
+    },
+    {
+      "id": "G17-22",
+      "strand": "geometry",
+      "topic": "Solid properties",
+      "question": "Which solid has 6 faces, 8 vertices and 12 edges?",
+      "options": [
+        "Cube",
+        "Prism",
+        "Sphere",
+        "Cylinder"
+      ],
+      "answer": 0,
+      "explanation": "A cube has 6 square faces, 8 vertices and 12 edges.",
+      "sourceCode": "G17",
+      "page": 5,
+      "originalQuestion": "22",
+      "adapted": false
+    },
+    {
+      "id": "G17-24",
+      "strand": "measurement",
+      "topic": "Capacity",
+      "question": "How many millilitres are in 5 litres?",
+      "options": [
+        "5",
+        "50",
+        "500",
+        "5 000"
+      ],
+      "answer": 3,
+      "explanation": "One litre = 1 000 millilitres.",
+      "sourceCode": "G17",
+      "page": 5,
+      "originalQuestion": "24",
+      "adapted": false
+    },
+    {
+      "id": "G17-25",
+      "strand": "number",
+      "topic": "Fractions and percentages",
+      "question": "If 50% of a case is 15 juice tins, how many tins are in a full case?",
+      "options": [
+        "15",
+        "30",
+        "35",
+        "65"
+      ],
+      "answer": 1,
+      "explanation": "The full case is twice the half-case.",
+      "sourceCode": "G17",
+      "page": 6,
+      "originalQuestion": "25",
+      "adapted": false
+    },
+    {
+      "id": "G18-3",
+      "strand": "number",
+      "topic": "Multiples and factors",
+      "question": "Which is both a factor of 12 and a multiple of 6?",
+      "options": [
+        "4",
+        "6",
+        "18",
+        "24"
+      ],
+      "answer": 1,
+      "explanation": "6 divides 12 and is itself a multiple of 6.",
+      "sourceCode": "G18",
+      "page": 2,
+      "originalQuestion": "3",
+      "adapted": false
+    },
+    {
+      "id": "G18-4",
+      "strand": "number",
+      "topic": "Order of operations",
+      "question": "Calculate (23 × 2) − 4.",
+      "options": [
+        "21",
+        "26",
+        "38",
+        "42"
+      ],
+      "answer": 3,
+      "explanation": "46 − 4 = 42.",
+      "sourceCode": "G18",
+      "page": 2,
+      "originalQuestion": "4",
+      "adapted": false
+    },
+    {
+      "id": "G18-12",
+      "strand": "measurement",
+      "topic": "Mass",
+      "question": "An orange has twice the mass of a pear. If the pear has a mass of 120 g, what is the orange's mass?",
+      "options": [
+        "60 g",
+        "180 g",
+        "240 g",
+        "300 g"
+      ],
+      "answer": 2,
+      "explanation": "2 × 120 g = 240 g.",
+      "sourceCode": "G18",
+      "page": 3,
+      "originalQuestion": "12",
+      "adapted": true
+    },
+    {
+      "id": "G18-16",
+      "strand": "number",
+      "topic": "Roman numerals",
+      "question": "With L = 50, X = 10 and I = 1, what is the value of LXII?",
+      "options": [
+        "48",
+        "52",
+        "62",
+        "112"
+      ],
+      "answer": 2,
+      "explanation": "L + X + I + I = 62.",
+      "sourceCode": "G18",
+      "page": 4,
+      "originalQuestion": "16",
+      "adapted": true
+    },
+    {
+      "id": "G18-17",
+      "strand": "number",
+      "topic": "Parity",
+      "question": "Which pair adds to an odd number?",
+      "options": [
+        "3 and 8",
+        "4 and 6",
+        "5 and 7",
+        "9 and 9"
+      ],
+      "answer": 0,
+      "explanation": "An odd plus an even number is odd.",
+      "sourceCode": "G18",
+      "page": 4,
+      "originalQuestion": "17",
+      "adapted": false
+    },
+    {
+      "id": "G18-19",
+      "strand": "number",
+      "topic": "Sequences",
+      "question": "Complete 1, 2, 4, 7, 11, __, __.",
+      "options": [
+        "13, 15",
+        "15, 19",
+        "16, 21",
+        "16, 22"
+      ],
+      "answer": 2,
+      "explanation": "Successive differences are 1, 2, 3, 4, 5, 6.",
+      "sourceCode": "G18",
+      "page": 5,
+      "originalQuestion": "19",
+      "adapted": false
+    },
+    {
+      "id": "G18-22",
+      "strand": "number",
+      "topic": "Money",
+      "question": "A bag costs $199.99. Sally has $125. How much more does she need?",
+      "options": [
+        "$74.99",
+        "$125.74",
+        "$198.74",
+        "$324.99"
+      ],
+      "answer": 0,
+      "explanation": "199.99 − 125 = 74.99.",
+      "sourceCode": "G18",
+      "page": 6,
+      "originalQuestion": "22",
+      "adapted": false
+    },
+    {
+      "id": "G18-25",
+      "strand": "measurement",
+      "topic": "Time",
+      "question": "Rayana leaves home at 16:48 and arrives 40 minutes later. At what time does she arrive?",
+      "options": [
+        "16:08",
+        "17:28",
+        "17:38",
+        "17:48"
+      ],
+      "answer": 1,
+      "explanation": "16:48 + 40 minutes = 17:28.",
+      "sourceCode": "G18",
+      "page": 7,
+      "originalQuestion": "25",
+      "adapted": false
+    },
+    {
+      "id": "G18-26",
+      "strand": "measurement",
+      "topic": "Calendar",
+      "question": "2016 was a leap year. Which other pair were both leap years?",
+      "options": [
+        "2008 and 2005",
+        "2010 and 2014",
+        "2012 and 2004",
+        "2015 and 2013"
+      ],
+      "answer": 2,
+      "explanation": "2004 and 2012 are multiples of 4.",
+      "sourceCode": "G18",
+      "page": 7,
+      "originalQuestion": "26",
+      "adapted": false
+    },
+    {
+      "id": "G18-27",
+      "strand": "measurement",
+      "topic": "Mass",
+      "question": "A bag and a box together weigh 12 kg. The box weighs 6 kg more than the bag. What is the bag's mass?",
+      "options": [
+        "3 kg",
+        "6 kg",
+        "9 kg",
+        "18 kg"
+      ],
+      "answer": 0,
+      "explanation": "If bag = x, then x + x + 6 = 12, so x = 3.",
+      "sourceCode": "G18",
+      "page": 7,
+      "originalQuestion": "27",
+      "adapted": false
+    },
+    {
+      "id": "G19-2",
+      "strand": "number",
+      "topic": "Divisibility",
+      "question": "From {27, 83, 75, 56, 99}, which group contains only numbers divisible by 3?",
+      "options": [
+        "27, 83, 99",
+        "27, 75, 99",
+        "56, 75, 83",
+        "56, 83, 99"
+      ],
+      "answer": 1,
+      "explanation": "27, 75 and 99 have digit sums divisible by 3.",
+      "sourceCode": "G19",
+      "page": 2,
+      "originalQuestion": "2",
+      "adapted": false
+    },
+    {
+      "id": "G19-3",
+      "strand": "number",
+      "topic": "LCM",
+      "question": "What is the lowest common multiple of 2, 6 and 7?",
+      "options": [
+        "12",
+        "21",
+        "42",
+        "84"
+      ],
+      "answer": 2,
+      "explanation": "42 is the smallest multiple of all three.",
+      "sourceCode": "G19",
+      "page": 2,
+      "originalQuestion": "3",
+      "adapted": false
+    },
+    {
+      "id": "G19-4",
+      "strand": "number",
+      "topic": "Order of operations",
+      "question": "In 28 ÷ (8 + 6) − 1, which operation comes first?",
+      "options": [
+        "Add 8 and 6",
+        "Divide 28 by 14",
+        "Subtract 1 from 2",
+        "Subtract 1 from 14"
+      ],
+      "answer": 0,
+      "explanation": "Brackets are calculated first.",
+      "sourceCode": "G19",
+      "page": 2,
+      "originalQuestion": "4",
+      "adapted": false
+    },
+    {
+      "id": "G19-7",
+      "strand": "number",
+      "topic": "Decimals",
+      "question": "18.36 ÷ 100 is",
+      "options": [
+        "0.01836",
+        "0.1836",
+        "1.836",
+        "183.6"
+      ],
+      "answer": 1,
+      "explanation": "Move the decimal two places left.",
+      "sourceCode": "G19",
+      "page": 3,
+      "originalQuestion": "7",
+      "adapted": false
+    },
+    {
+      "id": "G19-12",
+      "strand": "measurement",
+      "topic": "Mass conversion",
+      "question": "4 kg 210 g is equal to",
+      "options": [
+        "42.1 g",
+        "4 210 g",
+        "42 100 g",
+        "421 000 g"
+      ],
+      "answer": 1,
+      "explanation": "4 000 + 210 = 4 210 g.",
+      "sourceCode": "G19",
+      "page": 4,
+      "originalQuestion": "12",
+      "adapted": false
+    },
+    {
+      "id": "G19-13",
+      "strand": "number",
+      "topic": "Percentages",
+      "question": "What is 12% of $400?",
+      "options": [
+        "$8",
+        "$16",
+        "$40",
+        "$48"
+      ],
+      "answer": 3,
+      "explanation": "0.12 × 400 = 48.",
+      "sourceCode": "G19",
+      "page": 4,
+      "originalQuestion": "13",
+      "adapted": false
+    },
+    {
+      "id": "G19-17",
+      "strand": "number",
+      "topic": "Prime factors",
+      "question": "Write 48 as a product of prime numbers.",
+      "options": [
+        "2 × 2 × 12",
+        "2 × 2 × 3 × 4",
+        "2 × 2 × 2 × 6",
+        "2 × 2 × 2 × 2 × 3"
+      ],
+      "answer": 3,
+      "explanation": "48 = 16 × 3 = 2⁴ × 3.",
+      "sourceCode": "G19",
+      "page": 5,
+      "originalQuestion": "17",
+      "adapted": false
+    },
+    {
+      "id": "G19-23",
+      "strand": "geometry",
+      "topic": "Circles",
+      "question": "A circle has a radius of 7 cm. What is its diameter?",
+      "options": [
+        "3.5 cm",
+        "14 cm",
+        "21 cm",
+        "28 cm"
+      ],
+      "answer": 1,
+      "explanation": "Diameter = twice the radius.",
+      "sourceCode": "G19",
+      "page": 7,
+      "originalQuestion": "23",
+      "adapted": false
+    },
+    {
+      "id": "G19-25",
+      "strand": "geometry",
+      "topic": "Perimeter",
+      "question": "A rectangle is 15 cm wide and twice as long. What is its perimeter?",
+      "options": [
+        "30 cm",
+        "45 cm",
+        "90 cm",
+        "450 cm"
+      ],
+      "answer": 2,
+      "explanation": "Length = 30; perimeter = 2(15 + 30) = 90.",
+      "sourceCode": "G19",
+      "page": 7,
+      "originalQuestion": "25",
+      "adapted": false
+    },
+    {
+      "id": "G19-26",
+      "strand": "number",
+      "topic": "Currency conversion",
+      "question": "At US$1 = GY$208, how many Guyanese dollars would US$100 purchase?",
+      "options": [
+        "GY$20 384",
+        "GY$20 800",
+        "GY$21 216",
+        "GY$21 384"
+      ],
+      "answer": 1,
+      "explanation": "208 × 100 = 20 800 Guyanese dollars.",
+      "sourceCode": "G19",
+      "page": 8,
+      "originalQuestion": "26",
+      "adapted": false
+    }
+  ]
+}
