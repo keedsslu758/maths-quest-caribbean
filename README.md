@@ -1,6 +1,12 @@
-# Maths Quest Caribbean — V5 online classroom pilot
+# Maths Quest Caribbean — V5.1 Caribbean island-adventure interface
 
 A Caribbean-themed mathematics practice app for Kindergarten through Grade 6, with four OECS content strands and teacher-specific online classrooms.
+
+## Caribbean visual experience
+- Illustrated regional Caribbean map with highlighted Saint Lucia in the header, welcoming students before login.
+- Four island-themed mathematics strand cards, retaining their original controls and sub-strand selections.
+- An island passport with five milestones (Saint Lucia, Dominica, Grenada, Barbados, Antigua) showing actual completed online rounds, correct answers and perfect-round badges.
+- Responsive mobile styling, accessible card selections and a decorative map illustration labelled as not to scale.
 
 ## Learning content
 - 280 whole-strand questions plus 1,140 sub-strand questions = 1,420 items across 142 ten-question sets.
