@@ -26,7 +26,12 @@ The subscription plans are `student` EC$50 (1 student), `teacher` EC$125 (35 stu
 
 The limits are currently catalogue metadata. They are **not enforced at class enrolment** until payment verification, school-wide class membership and secure subscription checks are implemented; this preserves current pilot enrolment behaviour.
 
-**No payment provider or checkout is connected.** Never activate subscriptions based on client-side JavaScript, an unsigned browser return URL or an unverified webhook. A future backend must validate payment provider signatures, prevent duplicate event processing and set entitlement validity from verified payments.
+**A merchant-supplied PayPal payment link is shown on the website, but no automated payment provider integration is connected.** Never activate subscriptions based on client-side JavaScript, an unsigned browser return URL or an unverified webhook. A future backend must validate payment provider signatures, prevent duplicate event processing and set entitlement validity from verified payments.
+
+## PayPal manual-payment option
+The annual pricing page links to the merchant-supplied PayPal checkout page: https://www.paypal.com/ncp/payment/6EYCQ5NAGJEWN. This is **one shared payment link**: selecting a plan in Maths Quest Caribbean does **not** prefill the PayPal amount. We could not verify the payment-page amount/currency from the available tooling. Customers must confirm that the PayPal screen displays their intended amount and currency before paying, and should stop if it differs.
+
+The link currently supports **manual payment and follow-up verification only**. A completed PayPal payment does not create, confirm, renew or activate a subscription in Supabase automatically. Staff must validate transactions from a trustworthy PayPal merchant record before any manual subscription activation. Do not rely on screenshots or user-supplied transaction IDs alone; do not request passwords, card details or financial account credentials. Live automated activation requires a verified PayPal API/webhook integration, account linkage, idempotent event handling, cancellation, renewal, and protection against duplicate transactions.
 
 ## Security and outstanding production work
 
