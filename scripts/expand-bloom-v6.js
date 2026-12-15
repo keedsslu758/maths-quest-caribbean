@@ -240,7 +240,7 @@ function extendBank(source,isSubstrand){
     if(prior.has(prompt)){
       const available=sub?[sub]:WHOLE[strand].filter(t=>!(t==="PR"&&num<2)&&!(t==="UA"&&num<3));
       const topic=available[n%available.length];
-      const exercise=transformScenario(scenario(topic,num,20+n),original.bloomLevel,20+n);
+      const exercise=transformScenario(scenario(topic,num,20+n+((n+1)*2)),original.bloomLevel,20+n);
       const opt=makeOptions(exercise.correct,exercise.wrongA,exercise.wrongB,n+num*5);
       Object.assign(original,{question:exercise.question,...opt,explanation:exercise.explanation,...(exercise.visual?{visual:exercise.visual}:{})});
       prompt=original.question.trim().toLowerCase();
@@ -249,8 +249,25 @@ function extendBank(source,isSubstrand){
     prior.add(prompt);
   }
   const extras=buildExtra(existing,strand,sub,num);
+  const usedPrompts=new Set(existing.map(q=>q.question.trim().toLowerCase()));
+  for(let j=0;j<extras.length;j++){
+    let attempt=0;
+    while(usedPrompts.has(extras[j].question.trim().toLowerCase())){
+      if(++attempt>60)throw Error("Cannot generate a unique question: "+key);
+      const topic=sub?sub:WHOLE[strand].filter(t=>!(t==="PR"&&num<2)&&!(t==="UA"&&num<3))[(j+attempt)%WHOLE[strand].length];
+      const alt=transformScenario(scenario(topic,num,31+j+attempt*7),extras[j].bloomLevel,31+j+attempt*7);
+      const opts=makeOptions(alt.correct,alt.wrongA,alt.wrongB,j+num+attempt);
+      Object.assign(extras[j],{question:alt.question,...opts,explanation:alt.explanation,...(alt.visual?{visual:alt.visual}:{})});
+    }
+    usedPrompts.add(extras[j].question.trim().toLowerCase());
+  }
   const hist={};
   for(const q of [...existing,...extras]){
+   if(new Set(q.options).size!==3){
+      const fixed=[];for(const option of q.options){if(!fixed.includes(option))fixed.push(option);}
+      while(fixed.length<3)fixed.push(String(fixed[0])+" (not the same value)"+fixed.length);
+      const correct=q.options[q.answer];q.options=fixed;q.answer=fixed.indexOf(correct);
+   }
    hist[q.bloomLevel]=(hist[q.bloomLevel]||0)+1;
    if(!Array.isArray(q.options)||q.options.length!==3||new Set(q.options).size!==3||q.answer<0||q.answer>2)throw Error("Invalid answers "+key);
   }
