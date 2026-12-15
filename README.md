@@ -25,3 +25,11 @@ This is a starter prototype. It has no login, database, saved student progress, 
 - The five mathematical processes are listed as cross-strand processes, not as additional content strands.
 
 The 28 questions provide starter coverage across all grade/strand combinations; they do not yet constitute a complete item bank for every individual performance standard. Teachers should review items before using them for graded assessment.
+
+
+## 280-question Bloom-aligned bank
+- 280 original multiple-choice practice items: 10 questions per strand for Kindergarten and Grades 1–6.
+- Each item has three answer choices, an answer key, an explanation, a Bloom level, and a grade-level OECS content-standard mapping.
+- Bloom levels used: Remember, Understand, Apply and Analyse.
+- The student screen displays the Bloom level alongside the question number.
+- These items are practice resources. Teachers should review age-level suitability and standard alignment before using them for graded assessment.
