@@ -6,9 +6,10 @@
   <meta name="theme-color" content="#123d63">
   <meta name="description" content="Maths Quest Caribbean: primary mathematics practice for Kindergarten to Grade 6.">
   <title>Maths Quest Caribbean</title>
-  <link rel="stylesheet" href="styles.css?v=5.5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script src="online.js?v=5" defer></script>
-  <script src="app.js?v=5.4" defer></script>
+  <script src="question-visuals.js?v=6" defer></script>
+  <script src="app.js?v=6" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -25,7 +26,7 @@
 
     <div id="studentView">
       <section class="panel setup-panel">
-        <div><p class="eyebrow">PICK YOUR NEXT ISLAND MISSION</p><h2>Choose your maths adventure</h2><p class="muted">Select your grade, a maths strand and an island-themed practice mission. Every round has 10 questions.</p></div>
+        <div><p class="eyebrow">PICK YOUR NEXT ISLAND MISSION</p><h2>Choose your maths adventure</h2><p class="muted">Select your grade, a maths strand and an island-themed practice mission. Every round has 20 questions: 4 at each Bloom’s level.</p></div>
         <label class="grade-label" for="grade">Select grade
           <select id="grade">
             <option value="Kindergarten">Kindergarten</option><option value="Grade 1">Grade 1</option><option value="Grade 2">Grade 2</option><option value="Grade 3" selected>Grade 3</option><option value="Grade 4">Grade 4</option><option value="Grade 5">Grade 5</option><option value="Grade 6">Grade 6</option>
@@ -44,10 +45,11 @@
       <section class="panel practice-panel" aria-labelledby="topic">
         <div class="practice-top"><div><p class="eyebrow" id="modeKicker">GAME MODE</p><h2 id="strandTitle">Number Sense</h2></div><div class="score-pill">⭐ <span id="points">0</span> <small id="scoreUnit">stars</small></div></div>
         <p id="gameSceneCaption" class="game-scene-caption" aria-live="polite" hidden></p>
-        <div class="progress-track" role="progressbar" aria-label="Question progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1" id="progressBar"><div id="meterFill"></div></div>
-        <p class="question-meta" id="qMeta">Grade 3 • Question 1 of 10 • Remember</p>
+        <div class="progress-track" role="progressbar" aria-label="Question progress" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="progressBar"><div id="meterFill"></div></div>
+        <p class="question-meta" id="qMeta">Grade 3 • Question 1 of 20 • Remember</p>
         <h3 id="topic">Your question will appear here</h3>
         <p class="question-text" id="question" aria-live="polite">Loading your maths mission…</p>
+        <div id="questionVisual" class="question-visual" hidden></div>
         <div id="answers" class="answers"></div>
         <p id="feedback" class="feedback" aria-live="polite"></p>
         <p id="explain" class="explanation"></p>
