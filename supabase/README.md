@@ -24,7 +24,7 @@
 ## Subscription catalogue (December 2026)
 The subscription plans are `student` EC$50 (1 student), `teacher` EC$125 (35 students), and `school` EC$500 (400 students), each for 12 months, stored as 5000, 12500 and 50000 XCD cents in `mqc_subscription_plans`. The `student_limit` column holds respectively 1, 35 and 400. The `mqc_subscriptions` table is ready for verified, admin/server-managed payments and entitlement periods. It enables row-level security with a read-only policy for the account owner; anonymous users cannot read individual subscription rows, and browser clients cannot create or update subscriptions.
 
-The limits are currently catalogue metadata. They are **not enforced at class enrolment** until payment verification, school-wide class membership and secure subscription checks are implemented; this preserves current pilot enrolment behaviour.
+For classes covered by an active Teacher or School subscription, new-student enrolment is now capped at 35 students per teacher or 400 across the assigned school classes. Other pilot classes retain their existing enrolment behaviour; CPEA access is still unavailable without a verified active paid subscription.
 
 **A merchant-supplied PayPal payment link is shown on the website, but no automated payment provider integration is connected.** Never activate subscriptions based on client-side JavaScript, an unsigned browser return URL or an unverified webhook. A future backend must validate payment provider signatures, prevent duplicate event processing and set entitlement validity from verified payments.
 
@@ -40,6 +40,18 @@ Each annual subscription plan has a dedicated merchant-supplied PayPal payment U
 The QR codes provided by the owner have been recreated as resolution-independent SVGs in `assets/payment-qr/{student,teacher,school}.svg` using the decoded 33×33 black-and-white QR matrices. The website displays each QR graphic beside its assigned payment button; scanning and clicking open the same respective PayPal URL. The Student link was formerly shown as an unassigned general link; it is **now exclusively displayed in the Student pricing card**. Plan selection on the website is a link to a PayPal hosted payment page, not an automatic exchange of amount or currency. Users must verify that the PayPal page matches the intended amount and currency before paying. The PayPal-hosted prices have not been independently verified from the site.
 
 **Payment status:** These are manual-payment links. No payment webhook/merchant API, automated receipt validation, subscription activation, renewal, or access enforcement is connected. A merchant administrator must confirm payment independently through a trusted PayPal account before access is granted. Do not activate from customer screenshots or unverified transaction IDs; never ask for passwords or card details. Future automatic activation requires authenticated, signature-verified, replay-safe payment confirmation and secure account linking.
+
+## Paid CPEA Practice: schema and security
+- `mqc_private.cpea_questions` contains **174 sourced questions** across all four strands, including **46 illustration descriptors**; `anon` and `authenticated` have no direct SELECT access.
+- `public.mqc_cpea_entitled()` checks current paid status against trusted, administrator-managed `mqc_subscriptions` records. Active means `status='active'`, `starts_at <= now()`, `ends_at > now()`.
+- `public.mqc_cpea_questions()` only returns questions after the above check (and includes answers because this is practice, not a proctored examination).
+- `public.mqc_cpea_submit(p_strand,p_answers)` verifies source question IDs, four-choice answers and paid access; the server saves the authoritative count in `mqc_cpea_results`.
+- `mqc_cpea_results` permits individual learners to read their own completed rounds, and teachers to read only results belonging to students in their own class. The website displays these in the teacher dashboard and offers a separate CPEA CSV.
+- `mqc_individual_students` and `mqc_register_individual_student` allow direct individual Student subscribers to register without a teacher code. They are restricted to CPEA Practice rather than the original classroom scoring workflow.
+- An active Teacher plan is limited to **35 new class students**; an active School plan is limited to **400 students across classes whose teachers are explicitly assigned to the school**. Existing pilot accounts retain ordinary login behavior, but do not unlock CPEA unless covered by a subscription.
+- `mqc_school_teacher_memberships` is an admin-only association table. School links and payments must be independently verified before a trusted operator creates them. This is not a self-service school console yet.
+- The previous public CPEA JSON was deleted from the current GitHub branch, but historical commits may still contain the old material; access gating protects the current Supabase bank, not public Git history.
+- PayPal links alone do not prove payment, and no webhook or automatic entitlement activation is deployed. No subscription records were activated as part of the implementation.
 
 ## Security and outstanding production work
 
