@@ -226,6 +226,7 @@ async function login(role){
     showView(role);
     if(role==='student')selectRound();
     await dashboard();
+    if(window.MQC_CPEA)window.MQC_CPEA.refresh().catch(error=>console.warn("CPEA access check:",error.message));
   }catch(error){
     notice.textContent=error.message;
     profile=null;
@@ -234,6 +235,7 @@ async function login(role){
 }
 async function logout(){
   profile=null;locked=true;
+  if(window.MQC_CPEA)window.MQC_CPEA.reset();
   $('workspace').classList.add('hidden');$('loginView').classList.remove('hidden');
   $('studentView').classList.add('hidden');$('teacherView').classList.add('hidden');
   $('loginPassword').value='';$('loginCode').value='';$('loginNotice').textContent='';
@@ -316,6 +318,20 @@ async function dashboard(){
     const p=document.createElement('p');p.textContent=name+': '+(n?c+'/'+n+' correct ('+Math.round(c/n*100)+'%)':'No completed rounds');out.append(p);
   }
   $('reportSummary').textContent=total?correct+' of '+total+' answers correct ('+Math.round(correct/total*100)+'%).':'No completed rounds yet.';
+  const cpea=data.cpeaResults||[];
+  const cpeaBody=$('cpeaAssessmentRows');
+  if(cpeaBody){
+    cpeaBody.replaceChildren();
+    const names=new Map((data.students||[]).map(x=>[x.id,x.display_name]));
+    for(const x of cpea){
+      const tr=document.createElement('tr');
+      const fields=[profile.role==='teacher'?(names.get(x.student_id)||'Student'):'My score',strandNames[x.strand]||'All strands',x.correct+'/'+x.total,Math.round(x.correct*100/x.total)+'%',new Date(x.completed_at).toLocaleDateString()];
+      fields.forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.append(td);});
+      cpeaBody.append(tr);
+    }
+    $('cpeaReportSummary').textContent=cpea.length+' saved CPEA Practice rounds. '+(profile.role==='teacher'?'Results from students assigned to your class.':'Your personal practice history.');
+  }
+
 }
 function exportReport(){
   if(profile?.role!=='teacher')return;
@@ -521,4 +537,5 @@ function bindEvents() {
 document.addEventListener("DOMContentLoaded", () => {
   bindEvents();
   init();
+  if(window.MQC_CPEA)window.MQC_CPEA.onSaved=async()=>{if(profile)await dashboard();};
 });
