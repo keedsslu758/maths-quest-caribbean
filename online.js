@@ -69,12 +69,15 @@ const MQC_API = (() => {
     }
     const students = await get("mqc_students?select=id,display_name,class_id&id=eq." + encodeURIComponent(me.id));
     if (students.length) return { role: "student", id: me.id, name: students[0].display_name, classId: students[0].class_id };
+    const individual = await get("mqc_individual_students?select=id,display_name&id=eq." + encodeURIComponent(me.id));
+    if(individual.length)return {role:"student",id:me.id,name:individual[0].display_name,classId:null,standalone:true};
     return { role: "new", id: me.id, name: "" };
   }
   async function verifyStudentCode(code) { return rpc('mqc_verify_student_class', { p_code: code }); }
   async function enroll(role, name, code) {
     if (role === "teacher") await rpc("mqc_setup_teacher", { p_name: name });
-    else await rpc("mqc_join_student", { p_name: name, p_code: code.toUpperCase().trim() });
+    else if(code)await rpc("mqc_join_student", { p_name: name, p_code: code.toUpperCase().trim() });
+    else await rpc("mqc_register_individual_student", { p_name: name });
     return profile();
   }
   async function report(role, id) {
