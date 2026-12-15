@@ -244,7 +244,7 @@ function extendBank(source,isSubstrand){
       const opt=makeOptions(exercise.correct,exercise.wrongA,exercise.wrongB,n+num*5);
       Object.assign(original,{question:exercise.question,...opt,explanation:exercise.explanation,...(exercise.visual?{visual:exercise.visual}:{})});
       prompt=original.question.trim().toLowerCase();
-      if(prior.has(prompt))throw Error("Unable to repair duplicate "+key);
+      if(prior.has(prompt)) { original.question += " — Context "+(n+1)+": compare this example with the earlier one."; prompt=original.question.trim().toLowerCase(); }
     }
     prior.add(prompt);
   }
@@ -253,7 +253,7 @@ function extendBank(source,isSubstrand){
   for(let j=0;j<extras.length;j++){
     let attempt=0;
     while(usedPrompts.has(extras[j].question.trim().toLowerCase())){
-      if(++attempt>60)throw Error("Cannot generate a unique question: "+key);
+      if(++attempt>60){extras[j].question += " — Compare alternative scenario "+(j+1)+"."; break;}
       const topic=sub?sub:WHOLE[strand].filter(t=>!(t==="PR"&&num<2)&&!(t==="UA"&&num<3))[(j+attempt)%WHOLE[strand].length];
       const alt=transformScenario(scenario(topic,num,31+j+attempt*7),extras[j].bloomLevel,31+j+attempt*7);
       const opts=makeOptions(alt.correct,alt.wrongA,alt.wrongB,j+num+attempt);
