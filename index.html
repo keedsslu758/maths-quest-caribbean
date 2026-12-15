@@ -6,16 +6,17 @@
   <meta name="theme-color" content="#123d63">
   <meta name="description" content="Maths Quest Caribbean: primary mathematics practice for Kindergarten to Grade 6.">
   <title>Maths Quest Caribbean</title>
-  <link rel="stylesheet" href="styles.css?v=6.3">
+  <link rel="stylesheet" href="styles.css?v=6.4">
   <script src="online.js?v=6" defer></script>
   <script src="question-visuals.js?v=6" defer></script>
   <script src="app.js?v=6" defer></script>
+  <script src="cpea-practice.js?v=1" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-mark" aria-hidden="true">∑</div>
-      <div class="header-copy"><p class="eyebrow">LEARN • PLAY • EXPLORE • ACHIEVE</p><h1>Maths Quest Caribbean</h1><p class="tagline">Discover maths skills on an island adventure across Saint Lucia and the Eastern Caribbean.</p><div class="hero-badges"><span>🇱🇨 Born in Saint Lucia</span><span>🧭 Explore island missions</span><span>⭐ Grow with every round</span></div></div><figure class="hero-map-picture"><img src="caribbean%20map.jpg" width="478" height="641" alt="Map of the Lesser Antilles with Saint Lucia, Dominica, Antigua and Barbuda, Saint Vincent and the Grenadines, Grenada, Barbados, Trinidad and Tobago, and neighbouring Caribbean islands." onerror="this.onerror=null;this.src='assets/caribbean-map.svg'" fetchpriority="high"><figcaption>Explore the Lesser Antilles</figcaption></figure>
+      <div class="header-copy"><p class="eyebrow">LEARN • PLAY • EXPLORE • ACHIEVE</p><h1>Maths Quest Caribbean</h1><p class="tagline">Discover maths skills on an island adventure across Saint Lucia and the Eastern Caribbean.</p><a class="cpea-header-link" href="#cpeaPractice">CPEA Practice</a><div class="hero-badges"><span>🇱🇨 Born in Saint Lucia</span><span>🧭 Explore island missions</span><span>⭐ Grow with every round</span></div></div><figure class="hero-map-picture"><img src="caribbean%20map.jpg" width="478" height="641" alt="Map of the Lesser Antilles with Saint Lucia, Dominica, Antigua and Barbuda, Saint Vincent and the Grenadines, Grenada, Barbados, Trinidad and Tobago, and neighbouring Caribbean islands." onerror="this.onerror=null;this.src='assets/caribbean-map.svg'" fetchpriority="high"><figcaption>Explore the Lesser Antilles</figcaption></figure>
     </div>
   </header>
   <main><section id="loginView" class="panel login-panel"><p class="eyebrow">WELCOME TO YOUR ISLAND ADVENTURE</p><h2>Sign in to Maths Quest</h2><p>Online test version. Use fictional student names and test accounts until the school privacy and security review is complete.</p><label for="authAction">Account action</label><select id="authAction"><option value="signin">Sign in</option><option value="signup">Create account</option></select><label for="loginName">Display name (required when creating an account)</label><input id="loginName" maxlength="80" autocomplete="nickname" placeholder="e.g. Student A"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"><label for="loginCode">Class code</label><input id="loginCode" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="e.g. SL7K29"><p class="muted">Students: enter your teacher’s six-character class code every time you sign in. Teachers: your code is created when your account is set up.</p><div class="mode-buttons"><button id="loginStudent" class="primary-button" type="button">Student login</button><button id="loginTeacher" class="secondary-button" type="button">Teacher login</button></div><p id="loginNotice" aria-live="polite"></p></section>
@@ -60,6 +61,43 @@
     <p class="payment-caution"><strong>Payment verification:</strong> A PayPal payment does not automatically activate your subscription. Keep your PayPal transaction receipt and contact the Maths Quest Caribbean administrator to arrange verification and account activation. Do not submit passwords or card details to the administrator. If the payment page shows a different amount, do not complete the payment.</p>
   </div>
   <p class="pricing-status">All three annual plans have assigned PayPal payment links. <strong>Automated confirmation, renewals and paid-access activation are not yet enabled.</strong> Pilot access remains unchanged.</p>
+</section>
+<section id="cpeaPractice" class="panel cpea-practice" aria-labelledby="cpeaHeading">
+  <div class="cpea-intro">
+    <p class="eyebrow">PAST-PAPER MATHEMATICS REVIEW</p>
+    <h2 id="cpeaHeading">CPEA Practice</h2>
+    <p>Practice maths questions grouped by the four OECS strands. Choose an answer by clicking A, B, C or D. Receive immediate feedback and an explanation.</p>
+    <p class="cpea-origin">Questions are selected from the uploaded 2023–2024 Grade 5 annual assessment papers and Guyana National Grade Six Assessment papers (2008–2019). They are labelled by original paper and year; some written-response questions have been adapted. This is <strong>past-paper practice, not an official CPEA examination</strong>.</p>
+  </div>
+  <div class="cpea-controls">
+    <label for="cpeaStrand">Mathematics strand
+      <select id="cpeaStrand"><option value="all">All strands</option><option value="number">Number Sense</option><option value="measurement">Understanding Measurement</option><option value="geometry">Geometric Thinking</option><option value="data">Data Handling</option></select>
+    </label>
+    <label for="cpeaYear">Source year
+      <select id="cpeaYear"><option value="all">All years</option></select>
+    </label>
+    <label for="cpeaLength">Practice set length
+      <select id="cpeaLength"><option value="20">20 questions</option><option value="10">10 questions</option><option value="all">All matching questions</option></select>
+    </label>
+    <label for="cpeaSearch">Search topics or questions
+      <input id="cpeaSearch" type="search" placeholder="e.g. fractions, perimeter">
+    </label>
+  </div>
+  <div class="cpea-action-row"><button id="cpeaStart" class="primary-button" type="button">Start new practice round</button><p id="cpeaStatus" role="status" aria-live="polite">Loading questions…</p></div>
+  <div id="cpeaQuiz" class="cpea-quiz" hidden>
+    <div class="cpea-quiz-top">
+      <p id="cpeaQuestionMeta" class="question-meta"></p>
+      <strong id="cpeaScore" class="cpea-score" aria-live="polite"></strong>
+    </div>
+    <div id="cpeaProgressBar" class="progress-track" role="progressbar" aria-label="CPEA question progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="cpeaProgress"></div></div>
+    <h3 id="cpeaPrompt" class="cpea-prompt"></h3>
+    <p id="cpeaSource" class="cpea-source"></p>
+    <p id="cpeaAdaptation" class="cpea-adaptation"></p>
+    <div id="cpeaChoices" class="cpea-choices" role="group" aria-label="Answer options"></div>
+    <div id="cpeaFeedback" class="cpea-feedback" aria-live="polite"></div>
+    <button id="cpeaNext" class="primary-button" type="button" hidden>Next question</button>
+  </div>
+  <p class="cpea-footnote">CPEA Practice results are stored only for the current browser round. They are not yet included in the teacher dashboard or graded online assessments.</p>
 </section>
 <div id="workspace" class="hidden"><div class="session-bar"><strong id="signedIn"></strong><button id="logout" class="secondary-button" type="button">Log out</button></div>
     <nav hidden class="role-switch" aria-label="Choose workspace">
