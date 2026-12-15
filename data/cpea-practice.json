@@ -249,19 +249,19 @@
       "id": "A24-30",
       "strand": "measurement",
       "topic": "Length",
-      "question": "A 5 m ribbon is cut into pieces 20 cm long. How many pieces can be cut?",
+      "question": "Rita has a 5 m ribbon. She cuts it into 50 cm pieces. How many pieces will she get?",
       "options": [
         "1",
         "5",
         "10",
         "25"
       ],
-      "answer": 3,
-      "explanation": "Convert 5 m to 500 cm, then 500 ÷ 20 = 25. The missing length was verified from the source page.",
+      "answer": 2,
+      "explanation": "5 m = 500 cm; 500 ÷ 50 = 10.",
       "sourceCode": "A24",
       "page": 14,
       "originalQuestion": "30",
-      "adapted": true
+      "adapted": false
     },
     {
       "id": "A24-32",
@@ -1995,19 +1995,271 @@
       "id": "G19-26",
       "strand": "number",
       "topic": "Currency conversion",
-      "question": "At US$1 = GY$208, how many Guyanese dollars would US$100 purchase?",
+      "question": "A bank exchanges US$100 at GY$208 per US$1, but deducts a fee of GY$416. How many Guyanese dollars does the customer receive?",
       "options": [
         "GY$20 384",
         "GY$20 800",
         "GY$21 216",
         "GY$21 384"
       ],
-      "answer": 1,
-      "explanation": "208 × 100 = 20 800 Guyanese dollars.",
+      "answer": 0,
+      "explanation": "100 × 208 − 416 = GY$20 384.",
       "sourceCode": "G19",
       "page": 8,
       "originalQuestion": "26",
       "adapted": false
+    },
+    {
+      "id": "A24-31",
+      "strand": "geometry",
+      "topic": "Perimeter",
+      "question": "An L-shaped figure has outer boundary lengths 8, 6, 4, 5, 12 and 11 cm. What is its perimeter?",
+      "options": [
+        "40 cm",
+        "46 cm",
+        "51 cm",
+        "60 cm"
+      ],
+      "answer": 1,
+      "explanation": "Add the six boundary lengths: 8 + 6 + 4 + 5 + 12 + 11 = 46 cm.",
+      "sourceCode": "A24",
+      "page": 14,
+      "originalQuestion": "31",
+      "adapted": true
+    },
+    {
+      "id": "A24-24",
+      "strand": "geometry",
+      "topic": "Solid shapes",
+      "question": "Which description matches a cube?",
+      "options": [
+        "Two curved surfaces and one vertex",
+        "One curved surface and two circular faces",
+        "Six flat square faces and eight vertices",
+        "Four faces and no edges"
+      ],
+      "answer": 2,
+      "explanation": "A cube has six equal square faces and eight vertices.",
+      "sourceCode": "A24",
+      "page": 11,
+      "originalQuestion": "24",
+      "adapted": true
+    },
+    {
+      "id": "A24-27",
+      "strand": "geometry",
+      "topic": "Angles",
+      "question": "Two angles form a straight line. What is the sum of their sizes?",
+      "options": [
+        "90°",
+        "180°",
+        "270°",
+        "360°"
+      ],
+      "answer": 1,
+      "explanation": "Angles on a straight line sum to 180°.",
+      "sourceCode": "A24",
+      "page": 12,
+      "originalQuestion": "27",
+      "adapted": true
+    },
+    {
+      "id": "A23-26b",
+      "strand": "geometry",
+      "topic": "Polygons",
+      "question": "Which statement is correct about a pentagon?",
+      "options": [
+        "It has 3 straight sides",
+        "It has 5 straight sides",
+        "It has 6 straight sides",
+        "It has no vertices"
+      ],
+      "answer": 1,
+      "explanation": "A pentagon has five sides.",
+      "sourceCode": "A23",
+      "page": 13,
+      "originalQuestion": "26",
+      "adapted": true
+    },
+    {
+      "id": "G09-7",
+      "strand": "geometry",
+      "topic": "Angle measurement",
+      "question": "What unit is used to measure angles?",
+      "options": [
+        "Centimetres",
+        "Degrees",
+        "Degrees Celsius",
+        "Percentages"
+      ],
+      "answer": 1,
+      "explanation": "Angles are measured in degrees.",
+      "sourceCode": "G09",
+      "page": 3,
+      "originalQuestion": "7",
+      "adapted": true
+    },
+    {
+      "id": "G12-7",
+      "strand": "geometry",
+      "topic": "Hexagons",
+      "question": "A regular hexagon has side length s. Which formula gives its perimeter?",
+      "options": [
+        "6s",
+        "5s",
+        "4s",
+        "3s"
+      ],
+      "answer": 0,
+      "explanation": "A regular hexagon has six equal sides.",
+      "sourceCode": "G12",
+      "page": 3,
+      "originalQuestion": "7",
+      "adapted": true
+    },
+    {
+      "id": "G08-2b",
+      "strand": "geometry",
+      "topic": "Quadrilaterals",
+      "question": "What is the sum of the four interior angles of a quadrilateral?",
+      "options": [
+        "90°",
+        "180°",
+        "270°",
+        "360°"
+      ],
+      "answer": 3,
+      "explanation": "Any quadrilateral's interior angles sum to 360°.",
+      "sourceCode": "G08",
+      "page": 3,
+      "originalQuestion": "2",
+      "adapted": true
+    },
+    {
+      "id": "G08-2d",
+      "strand": "geometry",
+      "topic": "Area of a rhombus",
+      "question": "A rhombus has diagonals 10 cm and 15 cm. What is its area?",
+      "options": [
+        "50 cm²",
+        "75 cm²",
+        "100 cm²",
+        "150 cm²"
+      ],
+      "answer": 1,
+      "explanation": "Area of a rhombus = half the product of its diagonals: (10 × 15) ÷ 2 = 75 cm².",
+      "sourceCode": "G08",
+      "page": 3,
+      "originalQuestion": "2",
+      "adapted": true
+    },
+    {
+      "id": "B23-6d",
+      "strand": "data",
+      "topic": "Comparing categories",
+      "question": "The table lists Cricket 18, Football 12, Basketball 15, Hopscotch 16, Jump rope 9. How many more pupils chose Cricket than Jump rope?",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "18 − 9 = 9 more pupils.",
+      "sourceCode": "B23",
+      "page": 12,
+      "originalQuestion": "6",
+      "adapted": true
+    },
+    {
+      "id": "B23-6e",
+      "strand": "data",
+      "topic": "Reading tables",
+      "question": "The table lists Cricket 18, Football 12, Basketball 15, Hopscotch 16, Jump rope 9. How many pupils are represented altogether?",
+      "options": [
+        "60",
+        "65",
+        "70",
+        "75"
+      ],
+      "answer": 2,
+      "explanation": "18 + 12 + 15 + 16 + 9 = 70.",
+      "sourceCode": "B23",
+      "page": 12,
+      "originalQuestion": "6",
+      "adapted": true
+    },
+    {
+      "id": "G10-3b",
+      "strand": "data",
+      "topic": "Interpreting tables",
+      "question": "A mass table lists 50, 38, 26, 40 and 35 kg. What is the greatest mass recorded?",
+      "options": [
+        "26 kg",
+        "35 kg",
+        "40 kg",
+        "50 kg"
+      ],
+      "answer": 3,
+      "explanation": "The largest recorded value is 50 kg.",
+      "sourceCode": "G10",
+      "page": 4,
+      "originalQuestion": "3",
+      "adapted": true
+    },
+    {
+      "id": "G10-3d",
+      "strand": "data",
+      "topic": "Comparing data",
+      "question": "The masses are Sunita 50 kg, Sean 38 kg, Ruel 26 kg, Jeremy 40 kg and Nancy 35 kg. Which pair has the smallest difference in mass?",
+      "options": [
+        "Sean and Jeremy",
+        "Sunita and Ruel",
+        "Jeremy and Nancy",
+        "Sean and Nancy"
+      ],
+      "answer": 0,
+      "explanation": "40 − 38 = 2 kg, the smallest pairwise difference.",
+      "sourceCode": "G10",
+      "page": 4,
+      "originalQuestion": "3",
+      "adapted": true
+    },
+    {
+      "id": "G08-6d",
+      "strand": "data",
+      "topic": "Difference",
+      "question": "A table lists 150 pupils playing games and 50 reading. How many more play games than read?",
+      "options": [
+        "50",
+        "75",
+        "100",
+        "200"
+      ],
+      "answer": 2,
+      "explanation": "150 − 50 = 100.",
+      "sourceCode": "G08",
+      "page": 7,
+      "originalQuestion": "6",
+      "adapted": true
+    },
+    {
+      "id": "A24-38b",
+      "strand": "data",
+      "topic": "Understanding graphs",
+      "question": "When reading a bar graph of classes, what represents the number of pupils in each class?",
+      "options": [
+        "The title only",
+        "The height of each bar against its scale",
+        "The colour of the graph paper",
+        "The number of words in the key"
+      ],
+      "answer": 1,
+      "explanation": "The bar height represents the category's value on the scale.",
+      "sourceCode": "A24",
+      "page": 18,
+      "originalQuestion": "38",
+      "adapted": true
     }
   ]
 }
