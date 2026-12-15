@@ -9,6 +9,9 @@ const strandNames = {
 };
 
 let bank = [];
+let focused = [], groups = {}, sub = '';
+function refreshTopics(){const el=$('substrand');el.replaceChildren(new Option('Whole-strand practice',''));for(const [code,name,min] of groups[strand]||[]){if(Number(gradeCode(grade)==='K'?0:gradeCode(grade))>=min)el.add(new Option(name,code));}el.value=sub; if(el.selectedIndex<0){sub='';el.value='';}}
+function roundTitle(){return strandNames[strand]+(sub?' — '+(groups[strand].find(x=>x[0]===sub)||[])[1]:'');}
 let strand = "number";
 let grade = "Grade 3";
 let mode = "game";
@@ -25,6 +28,9 @@ async function init() {
     const data = await response.json();
     if (!data || !Array.isArray(data.questions)) throw new Error("The question bank has an invalid format.");
     bank = data.questions;
+    const extra = await fetch('data/substrand-bank.json');
+    if (!extra.ok) throw new Error('Sub-strand bank unavailable');
+    const additional = await extra.json(); focused=additional.questions; groups=additional.groups; refreshTopics();
     selectRound();
   } catch (error) {
     $("question").textContent = "We could not load the question bank. Please check your connection and refresh the page.";
@@ -41,7 +47,7 @@ function gradeCode(value) {
 function selectRound() {
   if (!bank.length) return;
   const code = gradeCode(grade);
-  items = bank.filter((question) => question.grade === code && question.strand === strand);
+  items = (sub ? focused : bank).filter((question) => question.grade === code && question.strand === strand && (!sub || question.substrand === sub));
   pos = 0;
   score = 0;
   finished = false;
@@ -70,7 +76,7 @@ function render() {
   if (!question) return;
   locked = false;
   finished = false;
-  $("strandTitle").textContent = strandNames[strand];
+  $("strandTitle").textContent = roundTitle();
   $("modeKicker").textContent = mode === "game" ? "GAME PRACTICE" : "FORMAL PRACTICE";
   $("qMeta").textContent = grade + " • Question " + (pos + 1) + " of " + items.length + " • " + question.bloomLevel;
   $("points").textContent = String(score);
@@ -126,7 +132,7 @@ function next() {
   }
   finished = true;
   $("topic").textContent = "Round complete!";
-  $("question").textContent = "You have completed all " + items.length + " questions in " + strandNames[strand] + ".";
+  $("question").textContent = "You have completed all " + items.length + " questions in " + roundTitle() + ".";
   $("answers").replaceChildren();
   $("feedback").textContent = "Your score: " + score + (mode === "game" ? " stars." : " correct point(s).");
   $("feedback").className = "feedback good";
@@ -154,17 +160,18 @@ function showView(view) {
 }
 
 function bindEvents() {
+  $("substrand").addEventListener("change",event=>{sub=event.target.value;selectRound();});
   $("next").addEventListener("click", next);
   $("restart").addEventListener("click", selectRound);
   $("grade").addEventListener("change", (event) => {
-    grade = event.target.value;
+    grade = event.target.value; sub=""; refreshTopics();
     selectRound();
   });
   document.querySelectorAll(".strand").forEach((button) => {
     button.addEventListener("click", () => {
       document.querySelectorAll(".strand").forEach((item) => item.classList.remove("active"));
       button.classList.add("active");
-      strand = button.dataset.strand;
+      strand = button.dataset.strand; sub=""; refreshTopics();
       selectRound();
     });
   });
