@@ -285,3 +285,9 @@ main{max-width:1120px}
 /* Dedicated Teacher payment call-to-action. */
 .pricing-plan .paypal-payment-button{display:block;text-decoration:none;margin-top:14px;background:#005ea6;border-color:#005ea6;text-align:center;font-size:.88rem;line-height:1.45;padding:12px 8px;white-space:normal}
 .pricing-plan .paypal-payment-button:hover{background:#004b86;border-color:#004b86}
+
+/* Original user-supplied payment QR codes, traced pixel-for-pixel into SVG matrices. */
+.pricing-plan .plan-payment-qr{margin:15px auto 9px;padding:10px;background:#fff;border:1px solid #d7e8e6;border-radius:13px;max-width:244px}
+.pricing-plan .plan-payment-qr img{display:block;width:100%;max-width:220px;height:auto;aspect-ratio:1/1;object-fit:contain;image-rendering:crisp-edges;margin:auto}
+.pricing-plan .plan-payment-qr figcaption{font-size:.8rem;color:#466b6d;font-weight:750;margin-top:8px;line-height:1.4}
+@media(max-width:680px){.pricing-plan .plan-payment-qr{max-width:220px}}
