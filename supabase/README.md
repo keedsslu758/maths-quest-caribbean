@@ -1,0 +1,3 @@
+# Online backend preparation
+
+The existing local prototype is unchanged. Apply 001_initial_schema.sql to a new test Supabase project only after review. Configure authentication and provision teachers via an administrator, not self-selected roles. Class codes are invitations, not passwords. Student membership is tied to an authenticated user ID. A trusted server-side grading endpoint, frontend integration, join rate limiting, privacy review, and cross-account authorization tests remain required. No client writes to assessment results are permitted yet. Do not use real student data until these controls are verified. Never commit a service-role key. Existing local results are not migrated automatically.
