@@ -200,7 +200,7 @@ async function login(role){
   const notice=$('loginNotice');
   notice.textContent='';
   if(!email||!password){notice.textContent='Enter your account email and password.';return;}
-  if(role==='student'&&!/^[A-Z0-9]{6}$/.test(code)){notice.textContent='Students must enter their six-character class code.';return;}
+  if(role==='student'&&code&&!/^[A-Z0-9]{6}$/.test(code)){notice.textContent='Enter a valid six-character class code, or leave it empty for an individual account.';return;}
   $('loginStudent').disabled=true;$('loginTeacher').disabled=true;
   try{
     if($('authAction').value==='signup'){
@@ -215,7 +215,7 @@ async function login(role){
     }else if(p.role!==role){
       throw Error('This account belongs to a '+p.role+'. Select the correct login.');
     }
-    if(role==='student' && !(await MQC_API.verifyStudentCode(code))){
+    if(role==='student' && !p.standalone && !(await MQC_API.verifyStudentCode(code))){
       throw Error('This class code does not match your student account.');
     }
     profile=p;
@@ -224,7 +224,11 @@ async function login(role){
     $('signedIn').textContent=profile.name+' · '+role+(role==='teacher'?' · Class '+profile.classCode:'');
     $('classCodeDisplay').textContent=role==='teacher'?profile.classCode:'';
     showView(role);
-    if(role==='student')selectRound();
+    if(p.standalone){
+      $('studentView').classList.add('hidden');
+      $('signedIn').textContent=profile.name+' · Individual CPEA Practice account';
+    }
+    if(role==='student'&&!p.standalone)selectRound();
     await dashboard();
     if(window.MQC_CPEA)window.MQC_CPEA.refresh().catch(error=>console.warn("CPEA access check:",error.message));
   }catch(error){
