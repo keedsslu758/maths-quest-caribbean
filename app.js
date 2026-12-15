@@ -333,6 +333,22 @@ async function dashboard(){
   }
 
 }
+function exportCpeaReport(){
+  if(profile?.role!=='teacher'||!reportCache?.cpeaResults)return;
+  const names=new Map((reportCache.students||[]).map(x=>[x.id,x.display_name]));
+  const rows=[['Student','Strand','Correct','Total','Percentage','Completed at'],
+    ...reportCache.cpeaResults.map(x=>[
+      names.get(x.student_id)||'Student',
+      strandNames[x.strand]||'All strands',x.correct,x.total,
+      Math.round(100*x.correct/x.total),x.completed_at
+    ])];
+  const quote=value=>'"'+String(value).replace(/^[=+@-]/,m=>"'"+m).replaceAll('"','""')+'"';
+  const csv=rows.map(row=>row.map(quote).join(',')).join('\n');
+  const blob=new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download='maths-quest-cpea-'+profile.classCode+'.csv';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 function exportReport(){
   if(profile?.role!=='teacher')return;
   const names=new Map(reportCache.students.map(x=>[x.id,x.display_name]));
@@ -507,7 +523,7 @@ function showView(view) {
 function bindEvents() {
   $('refreshReport').addEventListener('click',async()=>{try{await dashboard();$('assignmentNotice').textContent='Class results updated.';}catch(error){$('assignmentNotice').textContent='Could not refresh: '+error.message;}});
   $('copyClassCode').addEventListener('click',async()=>{if(profile?.role!=='teacher')return;try{await navigator.clipboard.writeText(profile.classCode);$('copyNotice').textContent='Class code copied.'}catch{$('copyNotice').textContent='Select and copy the displayed code manually.'}});
-  $('loginStudent').addEventListener('click',()=>login('student'));$('loginTeacher').addEventListener('click',()=>login('teacher'));$('logout').addEventListener('click',logout);$('toolChoice').addEventListener('change',visualTools);$('exportReport').addEventListener('click',exportReport);visualTools();
+  $('loginStudent').addEventListener('click',()=>login('student'));$('loginTeacher').addEventListener('click',()=>login('teacher'));$('logout').addEventListener('click',logout);$('toolChoice').addEventListener('change',visualTools);$('exportReport').addEventListener('click',exportReport);$('cpeaExportReport').addEventListener('click',exportCpeaReport);visualTools();
   $("substrand").addEventListener("change",event=>{sub=event.target.value;selectRound();});
   $("next").addEventListener("click", next);
   $("restart").addEventListener("click", selectRound);
