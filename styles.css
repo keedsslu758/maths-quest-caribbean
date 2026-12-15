@@ -65,7 +65,7 @@ main{max-width:1120px}
 .strand .strand-picture{
   display:flex;align-items:flex-end;justify-content:flex-end;
   width:100%;height:102px;margin-bottom:4px;border-radius:12px;
-  background-image:linear-gradient(125deg,#00486720,#53dfac10),url('assets/caribbean-map.svg');
+  background-image:linear-gradient(125deg,#00486720,#53dfac10),url('assets/caribbean-map-user.webp'),url('assets/caribbean-map.svg');
   background-size:cover;position:relative;overflow:hidden;
 }
 .strand .picture-number{background-position:86% 55%}
@@ -93,7 +93,7 @@ main{max-width:1120px}
 .journey-passport{border:1px dashed #169687;background:#e7fff2;border-radius:9px;padding:8px 12px;font-size:.77rem;letter-spacing:.1em;font-weight:900;color:#087467;transform:rotate(-3deg)}
 .journey-map-art{
   height:220px;position:relative;overflow:hidden;border-radius:19px;
-  background:#11889b url('assets/caribbean-map.svg') center / 100% 100% no-repeat;
+  background:#11889b url('assets/caribbean-map-user.webp'),url('assets/caribbean-map.svg') center / 100% 100% no-repeat;
   border:4px solid #dff6e4;box-shadow:inset 0 0 15px #0b454c5e;
 }
 .journey-map-label{position:absolute;left:15px;bottom:13px;border-radius:100px;padding:8px 12px;background:#fff1cde8;color:#174d51;font-size:.8rem;font-weight:800}
@@ -113,7 +113,7 @@ main{max-width:1120px}
 .summary-card strong{display:block;color:#08746a;font-size:1.7rem;font-variant-numeric:tabular-nums}
 .journey-announcement{margin:15px 0 0;color:#426b62;font-size:.86rem}
 .journey-panel .eyebrow{color:#0a766b}
-.teacher-panel{background-image:linear-gradient(100deg,#ebfaf4 0%,transparent 45%),url('assets/caribbean-map.svg');background-repeat:no-repeat;background-size:100% 190px,320px auto;background-position:top,top right;background-color:#fff}
+.teacher-panel{background-image:linear-gradient(100deg,#ebfaf4 0%,transparent 45%),url('assets/caribbean-map-user.webp'),url('assets/caribbean-map.svg');background-repeat:no-repeat;background-size:100% 190px,320px auto;background-position:top,top right;background-color:#fff}
 @media(max-width:880px){
  .header-inner{flex-wrap:wrap}
  .header-copy{flex:1 1 400px}
@@ -199,4 +199,51 @@ main{max-width:1120px}
    background-image:linear-gradient(105deg,rgba(5,31,45,.93),rgba(5,44,55,.84)),var(--game-scene);
  }
  .game-scene-caption{font-size:.72rem}
+}
+
+/* V5.4: the user-supplied Lesser Antilles map replaces previous map imagery.
+   The original SVG remains a visual fallback when the uploaded image has not been deployed. */
+.hero-map-picture{
+  flex:0 0 min(32%,315px);
+  width:min(32%,315px);
+  max-width:315px;
+  transform:none;
+  background:#149bd2;
+}
+.hero-map-picture img{
+  width:100%;
+  height:auto;
+  aspect-ratio:478 / 641;
+  object-fit:contain;
+}
+.strand .strand-picture{
+  background-image:linear-gradient(125deg,#00486720,#53dfac10),
+    url('assets/caribbean-map-user.webp'),
+    url('assets/caribbean-map.svg');
+  background-size:cover,cover,cover;
+  background-position:center,center,center;
+}
+.journey-map-art{
+  background-color:#159bd2;
+  background-image:url('assets/caribbean-map-user.webp'),url('assets/caribbean-map.svg');
+  background-size:contain,cover;
+  background-position:center,center;
+  background-repeat:no-repeat;
+  min-height:280px;
+}
+.teacher-panel{
+  background-image:linear-gradient(100deg,#ebfaf4 0%,transparent 45%),
+    url('assets/caribbean-map-user.webp'),
+    url('assets/caribbean-map.svg');
+  background-size:100% 190px,250px auto,250px auto;
+  background-position:top,top right,top right;
+  background-repeat:no-repeat;
+}
+@media(max-width:880px){
+  .hero-map-picture{flex:0 0 265px;width:265px;max-width:265px}
+}
+@media(max-width:560px){
+  .hero-map-picture{flex:0 0 min(85vw,320px);width:min(85vw,320px);max-width:320px;margin:auto}
+  .journey-map-art{min-height:210px}
+  .teacher-panel{background-size:100% 155px,150px auto,150px auto}
 }
