@@ -1,4 +1,4 @@
-# Maths Quest Caribbean — V5.2 Caribbean heritage game backgrounds
+# Maths Quest Caribbean — V5.3 Caribbean heritage photo backgrounds
 
 A Caribbean-themed mathematics practice app for Kindergarten through Grade 6, with four OECS content strands and teacher-specific online classrooms.
 
@@ -8,10 +8,15 @@ A Caribbean-themed mathematics practice app for Kindergarten through Grade 6, wi
 - An island passport with five milestones (Saint Lucia, Dominica, Grenada, Barbados, Antigua) showing actual completed online rounds, correct answers and perfect-round badges.
 - Responsive mobile styling, accessible card selections and a decorative map illustration labelled as not to scale.
 
-## Heritage backgrounds in game practice
+## Historical-site photographs in game practice
+- The app now prefers **user-supplied historical-site photographs** for all 18 OECS sub-strands, with the existing original SVG scenes as a fallback when a photograph is unavailable.
+- Photographs are packaged separately in the downloadable archive `maths-quest-caribbean-heritage-photos-v5.3.zip`; extract its `assets/sites/photos` directory into the project and commit it alongside the code for the hosted website.
+- Review the rights and any required credits for uploaded photographs before public distribution.
+
+## Previous illustrated heritage backgrounds
 - Game Practice now displays a different historical Caribbean landmark scene for each of the 18 OECS sub-strands (one unique background per sub-strand). Whole-strand practice uses a default landmark from the current strand.
 - The selected location and island appear in a readable caption above the questions.
-- Every scene is an original, stylised SVG illustration inspired by the named heritage setting; **these are not historical photographs or exact architectural reconstructions**.
+- Original SVG illustrations remain bundled as fallback scenes if the matching photograph is not installed.
 - Changing grade, strand, sub-strand or practice mode updates the presentation immediately. Formal Practice retains its plain background.
 - Site illustrations are bundled in `assets/sites/`, so no additional image service or image-host account is required.
 
