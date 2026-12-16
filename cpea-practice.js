@@ -6,11 +6,11 @@
  const $=id=>document.getElementById(id);
  const set=(id,value)=>{$(id).textContent=value;};
  const shuffle=values=>{const a=values.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
- const controlIds=["cpeaStrand","cpeaYear","cpeaLength","cpeaSearch","cpeaStart"];
+ const controlIds=["cpeaStrand","cpeaYear","cpeaPaper","cpeaLength","cpeaSearch","cpeaStart"];
  function controls(active){controlIds.forEach(id=>{$(id).disabled=!active;});}
  function matching(){
-  const strand=$("cpeaStrand").value,year=$("cpeaYear").value,keyword=$("cpeaSearch").value.trim().toLocaleLowerCase();
-  return state.questions.filter(q=>(strand==="all"||q.strand===strand)&&(year==="all"||String(q.sourceYear)===year)&&(!keyword||(q.question+" "+q.topic+" "+q.sourceTitle).toLocaleLowerCase().includes(keyword)));
+  const strand=$("cpeaStrand").value,year=$("cpeaYear").value,paper=$("cpeaPaper").value,keyword=$("cpeaSearch").value.trim().toLocaleLowerCase();
+  return state.questions.filter(q=>(strand==="all"||q.strand===strand)&&(year==="all"||String(q.sourceYear)===year)&&(paper==="all"||q.sourceTitle===paper)&&(!keyword||(q.question+" "+q.topic+" "+q.sourceTitle).toLocaleLowerCase().includes(keyword)));
  }
  function progress(n,total){
   $("cpeaProgress").style.width=(100*n/total)+"%";
@@ -105,6 +105,11 @@
    state.questions=questions;state.paid=true;
    $("cpeaYear").replaceChildren();
    const all=document.createElement("option");all.value="all";all.textContent="All years";$("cpeaYear").append(all);
+   $("cpeaPaper").replaceChildren();
+   const allPapers=document.createElement("option");allPapers.value="all";allPapers.textContent="All uploaded papers";$("cpeaPaper").append(allPapers);
+   [...new Set(questions.map(q=>q.sourceTitle))].sort((a,b)=>a.localeCompare(b)).forEach(name=>{
+     const option=document.createElement("option");option.value=name;option.textContent=name;$("cpeaPaper").append(option);
+   });
    [...new Set(questions.map(q=>q.sourceYear))].sort((a,b)=>b-a).forEach(y=>{
     const o=document.createElement("option");o.value=String(y);o.textContent=Number(y)===0?"Undated paper":String(y);$("cpeaYear").append(o);
    });
@@ -117,7 +122,7 @@
   window.MQC_CPEA={refresh,reset,onSaved:async()=>{if(typeof dashboard==="function"&&typeof profile!=="undefined"&&profile)await dashboard();}};
   $("cpeaStart").addEventListener("click",start);
   $("cpeaNext").addEventListener("click",()=>{if(!state.answered)return;if(state.pos===state.items.length-1)finish();else{state.pos++;render();}});
-  for(const id of ["cpeaStrand","cpeaYear","cpeaLength","cpeaSearch"]){
+  for(const id of ["cpeaStrand","cpeaYear","cpeaPaper","cpeaLength","cpeaSearch"]){
    $(id).addEventListener(id==="cpeaSearch"?"input":"change",()=>{
     if(state.paid)set("cpeaStatus",matching().length+" matching questions. Select Start new practice round.");
    });
