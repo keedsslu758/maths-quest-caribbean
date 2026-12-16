@@ -1,0 +1,262 @@
+{
+  "grade": "5",
+  "strand": "data",
+  "reviewStatus": "Pilot: performance-standard mapping requires curriculum officer verification",
+  "questions": [
+    {
+      "id": "ADV-5-data-1",
+      "grade": "5",
+      "strand": "data",
+      "topic": "Missing frequency",
+      "question": "Five classes collected 110 bottles. Four collected 16, 20, 24, 28. How many did the fifth collect?",
+      "options": [
+        "26",
+        "34",
+        "17",
+        "22"
+      ],
+      "answer": 3,
+      "explanation": "110 − 88 = 22.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-data-2",
+      "grade": "5",
+      "strand": "data",
+      "topic": "Reverse mean from data",
+      "question": "The mean of five survey counts is 18. Four counts are 10, 14, 18, 22. What is the missing fifth count?",
+      "options": [
+        "39",
+        "20",
+        "26",
+        "31"
+      ],
+      "answer": 2,
+      "explanation": "Total required is 90. Subtract known total 64 to get 26.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-data-3",
+      "grade": "5",
+      "strand": "data",
+      "topic": "Combining chart categories",
+      "question": "A school survey recorded 34 votes for cricket, 16 for football and 23 for netball. How many more votes did football and netball together receive than cricket?",
+      "options": [
+        "0",
+        "5",
+        "11",
+        "19"
+      ],
+      "answer": 1,
+      "explanation": "16 + 23 − 34 = 5.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-data-4",
+      "grade": "5",
+      "strand": "data",
+      "topic": "Fractional survey data",
+      "question": "Two-fifths of 60 pupils chose cocoa tea. How many chose other drinks?",
+      "options": [
+        "36",
+        "43",
+        "51",
+        "31"
+      ],
+      "answer": 0,
+      "explanation": "Three-fifths of 60 = 36.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-data-5",
+      "grade": "5",
+      "strand": "data",
+      "topic": "Ordering data to find median",
+      "question": "A library recorded 17, 8, 20, 11, 14 visits on five days, in that order. After arranging the values, what is the median?",
+      "options": [
+        "22",
+        "30",
+        "8",
+        "14"
+      ],
+      "answer": 3,
+      "explanation": "Arrange the values in increasing order; the middle value is 14.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-data-6",
+      "grade": "5",
+      "strand": "data",
+      "topic": "Missing frequency",
+      "question": "Five classes collected 125 bottles. Four collected 19, 23, 27, 31. How many did the fifth collect?",
+      "options": [
+        "42",
+        "18",
+        "25",
+        "29"
+      ],
+      "answer": 2,
+      "explanation": "125 − 100 = 25.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-data-7",
+      "grade": "5",
+      "strand": "data",
+      "topic": "Reverse mean from data",
+      "question": "The mean of five survey counts is 21. Four counts are 13, 17, 21, 25. What is the missing fifth count?",
+      "options": [
+        "24",
+        "29",
+        "34",
+        "41"
+      ],
+      "answer": 1,
+      "explanation": "Total required is 105. Subtract known total 76 to get 29.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-data-8",
+      "grade": "5",
+      "strand": "data",
+      "topic": "Combining chart categories",
+      "question": "A school survey recorded 39 votes for cricket, 19 for football and 25 for netball. How many more votes did football and netball together receive than cricket?",
+      "options": [
+        "5",
+        "11",
+        "18",
+        "0"
+      ],
+      "answer": 0,
+      "explanation": "19 + 25 − 39 = 5.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-data-9",
+      "grade": "5",
+      "strand": "data",
+      "topic": "Fractional survey data",
+      "question": "Two-fifths of 70 pupils chose cocoa tea. How many chose other drinks?",
+      "options": [
+        "49",
+        "56",
+        "35",
+        "42"
+      ],
+      "answer": 3,
+      "explanation": "Three-fifths of 70 = 42.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-data-10",
+      "grade": "5",
+      "strand": "data",
+      "topic": "Ordering data to find median",
+      "question": "A library recorded 19, 10, 22, 13, 16 visits on five days, in that order. After arranging the values, what is the median?",
+      "options": [
+        "31",
+        "11",
+        "16",
+        "24"
+      ],
+      "answer": 2,
+      "explanation": "Arrange the values in increasing order; the middle value is 16.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-data-11",
+      "grade": "5",
+      "strand": "data",
+      "topic": "Missing frequency",
+      "question": "Five classes collected 140 bottles. Four collected 22, 26, 30, 34. How many did the fifth collect?",
+      "options": [
+        "22",
+        "28",
+        "32",
+        "44"
+      ],
+      "answer": 1,
+      "explanation": "140 − 112 = 28.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-data-12",
+      "grade": "5",
+      "strand": "data",
+      "topic": "Reverse mean from data",
+      "question": "The mean of five survey counts is 24. Four counts are 16, 20, 24, 28. What is the missing fifth count?",
+      "options": [
+        "32",
+        "37",
+        "49",
+        "25"
+      ],
+      "answer": 0,
+      "explanation": "Total required is 120. Subtract known total 88 to get 32.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-data-13",
+      "grade": "5",
+      "strand": "data",
+      "topic": "Combining chart categories",
+      "question": "A school survey recorded 44 votes for cricket, 22 for football and 27 for netball. How many more votes did football and netball together receive than cricket?",
+      "options": [
+        "11",
+        "17",
+        "0",
+        "5"
+      ],
+      "answer": 3,
+      "explanation": "22 + 27 − 44 = 5.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-data-14",
+      "grade": "5",
+      "strand": "data",
+      "topic": "Fractional survey data",
+      "question": "Two-fifths of 80 pupils chose cocoa tea. How many chose other drinks?",
+      "options": [
+        "61",
+        "42",
+        "48",
+        "55"
+      ],
+      "answer": 2,
+      "explanation": "Three-fifths of 80 = 48.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-data-15",
+      "grade": "5",
+      "strand": "data",
+      "topic": "Ordering data to find median",
+      "question": "A library recorded 21, 12, 24, 15, 18 visits on five days, in that order. After arranging the values, what is the median?",
+      "options": [
+        "11",
+        "18",
+        "26",
+        "32"
+      ],
+      "answer": 1,
+      "explanation": "Arrange the values in increasing order; the middle value is 18.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    }
+  ]
+}
