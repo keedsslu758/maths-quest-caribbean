@@ -1,3 +1,20 @@
+## Free CPEA pilot access (enabled 15 December 2026)
+**CPEA Practice is free to everyone during the pilot.** Guests can view questions, click choices and see a local round score without creating an account. Signed-in users can submit completed rounds to Supabase; classroom students' records remain visible to their teacher. No PayPal payment is needed for practice during the pilot. The subscription plans, payment URLs and verification workflow are retained but hidden from the public pricing section while pilot mode is active.
+
+Pilot access is controlled in the **private** database table `mqc_private.cpea_access_settings` (`singleton=true`). The public, read-only `mqc_cpea_pilot_enabled()` RPC lets the site show the correct free/paid message. `mqc_cpea_questions()` and `mqc_cpea_entitled()` allow anonymous question access **only while free pilot is enabled**. Anonymous users cannot call the authenticated scoring RPC or directly read private question tables; no user data is exposed through the guest feature.
+
+**All teachers are capped at 35 enrolled students, with or without a paid subscription.** The `mqc_private.join_student` function now checks the total enrollment associated with the teacher and uses a transaction lock to prevent concurrent sign-ups bypassing that cap. Existing student accounts can update their own display name without taking an additional seat. The paid school 400-seat ceiling remains in the existing active-school path; it does not override the per-teacher cap.
+
+To reinforce the paid restriction **after the pilot**, a trusted operator can run the following in the Supabase SQL editor:
+
+```sql
+update mqc_private.cpea_access_settings
+set free_pilot_enabled = false, updated_at = now()
+where singleton = true;
+```
+
+After a page refresh, unauthenticated/unpaid users will no longer receive questions and the pricing/payment section will reappear. Existing active verified memberships will still work. No pilot end date or automated cutover is scheduled. The previous private question bank and subscription records remain intact. Because pilot questions are intentionally shared with guests, copies may remain in users' browser caches or prior session data even after pilot mode ends; this is practice, not a secure exam.
+
 # Maths Quest Caribbean — V6.0 Twenty-Question Bloom Assessment Edition
 
 A Caribbean-themed mathematics practice app for Kindergarten through Grade 6, with four OECS content strands and teacher-specific online classrooms.
@@ -55,8 +72,8 @@ The official one-year prices are:
 
 These prices are displayed on the homepage and registered in Supabase tables `mqc_subscription_plans` and `mqc_subscriptions`, with RLS protecting customers' subscription records. Browser accounts have read-only access to their own subscription status; creating paid entitlements requires a future trusted server/payment-webhook integration. This project provides a **merchant-supplied PayPal payment link** but does not automatically verify payments, restrict trial users, renew subscriptions or activate paid access. Student-account entitlements are configured as 1, 35 and 400 respectively. Limits are currently catalogue metadata only: payment checkout, school-to-class grouping and secure seat enforcement have **not yet** been implemented. Renewal conditions and school administrative features remain to be designed.
 
-## CPEA Practice — paid-only past-paper maths practice (pilot)
-The homepage includes a standalone **CPEA Practice** section. Its question controls remain locked until the person signs in with a **verified, active annual subscription**. The public-site question JSON has been deleted. The site calls `mqc_cpea_entitled` and only then retrieves the bank through `mqc_cpea_questions`; the SQL functions re-check entitlement, so modifying the browser cannot bypass the subscription gate.
+## CPEA Practice — free pilot (paid access after pilot)
+The homepage includes a standalone **CPEA Practice** section. Its question controls are **open free to guests and signed-in users during the pilot**; paid access is retained for reinstatement afterward. The public-site question JSON has been deleted. The site calls `mqc_cpea_pilot_enabled` and `mqc_cpea_entitled` before retrieving the bank through `mqc_cpea_questions`; the SQL functions check free-pilot mode or paid membership.
 
 - **352 curated multiple-choice items from 25 uploaded papers** (2008–2026, plus two undated district mock papers); **67 include source-based redrawn illustrations**. The five newest papers contributed 178 questions.
 - Strand distribution: Number Sense **200**, Understanding Measurement **79**, Geometric Thinking **39**, Data Handling **34**.
@@ -65,9 +82,9 @@ The homepage includes a standalone **CPEA Practice** section. Its question contr
 - The uploaded sources include Montessori Centre CPEA Mock 2022, District One and District 8 CPEA mocks 2026, two undated District VII and District 2 mocks, 2023–2024 Grade 5 annual assessments, and 2008–2019 Guyana National Grade Six papers. The combined bank is **practice content, not exclusively official CPEA examination questions**.
 - All CPEA questions and answer keys are in the private `mqc_private.cpea_questions` table. The source code is `cpea-practice.js`, with visual rendering in `cpea-diagrams.js`. Old CPEA bank versions remain visible in public GitHub history; treat the content as study material, not a secure examination.
 - Final answers are checked and scored through `mqc_cpea_submit`. Scores are stored in `mqc_cpea_results` and appear in enrolled teachers' dashboards and CPEA CSV exports. RLS restricts access to each pupil and their class teacher.
-- Teacher subscriptions allow up to **35 class pupils**; School subscriptions support up to **400 pupils across administrator-linked classes**; individual Student subscribers can create their account without a class code and access CPEA Practice after activation.
+- All teacher accounts allow up to **35 class pupils**, including free pilot accounts; School subscriptions support up to **400 pupils across administrator-linked classes**; individual Student subscribers can create their account without a class code and access CPEA Practice after activation.
 - The current bank is a **curated subset**, not every question in every exam. Items with unreadable figure details or ambiguous keys are excluded. Further teacher checking is required before treating it as an official assessment resource.
-- PayPal payment links do **not** activate access by themselves. There are presently no auto-activated customers. A trusted administrator must verify payment in PayPal and provision the corresponding subscription in Supabase.
+- PayPal payment links are **hidden during the free pilot** and do **not** activate paid access by themselves. There are presently no auto-activated customers. A trusted administrator must verify payment in PayPal and provision the corresponding subscription in Supabase.
 
 For operational guidance see [Paid CPEA rollout](docs/CPEA-PAID-ROLLOUT.md).
 
