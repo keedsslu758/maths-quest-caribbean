@@ -15,7 +15,7 @@ function add(g,s,i,question,correct,explanation,topic){
 for(const g of [5,6])for(const s of Object.keys(limit))for(let i=0;i<limit[s];i++){
  const k=Math.floor(i/5),t=i%5,z=g-5;
  if(s==="number"){
-  if(t===0){const v=60*(2+k+z)+k+2;add(g,s,i,"A number lies between "+(v-9)+" and "+(v+10)+". It leaves remainder "+(k+2)+" when divided by 3, 4 and 5. Find it.",v,"Subtracting "+(k+2)+" gives a multiple of 60.","Remainder clues");}
+  if(t===0){const v=120*(2+k+z)+k+2;add(g,s,i,"A number lies between "+(v-9)+" and "+(v+10)+". It leaves remainder "+(k+2)+" when divided by 8, 10 and 12. Find it.",v,"Subtracting "+(k+2)+" gives a multiple of 120, divisible by 8, 10 and 12.","Remainder clues");}
   if(t===1){const a=4+k+z,b=5+k+z,T=2*a+3*b;add(g,s,i,T+" pupils sit at full desks. "+a+" desks seat 2 pupils each; all remaining desks seat 3. How many three-seat desks are full?",b,"("+T+" − "+(2*a)+") ÷ 3 = "+b+".","Grouping reasoning");}
   if(t===2){const x=15+3*k+7*z,b=4+k+z,m=3+k,Y=(x+b)*m-b;add(g,s,i,"A secret number is increased by "+b+", multiplied by "+m+", then reduced by "+b+". The result is "+Y+". Find the original number.",x,"Undo the operations: ("+Y+" + "+b+") ÷ "+m+" − "+b+" = "+x+".","Reverse operations");}
   if(t===3){const a=11+4*k+7*z,u=2+k,v=4+k+z,seq=[a,a+u,a+u+v,a+2*u+v],ans=a+2*u+2*v;add(g,s,i,"Find the next number in "+seq.join(", ")+", __. The steps alternate.",ans,"The steps alternate +"+u+" and +"+v+"; next is "+ans+".","Alternating patterns");}
