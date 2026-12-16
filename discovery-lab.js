@@ -1,0 +1,169 @@
+"use strict";
+/* Original Maths Quest Caribbean interactive manipulatives; not MLC software. */
+(()=>{
+ const $=id=>document.getElementById(id),ns="http://www.w3.org/2000/svg";
+ const names={fractions:"Fraction Studio",geoboard:"Pegboard Geometry",clock:"Time Explorer",vocabulary:"Maths Word Cards",chart:"Number Chart",frames:"Ten-Frame Builder",line:"Number Line",pieces:"Base-Ten Builder",rack:"Bead Rack",products:"Array Multiplication",shapes:"Pattern Tiles",whiteboard:"Maths Whiteboard"};
+ const bloom=["Remember","Understand","Apply","Analyse","Evaluate"];
+ let bank,tool="fractions",state={},index=0,score=0,answered=false,marks=[];
+ function E(tag,attributes={},parent){const e=document.createElementNS(ns,tag);Object.entries(attributes).forEach(([k,v])=>e.setAttribute(k,String(v)));if(parent)parent.append(e);return e;}
+ function T(svg,x,y,value,size=16){const e=E("text",{x,y,"text-anchor":"middle","font-size":size,"font-weight":600,fill:"#204958"},svg);e.textContent=value;return e;}
+ function L(s,x,y,X,Y,color="#296c80",width=3){E("line",{x1:x,y1:y,x2:X,y2:Y,stroke:color,"stroke-width":width,"stroke-linecap":"round"},s);}
+ function R(s,x,y,w,h,color="#a7dcd0"){return E("rect",{x,y,width:w,height:h,rx:3,fill:color,stroke:"#367882","stroke-width":1.3},s);}
+ function C(s,x,y,r,color="#6ebcb5"){return E("circle",{cx:x,cy:y,r,fill:color,stroke:"#367882","stroke-width":1.2},s);}
+ function B(title,click){const e=document.createElement("button");e.type="button";e.className="discovery-tool-btn";e.textContent=title;e.addEventListener("click",click);return e;}
+ function S(name,min,max,key,step=1){const label=document.createElement("label");label.className="discovery-slider";const text=document.createElement("span");const val=document.createElement("strong");text.textContent=name+": ";val.textContent=state[key];const control=document.createElement("input");control.type="range";control.min=min;control.max=max;control.step=step;control.value=state[key];control.setAttribute("aria-label",name);control.addEventListener("input",()=>{state[key]=Number(control.value);val.textContent=state[key];draw();});label.append(text,val,control);$("discoveryControls").append(label);}
+ const presets={fractions:{num:2,den:4},geoboard:{pts:[]},clock:{hour:3,minute:30},vocabulary:{term:0},chart:{multiple:3,marked:[]},frames:{count:8},line:{start:1,jump:3},pieces:{hundreds:2,tens:3,ones:6},rack:{count:8},products:{rows:4,cols:6},shapes:{tiles:[]},whiteboard:{}};
+ function svgModel(s){
+  switch(tool){
+   case "fractions":{
+    const n=Math.min(state.num,state.den),d=state.den,w=510/d;T(s,320,33,n+"/"+d+" of one whole",24);
+    for(let i=0;i<d;i++)R(s,65+i*w,63,w,90,i<n?"#55c3a7":"#f3faf7");
+    T(s,320,201,"Move the sliders to investigate equivalent equal shares.");break;
+   }
+   case "geoboard":{
+    T(s,320,27,"Click pegs to connect a polygon",17);
+    for(let y=0;y<5;y++)for(let x=0;x<5;x++){
+     const px=182+x*69,py=49+y*43,p=C(s,px,py,9,state.pts.some(z=>z[0]===x&&z[1]===y)?"#dc9861":"#6ebfb2");
+     p.style.cursor="pointer";p.setAttribute("tabindex","0");p.setAttribute("role","button");p.setAttribute("aria-label","Peg row "+(y+1)+" column "+(x+1));
+     const select=()=>{if(state.pts.length<16){state.pts.push([x,y]);draw();}};
+     p.addEventListener("click",select);p.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select();}});
+    }
+    if(state.pts.length>1){const p=state.pts.map(z=>(182+z[0]*69)+","+(49+z[1]*43));E("polyline",{points:p.join(" ")+(p.length>2?" "+p[0]:""),fill:p.length>2?"#b6e9d76a":"none",stroke:"#19718a","stroke-width":4},s);}
+    T(s,320,246,state.pts.length+" vertices selected");break;
+   }
+   case "clock":{
+    C(s,320,124,98,"#fff9e4");
+    for(let i=1;i<=12;i++){const a=i*Math.PI/6;T(s,320+78*Math.sin(a),129-78*Math.cos(a),i,16);}
+    const a=(state.hour+state.minute/60)*Math.PI/6,b=state.minute*Math.PI/30;
+    L(s,320,124,320+55*Math.sin(a),124-55*Math.cos(a),"#16536d",6);L(s,320,124,320+76*Math.sin(b),124-76*Math.cos(b),"#ce8551",4);
+    C(s,320,124,5,"#174457");T(s,525,135,state.hour+":"+String(state.minute).padStart(2,"0"),21);break;
+   }
+   case "vocabulary":{
+    const words=[["Fraction","Equal parts of a whole"],["Factor","Numbers that multiply to a product"],["Perimeter","Distance around a shape"],["Area","Surface inside a boundary"],["Product","Result of multiplication"],["Sum","Result of addition"],["Prime","Number with two positive factors"],["Symmetry","Matching parts across a line"],["Ratio","Comparison of two quantities"],["Equivalent","Equal in value"]];
+    const p=words[state.term];R(s,114,42,412,158,"#fcf0c9");T(s,320,97,p[0],29);T(s,320,147,p[1],16);T(s,320,223,"Card "+(state.term+1)+" of ten",15);break;
+   }
+   case "chart":{
+    T(s,320,25,"Multiples of "+state.multiple+" are highlighted · tap a cell to mark it",16);
+    for(let n=1;n<=100;n++){
+     const x=26+(n-1)%20*29.7,y=40+Math.floor((n-1)/20)*39;
+     const r=R(s,x,y,27,36,n%state.multiple===0||state.marked.includes(n)?"#68c4aa":"#ffffff");r.style.cursor="pointer";
+     r.setAttribute("tabindex","0");r.setAttribute("role","button");r.setAttribute("aria-label","Toggle "+n);
+     T(s,x+13.5,y+25,n,12).style.pointerEvents="none";
+     const toggle=()=>{state.marked=state.marked.includes(n)?state.marked.filter(v=>v!==n):[...state.marked,n];draw();};
+     r.addEventListener("click",toggle);r.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});
+    }break;
+   }
+   case "frames":{
+    T(s,320,25,state.count+" counters in ten-frames",19);
+    for(let i=0;i<20;i++){
+     const x=90+(i%5)*90,y=47+Math.floor(i/10)*90+Math.floor(i%10/5)*39;
+     R(s,x,y,85,35,"#fff");if(i<state.count)C(s,x+43,y+17,13,i%5<5?"#e6ad76":"#5ebcaf");
+    }break;
+   }
+   case "line":{
+    T(s,320,27,"Start at "+state.start+" and jump "+state.jump,18);L(s,58,133,582,133);
+    for(let n=-10;n<=10;n++){const x=320+n*24;L(s,x,125,x,142);if(n%2===0)T(s,x,164,n,13);}
+    L(s,320+24*state.start,97,320+24*(state.start+state.jump),97,"#de9556",5);
+    C(s,320+24*(state.start+state.jump),97,7,"#d57d4e");T(s,320,207,"Answer "+(state.start+state.jump),20);break;
+   }
+   case "pieces":{
+    const a=[state.hundreds,state.tens,state.ones];T(s,320,27,a[0]*100+a[1]*10+a[2]+" = "+a[0]+" hundreds, "+a[1]+" tens, "+a[2]+" ones",18);
+    a.forEach((n,j)=>{for(let i=0;i<n;i++)R(s,56+j*202+i%5*31,65+Math.floor(i/5)*60,j===0?28:j===1?15:10,j===1?39:j===0?29:10,["#6dc1c2","#f2bb7d","#a6daa0"][j]);
+      T(s,146+j*203,229,["Hundreds","Tens","Ones"][j],16);});break;
+   }
+   case "rack":{
+    T(s,320,28,"Beads grouped in fives",17);
+    for(let row=0;row<2;row++){L(s,70,89+row*94,575,89+row*94);
+     for(let i=0;i<10;i++){const n=row*10+i;C(s,100+i*45+(n>=state.count?30:0),89+row*94,14,i<5?"#d66a64":"#efc77f");}}
+    T(s,320,239,state.count+" selected beads",17);break;
+   }
+   case "products":{
+    const w=Math.min(40,480/state.cols),h=Math.min(36,155/state.rows),x=320-state.cols*w/2;
+    for(let i=0;i<state.rows;i++)for(let j=0;j<state.cols;j++)R(s,x+j*w,42+i*h,w-1,h-1,i%2?"#efc893":"#9ad9c7");
+    T(s,320,222,state.rows+" × "+state.cols+" = "+state.rows*state.cols,23);break;
+   }
+   case "shapes":{
+    T(s,320,26,"Build your own geometric pattern",17);
+    state.tiles.forEach((type,i)=>{
+     const x=61+(i%7)*82,y=58+Math.floor(i/7)*71;
+     if(type==="square")R(s,x,y,52,52,"#edc77f");
+     else {const sides=type==="triangle"?3:type==="hexagon"?6:4,points=[];
+       for(let k=0;k<sides;k++){const a=-Math.PI/2+2*Math.PI*k/sides;points.push((x+27+26*Math.cos(a))+","+(y+27+26*Math.sin(a)));}
+       E("polygon",{points:points.join(" "),fill:type==="triangle"?"#9bdfbf":"#d7b1d4",stroke:"#367882","stroke-width":2},s);}
+    });
+    if(!state.tiles.length)T(s,320,141,"Add a shape to begin",21);
+    T(s,320,238,state.tiles.length+" tiles",16);break;
+   }
+  }
+ }
+ function whiteboard(host){
+  const p=document.createElement("p");p.textContent="Draw your reasoning with a mouse, finger or stylus.";host.append(p);
+  const canvas=document.createElement("canvas");canvas.width=720;canvas.height=300;canvas.className="discovery-whiteboard";canvas.setAttribute("aria-label","Maths freehand drawing area");host.append(canvas);
+  const ctx=canvas.getContext("2d");if(!ctx)return;ctx.fillStyle="#fff";ctx.fillRect(0,0,720,300);ctx.strokeStyle="#226980";ctx.lineWidth=4;ctx.lineCap="round";let on=false;
+  const coord=e=>{const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*720/r.width,(e.clientY-r.top)*300/r.height];};
+  canvas.addEventListener("pointerdown",e=>{on=true;const p=coord(e);ctx.beginPath();ctx.moveTo(p[0],p[1]);canvas.setPointerCapture?.(e.pointerId);});
+  canvas.addEventListener("pointermove",e=>{if(on){const p=coord(e);ctx.lineTo(p[0],p[1]);ctx.stroke();}});
+  ["pointerup","pointercancel","pointerleave"].forEach(t=>canvas.addEventListener(t,()=>on=false));
+ }
+ function draw(){const stage=$("discoveryStage");stage.replaceChildren();if(tool==="whiteboard"){whiteboard(stage);return;}const s=E("svg",{viewBox:"0 0 640 254",role:"img","aria-label":names[tool]+" model"},stage);svgModel(s);}
+ function controls(){
+  const box=$("discoveryControls");box.replaceChildren();
+  switch(tool){
+   case "fractions":S("Denominator",2,12,"den");S("Numerator",0,12,"num");break;
+   case "geoboard":box.append(B("Clear pegs",()=>{state.pts=[];draw();}));break;
+   case "clock":S("Hours",1,12,"hour");S("Minutes",0,55,"minute",5);break;
+   case "vocabulary":box.append(B("Previous",()=>{state.term=(state.term+9)%10;draw();}),B("Next card",()=>{state.term=(state.term+1)%10;draw();}));break;
+   case "chart":S("Highlight every",2,12,"multiple");box.append(B("Clear marks",()=>{state.marked=[];draw();}));break;
+   case "frames":S("Counters",0,20,"count");break;
+   case "line":S("Starting number",-6,6,"start");S("Jump",-4,4,"jump");break;
+   case "pieces":S("Hundreds",0,9,"hundreds");S("Tens",0,9,"tens");S("Ones",0,9,"ones");break;
+   case "rack":S("Selected beads",0,20,"count");break;
+   case "products":S("Rows",1,10,"rows");S("Columns",1,12,"cols");break;
+   case "shapes":["triangle","square","hexagon","rhombus"].forEach(t=>box.append(B("Add "+t,()=>{if(state.tiles.length<14){state.tiles.push(t);draw();}})));box.append(B("Clear",()=>{state.tiles=[];draw();}));break;
+   case "whiteboard":box.append(B("Erase board",draw));break;
+  }
+ }
+ function questions(){return bank.tools.find(t=>t.id===tool).questions;}
+ function nextQuestion(){
+  const q=questions()[index];if(!q){finish();return;}answered=false;
+  $("discoveryTaxonomy").textContent=q.level+" · Question "+(index+1)+" of 10";
+  $("discoveryQuestion").textContent=q.question;$("discoveryScore").textContent=score+" / "+index+" correct";
+  $("discoveryNext").hidden=true;$("discoveryFeedback").replaceChildren();
+  const holder=$("discoveryAnswers");holder.replaceChildren();
+  q.options.forEach((text,i)=>{
+   const b=B(String.fromCharCode(65+i)+". "+text,()=>{
+    if(answered)return;answered=true;const right=i===q.answer;if(right)score++;
+    for(const [j,x] of [...holder.children].entries()){x.disabled=true;x.classList.toggle("is-correct",j===q.answer);x.classList.toggle("is-incorrect",j===i&&!right);}
+    const fb=$("discoveryFeedback");const h=document.createElement("strong");h.textContent=right?"Correct!":"Correct choice: "+String.fromCharCode(65+q.answer);const p=document.createElement("p");p.textContent=q.explanation;fb.append(h,p);
+    marks.push({level:q.level,right});$("discoveryScore").textContent=score+" / "+(index+1)+" correct";
+    $("discoveryNext").hidden=false;$("discoveryNext").textContent=index===9?"View results":"Next question";
+   });b.classList.add("discovery-option");holder.append(b);
+  });
+ }
+ function finish(){
+  $("discoveryAnswers").replaceChildren();$("discoveryNext").hidden=true;
+  $("discoveryTaxonomy").textContent="Five Bloom levels · Results";
+  $("discoveryQuestion").textContent="Mission complete: "+score+"/10 ("+(score*10)+"%).";
+  $("discoveryScore").textContent=score+" / 10 correct";
+  $("discoveryFeedback").textContent=bloom.map(x=>x+": "+marks.filter(m=>m.level===x&&m.right).length+"/2").join(" · ")+" — Pilot results are held in this session only.";
+ }
+ function restart(){index=0;score=0;marks=[];answered=false;nextQuestion();}
+ function choose(){tool=$("discoveryTool").value;state=JSON.parse(JSON.stringify(presets[tool]));controls();draw();restart();}
+ async function init(){
+  if(!$("discoveryLab2"))return;
+  const select=$("discoveryTool");select.replaceChildren();
+  Object.entries(names).forEach(([id,label])=>{const opt=document.createElement("option");opt.value=id;opt.textContent=label;select.append(opt);});
+  select.addEventListener("change",choose);
+  $("discoveryReset").addEventListener("click",()=>{state=JSON.parse(JSON.stringify(presets[tool]));controls();draw();});
+  $("discoveryRestart").addEventListener("click",restart);
+  $("discoveryNext").addEventListener("click",()=>{if(!answered)return;index++;nextQuestion();});
+  try{
+   const response=await fetch("data/discovery-missions.json?v=1",{cache:"no-cache"});
+   if(!response.ok)throw Error("Question bank unavailable.");
+   bank=await response.json();
+   if(bank.tools?.length!==12||bank.tools.some(t=>t.questions.length!==10||t.questions.some((q,i)=>q.level!==bloom[Math.floor(i/2)]||q.options.length!==3||q.answer<0||q.answer>2)))throw Error("Question bank is not valid.");
+   choose();
+  }catch(e){$("discoveryQuestion").textContent="Unable to start Discovery Lab: "+e.message;}
+ }
+ document.addEventListener("DOMContentLoaded",init);
+})();
