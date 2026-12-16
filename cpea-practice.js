@@ -4,7 +4,7 @@
  const labels={number:"Number Sense",measurement:"Understanding Measurement",geometry:"Geometric Thinking",data:"Data Handling"};
  const state={questions:[],items:[],pos:0,correct:0,answered:false,answers:[],paid:false,loading:false,strand:"all",submitting:false};
  const $=id=>document.getElementById(id);
- const set=(id,value)=>{$(id).textContent=value;};
+ const set=(id,value)=>{$(id).textContent=window.MQC_formatNumberGroups(value);};
  const shuffle=values=>{const a=values.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
  const controlIds=["cpeaStrand","cpeaYear","cpeaPaper","cpeaLength","cpeaSearch","cpeaStart"];
  function controls(active){controlIds.forEach(id=>{$(id).disabled=!active;});}
@@ -31,7 +31,7 @@
   const holder=$("cpeaChoices");holder.replaceChildren();
   q.options.forEach((text,i)=>{
    const button=document.createElement("button");button.type="button";button.className="cpea-option";
-   button.textContent=String.fromCharCode(65+i)+". "+text;
+   button.textContent=window.MQC_formatNumberGroups(String.fromCharCode(65+i)+". "+text);
    button.addEventListener("click",()=>choose(i));
    holder.append(button);
   });
@@ -49,7 +49,7 @@
   const box=$("cpeaFeedback");box.replaceChildren();
   const verdict=document.createElement("strong");verdict.className=correct?"cpea-result-good":"cpea-result-wrong";
   verdict.textContent=correct?"Correct!":"The correct choice is "+String.fromCharCode(65+q.answer)+".";
-  const explanation=document.createElement("p");explanation.textContent=q.explanation||"Review this topic.";
+  const explanation=document.createElement("p");explanation.textContent=window.MQC_formatNumberGroups(q.explanation||"Review this topic.");
   box.append(verdict,explanation);
   set("cpeaScore",state.correct+" / "+(state.pos+1)+" correct");
   progress(state.pos+1,state.items.length);
@@ -130,7 +130,7 @@
    const questions=await MQC_API.cpeaQuestions();
    if(!Array.isArray(questions)||!questions.length)throw Error("No questions available.");
    if(!questions.every(q=>labels[q.strand]&&Array.isArray(q.options)&&(q.options.length===3||q.options.length===4)&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length))throw Error("Invalid question data.");
-   state.questions=questions;state.paid=true;
+   state.questions=questions.map(window.MQC_formatQuestion);state.paid=true;
    $("cpeaYear").replaceChildren();
    const all=document.createElement("option");all.value="all";all.textContent="All years";$("cpeaYear").append(all);
    $("cpeaPaper").replaceChildren();
