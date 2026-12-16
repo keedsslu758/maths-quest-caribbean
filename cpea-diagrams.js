@@ -11,7 +11,7 @@ function renderCpeaIllustration(spec,host){
  function node(tag,attrs={},parent=svg,value){
   const e=document.createElementNS(ns,tag);
   Object.entries(attrs).forEach(([key,v])=>e.setAttribute(key,String(v)));
-  if(value!==undefined)e.textContent=String(value);
+  if(value!==undefined)e.textContent=window.MQC_formatNumberGroups(String(value));
   parent.append(e);return e;
  }
  function line(x,y,X,Y){node("line",{x1:x,y1:y,x2:X,y2:Y,stroke:"#1c6170","stroke-width":3,"stroke-linecap":"round"});}
