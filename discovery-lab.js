@@ -127,7 +127,7 @@
  function nextQuestion(){
   const q=questions()[index];if(!q){finish();return;}answered=false;
   $("discoveryTaxonomy").textContent=q.level+" · Question "+(index+1)+" of 10";
-  $("discoveryQuestion").textContent=q.question;$("discoveryScore").textContent=score+" / "+index+" correct";
+  $("discoveryQuestion").textContent=window.MQC_formatNumberGroups(q.question);$("discoveryScore").textContent=score+" / "+index+" correct";
   $("discoveryNext").hidden=true;$("discoveryFeedback").replaceChildren();
   const holder=$("discoveryAnswers");holder.replaceChildren();
   // Randomise option positions per question while tracking the original correct answer.
@@ -139,10 +139,10 @@
   }
   const correctIndex=shuffled.findIndex(x=>x.originalIndex===q.answer);
   shuffled.forEach(({text},i)=>{
-   const b=B(String.fromCharCode(65+i)+". "+text,()=>{
+   const b=B(window.MQC_formatNumberGroups(String.fromCharCode(65+i)+". "+text),()=>{
     if(answered)return;answered=true;const right=i===correctIndex;if(right)score++;
     for(const [j,x] of [...holder.children].entries()){x.disabled=true;x.classList.toggle("is-correct",j===correctIndex);x.classList.toggle("is-incorrect",j===i&&!right);}
-    const fb=$("discoveryFeedback");const h=document.createElement("strong");h.textContent=right?"Correct!":"Correct choice: "+String.fromCharCode(65+correctIndex);const p=document.createElement("p");p.textContent=q.explanation;fb.append(h,p);
+    const fb=$("discoveryFeedback");const h=document.createElement("strong");h.textContent=right?"Correct!":"Correct choice: "+String.fromCharCode(65+correctIndex);const p=document.createElement("p");p.textContent=window.MQC_formatNumberGroups(q.explanation);fb.append(h,p);
     marks.push({level:q.level,right});$("discoveryScore").textContent=score+" / "+(index+1)+" correct";
     $("discoveryNext").hidden=false;$("discoveryNext").textContent=index===9?"View results":"Next question";
    });b.classList.add("discovery-option");holder.append(b);
