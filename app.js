@@ -188,7 +188,7 @@ let answersSelected=[];
 let saved=false,saving=false;
 function decorateQuestions(questions) {
   const counters=new Map();
-  return questions.map(q=>{
+  return questions.map(raw=>{const q=window.MQC_formatQuestion(raw);
     const k=q.grade+":"+q.strand+":"+(q.substrand||"all");
     const index=counters.get(k)||0;counters.set(k,index+1);
     return {...q,qid:k+":"+index};
