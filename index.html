@@ -6,13 +6,14 @@
   <meta name="theme-color" content="#123d63">
   <meta name="description" content="Math Quest Caribbean: primary mathematics practice for Kindergarten to Grade 6.">
   <title>Math Quest Caribbean</title>
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
   <script src="online.js?v=10" defer></script>
   <script src="question-visuals.js?v=6" defer></script>
   <script src="app.js?v=11" defer></script>
   <script src="discovery-lab.js?v=2" defer></script>
   <script src="cpea-diagrams.js?v=4" defer></script>
   <script src="cpea-practice.js?v=7" defer></script>
+  <script src="basic-math-skill.js?v=1" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -107,6 +108,48 @@
     <button id="cpeaNext" class="primary-button" type="button" hidden>Next question</button>
   </div>
   <p id="cpeaAccessFootnote" class="cpea-footnote">During the free pilot, visitors can practise without registering; guest results appear only in the current session. Signed-in students’ completed scores are verified and saved online, and their enrolled teachers can view them in the class dashboard. Each teacher account supports a maximum of 35 students.</p>
+</section>
+<section id="basicMathSkill" class="panel basic-math-skill" aria-labelledby="basicMathHeading">
+  <p class="eyebrow">FAST FACTS • MENTAL MATH • NUMBER PATTERNS</p>
+  <h2 id="basicMathHeading">⚡ Basic Math Skill</h2>
+  <p>Build fluency with addition and subtraction fact families, times tables <strong>2–12</strong>, their related and alternative division facts, and growing or shrinking number patterns. Each question allows <strong>five seconds</strong> to type a whole-number answer and press Enter or Submit.</p>
+  <div class="basic-settings">
+    <label for="basicCategory">Choose a skill
+      <select id="basicCategory">
+        <option value="mixed">Mixed mental math challenge</option>
+        <option value="multiply">Multiplication tables (2–12)</option>
+        <option value="divide">Division facts (2–12)</option>
+        <option value="families">Multiplication and division fact families</option>
+        <option value="add">Addition facts</option>
+        <option value="subtract">Subtraction facts</option>
+        <option value="patterns">Growing and shrinking number patterns</option>
+      </select>
+    </label>
+    <label id="basicTableRow" for="basicTable">Times table
+      <select id="basicTable"><option value="0">Mixed 2–12</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select>
+    </label>
+    <label id="basicSumRow" for="basicSum">Addition/subtraction sum limit
+      <select id="basicSum"><option value="10">Up to 10</option><option value="18" selected>Up to 18</option></select>
+    </label>
+    <label for="basicCount">Questions per round
+      <select id="basicCount"><option value="10" selected>10 questions</option><option value="20">20 questions</option><option value="30">30 questions</option></select>
+    </label>
+  </div>
+  <p class="basic-help">Pilot practice is free and requires no sign-in. Questions are original, adapted to the topic types in the supplied Math-Drills worksheets. Scores are shown for this round only and are not submitted to teacher records.</p>
+  <button id="basicStart" class="primary-button" type="button">Start five-second challenge</button>
+  <div id="basicPlay" class="basic-play" hidden>
+    <div class="basic-stats"><strong id="basicQuestionNumber">1 / 10</strong><strong id="basicScore">0 correct</strong><strong id="basicMissed">0 missed</strong><strong id="basicTimer" aria-label="Time remaining">5.0 s</strong></div>
+    <div class="basic-timer-track" aria-hidden="true"><div id="basicTimerFill"></div></div>
+    <p id="basicTopic" class="basic-topic"></p>
+    <p id="basicPrompt" class="basic-prompt" aria-live="polite"></p>
+    <div class="basic-answer"><label for="basicInput">Your answer</label><input id="basicInput" type="number" min="0" step="1" inputmode="numeric" autocomplete="off" placeholder="Type number" aria-describedby="basicFeedback"><button id="basicSubmit" class="primary-button" type="button">Submit ↵</button></div>
+    <p id="basicFeedback" class="basic-feedback" role="status" aria-live="polite"></p>
+    <button id="basicStop" class="secondary-button" type="button">End practice</button>
+  </div>
+  <div id="basicResults" class="basic-results" hidden>
+    <h3>Round complete!</h3><p id="basicFinishSummary" role="status"></p>
+    <details><summary>Review questions and answers</summary><ol id="basicReview"></ol></details>
+  </div>
 </section>
 <div id="workspace" class="hidden"><div class="session-bar"><strong id="signedIn"></strong><button id="logout" class="secondary-button" type="button">Log out</button></div>
     <nav hidden class="role-switch" aria-label="Choose workspace">
