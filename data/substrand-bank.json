@@ -7028,7 +7028,7 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Remember",
-      "question": "A lesson starts at 2:00 a.m. and ends half an hour later. How many minutes does it last?",
+      "question": "A lesson starts at 6:00 a.m. and ends half an hour later. How many minutes does it last?",
       "options": [
         "40",
         "30",
@@ -7046,7 +7046,7 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Remember",
-      "question": "A clock shows 3:30 a.m.. How many minutes remain until 4:00 a.m.?",
+      "question": "A clock shows 7:30 a.m. How many minutes remain until 8:00 a.m.?",
       "options": [
         "30",
         "15",
@@ -7064,7 +7064,7 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Remember",
-      "question": "A journey begins at 4:00 and ends at 6:00. How many hours passed?",
+      "question": "A journey begins at 8:00 and ends at 10:00. How many hours passed?",
       "options": [
         "1",
         "3",
@@ -7082,7 +7082,7 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Remember",
-      "question": "A clock moves from 5:00 to 6:00. How many minutes passed?",
+      "question": "A clock moves from 9:00 to 10:00. How many minutes passed?",
       "options": [
         "90",
         "60",
@@ -7100,7 +7100,7 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Understand",
-      "question": "A lesson starts at 6:00 a.m. and ends half an hour later. How many minutes does it last?",
+      "question": "A lesson starts at 10:00 a.m. and ends half an hour later. How many minutes does it last?",
       "options": [
         "30",
         "20",
@@ -7118,7 +7118,7 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Understand",
-      "question": "A clock shows 7:30 a.m.. How many minutes remain until 8:00 a.m.?",
+      "question": "A clock shows 6:30 a.m. How many minutes remain until 7:00 a.m.?",
       "options": [
         "15",
         "45",
@@ -7136,7 +7136,7 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Understand",
-      "question": "A journey begins at 8:00 and ends at 10:00. How many hours passed?",
+      "question": "A journey begins at 7:00 and ends at 9:00. How many hours passed?",
       "options": [
         "3",
         "2",
@@ -7154,7 +7154,7 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Understand",
-      "question": "A clock moves from 9:00 to 10:00. How many minutes passed?",
+      "question": "A clock moves from 8:00 to 9:00. How many minutes passed?",
       "options": [
         "60",
         "30",
@@ -7172,7 +7172,7 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Apply",
-      "question": "A lesson starts at 10:00 a.m. and ends half an hour later. How many minutes does it last?",
+      "question": "A lesson starts at 9:00 a.m. and ends half an hour later. How many minutes does it last?",
       "options": [
         "20",
         "40",
@@ -7195,7 +7195,7 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Apply",
-      "question": "A clock shows 2:30 a.m.. How many minutes remain until 3:00 a.m.?",
+      "question": "A clock shows 10:30 a.m. How many minutes remain until 11:00 a.m.?",
       "options": [
         "45",
         "30",
@@ -10007,11 +10007,11 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Remember",
-      "question": "A class begins at 2:00 a.m. and lasts 30 minutes. At what time does it end?",
+      "question": "A class begins at 6:00 a.m. and lasts 30 minutes. At what time does it end?",
       "options": [
-        "2:30 a.m.",
-        "2:15 a.m.",
-        "2:45 a.m."
+        "6:30 a.m.",
+        "6:15 a.m.",
+        "6:45 a.m."
       ],
       "answer": 0,
       "explanation": "Half past is 30 minutes after the hour.",
@@ -10026,11 +10026,11 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Remember",
-      "question": "A meeting begins at 3:15 a.m. and lasts 30 minutes. What is the finishing time?",
+      "question": "A meeting begins at 7:15 a.m. and lasts 30 minutes. What is the finishing time?",
       "options": [
-        "3:30 a.m.",
-        "4:00 a.m.",
-        "3:45 a.m."
+        "7:30 a.m.",
+        "8:00 a.m.",
+        "7:45 a.m."
       ],
       "answer": 2,
       "explanation": "From quarter past to quarter to is half an hour.",
@@ -10045,7 +10045,7 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Remember",
-      "question": "A lesson begins at 4:00 a.m. and ends at 4:45 a.m.. What is its duration in minutes?",
+      "question": "A lesson begins at 8:00 a.m. and ends at 8:45 a.m. What is its duration in minutes?",
       "options": [
         "60",
         "45",
@@ -10064,7 +10064,7 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Remember",
-      "question": "An activity runs from 5:15 a.m. until 5:45 a.m.. How many minutes pass?",
+      "question": "An activity runs from 9:15 a.m. until 9:45 a.m. How many minutes pass?",
       "options": [
         "30",
         "15",
@@ -10083,11 +10083,11 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Understand",
-      "question": "A class begins at 6:00 a.m. and lasts 30 minutes. At what time does it end?",
+      "question": "A class begins at 10:00 a.m. and lasts 30 minutes. At what time does it end?",
       "options": [
-        "6:15 a.m.",
-        "6:45 a.m.",
-        "6:30 a.m."
+        "10:15 a.m.",
+        "10:45 a.m.",
+        "10:30 a.m."
       ],
       "answer": 2,
       "explanation": "Half past is 30 minutes after the hour.",
@@ -10102,11 +10102,11 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Understand",
-      "question": "A meeting begins at 7:15 a.m. and lasts 30 minutes. What is the finishing time?",
+      "question": "A meeting begins at 6:15 a.m. and lasts 30 minutes. What is the finishing time?",
       "options": [
-        "8:00 a.m.",
-        "7:45 a.m.",
-        "7:30 a.m."
+        "7:00 a.m.",
+        "6:45 a.m.",
+        "6:30 a.m."
       ],
       "answer": 1,
       "explanation": "From quarter past to quarter to is half an hour.",
@@ -10121,7 +10121,7 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Understand",
-      "question": "A lesson begins at 8:00 a.m. and ends at 8:45 a.m.. What is its duration in minutes?",
+      "question": "A lesson begins at 7:00 a.m. and ends at 7:45 a.m. What is its duration in minutes?",
       "options": [
         "45",
         "30",
@@ -10140,7 +10140,7 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Understand",
-      "question": "An activity runs from 9:15 a.m. until 9:45 a.m.. How many minutes pass?",
+      "question": "An activity runs from 8:15 a.m. until 8:45 a.m. How many minutes pass?",
       "options": [
         "15",
         "45",
@@ -10159,11 +10159,11 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Apply",
-      "question": "A class begins at 10:00 a.m. and lasts 30 minutes. At what time does it end?",
+      "question": "A class begins at 9:00 a.m. and lasts 30 minutes. At what time does it end?",
       "options": [
-        "10:45 a.m.",
-        "10:30 a.m.",
-        "10:15 a.m."
+        "9:45 a.m.",
+        "9:30 a.m.",
+        "9:15 a.m."
       ],
       "answer": 1,
       "explanation": "Half past is 30 minutes after the hour.",
@@ -10183,11 +10183,11 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Apply",
-      "question": "A meeting begins at 2:15 a.m. and lasts 30 minutes. What is the finishing time?",
+      "question": "A meeting begins at 10:15 a.m. and lasts 30 minutes. What is the finishing time?",
       "options": [
-        "2:45 a.m.",
-        "2:30 a.m.",
-        "3:00 a.m."
+        "10:45 a.m.",
+        "10:30 a.m.",
+        "11:00 a.m."
       ],
       "answer": 0,
       "explanation": "From quarter past to quarter to is half an hour.",
@@ -31154,7 +31154,7 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Apply",
-      "question": "A journey begins at 3:00 and ends at 5:00. How many hours passed?",
+      "question": "A journey begins at 6:00 and ends at 8:00. How many hours passed?",
       "options": [
         "2",
         "1",
@@ -31173,7 +31173,7 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Apply",
-      "question": "A clock moves from 4:00 to 5:00. How many minutes passed?",
+      "question": "A clock moves from 7:00 to 8:00. How many minutes passed?",
       "options": [
         "30",
         "90",
@@ -31192,7 +31192,7 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Analyse",
-      "question": "Analyse the clock information and calculate the result: A lesson starts at 5:00 a.m. and ends half an hour later. How many minutes does it last?",
+      "question": "Analyse the clock information and calculate the result: A lesson starts at 8:00 a.m. and ends half an hour later. How many minutes does it last?",
       "options": [
         "40",
         "30",
@@ -31216,7 +31216,7 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Analyse",
-      "question": "Analyse the clock information and calculate the result: A clock shows 6:30 a.m.. How many minutes remain until 7:00 a.m.?",
+      "question": "Analyse the clock information and calculate the result: A clock shows 9:30 a.m. How many minutes remain until 10:00 a.m.?",
       "options": [
         "30",
         "15",
@@ -31240,7 +31240,7 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Analyse",
-      "question": "Analyse the clock information and calculate the result: A journey begins at 7:00 and ends at 9:00. How many hours passed?",
+      "question": "Analyse the clock information and calculate the result: A journey begins at 10:00 and ends at 12:00. How many hours passed?",
       "options": [
         "1",
         "3",
@@ -31264,7 +31264,7 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Analyse",
-      "question": "Analyse the clock information and calculate the result: A clock moves from 8:00 to 9:00. How many minutes passed?",
+      "question": "Analyse the clock information and calculate the result: A clock moves from 6:00 to 7:00. How many minutes passed?",
       "options": [
         "90",
         "60",
@@ -31288,7 +31288,7 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the time calculation and select the supported conclusion: A lesson starts at 9:00 a.m. and ends half an hour later. How many minutes does it last?",
+      "question": "Evaluate the time calculation and select the supported conclusion: A lesson starts at 7:00 a.m. and ends half an hour later. How many minutes does it last?",
       "options": [
         "30 — Half an hour is 30 minutes.",
         "20 — The shortest guess must be true.",
@@ -31312,7 +31312,7 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the time calculation and select the supported conclusion: A clock shows 10:30 a.m.. How many minutes remain until 11:00 a.m.?",
+      "question": "Evaluate the time calculation and select the supported conclusion: A clock shows 8:30 a.m. How many minutes remain until 9:00 a.m.?",
       "options": [
         "15 — The shortest guess must be true.",
         "45 — We do not need to count minutes.",
@@ -31336,7 +31336,7 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the time calculation and select the supported conclusion: A journey begins at 2:00 and ends at 4:00. How many hours passed?",
+      "question": "Evaluate the time calculation and select the supported conclusion: A journey begins at 9:00 and ends at 11:00. How many hours passed?",
       "options": [
         "3 — We do not need to count minutes.",
         "2 — Count two full hours.",
@@ -31360,7 +31360,7 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the time calculation and select the supported conclusion: A clock moves from 3:00 to 4:00. How many minutes passed?",
+      "question": "Evaluate the time calculation and select the supported conclusion: A clock moves from 10:00 to 11:00. How many minutes passed?",
       "options": [
         "60 — One hour is 60 minutes.",
         "30 — The shortest guess must be true.",
@@ -34854,7 +34854,7 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Apply",
-      "question": "A lesson begins at 3:00 a.m. and ends at 3:45 a.m.. What is its duration in minutes?",
+      "question": "A lesson begins at 6:00 a.m. and ends at 6:45 a.m. What is its duration in minutes?",
       "options": [
         "30",
         "60",
@@ -34873,7 +34873,7 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Apply",
-      "question": "An activity runs from 4:15 a.m. until 4:45 a.m.. How many minutes pass?",
+      "question": "An activity runs from 7:15 a.m. until 7:45 a.m. How many minutes pass?",
       "options": [
         "45",
         "30",
@@ -34892,11 +34892,11 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Analyse",
-      "question": "Analyse the clock information and calculate the result: A class begins at 5:00 a.m. and lasts 30 minutes. At what time does it end?",
+      "question": "Analyse the clock information and calculate the result: A class begins at 8:00 a.m. and lasts 30 minutes. At what time does it end?",
       "options": [
-        "5:30 a.m.",
-        "5:15 a.m.",
-        "5:45 a.m."
+        "8:30 a.m.",
+        "8:15 a.m.",
+        "8:45 a.m."
       ],
       "answer": 0,
       "explanation": "Half past is 30 minutes after the hour.",
@@ -34916,11 +34916,11 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Analyse",
-      "question": "Analyse the clock information and calculate the result: A meeting begins at 6:15 a.m. and lasts 30 minutes. What is the finishing time?",
+      "question": "Analyse the clock information and calculate the result: A meeting begins at 9:15 a.m. and lasts 30 minutes. What is the finishing time?",
       "options": [
-        "6:30 a.m.",
-        "7:00 a.m.",
-        "6:45 a.m."
+        "9:30 a.m.",
+        "10:00 a.m.",
+        "9:45 a.m."
       ],
       "answer": 2,
       "explanation": "From quarter past to quarter to is half an hour.",
@@ -34940,7 +34940,7 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Analyse",
-      "question": "Analyse the clock information and calculate the result: A lesson begins at 7:00 a.m. and ends at 7:45 a.m.. What is its duration in minutes?",
+      "question": "Analyse the clock information and calculate the result: A lesson begins at 10:00 a.m. and ends at 10:45 a.m. What is its duration in minutes?",
       "options": [
         "60",
         "45",
@@ -34964,7 +34964,7 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Analyse",
-      "question": "Analyse the clock information and calculate the result: An activity runs from 8:15 a.m. until 8:45 a.m.. How many minutes pass?",
+      "question": "Analyse the clock information and calculate the result: An activity runs from 6:15 a.m. until 6:45 a.m. How many minutes pass?",
       "options": [
         "30",
         "15",
@@ -34988,11 +34988,11 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the time calculation and select the supported conclusion: A class begins at 9:00 a.m. and lasts 30 minutes. At what time does it end?",
+      "question": "Evaluate the time calculation and select the supported conclusion: A class begins at 7:00 a.m. and lasts 30 minutes. At what time does it end?",
       "options": [
-        "9:15 a.m. — The shortest guess must be true.",
-        "9:45 a.m. — We do not need to count minutes.",
-        "9:30 a.m. — Half past is 30 minutes after the hour."
+        "7:15 a.m. — The shortest guess must be true.",
+        "7:45 a.m. — We do not need to count minutes.",
+        "7:30 a.m. — Half past is 30 minutes after the hour."
       ],
       "answer": 2,
       "explanation": "Half past is 30 minutes after the hour.",
@@ -35012,11 +35012,11 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the time calculation and select the supported conclusion: A meeting begins at 10:15 a.m. and lasts 30 minutes. What is the finishing time?",
+      "question": "Evaluate the time calculation and select the supported conclusion: A meeting begins at 8:15 a.m. and lasts 30 minutes. What is the finishing time?",
       "options": [
-        "11:00 a.m. — We do not need to count minutes.",
-        "10:45 a.m. — From quarter past to quarter to is half an hour.",
-        "10:30 a.m. — The shortest guess must be true."
+        "9:00 a.m. — We do not need to count minutes.",
+        "8:45 a.m. — From quarter past to quarter to is half an hour.",
+        "8:30 a.m. — The shortest guess must be true."
       ],
       "answer": 1,
       "explanation": "From quarter past to quarter to is half an hour.",
@@ -35036,7 +35036,7 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the time calculation and select the supported conclusion: A lesson begins at 2:00 a.m. and ends at 2:45 a.m.. What is its duration in minutes?",
+      "question": "Evaluate the time calculation and select the supported conclusion: A lesson begins at 9:00 a.m. and ends at 9:45 a.m. What is its duration in minutes?",
       "options": [
         "45 — Three quarter hours equal 45 minutes.",
         "30 — The shortest guess must be true.",
@@ -35060,7 +35060,7 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the time calculation and select the supported conclusion: An activity runs from 3:15 a.m. until 3:45 a.m.. How many minutes pass?",
+      "question": "Evaluate the time calculation and select the supported conclusion: An activity runs from 10:15 a.m. until 10:45 a.m. How many minutes pass?",
       "options": [
         "15 — The shortest guess must be true.",
         "45 — We do not need to count minutes.",
