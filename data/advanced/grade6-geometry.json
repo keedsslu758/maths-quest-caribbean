@@ -1,0 +1,262 @@
+{
+  "grade": "6",
+  "strand": "geometry",
+  "reviewStatus": "Pilot: performance-standard mapping requires curriculum officer verification",
+  "questions": [
+    {
+      "id": "ADV-6-geometry-1",
+      "grade": "6",
+      "strand": "geometry",
+      "topic": "Reverse perimeter",
+      "question": "A rectangle has perimeter 60 m and width 12 m. What is its length in metres?",
+      "options": [
+        "30",
+        "13",
+        "18",
+        "22"
+      ],
+      "answer": 2,
+      "explanation": "60 ÷ 2 − 12 = 18.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-6-geometry-2",
+      "grade": "6",
+      "strand": "geometry",
+      "topic": "Spatial visualisation",
+      "question": "A solid 5 × 5 × 5 array of unit cubes is painted on every outside face. How many unit cubes have paint on them?",
+      "options": [
+        "92",
+        "98",
+        "103",
+        "111"
+      ],
+      "answer": 1,
+      "explanation": "125 total cubes minus 27 inner cubes = 98.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-6-geometry-3",
+      "grade": "6",
+      "strand": "geometry",
+      "topic": "Angle deduction",
+      "question": "Two triangle angles are 53° and 70°. Find the third angle in degrees.",
+      "options": [
+        "57",
+        "63",
+        "71",
+        "50"
+      ],
+      "answer": 0,
+      "explanation": "180 − 53 − 70 = 57.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-6-geometry-4",
+      "grade": "6",
+      "strand": "geometry",
+      "topic": "Polygon deduction",
+      "question": "A regular hexagonal garden has perimeter 72 cm on a model. Two sides need no fencing because they meet a wall. How many centimetres of fencing are needed for the other four sides?",
+      "options": [
+        "55",
+        "63",
+        "43",
+        "48"
+      ],
+      "answer": 3,
+      "explanation": "Each side is 12 cm, so four sides require 48 cm.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-6-geometry-5",
+      "grade": "6",
+      "strand": "geometry",
+      "topic": "Composite shapes",
+      "question": "From a 13 cm by 9 cm rectangle, a 2 cm by 2 cm square is cut out. What area remains in square centimetres?",
+      "options": [
+        "129",
+        "107",
+        "113",
+        "121"
+      ],
+      "answer": 2,
+      "explanation": "117 − 4 = 113.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-6-geometry-6",
+      "grade": "6",
+      "strand": "geometry",
+      "topic": "Reverse perimeter",
+      "question": "A rectangle has perimeter 70 m and width 14 m. What is its length in metres?",
+      "options": [
+        "14",
+        "21",
+        "25",
+        "38"
+      ],
+      "answer": 1,
+      "explanation": "70 ÷ 2 − 14 = 21.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-6-geometry-7",
+      "grade": "6",
+      "strand": "geometry",
+      "topic": "Spatial visualisation",
+      "question": "A solid 6 × 6 × 6 array of unit cubes is painted on every outside face. How many unit cubes have paint on them?",
+      "options": [
+        "152",
+        "157",
+        "164",
+        "147"
+      ],
+      "answer": 0,
+      "explanation": "216 total cubes minus 64 inner cubes = 152.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-6-geometry-8",
+      "grade": "6",
+      "strand": "geometry",
+      "topic": "Angle deduction",
+      "question": "Two triangle angles are 59° and 74°. Find the third angle in degrees.",
+      "options": [
+        "53",
+        "60",
+        "41",
+        "47"
+      ],
+      "answer": 3,
+      "explanation": "180 − 59 − 74 = 47.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-6-geometry-9",
+      "grade": "6",
+      "strand": "geometry",
+      "topic": "Polygon deduction",
+      "question": "A regular hexagonal garden has perimeter 84 cm on a model. Two sides need no fencing because they meet a wall. How many centimetres of fencing are needed for the other four sides?",
+      "options": [
+        "70",
+        "49",
+        "56",
+        "63"
+      ],
+      "answer": 2,
+      "explanation": "Each side is 14 cm, so four sides require 56 cm.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-6-geometry-10",
+      "grade": "6",
+      "strand": "geometry",
+      "topic": "Composite shapes",
+      "question": "From a 16 cm by 10 cm rectangle, a 3 cm by 3 cm square is cut out. What area remains in square centimetres?",
+      "options": [
+        "146",
+        "151",
+        "159",
+        "166"
+      ],
+      "answer": 1,
+      "explanation": "160 − 9 = 151.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-6-geometry-11",
+      "grade": "6",
+      "strand": "geometry",
+      "topic": "Reverse perimeter",
+      "question": "A rectangle has perimeter 80 m and width 16 m. What is its length in metres?",
+      "options": [
+        "24",
+        "28",
+        "40",
+        "18"
+      ],
+      "answer": 0,
+      "explanation": "80 ÷ 2 − 16 = 24.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-6-geometry-12",
+      "grade": "6",
+      "strand": "geometry",
+      "topic": "Spatial visualisation",
+      "question": "A solid 7 × 7 × 7 array of unit cubes is painted on every outside face. How many unit cubes have paint on them?",
+      "options": [
+        "223",
+        "235",
+        "211",
+        "218"
+      ],
+      "answer": 3,
+      "explanation": "343 total cubes minus 125 inner cubes = 218.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-6-geometry-13",
+      "grade": "6",
+      "strand": "geometry",
+      "topic": "Angle deduction",
+      "question": "Two triangle angles are 65° and 78°. Find the third angle in degrees.",
+      "options": [
+        "49",
+        "32",
+        "37",
+        "43"
+      ],
+      "answer": 2,
+      "explanation": "180 − 65 − 78 = 37.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-6-geometry-14",
+      "grade": "6",
+      "strand": "geometry",
+      "topic": "Polygon deduction",
+      "question": "A regular hexagonal garden has perimeter 96 cm on a model. Two sides need no fencing because they meet a wall. How many centimetres of fencing are needed for the other four sides?",
+      "options": [
+        "58",
+        "64",
+        "71",
+        "77"
+      ],
+      "answer": 1,
+      "explanation": "Each side is 16 cm, so four sides require 64 cm.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-6-geometry-15",
+      "grade": "6",
+      "strand": "geometry",
+      "topic": "Composite shapes",
+      "question": "From a 19 cm by 11 cm rectangle, a 4 cm by 4 cm square is cut out. What area remains in square centimetres?",
+      "options": [
+        "193",
+        "201",
+        "207",
+        "186"
+      ],
+      "answer": 0,
+      "explanation": "209 − 16 = 193.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    }
+  ]
+}
