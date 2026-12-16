@@ -1500,361 +1500,401 @@
       "grade": "2",
       "strand": "number",
       "strandName": "Number Sense",
-      "topic": "Number recognition",
-      "standard": "MT.2.CS.NS.4",
-      "standardText": "Use tools and strategies to perform addition and subtraction tasks with whole numbers up to 99.",
+      "topic": "Understanding Numbers",
+      "standard": "MT.2.NS.UN.1",
+      "standardText": "OECS Grade 2 UN: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Remember",
-      "question": "Which numeral represents 40?",
+      "question": "Which numeral is 4 tens and 7 ones?",
       "options": [
-        "41",
-        "40",
-        "39"
+        "37",
+        "47",
+        "57"
       ],
       "answer": 1,
-      "explanation": "The numeral for 40 is 40.",
-      "difficulty": "Developing"
+      "explanation": "Tens and ones combine to make 47.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "number",
       "strandName": "Number Sense",
-      "topic": "Number order",
-      "standard": "MT.2.CS.NS.4",
-      "standardText": "Use tools and strategies to perform addition and subtraction tasks with whole numbers up to 99.",
+      "topic": "Operational Sense",
+      "standard": "MT.2.NS.OS.1",
+      "standardText": "OECS Grade 2 OS: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Remember",
-      "question": "Which number is greatest?",
+      "question": "Calculate 54 − 5.",
       "options": [
-        "38",
-        "42",
-        "40"
+        "49",
+        "51",
+        "47"
       ],
-      "answer": 1,
-      "explanation": "42 is greater than 40 and 38.",
-      "difficulty": "Developing"
+      "answer": 0,
+      "explanation": "Subtract a one-digit number from a two-digit number.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "number",
       "strandName": "Number Sense",
-      "topic": "Place value",
-      "standard": "MT.2.CS.NS.4",
-      "standardText": "Use tools and strategies to perform addition and subtraction tasks with whole numbers up to 99.",
-      "bloomLevel": "Understand",
-      "question": "In 59, what is the value of the digit in the tens place?",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.2.NS.PR.1",
+      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Remember",
+      "question": "A set of 8 objects is divided into halves. How many in each half?",
       "options": [
-        "0",
-        "50",
-        "9"
+        "4",
+        "6",
+        "2"
       ],
-      "answer": 1,
-      "explanation": "The tens digit is 5, so its value is 50.",
-      "difficulty": "Developing"
+      "answer": 0,
+      "explanation": "Two equal parts share the total equally.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "number",
       "strandName": "Number Sense",
-      "topic": "Addition",
-      "standard": "MT.2.CS.NS.4",
-      "standardText": "Use tools and strategies to perform addition and subtraction with whole numbers up to 99.",
-      "bloomLevel": "Understand",
-      "question": "What is 35 + 24?",
+      "topic": "Number Pattern",
+      "standard": "MT.2.NS.NP.1",
+      "standardText": "OECS Grade 2 NP: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Remember",
+      "question": "A pattern starts at 27 and increases by 20. What is its third term?",
       "options": [
+        "87",
+        "47",
+        "67"
+      ],
+      "answer": 2,
+      "explanation": "Add two equal jumps.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "number",
+      "strandName": "Number Sense",
+      "topic": "Operational Sense",
+      "standard": "MT.2.NS.OS.1",
+      "standardText": "OECS Grade 2 OS: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Understand",
+      "question": "A class has 60 pencils and shares 7 with another class. How many remain?",
+      "options": [
+        "51",
+        "53",
+        "55"
+      ],
+      "answer": 1,
+      "explanation": "Subtract the pencils shared.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "number",
+      "strandName": "Number Sense",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.2.NS.PR.1",
+      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Understand",
+      "question": "4 bags contain 5 oranges each. How many altogether?",
+      "options": [
+        "20",
+        "22",
+        "18"
+      ],
+      "answer": 0,
+      "explanation": "Repeated addition models equal groups.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "number",
+      "strandName": "Number Sense",
+      "topic": "Number Pattern",
+      "standard": "MT.2.NS.NP.1",
+      "standardText": "OECS Grade 2 NP: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Understand",
+      "question": "Analyse the model or calculation: What comes next: 28, 30, 32, ___?",
+      "options": [
+        "32",
+        "34",
+        "36"
+      ],
+      "answer": 1,
+      "explanation": "Add 2 each time.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "numberLine",
+        "start": 11,
+        "step": 3
+      },
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "number",
+      "strandName": "Number Sense",
+      "topic": "Understanding Numbers",
+      "standard": "MT.2.NS.UN.1",
+      "standardText": "OECS Grade 2 UN: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Understand",
+      "question": "What number comes immediately before 61?",
+      "options": [
+        "62",
         "58",
-        "59",
         "60"
       ],
-      "answer": 1,
-      "explanation": "35 + 24 = 59.",
-      "difficulty": "Developing"
+      "answer": 2,
+      "explanation": "Count back one.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "number",
       "strandName": "Number Sense",
-      "topic": "Subtraction",
-      "standard": "MT.2.CS.NS.4",
-      "standardText": "Use tools and strategies to perform addition and subtraction with whole numbers up to 99.",
-      "bloomLevel": "Understand",
-      "question": "What is 64 − 35?",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.2.NS.PR.1",
+      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Apply",
+      "question": "How many equal rows of 4 can be formed using 16 counters?",
       "options": [
-        "39",
+        "4",
+        "6",
+        "2"
+      ],
+      "answer": 0,
+      "explanation": "Divide total counters by counters per row.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "number",
+      "strandName": "Number Sense",
+      "topic": "Number Pattern",
+      "standard": "MT.2.NS.NP.1",
+      "standardText": "OECS Grade 2 NP: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Apply",
+      "question": "Analyse the model or calculation: What number precedes 34 when skip-counting by 5?",
+      "options": [
         "29",
+        "34",
+        "24"
+      ],
+      "answer": 0,
+      "explanation": "Subtract 5.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "numberLine",
+        "start": 10,
+        "step": 5
+      },
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "measurement",
+      "strandName": "Understanding Measurement",
+      "topic": "Linear Measurement",
+      "standard": "MT.2.M.LM.1",
+      "standardText": "OECS Grade 2 LM: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Remember",
+      "question": "A first object measures 26 cm and another measures 9 cm. What is the difference?",
+      "options": [
+        "15",
+        "17",
         "19"
       ],
       "answer": 1,
-      "explanation": "64 − 35 = 29.",
-      "difficulty": "Developing"
+      "explanation": "Subtract smaller from larger.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
-      "strand": "number",
-      "strandName": "Number Sense",
-      "topic": "Multiplication",
-      "standard": "MT.2.CS.NS.4",
-      "standardText": "Use tools and strategies to perform addition and subtraction tasks with whole numbers up to 99.",
-      "bloomLevel": "Apply",
-      "question": "There are 6 groups with 36 items in each group. How many items are there altogether?",
+      "strand": "measurement",
+      "strandName": "Understanding Measurement",
+      "topic": "Measuring Capacity",
+      "standard": "MT.2.M.MC.1",
+      "standardText": "OECS Grade 2 MC: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Remember",
+      "question": "Two objects measure 27 L and 10 L. What is their combined measure?",
       "options": [
-        "215",
-        "216",
-        "217"
+        "37",
+        "39",
+        "35"
       ],
-      "answer": 1,
-      "explanation": "6 × 36 = 216.",
-      "difficulty": "Developing"
+      "answer": 0,
+      "explanation": "Add the measurements in the same units.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
-      "strand": "number",
-      "strandName": "Number Sense",
-      "topic": "Division",
-      "standard": "MT.2.CS.NS.4",
-      "standardText": "Use tools and strategies to perform addition and subtraction tasks with whole numbers up to 99.",
-      "bloomLevel": "Apply",
-      "question": "36 items are shared equally among 4 pupils. How many does each pupil receive?",
+      "strand": "measurement",
+      "strandName": "Understanding Measurement",
+      "topic": "Measuring Mass",
+      "standard": "MT.2.M.MM.1",
+      "standardText": "OECS Grade 2 MM: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Remember",
+      "question": "A container has 36 kg and loses 12 kg. How much is left?",
       "options": [
-        "8",
-        "9",
-        "10"
+        "24",
+        "26",
+        "22"
       ],
-      "answer": 1,
-      "explanation": "36 ÷ 4 = 9.",
-      "difficulty": "Developing"
+      "answer": 0,
+      "explanation": "Subtract the amount removed.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
-      "strand": "number",
-      "strandName": "Number Sense",
-      "topic": "Number pattern",
-      "standard": "MT.2.CS.NS.4",
-      "standardText": "Use tools and strategies to perform addition and subtraction tasks with whole numbers up to 99.",
-      "bloomLevel": "Apply",
-      "question": "Look at the pattern: 40, 45, 50, ___. What comes next?",
+      "strand": "measurement",
+      "strandName": "Understanding Measurement",
+      "topic": "Understanding Time",
+      "standard": "MT.2.M.UT.1",
+      "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Remember",
+      "question": "A lesson runs from 7:00 to 8:00. How many minutes long is it?",
       "options": [
-        "52",
+        "65",
         "55",
         "60"
       ],
-      "answer": 1,
-      "explanation": "The pattern increases by 5 each time.",
-      "difficulty": "Developing"
-    },
-    {
-      "grade": "2",
-      "strand": "number",
-      "strandName": "Number Sense",
-      "topic": "Reasoning about operations",
-      "standard": "MT.2.CS.NS.4",
-      "standardText": "Use tools and strategies to perform addition and subtraction tasks with whole numbers up to 99.",
-      "bloomLevel": "Analyse",
-      "question": "A pupil says 40 + 9 is the same as 40 × 2. Is the pupil correct?",
-      "options": [
-        "No, the sum is 49",
-        "Yes, both equal 80",
-        "No, the sum is 50"
-      ],
-      "answer": 0,
-      "explanation": "40 + 9 = 49, while 40 × 2 = 80.",
-      "difficulty": "Developing"
-    },
-    {
-      "grade": "2",
-      "strand": "number",
-      "strandName": "Number Sense",
-      "topic": "Choosing a strategy",
-      "standard": "MT.2.CS.NS.4",
-      "standardText": "Use tools and strategies to perform addition and subtraction tasks with whole numbers up to 99.",
-      "bloomLevel": "Analyse",
-      "question": "A pupil estimates an answer before calculating. Why is this useful?",
-      "options": [
-        "It helps check whether the calculated answer is reasonable",
-        "It changes the numbers in the question",
-        "It removes the need to calculate"
-      ],
-      "answer": 0,
-      "explanation": "An estimate gives a sensible value to compare with the exact answer.",
-      "difficulty": "Developing"
+      "answer": 2,
+      "explanation": "One hour is 60 minutes.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "measurement",
       "strandName": "Understanding Measurement",
-      "topic": "Units of measure",
-      "standard": "MT.2.CS.UM.4",
-      "standardText": "Perform various tasks related to Eastern Caribbean coins and notes involving sums of money up to $20.",
-      "bloomLevel": "Remember",
-      "question": "Which unit is most suitable for measuring the length of a classroom?",
-      "options": [
-        "Centimetres only",
-        "Metres",
-        "Litres"
-      ],
-      "answer": 1,
-      "explanation": "A classroom length is suitably measured in metres.",
-      "difficulty": "Developing"
-    },
-    {
-      "grade": "2",
-      "strand": "measurement",
-      "strandName": "Understanding Measurement",
-      "topic": "Time vocabulary",
-      "standard": "MT.2.CS.UM.4",
-      "standardText": "Perform various tasks related to Eastern Caribbean coins and notes involving sums of money up to $20.",
-      "bloomLevel": "Remember",
-      "question": "How many days are in one week?",
-      "options": [
-        "5",
-        "7",
-        "10"
-      ],
-      "answer": 1,
-      "explanation": "A week has 7 days.",
-      "difficulty": "Developing"
-    },
-    {
-      "grade": "2",
-      "strand": "measurement",
-      "strandName": "Understanding Measurement",
-      "topic": "Money",
-      "standard": "MT.2.CS.UM.4",
-      "standardText": "Perform various tasks related to Eastern Caribbean coins and notes involving sums of money up to $20.",
+      "topic": "Measuring Capacity",
+      "standard": "MT.2.M.MC.1",
+      "standardText": "OECS Grade 2 MC: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Understand",
-      "question": "Which currency is used in Saint Lucia?",
+      "question": "Which measurement is greater: 25, 27 or 29 L?",
       "options": [
-        "Eastern Caribbean dollars",
-        "US cents only",
-        "Pounds sterling"
+        "27",
+        "29",
+        "31"
       ],
-      "answer": 0,
-      "explanation": "Saint Lucia uses the Eastern Caribbean dollar (EC$).",
-      "difficulty": "Developing"
+      "answer": 1,
+      "explanation": "Compare the values given in the same unit.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "measurement",
       "strandName": "Understanding Measurement",
-      "topic": "Money addition",
-      "standard": "MT.2.CS.UM.4",
-      "standardText": "Perform various tasks related to Eastern Caribbean coins and notes involving sums of money up to $20.",
+      "topic": "Measuring Mass",
+      "standard": "MT.2.M.MM.1",
+      "standardText": "OECS Grade 2 MM: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Understand",
-      "question": "A snack costs EC$8 and a drink costs EC$5. What is the total cost?",
+      "question": "A first object measures 30 kg and another measures 13 kg. What is the difference?",
       "options": [
-        "EC$12",
-        "EC$13",
-        "EC$14"
+        "17",
+        "19",
+        "15"
       ],
-      "answer": 1,
-      "explanation": "EC$8 + EC$5 = EC$13.",
-      "difficulty": "Developing"
+      "answer": 0,
+      "explanation": "Subtract smaller from larger.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "measurement",
       "strandName": "Understanding Measurement",
-      "topic": "Comparing measures",
-      "standard": "MT.2.CS.UM.4",
-      "standardText": "Perform various tasks related to Eastern Caribbean coins and notes involving sums of money up to $20.",
+      "topic": "Understanding Time",
+      "standard": "MT.2.M.UT.1",
+      "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Understand",
-      "question": "Container A holds 15 litres and Container B holds 6 litres. How much more does A hold?",
+      "question": "Analyse the model or calculation: Half an hour after 8:00 a.m. is what minute number past the hour?",
       "options": [
-        "8 L",
-        "9 L",
-        "10 L"
+        "25",
+        "30",
+        "35"
       ],
       "answer": 1,
-      "explanation": "15 − 6 = 9 litres.",
-      "difficulty": "Developing"
+      "explanation": "Half an hour is 30 minutes.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "clock",
+        "hour": 3,
+        "minute": 0
+      },
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "measurement",
       "strandName": "Understanding Measurement",
-      "topic": "Length",
-      "standard": "MT.2.CS.UM.4",
-      "standardText": "Perform various tasks related to Eastern Caribbean coins and notes involving sums of money up to $20.",
+      "topic": "Money Works",
+      "standard": "MT.2.M.MW.1",
+      "standardText": "OECS Grade 2 MW: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Understand",
+      "question": "Two pencils cost EC$7 each. How much for two?",
+      "options": [
+        "16",
+        "12",
+        "14"
+      ],
+      "answer": 2,
+      "explanation": "Double the price; the total is at most EC$20.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "measurement",
+      "strandName": "Understanding Measurement",
+      "topic": "Measuring Mass",
+      "standard": "MT.2.M.MM.1",
+      "standardText": "OECS Grade 2 MM: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Apply",
-      "question": "A ribbon is 3 metres long. Another ribbon is 4 metres long. What is their total length?",
+      "question": "Which measurement is greater: 29, 31 or 33 kg?",
       "options": [
-        "6 m",
-        "7 m",
-        "8 m"
+        "33",
+        "35",
+        "31"
       ],
-      "answer": 1,
-      "explanation": "3 + 4 = 7 metres.",
-      "difficulty": "Developing"
+      "answer": 0,
+      "explanation": "Compare the values given in the same unit.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "measurement",
       "strandName": "Understanding Measurement",
-      "topic": "Elapsed time",
-      "standard": "MT.2.CS.UM.4",
-      "standardText": "Perform various tasks related to Eastern Caribbean coins and notes involving sums of money up to $20.",
+      "topic": "Understanding Time",
+      "standard": "MT.2.M.UT.1",
+      "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Apply",
-      "question": "A school activity starts at 9:00 a.m. and lasts 2 hour(s). At what time does it finish?",
+      "question": "Analyse the model or calculation: A clock reads 9:30 a.m. How many minutes remain until 10:00 a.m.?",
       "options": [
-        "11:00 a.m.",
-        "12:00 noon",
-        "1:00 p.m."
+        "30",
+        "35",
+        "25"
       ],
       "answer": 0,
-      "explanation": "Adding 2 hour(s) to 9:00 a.m. gives 11:00 a.m..",
-      "difficulty": "Developing"
-    },
-    {
-      "grade": "2",
-      "strand": "measurement",
-      "strandName": "Understanding Measurement",
-      "topic": "Selecting units",
-      "standard": "MT.2.CS.UM.4",
-      "standardText": "Perform various tasks related to Eastern Caribbean coins and notes involving sums of money up to $20.",
-      "bloomLevel": "Apply",
-      "question": "A pupil wants to measure the mass of a bag of rice. Which unit is most suitable?",
-      "options": [
-        "Kilograms",
-        "Litres",
-        "Minutes"
-      ],
-      "answer": 0,
-      "explanation": "Mass is measured in grams or kilograms.",
-      "difficulty": "Developing"
-    },
-    {
-      "grade": "2",
-      "strand": "measurement",
-      "strandName": "Understanding Measurement",
-      "topic": "Measurement reasoning",
-      "standard": "MT.2.CS.UM.4",
-      "standardText": "Perform various tasks related to Eastern Caribbean coins and notes involving sums of money up to $20.",
-      "bloomLevel": "Analyse",
-      "question": "Two containers have different shapes but hold the same amount of water. What can you conclude?",
-      "options": [
-        "The containers have equal capacity",
-        "The taller container must hold more",
-        "Their masses must be equal"
-      ],
-      "answer": 0,
-      "explanation": "Capacity is the amount a container can hold; shape alone does not determine capacity.",
-      "difficulty": "Developing"
-    },
-    {
-      "grade": "2",
-      "strand": "measurement",
-      "strandName": "Understanding Measurement",
-      "topic": "Money problem analysis",
-      "standard": "MT.2.CS.UM.4",
-      "standardText": "Perform various tasks related to Eastern Caribbean coins and notes involving sums of money up to $20.",
-      "bloomLevel": "Analyse",
-      "question": "A shopper has EC$20. The items cost EC$8 and EC$7. Which statement is correct?",
-      "options": [
-        "The shopper has EC$5 left",
-        "The shopper needs EC$5 more",
-        "The shopper has EC$3 left"
-      ],
-      "answer": 0,
-      "explanation": "The total is EC$15, so EC$20 − EC$15 = EC$5.",
-      "difficulty": "Developing"
+      "explanation": "The second half of the hour is 30 minutes.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "clock",
+        "hour": 4,
+        "minute": 10
+      },
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
@@ -2044,181 +2084,219 @@
       "grade": "2",
       "strand": "data",
       "strandName": "Data Handling",
-      "topic": "Data vocabulary",
-      "standard": "MT.2.CS.DH.1",
-      "standardText": "Ask questions which can be used to collect data.",
+      "topic": "Data Collection",
+      "standard": "MT.2.DH.DC.1",
+      "standardText": "OECS Grade 2 DC: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Remember",
-      "question": "What is data?",
+      "question": "A pictograph shows 11 mango, 8 banana and 4 orange choices. How many responses?",
       "options": [
-        "Information collected to answer questions",
-        "A type of solid shape",
-        "A unit for measuring length"
+        "21",
+        "23",
+        "25"
       ],
-      "answer": 0,
-      "explanation": "Data is information collected for a purpose.",
-      "difficulty": "Developing"
+      "answer": 1,
+      "explanation": "Add the three counts.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "data",
       "strandName": "Data Handling",
-      "topic": "Data collection",
-      "standard": "MT.2.CS.DH.1",
-      "standardText": "Ask questions which can be used to collect data.",
+      "topic": "Data Representation",
+      "standard": "MT.2.DH.DR.1",
+      "standardText": "OECS Grade 2 DR: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Remember",
-      "question": "Which action would help a class find the most popular fruit?",
+      "question": "A bar chart has 12 cricket votes and 5 netball votes. How many more chose cricket?",
       "options": [
-        "Ask pupils their favourite fruit",
-        "Guess the answer",
-        "Measure the classroom"
+        "7",
+        "9",
+        "5"
       ],
       "answer": 0,
-      "explanation": "A survey collects responses from pupils.",
-      "difficulty": "Developing"
+      "explanation": "Compare the tallies by subtraction.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "data",
       "strandName": "Data Handling",
-      "topic": "Reading data",
-      "standard": "MT.2.CS.DH.1",
-      "standardText": "Ask questions which can be used to collect data.",
-      "bloomLevel": "Understand",
-      "question": "A class survey records 8 votes for mango, 5 for banana and 3 for orange. Which fruit received the most votes?",
+      "topic": "Data Interpretation",
+      "standard": "MT.2.DH.DI.1",
+      "standardText": "OECS Grade 2 DI: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Remember",
+      "question": "Which is the greatest tally: 21, 18, or 14?",
       "options": [
-        "Mango",
-        "Banana",
-        "Orange"
+        "21",
+        "23",
+        "19"
       ],
       "answer": 0,
-      "explanation": "Mango has the greatest number of votes.",
-      "difficulty": "Developing"
+      "explanation": "Compare the represented counts.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "data",
       "strandName": "Data Handling",
-      "topic": "Representing data",
-      "standard": "MT.2.CS.DH.1",
-      "standardText": "Ask questions which can be used to collect data.",
-      "bloomLevel": "Understand",
-      "question": "Which display is useful for comparing the number of pupils choosing different sports?",
+      "topic": "Data Collection",
+      "standard": "MT.2.DH.DC.1",
+      "standardText": "OECS Grade 2 DC: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Remember",
+      "question": "A graph has 22 mango and 19 banana votes. How many total votes are shown?",
       "options": [
-        "Bar graph",
-        "Clock",
-        "Ruler"
+        "43",
+        "39",
+        "41"
       ],
-      "answer": 0,
-      "explanation": "A bar graph compares amounts across categories.",
-      "difficulty": "Developing"
+      "answer": 2,
+      "explanation": "Add the two categories.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "data",
       "strandName": "Data Handling",
-      "topic": "Interpreting data",
-      "standard": "MT.2.CS.DH.1",
-      "standardText": "Ask questions which can be used to collect data.",
+      "topic": "Data Representation",
+      "standard": "MT.2.DH.DR.1",
+      "standardText": "OECS Grade 2 DR: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Understand",
-      "question": "Using the survey values 8, 5 and 3, how many pupils were surveyed altogether?",
+      "question": "A graph has 14 mango and 11 banana votes. How many total votes are shown?",
+      "options": [
+        "23",
+        "25",
+        "27"
+      ],
+      "answer": 1,
+      "explanation": "Add the two categories.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "data",
+      "strandName": "Data Handling",
+      "topic": "Data Interpretation",
+      "standard": "MT.2.DH.DI.1",
+      "standardText": "OECS Grade 2 DI: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Understand",
+      "question": "A pictograph shows 15 mango, 12 banana and 8 orange choices. How many responses?",
+      "options": [
+        "35",
+        "37",
+        "33"
+      ],
+      "answer": 0,
+      "explanation": "Add the three counts.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "data",
+      "strandName": "Data Handling",
+      "topic": "Data Collection",
+      "standard": "MT.2.DH.DC.1",
+      "standardText": "OECS Grade 2 DC: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Understand",
+      "question": "Analyse the model or calculation: A pictograph shows 23 mango, 20 banana and 16 orange choices. How many responses?",
+      "options": [
+        "57",
+        "59",
+        "61"
+      ],
+      "answer": 1,
+      "explanation": "Add the three counts.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "bars",
+        "labels": [
+          "Mango",
+          "Banana",
+          "Orange"
+        ],
+        "values": [
+          12,
+          9,
+          4
+        ],
+        "title": "Class fruit survey"
+      },
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "data",
+      "strandName": "Data Handling",
+      "topic": "Data Representation",
+      "standard": "MT.2.DH.DR.1",
+      "standardText": "OECS Grade 2 DR: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Understand",
+      "question": "Which is the greatest tally: 13, 10, or 6?",
       "options": [
         "15",
-        "16",
-        "17"
+        "11",
+        "13"
       ],
-      "answer": 1,
-      "explanation": "8 + 5 + 3 = 16.",
-      "difficulty": "Developing"
+      "answer": 2,
+      "explanation": "Compare the represented counts.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "data",
       "strandName": "Data Handling",
-      "topic": "Comparing data",
-      "standard": "MT.2.CS.DH.1",
-      "standardText": "Ask questions which can be used to collect data.",
+      "topic": "Data Interpretation",
+      "standard": "MT.2.DH.DI.1",
+      "standardText": "OECS Grade 2 DI: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Apply",
-      "question": "Using the survey values 8, 5 and 3, how many more chose mango than orange?",
+      "question": "A graph has 18 mango and 15 banana votes. How many total votes are shown?",
       "options": [
-        "4",
-        "5",
-        "6"
-      ],
-      "answer": 1,
-      "explanation": "8 − 3 = 5.",
-      "difficulty": "Developing"
-    },
-    {
-      "grade": "2",
-      "strand": "data",
-      "strandName": "Data Handling",
-      "topic": "Comparing counts",
-      "standard": "MT.2.CS.DH.1",
-      "standardText": "Ask questions which can be used to collect data.",
-      "bloomLevel": "Apply",
-      "question": "A tally shows 4 pupils chose cricket and 7 chose football. Which activity was chosen by the most pupils?",
-      "options": [
-        "Cricket",
-        "Football",
-        "Both equally"
-      ],
-      "answer": 1,
-      "explanation": "Seven is greater than four, so football was chosen by the most pupils.",
-      "difficulty": "Developing"
-    },
-    {
-      "grade": "2",
-      "strand": "data",
-      "strandName": "Data Handling",
-      "topic": "Comparing counts",
-      "standard": "MT.2.CS.DH.1",
-      "standardText": "Ask questions which can be used to collect data.",
-      "bloomLevel": "Apply",
-      "question": "A tally shows 5 pupils chose football and 3 chose cricket. Which activity was chosen by more pupils?",
-      "options": [
-        "Cricket",
-        "Football",
-        "The same number"
-      ],
-      "answer": 1,
-      "explanation": "Five is greater than three, so football was chosen by more pupils.",
-      "difficulty": "Developing"
-    },
-    {
-      "grade": "2",
-      "strand": "data",
-      "strandName": "Data Handling",
-      "topic": "Representing data",
-      "standard": "MT.2.CS.DH.1",
-      "standardText": "Ask questions which can be used to collect data.",
-      "bloomLevel": "Analyse",
-      "question": "Which display can help compare the number of pupils choosing each fruit?",
-      "options": [
-        "Bar graph",
-        "Clock face",
-        "Ruler"
+        "33",
+        "35",
+        "31"
       ],
       "answer": 0,
-      "explanation": "A bar graph makes category totals easy to compare.",
-      "difficulty": "Developing"
+      "explanation": "Add the two categories.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "data",
       "strandName": "Data Handling",
-      "topic": "Interpreting results",
-      "standard": "MT.2.CS.DH.1",
-      "standardText": "Ask questions which can be used to collect data.",
-      "bloomLevel": "Analyse",
-      "question": "A class tally shows 6 pupils chose mango and 2 chose banana. Which conclusion is supported by the tally?",
+      "topic": "Data Collection",
+      "standard": "MT.2.DH.DC.1",
+      "standardText": "OECS Grade 2 DC: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Apply",
+      "question": "Analyse the model or calculation: A bar chart has 24 cricket votes and 17 netball votes. How many more chose cricket?",
       "options": [
-        "More pupils chose mango",
-        "More pupils chose banana",
-        "Both were chosen equally"
+        "7",
+        "9",
+        "5"
       ],
       "answer": 0,
-      "explanation": "The tally shows 6 for mango and 2 for banana, so mango was chosen by more pupils.",
-      "difficulty": "Developing"
+      "explanation": "Compare the tallies by subtraction.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "bars",
+        "labels": [
+          "Mango",
+          "Banana",
+          "Orange"
+        ],
+        "values": [
+          13,
+          6,
+          2
+        ],
+        "title": "Class fruit survey"
+      },
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "3",
@@ -7194,438 +7272,356 @@
       "grade": "2",
       "strand": "number",
       "strandName": "Number Sense",
-      "topic": "OS",
-      "standard": "MT.2.CS.NS.4",
-      "standardText": "Use tools and strategies to perform addition and subtraction tasks with whole numbers up to 99.",
-      "bloomLevel": "Remember",
-      "question": "What is the result of addition called?",
-      "options": [
-        "The sum",
-        "The difference",
-        "The product only"
-      ],
-      "answer": 0,
-      "explanation": "Adding produces a sum.",
-      "difficulty": "Developing"
-    },
-    {
-      "grade": "2",
-      "strand": "number",
-      "strandName": "Number Sense",
-      "topic": "NP",
-      "standard": "MT.2.CS.NS.4",
-      "standardText": "Use tools and strategies to perform addition and subtraction tasks with whole numbers up to 99.",
-      "bloomLevel": "Remember",
-      "question": "What does counting in twos mean?",
-      "options": [
-        "Adding 1 each step",
-        "Adding 2 each step",
-        "Subtracting 5 each step"
-      ],
-      "answer": 1,
-      "explanation": "Skip-counting by twos uses a constant step of 2.",
-      "difficulty": "Developing"
-    },
-    {
-      "grade": "2",
-      "strand": "number",
-      "strandName": "Number Sense",
-      "topic": "PR",
-      "standard": "MT.2.CS.NS.4",
-      "standardText": "Use tools and strategies to perform addition and subtraction tasks with whole numbers up to 99.",
-      "bloomLevel": "Understand",
-      "question": "Use the information to explain the result: Each of 11 baskets holds 8 mangoes. How many mangoes altogether?",
+      "topic": "Understanding Numbers",
+      "standard": "MT.2.NS.UN.1",
+      "standardText": "OECS Grade 2 UN: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Apply",
+      "question": "What is the value of the tens digit in 82?",
       "options": [
         "90",
-        "89",
-        "88"
+        "70",
+        "80"
       ],
       "answer": 2,
-      "explanation": "Multiply 11 baskets by 8 mangoes.",
+      "explanation": "Multiply the tens digit by ten.",
       "difficulty": "Developing",
-      "visual": {
-        "kind": "array",
-        "rows": 8,
-        "cols": 8
-      }
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "number",
       "strandName": "Number Sense",
-      "topic": "UN",
-      "standard": "MT.2.CS.NS.4",
-      "standardText": "Use tools and strategies to perform addition and subtraction with whole numbers up to 99.",
+      "topic": "Operational Sense",
+      "standard": "MT.2.NS.OS.1",
+      "standardText": "OECS Grade 2 OS: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Apply",
-      "question": "Solve this Caribbean maths challenge: A number card shows 133. What number is 1 greater?",
+      "question": "There are 4 groups of 5 counters. How many counters?",
       "options": [
-        "134",
-        "135",
-        "136"
-      ],
-      "answer": 0,
-      "explanation": "Counting on by one gives 134.",
-      "difficulty": "Developing",
-      "visual": {
-        "kind": "numberLine",
-        "start": 132,
-        "step": 1
-      }
-    },
-    {
-      "grade": "2",
-      "strand": "number",
-      "strandName": "Number Sense",
-      "topic": "OS",
-      "standard": "MT.2.CS.NS.4",
-      "standardText": "Use tools and strategies to perform addition and subtraction with whole numbers up to 99.",
-      "bloomLevel": "Analyse",
-      "question": "A learner wrote 16. Analyse their answer to this problem: A vendor has 21 mangoes and sells 6. How many remain? What correction is justified?",
-      "options": [
-        "Keep 16; the first attempt never needs checking.",
-        "Use 15; Subtract the 6 sold mangoes from 21.",
-        "Use 17; a larger number is always more accurate."
+        "18",
+        "20",
+        "22"
       ],
       "answer": 1,
-      "explanation": "The justified correction is 15. Subtract the 6 sold mangoes from 21.",
+      "explanation": "Add equal groups of counters.",
       "difficulty": "Developing",
-      "visual": {
-        "kind": "dots",
-        "count": 16,
-        "title": "Mango counters (sample)"
-      }
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "number",
       "strandName": "Number Sense",
-      "topic": "NP",
-      "standard": "MT.2.CS.NS.4",
-      "standardText": "Use tools and strategies to perform addition and subtraction tasks with whole numbers up to 99.",
+      "topic": "Number Pattern",
+      "standard": "MT.2.NS.NP.1",
+      "standardText": "OECS Grade 2 NP: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Analyse",
-      "question": "A learner wrote 25. Analyse their answer to this problem: A pattern is 9, 14, 19, __. What comes next? What correction is justified?",
+      "question": "Analyse the model or calculation: A pattern starts at 16 and increases by 20. What is its third term?",
       "options": [
-        "Use 26; a larger number is always more accurate.",
-        "Keep 25; the first attempt never needs checking.",
-        "Use 24; Add 5 to the previous number."
+        "36",
+        "56",
+        "76"
       ],
-      "answer": 2,
-      "explanation": "The justified correction is 24. Add 5 to the previous number.",
+      "answer": 1,
+      "explanation": "Add two equal jumps.",
       "difficulty": "Developing",
       "visual": {
         "kind": "numberLine",
         "start": 9,
         "step": 5
-      }
+      },
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "number",
       "strandName": "Number Sense",
-      "topic": "PR",
-      "standard": "MT.2.CS.NS.4",
-      "standardText": "Use tools and strategies to perform addition and subtraction tasks with whole numbers up to 99.",
-      "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: Each of 10 baskets holds 8 mangoes. How many mangoes altogether? Which conclusion is supported by the evidence?",
+      "topic": "Understanding Numbers",
+      "standard": "MT.2.NS.UN.1",
+      "standardText": "OECS Grade 2 UN: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Analyse",
+      "question": "Which numeral is 4 tens and 8 ones?",
       "options": [
-        "The result is 80; Multiply 10 baskets by 8 mangoes.",
-        "The result is 81; an unchecked guess is sufficient.",
-        "The result is 82; the biggest estimate must be right."
+        "58",
+        "38",
+        "48"
       ],
-      "answer": 0,
-      "explanation": "A defensible solution checks the facts: Multiply 10 baskets by 8 mangoes.",
-      "difficulty": "Developing",
-      "visual": {
-        "kind": "array",
-        "rows": 8,
-        "cols": 8
-      }
-    },
-    {
-      "grade": "2",
-      "strand": "number",
-      "strandName": "Number Sense",
-      "topic": "UN",
-      "standard": "MT.2.CS.NS.4",
-      "standardText": "Use tools and strategies to perform addition and subtraction tasks with whole numbers up to 99.",
-      "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: A number card shows 127. What number is 1 greater? Which conclusion is supported by the evidence?",
-      "options": [
-        "The result is 129; an unchecked guess is sufficient.",
-        "The result is 128; Counting on by one gives 128.",
-        "The result is 130; the biggest estimate must be right."
-      ],
-      "answer": 1,
-      "explanation": "A defensible solution checks the facts: Counting on by one gives 128.",
+      "answer": 2,
+      "explanation": "Tens and ones combine to make 48.",
       "difficulty": "Developing",
       "visual": {
         "kind": "numberLine",
-        "start": 126,
+        "start": 132,
         "step": 1
-      }
+      },
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "number",
       "strandName": "Number Sense",
-      "topic": "OS",
-      "standard": "MT.2.CS.NS.4",
-      "standardText": "Use tools and strategies to perform addition and subtraction tasks with whole numbers up to 99.",
-      "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: A vendor has 20 mangoes and sells 6. How many remain? Which conclusion is supported by the evidence?",
+      "topic": "Operational Sense",
+      "standard": "MT.2.NS.OS.1",
+      "standardText": "OECS Grade 2 OS: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Analyse",
+      "question": "Calculate 58 − 6.",
       "options": [
-        "The result is 16; the biggest estimate must be right.",
-        "The result is 15; an unchecked guess is sufficient.",
-        "The result is 14; Subtract the 6 sold mangoes from 20."
+        "50",
+        "52",
+        "54"
       ],
-      "answer": 2,
-      "explanation": "A defensible solution checks the facts: Subtract the 6 sold mangoes from 20.",
+      "answer": 1,
+      "explanation": "Subtract a one-digit number from a two-digit number.",
       "difficulty": "Developing",
       "visual": {
         "kind": "dots",
         "count": 16,
         "title": "Mango counters (sample)"
-      }
+      },
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "number",
       "strandName": "Number Sense",
-      "topic": "NP",
-      "standard": "MT.2.CS.NS.4",
-      "standardText": "Use tools and strategies to perform addition and subtraction tasks with whole numbers up to 99.",
-      "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: A pattern is 13, 18, 23, __. What comes next? Which conclusion is supported by the evidence?",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.2.NS.PR.1",
+      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Analyse",
+      "question": "Analyse the model or calculation: A set of 4 objects is divided into halves. How many in each half?",
       "options": [
-        "The result is 28; Add 5 to the previous number.",
-        "The result is 29; an unchecked guess is sufficient.",
-        "The result is 30; the biggest estimate must be right."
+        "4",
+        "0",
+        "2"
+      ],
+      "answer": 2,
+      "explanation": "Two equal parts share the total equally.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "array",
+        "rows": 8,
+        "cols": 6
+      },
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "number",
+      "strandName": "Number Sense",
+      "topic": "Understanding Numbers",
+      "standard": "MT.2.NS.UN.1",
+      "standardText": "OECS Grade 2 UN: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Evaluate",
+      "question": "Which answer is supported by correct reasoning? Which numeral is 4 tens and 9 ones?",
+      "options": [
+        "49 — Tens and ones combine to make 49.",
+        "59 — The biggest guess is always correct.",
+        "39 — No counting or calculation is needed."
       ],
       "answer": 0,
-      "explanation": "A defensible solution checks the facts: Add 5 to the previous number.",
+      "explanation": "Tens and ones combine to make 49.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "numberLine",
+        "start": 115,
+        "step": 1
+      },
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "number",
+      "strandName": "Number Sense",
+      "topic": "Operational Sense",
+      "standard": "MT.2.NS.OS.1",
+      "standardText": "OECS Grade 2 OS: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Evaluate",
+      "question": "Which answer is supported by correct reasoning? Calculate 62 − 7.",
+      "options": [
+        "57 — The biggest guess is always correct.",
+        "53 — No counting or calculation is needed.",
+        "55 — Subtract a one-digit number from a two-digit number."
+      ],
+      "answer": 2,
+      "explanation": "Subtract a one-digit number from a two-digit number.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "dots",
+        "count": 16,
+        "title": "Mango counters (sample)"
+      },
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "number",
+      "strandName": "Number Sense",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.2.NS.PR.1",
+      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Evaluate",
+      "question": "Which answer is supported by correct reasoning? A set of 6 objects is divided into halves. How many in each half?",
+      "options": [
+        "1 — No counting or calculation is needed.",
+        "3 — Two equal parts share the total equally.",
+        "5 — The biggest guess is always correct."
+      ],
+      "answer": 1,
+      "explanation": "Two equal parts share the total equally.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "array",
+        "rows": 8,
+        "cols": 6
+      },
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "number",
+      "strandName": "Number Sense",
+      "topic": "Number Pattern",
+      "standard": "MT.2.NS.NP.1",
+      "standardText": "OECS Grade 2 NP: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Evaluate",
+      "question": "Which answer is supported by correct reasoning? A pattern starts at 20 and increases by 20. What is its third term?",
+      "options": [
+        "60 — Add two equal jumps.",
+        "80 — The biggest guess is always correct.",
+        "40 — No counting or calculation is needed."
+      ],
+      "answer": 0,
+      "explanation": "Add two equal jumps.",
       "difficulty": "Developing",
       "visual": {
         "kind": "numberLine",
         "start": 13,
         "step": 5
-      }
+      },
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "measurement",
       "strandName": "Understanding Measurement",
-      "topic": "UT",
-      "standard": "MT.2.CS.UM.4",
-      "standardText": "Perform various tasks related to Eastern Caribbean coins and notes involving sums of money up to $20.",
-      "bloomLevel": "Remember",
-      "question": "How many minutes make one hour?",
+      "topic": "Money Works",
+      "standard": "MT.2.M.MW.1",
+      "standardText": "OECS Grade 2 MW: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Apply",
+      "question": "A child buys goods for EC$10 and pays EC$20. What change is due?",
       "options": [
-        "100",
-        "30",
-        "60"
+        "12",
+        "8",
+        "10"
       ],
       "answer": 2,
-      "explanation": "There are 60 minutes in an hour.",
-      "difficulty": "Developing"
+      "explanation": "Subtract the total from EC$20.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "measurement",
       "strandName": "Understanding Measurement",
-      "topic": "MC",
-      "standard": "MT.2.CS.UM.4",
-      "standardText": "Perform various tasks related to Eastern Caribbean coins and notes involving sums of money up to $20.",
-      "bloomLevel": "Remember",
-      "question": "Which unit measures liquid capacity?",
+      "topic": "Linear Measurement",
+      "standard": "MT.2.M.LM.1",
+      "standardText": "OECS Grade 2 LM: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Apply",
+      "question": "A container has 32 cm and loses 8 cm. How much is left?",
       "options": [
-        "Litres",
-        "Metres",
-        "Kilograms"
-      ],
-      "answer": 0,
-      "explanation": "Litres describe volumes of liquid.",
-      "difficulty": "Developing"
-    },
-    {
-      "grade": "2",
-      "strand": "measurement",
-      "strandName": "Understanding Measurement",
-      "topic": "MW",
-      "standard": "MT.2.CS.UM.4",
-      "standardText": "Perform various tasks related to Eastern Caribbean coins and notes involving sums of money up to $20.",
-      "bloomLevel": "Understand",
-      "question": "Use the information to explain the result: A snack costs EC$12. A pupil pays EC$21. How much change in EC dollars?",
-      "options": [
-        "10",
-        "9",
-        "11"
+        "22",
+        "24",
+        "26"
       ],
       "answer": 1,
-      "explanation": "Subtract the price from the amount paid.",
+      "explanation": "Subtract the amount removed.",
       "difficulty": "Developing",
-      "visual": {
-        "kind": "money",
-        "amount": 21
-      }
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "measurement",
       "strandName": "Understanding Measurement",
-      "topic": "LM",
-      "standard": "MT.2.CS.UM.4",
-      "standardText": "Perform various tasks related to Eastern Caribbean coins and notes involving sums of money up to $20.",
-      "bloomLevel": "Apply",
-      "question": "Solve this Caribbean maths challenge: Two ribbons measure 10 cm and 4 cm. How long are they together (cm)?",
-      "options": [
-        "16",
-        "15",
-        "14"
-      ],
-      "answer": 2,
-      "explanation": "Add both lengths: 10 + 4 = 14.",
-      "difficulty": "Developing",
-      "visual": {
-        "kind": "ruler",
-        "units": 14
-      }
-    },
-    {
-      "grade": "2",
-      "strand": "measurement",
-      "strandName": "Understanding Measurement",
-      "topic": "UT",
-      "standard": "MT.2.CS.UM.4",
-      "standardText": "Perform various tasks related to Eastern Caribbean coins and notes involving sums of money up to $20.",
+      "topic": "Understanding Time",
+      "standard": "MT.2.M.UT.1",
+      "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Analyse",
-      "question": "A learner wrote 81. Analyse their answer to this problem: A ferry travels for 1 hour and 20 minutes. How many minutes is that? What correction is justified?",
+      "question": "Analyse the model or calculation: A lesson runs from 7:00 to 8:00. How many minutes long is it?",
       "options": [
-        "Use 80; Convert hours to minutes (60 each) and add 20.",
-        "Keep 81; the first attempt never needs checking.",
-        "Use 82; a larger number is always more accurate."
+        "55",
+        "60",
+        "65"
       ],
-      "answer": 0,
-      "explanation": "The justified correction is 80. Convert hours to minutes (60 each) and add 20.",
+      "answer": 1,
+      "explanation": "One hour is 60 minutes.",
       "difficulty": "Developing",
       "visual": {
         "kind": "clock",
-        "hour": 1,
-        "minute": 20
-      }
+        "hour": 4,
+        "minute": 10
+      },
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "measurement",
       "strandName": "Understanding Measurement",
-      "topic": "MC",
-      "standard": "MT.2.CS.UM.4",
-      "standardText": "Perform various tasks related to Eastern Caribbean coins and notes involving sums of money up to $20.",
+      "topic": "Money Works",
+      "standard": "MT.2.M.MW.1",
+      "standardText": "OECS Grade 2 MW: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Analyse",
-      "question": "A learner wrote 20. Analyse their answer to this problem: A container holds 11 L of water. Another adds 8 L. What is the total (L)? What correction is justified?",
+      "question": "A snack costs EC$8 and a fruit costs EC$4. What is the total?",
       "options": [
-        "Keep 20; the first attempt never needs checking.",
-        "Use 19; Add both capacities.",
-        "Use 21; a larger number is always more accurate."
-      ],
-      "answer": 1,
-      "explanation": "The justified correction is 19. Add both capacities.",
-      "difficulty": "Developing",
-      "visual": {
-        "kind": "bars",
-        "labels": [
-          "Container A",
-          "Container B"
-        ],
-        "values": [
-          11,
-          8
-        ],
-        "title": "Capacity in litres"
-      }
-    },
-    {
-      "grade": "2",
-      "strand": "measurement",
-      "strandName": "Understanding Measurement",
-      "topic": "MW",
-      "standard": "MT.2.CS.UM.4",
-      "standardText": "Perform various tasks related to Eastern Caribbean coins and notes involving sums of money up to $20.",
-      "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: A snack costs EC$11. A pupil pays EC$20. How much change in EC dollars? Which conclusion is supported by the evidence?",
-      "options": [
-        "The result is 11; the biggest estimate must be right.",
-        "The result is 10; an unchecked guess is sufficient.",
-        "The result is 9; Subtract the price from the amount paid."
+        "14",
+        "10",
+        "12"
       ],
       "answer": 2,
-      "explanation": "A defensible solution checks the facts: Subtract the price from the amount paid.",
+      "explanation": "Add the prices.",
       "difficulty": "Developing",
       "visual": {
         "kind": "money",
         "amount": 20
-      }
+      },
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "measurement",
       "strandName": "Understanding Measurement",
-      "topic": "LM",
-      "standard": "MT.2.CS.UM.4",
-      "standardText": "Perform various tasks related to Eastern Caribbean coins and notes involving sums of money up to $20.",
-      "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: Two ribbons measure 9 cm and 4 cm. How long are they together (cm)? Which conclusion is supported by the evidence?",
+      "topic": "Linear Measurement",
+      "standard": "MT.2.M.LM.1",
+      "standardText": "OECS Grade 2 LM: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Analyse",
+      "question": "Two objects measure 35 cm and 11 cm. What is their combined measure?",
       "options": [
-        "The result is 13; Add both lengths: 9 + 4 = 13.",
-        "The result is 14; an unchecked guess is sufficient.",
-        "The result is 15; the biggest estimate must be right."
+        "44",
+        "46",
+        "48"
       ],
-      "answer": 0,
-      "explanation": "A defensible solution checks the facts: Add both lengths: 9 + 4 = 13.",
+      "answer": 1,
+      "explanation": "Add the measurements in the same units.",
       "difficulty": "Developing",
       "visual": {
         "kind": "ruler",
-        "units": 13
-      }
+        "units": 17
+      },
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "measurement",
       "strandName": "Understanding Measurement",
-      "topic": "UT",
-      "standard": "MT.2.CS.UM.4",
-      "standardText": "Perform various tasks related to Eastern Caribbean coins and notes involving sums of money up to $20.",
-      "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: A ferry travels for 1 hour and 20 minutes. How many minutes is that? Which conclusion is supported by the evidence?",
+      "topic": "Measuring Capacity",
+      "standard": "MT.2.M.MC.1",
+      "standardText": "OECS Grade 2 MC: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Analyse",
+      "question": "Analyse the model or calculation: A container has 40 L and loses 9 L. How much is left?",
       "options": [
-        "The result is 81; an unchecked guess is sufficient.",
-        "The result is 80; Convert hours to minutes (60 each) and add 20.",
-        "The result is 82; the biggest estimate must be right."
-      ],
-      "answer": 1,
-      "explanation": "A defensible solution checks the facts: Convert hours to minutes (60 each) and add 20.",
-      "difficulty": "Developing",
-      "visual": {
-        "kind": "clock",
-        "hour": 1,
-        "minute": 20
-      }
-    },
-    {
-      "grade": "2",
-      "strand": "measurement",
-      "strandName": "Understanding Measurement",
-      "topic": "MC",
-      "standard": "MT.2.CS.UM.4",
-      "standardText": "Perform various tasks related to Eastern Caribbean coins and notes involving sums of money up to $20.",
-      "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: A container holds 15 L of water. Another adds 8 L. What is the total (L)? Which conclusion is supported by the evidence?",
-      "options": [
-        "The result is 25; the biggest estimate must be right.",
-        "The result is 24; an unchecked guess is sufficient.",
-        "The result is 23; Add both capacities."
+        "33",
+        "29",
+        "31"
       ],
       "answer": 2,
-      "explanation": "A defensible solution checks the facts: Add both capacities.",
+      "explanation": "Subtract the amount removed.",
       "difficulty": "Developing",
       "visual": {
         "kind": "bars",
@@ -7635,10 +7631,119 @@
         ],
         "values": [
           15,
-          8
+          7
         ],
         "title": "Capacity in litres"
-      }
+      },
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "measurement",
+      "strandName": "Understanding Measurement",
+      "topic": "Money Works",
+      "standard": "MT.2.M.MW.1",
+      "standardText": "OECS Grade 2 MW: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Evaluate",
+      "question": "Which answer is supported by correct reasoning? A snack costs EC$6 and a fruit costs EC$4. What is the total?",
+      "options": [
+        "10 — Add the prices.",
+        "12 — The biggest guess is always correct.",
+        "8 — No counting or calculation is needed."
+      ],
+      "answer": 0,
+      "explanation": "Add the prices.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "money",
+        "amount": 20
+      },
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "measurement",
+      "strandName": "Understanding Measurement",
+      "topic": "Linear Measurement",
+      "standard": "MT.2.M.LM.1",
+      "standardText": "OECS Grade 2 LM: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Evaluate",
+      "question": "Which answer is supported by correct reasoning? Two objects measure 43 cm and 12 cm. What is their combined measure?",
+      "options": [
+        "57 — The biggest guess is always correct.",
+        "53 — No counting or calculation is needed.",
+        "55 — Add the measurements in the same units."
+      ],
+      "answer": 2,
+      "explanation": "Add the measurements in the same units.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "ruler",
+        "units": 13
+      },
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "measurement",
+      "strandName": "Understanding Measurement",
+      "topic": "Measuring Capacity",
+      "standard": "MT.2.M.MC.1",
+      "standardText": "OECS Grade 2 MC: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Evaluate",
+      "question": "Which answer is supported by correct reasoning? A container has 44 L and loses 13 L. How much is left?",
+      "options": [
+        "29 — No counting or calculation is needed.",
+        "31 — Subtract the amount removed.",
+        "33 — The biggest guess is always correct."
+      ],
+      "answer": 1,
+      "explanation": "Subtract the amount removed.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "bars",
+        "labels": [
+          "Container A",
+          "Container B"
+        ],
+        "values": [
+          14,
+          7
+        ],
+        "title": "Capacity in litres"
+      },
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "measurement",
+      "strandName": "Understanding Measurement",
+      "topic": "Measuring Mass",
+      "standard": "MT.2.M.MM.1",
+      "standardText": "OECS Grade 2 MM: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Evaluate",
+      "question": "Which answer is supported by correct reasoning? Which measurement is greater: 41, 43 or 45 kg?",
+      "options": [
+        "45 — Compare the values given in the same unit.",
+        "47 — The biggest guess is always correct.",
+        "43 — No counting or calculation is needed."
+      ],
+      "answer": 0,
+      "explanation": "Compare the values given in the same unit.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "bars",
+        "labels": [
+          "Yams",
+          "Potatoes"
+        ],
+        "values": [
+          14,
+          8
+        ],
+        "title": "Mass in kilograms"
+      },
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
@@ -7854,150 +7959,56 @@
       "grade": "2",
       "strand": "data",
       "strandName": "Data Handling",
-      "topic": "DR",
-      "standard": "MT.2.CS.DH.1",
-      "standardText": "Ask questions which can be used to collect data.",
-      "bloomLevel": "Remember",
-      "question": "What does the height of a bar in a bar graph show?",
-      "options": [
-        "The colour of a classroom",
-        "The number for that category",
-        "The age of the graph paper"
-      ],
-      "answer": 1,
-      "explanation": "Bar heights show the amount in each category.",
-      "difficulty": "Developing"
-    },
-    {
-      "grade": "2",
-      "strand": "data",
-      "strandName": "Data Handling",
-      "topic": "DI",
-      "standard": "MT.2.CS.DH.1",
-      "standardText": "Ask questions which can be used to collect data.",
-      "bloomLevel": "Remember",
-      "question": "What does the word 'difference' mean when comparing counts?",
-      "options": [
-        "The number of colours",
-        "The name of a category",
-        "How many more or fewer"
-      ],
-      "answer": 2,
-      "explanation": "Subtract the smaller count from the larger count.",
-      "difficulty": "Developing"
-    },
-    {
-      "grade": "2",
-      "strand": "data",
-      "strandName": "Data Handling",
-      "topic": "DC",
-      "standard": "MT.2.CS.DH.1",
-      "standardText": "Ask questions which can be used to collect data.",
-      "bloomLevel": "Understand",
-      "question": "Use the information to explain the result: A class chart shows 12 mango votes, 9 banana votes and 4 orange votes. How many votes altogether?",
-      "options": [
-        "25",
-        "26",
-        "27"
-      ],
-      "answer": 0,
-      "explanation": "Add every category, not just the tallest bar.",
-      "difficulty": "Developing",
-      "visual": {
-        "kind": "bars",
-        "labels": [
-          "Mango",
-          "Banana",
-          "Orange"
-        ],
-        "values": [
-          12,
-          9,
-          4
-        ],
-        "title": "Class fruit survey"
-      }
-    },
-    {
-      "grade": "2",
-      "strand": "data",
-      "strandName": "Data Handling",
-      "topic": "DR",
-      "standard": "MT.2.CS.DH.1",
-      "standardText": "Ask questions which can be used to collect data.",
+      "topic": "Data Representation",
+      "standard": "MT.2.DH.DR.1",
+      "standardText": "OECS Grade 2 DR: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Apply",
-      "question": "Solve this Caribbean maths challenge: A class chart shows 13 mango votes, 6 banana votes and 2 orange votes. How many votes altogether?",
+      "question": "A bar chart has 16 cricket votes and 9 netball votes. How many more chose cricket?",
       "options": [
-        "22",
-        "21",
-        "23"
-      ],
-      "answer": 1,
-      "explanation": "Add every category, not just the tallest bar.",
-      "difficulty": "Developing",
-      "visual": {
-        "kind": "bars",
-        "labels": [
-          "Mango",
-          "Banana",
-          "Orange"
-        ],
-        "values": [
-          13,
-          6,
-          2
-        ],
-        "title": "Class fruit survey"
-      }
-    },
-    {
-      "grade": "2",
-      "strand": "data",
-      "strandName": "Data Handling",
-      "topic": "DI",
-      "standard": "MT.2.CS.DH.1",
-      "standardText": "Ask questions which can be used to collect data.",
-      "bloomLevel": "Analyse",
-      "question": "A learner wrote 25. Analyse their answer to this problem: A class chart shows 14 mango votes, 7 banana votes and 3 orange votes. How many votes altogether? What correction is justified?",
-      "options": [
-        "Use 26; a larger number is always more accurate.",
-        "Keep 25; the first attempt never needs checking.",
-        "Use 24; Add every category, not just the tallest bar."
+        "9",
+        "5",
+        "7"
       ],
       "answer": 2,
-      "explanation": "The justified correction is 24. Add every category, not just the tallest bar.",
+      "explanation": "Compare the tallies by subtraction.",
       "difficulty": "Developing",
-      "visual": {
-        "kind": "bars",
-        "labels": [
-          "Mango",
-          "Banana",
-          "Orange"
-        ],
-        "values": [
-          14,
-          7,
-          3
-        ],
-        "title": "Class fruit survey"
-      }
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "data",
       "strandName": "Data Handling",
-      "topic": "DC",
-      "standard": "MT.2.CS.DH.1",
-      "standardText": "Ask questions which can be used to collect data.",
-      "bloomLevel": "Analyse",
-      "question": "A learner wrote 23. Analyse their answer to this problem: A class chart shows 10 mango votes, 8 banana votes and 4 orange votes. How many votes altogether? What correction is justified?",
+      "topic": "Data Interpretation",
+      "standard": "MT.2.DH.DI.1",
+      "standardText": "OECS Grade 2 DI: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Apply",
+      "question": "Which is the greatest tally: 17, 14, or 10?",
       "options": [
-        "Use 22; Add every category, not just the tallest bar.",
-        "Keep 23; the first attempt never needs checking.",
-        "Use 24; a larger number is always more accurate."
+        "15",
+        "17",
+        "19"
       ],
-      "answer": 0,
-      "explanation": "The justified correction is 22. Add every category, not just the tallest bar.",
+      "answer": 1,
+      "explanation": "Compare the represented counts.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "data",
+      "strandName": "Data Handling",
+      "topic": "Data Collection",
+      "standard": "MT.2.DH.DC.1",
+      "standardText": "OECS Grade 2 DC: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Analyse",
+      "question": "Analyse the model or calculation: A graph has 26 mango and 23 banana votes. How many total votes are shown?",
+      "options": [
+        "47",
+        "49",
+        "51"
+      ],
+      "answer": 1,
+      "explanation": "Add the two categories.",
       "difficulty": "Developing",
       "visual": {
         "kind": "bars",
@@ -8012,24 +8023,124 @@
           4
         ],
         "title": "Class fruit survey"
-      }
+      },
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "data",
       "strandName": "Data Handling",
-      "topic": "DR",
-      "standard": "MT.2.CS.DH.1",
-      "standardText": "Ask questions which can be used to collect data.",
-      "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: A class chart shows 11 mango votes, 9 banana votes and 2 orange votes. How many votes altogether? Which conclusion is supported by the evidence?",
+      "topic": "Data Representation",
+      "standard": "MT.2.DH.DR.1",
+      "standardText": "OECS Grade 2 DR: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Analyse",
+      "question": "A pictograph shows 19 mango, 16 banana and 12 orange choices. How many responses?",
       "options": [
-        "The result is 23; an unchecked guess is sufficient.",
-        "The result is 22; Add every category, not just the tallest bar.",
-        "The result is 24; the biggest estimate must be right."
+        "49",
+        "45",
+        "47"
+      ],
+      "answer": 2,
+      "explanation": "Add the three counts.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "bars",
+        "labels": [
+          "Mango",
+          "Banana",
+          "Orange"
+        ],
+        "values": [
+          11,
+          9,
+          3
+        ],
+        "title": "Class fruit survey"
+      },
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "data",
+      "strandName": "Data Handling",
+      "topic": "Data Interpretation",
+      "standard": "MT.2.DH.DI.1",
+      "standardText": "OECS Grade 2 DI: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Analyse",
+      "question": "A bar chart has 20 cricket votes and 13 netball votes. How many more chose cricket?",
+      "options": [
+        "5",
+        "7",
+        "9"
       ],
       "answer": 1,
-      "explanation": "A defensible solution checks the facts: Add every category, not just the tallest bar.",
+      "explanation": "Compare the tallies by subtraction.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "bars",
+        "labels": [
+          "Mango",
+          "Banana",
+          "Orange"
+        ],
+        "values": [
+          14,
+          8,
+          3
+        ],
+        "title": "Class fruit survey"
+      },
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "data",
+      "strandName": "Data Handling",
+      "topic": "Data Collection",
+      "standard": "MT.2.DH.DC.1",
+      "standardText": "OECS Grade 2 DC: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Analyse",
+      "question": "Analyse the model or calculation: Which is the greatest tally: 25, 22, or 18?",
+      "options": [
+        "27",
+        "23",
+        "25"
+      ],
+      "answer": 2,
+      "explanation": "Compare the represented counts.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "bars",
+        "labels": [
+          "Mango",
+          "Banana",
+          "Orange"
+        ],
+        "values": [
+          14,
+          7,
+          3
+        ],
+        "title": "Class fruit survey"
+      },
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "data",
+      "strandName": "Data Handling",
+      "topic": "Data Representation",
+      "standard": "MT.2.DH.DR.1",
+      "standardText": "OECS Grade 2 DR: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Evaluate",
+      "question": "Which answer is supported by correct reasoning? A pictograph shows 27 mango, 24 banana and 20 orange choices. How many responses?",
+      "options": [
+        "71 — Add the three counts.",
+        "73 — The biggest guess is always correct.",
+        "69 — No counting or calculation is needed."
+      ],
+      "answer": 0,
+      "explanation": "Add the three counts.",
       "difficulty": "Developing",
       "visual": {
         "kind": "bars",
@@ -8044,24 +8155,25 @@
           2
         ],
         "title": "Class fruit survey"
-      }
+      },
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "data",
       "strandName": "Data Handling",
-      "topic": "DI",
-      "standard": "MT.2.CS.DH.1",
-      "standardText": "Ask questions which can be used to collect data.",
+      "topic": "Data Interpretation",
+      "standard": "MT.2.DH.DI.1",
+      "standardText": "OECS Grade 2 DI: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: A class chart shows 12 mango votes, 6 banana votes and 3 orange votes. How many votes altogether? Which conclusion is supported by the evidence?",
+      "question": "Which answer is supported by correct reasoning? A bar chart has 28 cricket votes and 21 netball votes. How many more chose cricket?",
       "options": [
-        "The result is 23; the biggest estimate must be right.",
-        "The result is 22; an unchecked guess is sufficient.",
-        "The result is 21; Add every category, not just the tallest bar."
+        "9 — The biggest guess is always correct.",
+        "5 — No counting or calculation is needed.",
+        "7 — Compare the tallies by subtraction."
       ],
       "answer": 2,
-      "explanation": "A defensible solution checks the facts: Add every category, not just the tallest bar.",
+      "explanation": "Compare the tallies by subtraction.",
       "difficulty": "Developing",
       "visual": {
         "kind": "bars",
@@ -8076,24 +8188,25 @@
           3
         ],
         "title": "Class fruit survey"
-      }
+      },
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "data",
       "strandName": "Data Handling",
-      "topic": "DC",
-      "standard": "MT.2.CS.DH.1",
-      "standardText": "Ask questions which can be used to collect data.",
+      "topic": "Data Collection",
+      "standard": "MT.2.DH.DC.1",
+      "standardText": "OECS Grade 2 DC: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: A class chart shows 13 mango votes, 7 banana votes and 4 orange votes. How many votes altogether? Which conclusion is supported by the evidence?",
+      "question": "Which answer is supported by correct reasoning? Which is the greatest tally: 29, 26, or 22?",
       "options": [
-        "The result is 24; Add every category, not just the tallest bar.",
-        "The result is 25; an unchecked guess is sufficient.",
-        "The result is 26; the biggest estimate must be right."
+        "27 — No counting or calculation is needed.",
+        "29 — Compare the represented counts.",
+        "31 — The biggest guess is always correct."
       ],
-      "answer": 0,
-      "explanation": "A defensible solution checks the facts: Add every category, not just the tallest bar.",
+      "answer": 1,
+      "explanation": "Compare the represented counts.",
       "difficulty": "Developing",
       "visual": {
         "kind": "bars",
@@ -8108,24 +8221,25 @@
           4
         ],
         "title": "Class fruit survey"
-      }
+      },
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "2",
       "strand": "data",
       "strandName": "Data Handling",
-      "topic": "DR",
-      "standard": "MT.2.CS.DH.1",
-      "standardText": "Ask questions which can be used to collect data.",
+      "topic": "Data Representation",
+      "standard": "MT.2.DH.DR.1",
+      "standardText": "OECS Grade 2 DR: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: A class chart shows 14 mango votes, 8 banana votes and 2 orange votes. How many votes altogether? Which conclusion is supported by the evidence?",
+      "question": "Which answer is supported by correct reasoning? A graph has 30 mango and 27 banana votes. How many total votes are shown?",
       "options": [
-        "The result is 25; an unchecked guess is sufficient.",
-        "The result is 24; Add every category, not just the tallest bar.",
-        "The result is 26; the biggest estimate must be right."
+        "57 — Add the two categories.",
+        "59 — The biggest guess is always correct.",
+        "55 — No counting or calculation is needed."
       ],
-      "answer": 1,
-      "explanation": "A defensible solution checks the facts: Add every category, not just the tallest bar.",
+      "answer": 0,
+      "explanation": "Add the two categories.",
       "difficulty": "Developing",
       "visual": {
         "kind": "bars",
@@ -8140,7 +8254,8 @@
           2
         ],
         "title": "Class fruit survey"
-      }
+      },
+      "calibrationVersion": "OECS-2026-12"
     },
     {
       "grade": "3",
