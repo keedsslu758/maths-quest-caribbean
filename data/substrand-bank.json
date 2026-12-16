@@ -13157,19 +13157,19 @@
       "strand": "measurement",
       "substrand": "MC",
       "topic": "Measuring Capacity",
-      "standard": "MT.4.UM.MC.1",
-      "standardText": "OECS Grade 4: MC tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.UM.MC.2",
+      "standardText": "OECS Grade 4 MC: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Remember",
-      "question": "Convert 23 litres into millilitres.",
+      "question": "Convert 4.50 litres to millilitres.",
       "options": [
-        "24,000",
-        "22,000",
-        "23,000"
+        "5,000",
+        "4,000",
+        "4,500"
       ],
       "answer": 2,
-      "explanation": "One litre contains 1,000 mL.",
+      "explanation": "1 L = 1,000 mL and half a litre is 500 mL.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -13233,19 +13233,19 @@
       "strand": "measurement",
       "substrand": "MC",
       "topic": "Measuring Capacity",
-      "standard": "MT.4.UM.MC.1",
-      "standardText": "OECS Grade 4: MC tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.UM.MC.2",
+      "standardText": "OECS Grade 4 MC: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Understand",
-      "question": "Convert 26 litres into millilitres.",
+      "question": "Convert 8.50 litres to millilitres.",
       "options": [
-        "25,000",
-        "26,000",
-        "27,000"
+        "8,000",
+        "8,500",
+        "9,000"
       ],
       "answer": 1,
-      "explanation": "One litre contains 1,000 mL.",
+      "explanation": "1 L = 1,000 mL and half a litre is 500 mL.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -13309,17 +13309,17 @@
       "strand": "measurement",
       "substrand": "MC",
       "topic": "Measuring Capacity",
-      "standard": "MT.4.UM.MC.1",
-      "standardText": "OECS Grade 4: MC tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.UM.MC.2",
+      "standardText": "OECS Grade 4 MC: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Apply",
-      "question": "Convert 29 litres into millilitres.",
+      "question": "Convert 12.50 litres to millilitres.",
       "options": [
-        "29,000",
-        "30,000",
-        "28,000"
+        "12,500",
+        "13,000",
+        "12,000"
       ],
       "answer": 0,
-      "explanation": "One litre contains 1,000 mL.",
+      "explanation": "1 L = 1,000 mL and half a litre is 500 mL.",
       "visual": {
         "kind": "bars",
         "labels": [
@@ -13333,7 +13333,7 @@
         "title": "Capacity in litres"
       },
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -13371,19 +13371,19 @@
       "strand": "measurement",
       "substrand": "MM",
       "topic": "Measuring Mass",
-      "standard": "MT.4.UM.MM.1",
-      "standardText": "OECS Grade 4: MM tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.UM.MM.2",
+      "standardText": "OECS Grade 4 MM: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Remember",
-      "question": "Express 23 kg in grams.",
+      "question": "Convert 6.50 kilograms into grams.",
       "options": [
-        "24,000",
-        "22,000",
-        "23,000"
+        "7,000",
+        "6,000",
+        "6,500"
       ],
       "answer": 2,
-      "explanation": "1 kg = 1,000 grams.",
+      "explanation": "1 kg = 1,000 g and half a kilogram is 500 g.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -13447,19 +13447,19 @@
       "strand": "measurement",
       "substrand": "MM",
       "topic": "Measuring Mass",
-      "standard": "MT.4.UM.MM.1",
-      "standardText": "OECS Grade 4: MM tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.UM.MM.2",
+      "standardText": "OECS Grade 4 MM: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Understand",
-      "question": "Express 26 kg in grams.",
+      "question": "Convert 10.50 kilograms into grams.",
       "options": [
-        "25,000",
-        "26,000",
-        "27,000"
+        "10,000",
+        "10,500",
+        "11,000"
       ],
       "answer": 1,
-      "explanation": "1 kg = 1,000 grams.",
+      "explanation": "1 kg = 1,000 g and half a kilogram is 500 g.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -13523,17 +13523,17 @@
       "strand": "measurement",
       "substrand": "MM",
       "topic": "Measuring Mass",
-      "standard": "MT.4.UM.MM.1",
-      "standardText": "OECS Grade 4: MM tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.UM.MM.2",
+      "standardText": "OECS Grade 4 MM: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Apply",
-      "question": "Express 29 kg in grams.",
+      "question": "Convert 14.50 kilograms into grams.",
       "options": [
-        "29,000",
-        "30,000",
-        "28,000"
+        "14,500",
+        "15,000",
+        "14,000"
       ],
       "answer": 0,
-      "explanation": "1 kg = 1,000 grams.",
+      "explanation": "1 kg = 1,000 g and half a kilogram is 500 g.",
       "visual": {
         "kind": "bars",
         "labels": [
@@ -13547,7 +13547,7 @@
         "title": "Mass in kilograms"
       },
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -13765,17 +13765,17 @@
       "strand": "measurement",
       "substrand": "MW",
       "topic": "Money Works",
-      "standard": "MT.4.UM.MW.3",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.UM.MW.2",
+      "standardText": "OECS Grade 4 MW: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Remember",
-      "question": "Groceries cost EC$27 and a drink costs EC$13. What is the total bill?",
+      "question": "A family buys supplies for EC$25.50 and EC$13.25. Find the total.",
       "options": [
-        "42",
-        "38",
-        "40"
+        "EC$38.85",
+        "EC$38.65",
+        "EC$38.75"
       ],
       "answer": 2,
-      "explanation": "Add the two costs.",
+      "explanation": "Add the dollars and cents, regrouping the hundredths.",
       "difficulty": "Grade-level",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -13785,16 +13785,16 @@
       "substrand": "MW",
       "topic": "Money Works",
       "standard": "MT.4.UM.MW.3",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 4 MW: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Remember",
-      "question": "The bill is EC$42. A customer pays EC$50. How much change is due?",
+      "question": "A bill costs EC$62.75. A customer pays EC$100.00. What is the change?",
       "options": [
-        "6",
-        "8",
-        "10"
+        "EC$37.15",
+        "EC$37.25",
+        "EC$37.35"
       ],
       "answer": 1,
-      "explanation": "Subtract the bill from the amount paid.",
+      "explanation": "Subtract the bill from EC$100.00.",
       "difficulty": "Grade-level",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -13804,16 +13804,16 @@
       "substrand": "MW",
       "topic": "Money Works",
       "standard": "MT.4.UM.MW.3",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 4 MW: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Remember",
-      "question": "Two exercise books each cost EC$29. How much for two?",
+      "question": "Two tickets cost EC$27.50 each. What is their total price?",
       "options": [
-        "58",
-        "60",
-        "56"
+        "EC$55.00",
+        "EC$55.10",
+        "EC$54.90"
       ],
       "answer": 0,
-      "explanation": "Double the price.",
+      "explanation": "Multiply the price by two.",
       "difficulty": "Grade-level",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -13823,16 +13823,16 @@
       "substrand": "MW",
       "topic": "Money Works",
       "standard": "MT.4.UM.MW.3",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 4 MW: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Remember",
-      "question": "Three markers each cost EC$16. How much for all three?",
+      "question": "Three exercise books cost EC$16.25 each. What do they cost altogether?",
       "options": [
-        "51",
-        "45",
-        "48"
+        "EC$48.85",
+        "EC$48.65",
+        "EC$48.75"
       ],
       "answer": 2,
-      "explanation": "Multiply the unit price by three.",
+      "explanation": "Multiply the price by three.",
       "difficulty": "Grade-level",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -13841,17 +13841,17 @@
       "strand": "measurement",
       "substrand": "MW",
       "topic": "Money Works",
-      "standard": "MT.4.UM.MW.3",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.UM.MW.2",
+      "standardText": "OECS Grade 4 MW: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Understand",
-      "question": "Groceries cost EC$31 and a drink costs EC$17. What is the total bill?",
+      "question": "A family buys supplies for EC$29.50 and EC$12.25. Find the total.",
       "options": [
-        "46",
-        "48",
-        "50"
+        "EC$41.65",
+        "EC$41.75",
+        "EC$41.85"
       ],
       "answer": 1,
-      "explanation": "Add the two costs.",
+      "explanation": "Add the dollars and cents, regrouping the hundredths.",
       "difficulty": "Grade-level",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -13861,16 +13861,16 @@
       "substrand": "MW",
       "topic": "Money Works",
       "standard": "MT.4.UM.MW.3",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 4 MW: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Understand",
-      "question": "The bill is EC$50. A customer pays EC$55. How much change is due?",
+      "question": "A bill costs EC$66.75. A customer pays EC$100.00. What is the change?",
       "options": [
-        "5",
-        "7",
-        "3"
+        "EC$33.25",
+        "EC$33.35",
+        "EC$33.15"
       ],
       "answer": 0,
-      "explanation": "Subtract the bill from the amount paid.",
+      "explanation": "Subtract the bill from EC$100.00.",
       "difficulty": "Grade-level",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -13880,16 +13880,16 @@
       "substrand": "MW",
       "topic": "Money Works",
       "standard": "MT.4.UM.MW.3",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 4 MW: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Understand",
-      "question": "Two exercise books each cost EC$33. How much for two?",
+      "question": "Two tickets cost EC$24.50 each. What is their total price?",
       "options": [
-        "68",
-        "64",
-        "66"
+        "EC$49.10",
+        "EC$48.90",
+        "EC$49.00"
       ],
       "answer": 2,
-      "explanation": "Double the price.",
+      "explanation": "Multiply the price by two.",
       "difficulty": "Grade-level",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -13899,16 +13899,16 @@
       "substrand": "MW",
       "topic": "Money Works",
       "standard": "MT.4.UM.MW.3",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 4 MW: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Understand",
-      "question": "Three markers each cost EC$13. How much for all three?",
+      "question": "Three exercise books cost EC$15.25 each. What do they cost altogether?",
       "options": [
-        "36",
-        "39",
-        "42"
+        "EC$45.65",
+        "EC$45.75",
+        "EC$45.85"
       ],
       "answer": 1,
-      "explanation": "Multiply the unit price by three.",
+      "explanation": "Multiply the price by three.",
       "difficulty": "Grade-level",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -13917,17 +13917,17 @@
       "strand": "measurement",
       "substrand": "MW",
       "topic": "Money Works",
-      "standard": "MT.4.UM.MW.3",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.UM.MW.2",
+      "standardText": "OECS Grade 4 MW: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Apply",
-      "question": "Groceries cost EC$26 and a drink costs EC$14. What is the total bill?",
+      "question": "A family buys supplies for EC$26.50 and EC$16.25. Find the total.",
       "options": [
-        "40",
-        "42",
-        "38"
+        "EC$42.75",
+        "EC$42.85",
+        "EC$42.65"
       ],
       "answer": 0,
-      "explanation": "Add the two costs.",
+      "explanation": "Add the dollars and cents, regrouping the hundredths.",
       "visual": {
         "kind": "money",
         "amount": 22
@@ -13941,16 +13941,16 @@
       "substrand": "MW",
       "topic": "Money Works",
       "standard": "MT.4.UM.MW.3",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 4 MW: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Apply",
-      "question": "The bill is EC$42. A customer pays EC$50. How much change is due?",
+      "question": "A bill costs EC$61.75. A customer pays EC$100.00. What is the change?",
       "options": [
-        "10",
-        "6",
-        "8"
+        "EC$38.35",
+        "EC$38.15",
+        "EC$38.25"
       ],
       "answer": 2,
-      "explanation": "Subtract the bill from the amount paid.",
+      "explanation": "Subtract the bill from EC$100.00.",
       "visual": {
         "kind": "money",
         "amount": 24
@@ -38684,17 +38684,17 @@
       "strand": "measurement",
       "substrand": "MC",
       "topic": "Measuring Capacity",
-      "standard": "MT.4.UM.MC.1",
-      "standardText": "OECS Grade 4: MC tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.UM.MC.2",
+      "standardText": "OECS Grade 4 MC: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Convert 32 litres into millilitres.",
+      "question": "Analyse the measurements and choose the correct result: Convert 16.50 litres to millilitres.",
       "options": [
-        "33,000",
-        "31,000",
-        "32,000"
+        "17,000",
+        "16,000",
+        "16,500"
       ],
       "answer": 2,
-      "explanation": "One litre contains 1,000 mL.",
+      "explanation": "1 L = 1,000 mL and half a litre is 500 mL.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -38708,7 +38708,7 @@
         ],
         "title": "Capacity in litres"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -38808,17 +38808,17 @@
       "strand": "measurement",
       "substrand": "MC",
       "topic": "Measuring Capacity",
-      "standard": "MT.4.UM.MC.1",
-      "standardText": "OECS Grade 4: MC tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.UM.MC.2",
+      "standardText": "OECS Grade 4 MC: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Convert 35 litres into millilitres.",
+      "question": "Evaluate the proposed calculations and choose the justified answer: Convert 20.50 litres to millilitres.",
       "options": [
-        "34,000 — Calculation is not necessary.",
-        "35,000 — One litre contains 1,000 mL.",
-        "36,000 — The greatest estimate is always correct."
+        "20,000 — Cents or fractional units can be ignored.",
+        "20,500 — 1 L = 1,000 mL and half a litre is 500 mL.",
+        "21,000 — The largest estimate is always right."
       ],
       "answer": 1,
-      "explanation": "One litre contains 1,000 mL.",
+      "explanation": "1 L = 1,000 mL and half a litre is 500 mL.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -38832,7 +38832,7 @@
         ],
         "title": "Capacity in litres"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -38970,17 +38970,17 @@
       "strand": "measurement",
       "substrand": "MM",
       "topic": "Measuring Mass",
-      "standard": "MT.4.UM.MM.1",
-      "standardText": "OECS Grade 4: MM tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.UM.MM.2",
+      "standardText": "OECS Grade 4 MM: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Express 32 kg in grams.",
+      "question": "Analyse the measurements and choose the correct result: Convert 18.50 kilograms into grams.",
       "options": [
-        "33,000",
-        "31,000",
-        "32,000"
+        "19,000",
+        "18,000",
+        "18,500"
       ],
       "answer": 2,
-      "explanation": "1 kg = 1,000 grams.",
+      "explanation": "1 kg = 1,000 g and half a kilogram is 500 g.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -38994,7 +38994,7 @@
         ],
         "title": "Mass in kilograms"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -39094,17 +39094,17 @@
       "strand": "measurement",
       "substrand": "MM",
       "topic": "Measuring Mass",
-      "standard": "MT.4.UM.MM.1",
-      "standardText": "OECS Grade 4: MM tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.UM.MM.2",
+      "standardText": "OECS Grade 4 MM: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Express 35 kg in grams.",
+      "question": "Evaluate the proposed calculations and choose the justified answer: Convert 22.50 kilograms into grams.",
       "options": [
-        "34,000 — Calculation is not necessary.",
-        "35,000 — 1 kg = 1,000 grams.",
-        "36,000 — The greatest estimate is always correct."
+        "22,000 — Cents or fractional units can be ignored.",
+        "22,500 — 1 kg = 1,000 g and half a kilogram is 500 g.",
+        "23,000 — The largest estimate is always right."
       ],
       "answer": 1,
-      "explanation": "1 kg = 1,000 grams.",
+      "explanation": "1 kg = 1,000 g and half a kilogram is 500 g.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -39118,7 +39118,7 @@
         ],
         "title": "Mass in kilograms"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -39439,16 +39439,16 @@
       "substrand": "MW",
       "topic": "Money Works",
       "standard": "MT.4.UM.MW.3",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 4 MW: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Apply",
-      "question": "Two exercise books each cost EC$28. How much for two?",
+      "question": "Two tickets cost EC$28.50 each. What is their total price?",
       "options": [
-        "54",
-        "56",
-        "58"
+        "EC$56.90",
+        "EC$57.00",
+        "EC$57.10"
       ],
       "answer": 1,
-      "explanation": "Double the price.",
+      "explanation": "Multiply the price by two.",
       "difficulty": "Applied",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -39458,16 +39458,16 @@
       "substrand": "MW",
       "topic": "Money Works",
       "standard": "MT.4.UM.MW.3",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 4 MW: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Apply",
-      "question": "Three markers each cost EC$17. How much for all three?",
+      "question": "Three exercise books cost EC$14.25 each. What do they cost altogether?",
       "options": [
-        "51",
-        "54",
-        "48"
+        "EC$42.75",
+        "EC$42.85",
+        "EC$42.65"
       ],
       "answer": 0,
-      "explanation": "Multiply the unit price by three.",
+      "explanation": "Multiply the price by three.",
       "difficulty": "Applied",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -39476,17 +39476,17 @@
       "strand": "measurement",
       "substrand": "MW",
       "topic": "Money Works",
-      "standard": "MT.4.UM.MW.3",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.UM.MW.2",
+      "standardText": "OECS Grade 4 MW: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Analyse",
-      "question": "Analyse the situation and identify the accurate outcome: Groceries cost EC$30 and a drink costs EC$18. What is the total bill?",
+      "question": "Analyse the measurements and choose the correct result: A family buys supplies for EC$30.50 and EC$15.25. Find the total.",
       "options": [
-        "50",
-        "46",
-        "48"
+        "EC$45.85",
+        "EC$45.65",
+        "EC$45.75"
       ],
       "answer": 2,
-      "explanation": "Add the two costs.",
+      "explanation": "Add the dollars and cents, regrouping the hundredths.",
       "difficulty": "Extended",
       "visual": {
         "kind": "money",
@@ -39500,16 +39500,16 @@
       "substrand": "MW",
       "topic": "Money Works",
       "standard": "MT.4.UM.MW.3",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 4 MW: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Analyse",
-      "question": "Analyse the situation and identify the accurate outcome: The bill is EC$43. A customer pays EC$50. How much change is due?",
+      "question": "Analyse the measurements and choose the correct result: A bill costs EC$65.75. A customer pays EC$100.00. What is the change?",
       "options": [
-        "5",
-        "7",
-        "9"
+        "EC$34.15",
+        "EC$34.25",
+        "EC$34.35"
       ],
       "answer": 1,
-      "explanation": "Subtract the bill from the amount paid.",
+      "explanation": "Subtract the bill from EC$100.00.",
       "difficulty": "Extended",
       "visual": {
         "kind": "money",
@@ -39523,16 +39523,16 @@
       "substrand": "MW",
       "topic": "Money Works",
       "standard": "MT.4.UM.MW.3",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 4 MW: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Analyse",
-      "question": "Analyse the situation and identify the accurate outcome: Two exercise books each cost EC$32. How much for two?",
+      "question": "Analyse the measurements and choose the correct result: Two tickets cost EC$25.50 each. What is their total price?",
       "options": [
-        "64",
-        "66",
-        "62"
+        "EC$51.00",
+        "EC$51.10",
+        "EC$50.90"
       ],
       "answer": 0,
-      "explanation": "Double the price.",
+      "explanation": "Multiply the price by two.",
       "difficulty": "Extended",
       "visual": {
         "kind": "money",
@@ -39546,16 +39546,16 @@
       "substrand": "MW",
       "topic": "Money Works",
       "standard": "MT.4.UM.MW.3",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 4 MW: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Analyse",
-      "question": "Analyse the situation and identify the accurate outcome: Three markers each cost EC$14. How much for all three?",
+      "question": "Analyse the measurements and choose the correct result: Three exercise books cost EC$13.25 each. What do they cost altogether?",
       "options": [
-        "45",
-        "39",
-        "42"
+        "EC$39.85",
+        "EC$39.65",
+        "EC$39.75"
       ],
       "answer": 2,
-      "explanation": "Multiply the unit price by three.",
+      "explanation": "Multiply the price by three.",
       "difficulty": "Extended",
       "visual": {
         "kind": "money",
@@ -39568,17 +39568,17 @@
       "strand": "measurement",
       "substrand": "MW",
       "topic": "Money Works",
-      "standard": "MT.4.UM.MW.3",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.UM.MW.2",
+      "standardText": "OECS Grade 4 MW: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate these conclusions and select the justified one: Groceries cost EC$34 and a drink costs EC$15. What is the total bill?",
+      "question": "Evaluate the proposed calculations and choose the justified answer: A family buys supplies for EC$27.50 and EC$14.25. Find the total.",
       "options": [
-        "47 — No calculation is needed.",
-        "49 — Add the two costs.",
-        "51 — The larger estimate is necessarily correct."
+        "EC$41.65 — Cents or fractional units can be ignored.",
+        "EC$41.75 — Add the dollars and cents, regrouping the hundredths.",
+        "EC$41.85 — The largest estimate is always right."
       ],
       "answer": 1,
-      "explanation": "Add the two costs.",
+      "explanation": "Add the dollars and cents, regrouping the hundredths.",
       "difficulty": "Extended",
       "visual": {
         "kind": "money",
@@ -39592,16 +39592,16 @@
       "substrand": "MW",
       "topic": "Money Works",
       "standard": "MT.4.UM.MW.3",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 4 MW: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate these conclusions and select the justified one: The bill is EC$42. A customer pays EC$50. How much change is due?",
+      "question": "Evaluate the proposed calculations and choose the justified answer: A bill costs EC$60.75. A customer pays EC$100.00. What is the change?",
       "options": [
-        "8 — Subtract the bill from the amount paid.",
-        "10 — The larger estimate is necessarily correct.",
-        "6 — No calculation is needed."
+        "EC$39.25 — Subtract the bill from EC$100.00.",
+        "EC$39.35 — The largest estimate is always right.",
+        "EC$39.15 — Cents or fractional units can be ignored."
       ],
       "answer": 0,
-      "explanation": "Subtract the bill from the amount paid.",
+      "explanation": "Subtract the bill from EC$100.00.",
       "difficulty": "Extended",
       "visual": {
         "kind": "money",
@@ -39615,16 +39615,16 @@
       "substrand": "MW",
       "topic": "Money Works",
       "standard": "MT.4.UM.MW.3",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 4 MW: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate these conclusions and select the justified one: Two exercise books each cost EC$27. How much for two?",
+      "question": "Evaluate the proposed calculations and choose the justified answer: Two tickets cost EC$29.50 each. What is their total price?",
       "options": [
-        "56 — The larger estimate is necessarily correct.",
-        "52 — No calculation is needed.",
-        "54 — Double the price."
+        "EC$59.10 — The largest estimate is always right.",
+        "EC$58.90 — Cents or fractional units can be ignored.",
+        "EC$59.00 — Multiply the price by two."
       ],
       "answer": 2,
-      "explanation": "Double the price.",
+      "explanation": "Multiply the price by two.",
       "difficulty": "Extended",
       "visual": {
         "kind": "money",
@@ -39638,16 +39638,16 @@
       "substrand": "MW",
       "topic": "Money Works",
       "standard": "MT.4.UM.MW.3",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 4 MW: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate these conclusions and select the justified one: Three markers each cost EC$18. How much for all three?",
+      "question": "Evaluate the proposed calculations and choose the justified answer: Three exercise books cost EC$12.25 each. What do they cost altogether?",
       "options": [
-        "51 — No calculation is needed.",
-        "54 — Multiply the unit price by three.",
-        "57 — The larger estimate is necessarily correct."
+        "EC$36.65 — Cents or fractional units can be ignored.",
+        "EC$36.75 — Multiply the price by three.",
+        "EC$36.85 — The largest estimate is always right."
       ],
       "answer": 1,
-      "explanation": "Multiply the unit price by three.",
+      "explanation": "Multiply the price by three.",
       "difficulty": "Extended",
       "visual": {
         "kind": "money",
