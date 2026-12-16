@@ -10,7 +10,7 @@ function add(g,s,i,question,correct,explanation,topic){
  const options=[correct,correct+4+i%5,correct+12+i%6,Math.max(0,correct-5-i%3)];
  while(new Set(options).size<4)options[3]+=2;
  const rot=(i+g)%4,ordered=options.slice(rot).concat(options.slice(0,rot));
- all.push({id:"ADV-"+g+"-"+s+"-"+(i+1),grade:String(g),strand:s,topic,question,options:ordered.map(String),answer:ordered.indexOf(correct),explanation,bloomLevel:["Apply","Analyse","Evaluate"][i%3],difficulty:"Advanced"});
+ all.push(window.MQC_formatQuestion({id:"ADV-"+g+"-"+s+"-"+(i+1),grade:String(g),strand:s,topic,question,options:ordered.map(String),answer:ordered.indexOf(correct),explanation,bloomLevel:["Apply","Analyse","Evaluate"][i%3],difficulty:"Advanced"}));
 }
 for(const g of [5,6])for(const s of Object.keys(limit))for(let i=0;i<limit[s];i++){
  const k=Math.floor(i/5),t=i%5,z=g-5;
@@ -55,7 +55,7 @@ function init(){if(!$("advMode"))return;
  $("advStart").disabled=true;
  const files=["5","6"].flatMap(g=>["number","measurement","geometry","data"].map(strand=>"data/advanced/grade"+g+"-"+strand+".json"));
  Promise.all(files.map(async path=>{const response=await fetch(path+"?v=pilot-1",{cache:"no-cache"});if(!response.ok)throw Error(path+" returned "+response.status);return response.json();}))
- .then(banks=>{const questions=banks.flatMap(b=>b.questions||[]);if(questions.length!==150)throw Error("Expected 150 advanced questions");for(const q of questions){if(!["5","6"].includes(q.grade)||q.answer<0||q.answer>=q.options.length)throw Error("Invalid question bank item");}all.splice(0,all.length,...questions);$("advLoadNotice").textContent="150 advanced questions available. Choose a strand to begin.";$("advStart").disabled=false;})
+ .then(banks=>{const questions=banks.flatMap(b=>b.questions||[]);if(questions.length!==150)throw Error("Expected 150 advanced questions");for(const q of questions){if(!["5","6"].includes(q.grade)||q.answer<0||q.answer>=q.options.length)throw Error("Invalid question bank item");}all.splice(0,all.length,...questions.map(window.MQC_formatQuestion));$("advLoadNotice").textContent="150 advanced questions available. Choose a strand to begin.";$("advStart").disabled=false;})
  .catch(error=>{$("advLoadNotice").textContent="Using local fallback questions; review the advanced bank files. "+error.message;$("advStart").disabled=false;});
 
  const refresh=()=>{const valid=/^Grade [56]$/.test($("grade").value);$("advMode").disabled=!valid;if(!valid&&$("advMode").checked){$("advStandard").checked=true;toggle();}$("advGradeHelp").hidden=valid;};
