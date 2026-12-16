@@ -1,8 +1,8 @@
 "use strict";
-/* Original Maths Quest Caribbean interactive manipulatives; not MLC software. */
+/* Original Math Quest Caribbean interactive manipulatives; not MLC software. */
 (()=>{
  const $=id=>document.getElementById(id),ns="http://www.w3.org/2000/svg";
- const names={fractions:"Fraction Studio",geoboard:"Pegboard Geometry",clock:"Time Explorer",vocabulary:"Maths Word Cards",chart:"Number Chart",frames:"Ten-Frame Builder",line:"Number Line",pieces:"Base-Ten Builder",rack:"Bead Rack",products:"Array Multiplication",shapes:"Pattern Tiles",whiteboard:"Maths Whiteboard"};
+ const names={fractions:"Fraction Studio",geoboard:"Pegboard Geometry",clock:"Time Explorer",vocabulary:"Math Word Cards",chart:"Number Chart",frames:"Ten-Frame Builder",line:"Number Line",pieces:"Base-Ten Builder",rack:"Bead Rack",products:"Array Multiplication",shapes:"Pattern Tiles",whiteboard:"Math Whiteboard"};
  const bloom=["Remember","Understand","Apply","Analyse","Evaluate"];
  let bank,tool="fractions",state={},index=0,score=0,answered=false,marks=[];
  function E(tag,attributes={},parent){const e=document.createElementNS(ns,tag);Object.entries(attributes).forEach(([k,v])=>e.setAttribute(k,String(v)));if(parent)parent.append(e);return e;}
@@ -98,7 +98,7 @@
  }
  function whiteboard(host){
   const p=document.createElement("p");p.textContent="Draw your reasoning with a mouse, finger or stylus.";host.append(p);
-  const canvas=document.createElement("canvas");canvas.width=720;canvas.height=300;canvas.className="discovery-whiteboard";canvas.setAttribute("aria-label","Maths freehand drawing area");host.append(canvas);
+  const canvas=document.createElement("canvas");canvas.width=720;canvas.height=300;canvas.className="discovery-whiteboard";canvas.setAttribute("aria-label","Math freehand drawing area");host.append(canvas);
   const ctx=canvas.getContext("2d");if(!ctx)return;ctx.fillStyle="#fff";ctx.fillRect(0,0,720,300);ctx.strokeStyle="#226980";ctx.lineWidth=4;ctx.lineCap="round";let on=false;
   const coord=e=>{const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*720/r.width,(e.clientY-r.top)*300/r.height];};
   canvas.addEventListener("pointerdown",e=>{on=true;const p=coord(e);ctx.beginPath();ctx.moveTo(p[0],p[1]);canvas.setPointerCapture?.(e.pointerId);});
