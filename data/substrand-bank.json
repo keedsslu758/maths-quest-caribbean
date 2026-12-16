@@ -6034,190 +6034,190 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Remember",
-      "question": "3 bags contain 5 oranges each. How many altogether?",
+      "question": "10 counters are shared equally into two groups. How many counters in each group?",
       "options": [
-        "13",
-        "15",
-        "17"
+        "4",
+        "5",
+        "6"
       ],
       "answer": 1,
-      "explanation": "Repeated addition models equal groups.",
-      "calibrationVersion": "OECS-2026-12"
+      "explanation": "Half of 10 is 5.",
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "2",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Remember",
-      "question": "A bar shows 16 counters in 4 groups. How many counters per group?",
-      "options": [
-        "4",
-        "6",
-        "2"
-      ],
-      "answer": 0,
-      "explanation": "Divide into equal groups.",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "2",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
-      "question": "A set of 4 objects is divided into halves. How many in each half?",
-      "options": [
-        "4",
-        "0",
-        "2"
-      ],
-      "answer": 2,
-      "explanation": "Two equal parts share the total equally.",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "2",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
-      "question": "How many equal rows of 4 can be formed using 12 counters?",
-      "options": [
-        "1",
-        "3",
-        "5"
-      ],
-      "answer": 1,
-      "explanation": "Divide total counters by counters per row.",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "2",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
-      "question": "4 bags contain 5 oranges each. How many altogether?",
-      "options": [
-        "20",
-        "22",
-        "18"
-      ],
-      "answer": 0,
-      "explanation": "Repeated addition models equal groups.",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "2",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
-      "question": "A bar shows 8 counters in 2 groups. How many counters per group?",
+      "question": "A set contains 24 counters divided into four equal parts. How many are in one part?",
       "options": [
         "6",
-        "2",
-        "4"
-      ],
-      "answer": 2,
-      "explanation": "Divide into equal groups.",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "2",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
-      "question": "A set of 6 objects is divided into halves. How many in each half?",
-      "options": [
-        "1",
-        "3",
-        "5"
-      ],
-      "answer": 1,
-      "explanation": "Two equal parts share the total equally.",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "2",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
-      "question": "How many equal rows of 4 can be formed using 16 counters?",
-      "options": [
-        "4",
-        "6",
-        "2"
-      ],
-      "answer": 0,
-      "explanation": "Divide total counters by counters per row.",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "2",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
-      "question": "2 bags contain 5 oranges each. How many altogether?",
-      "options": [
-        "12",
         "8",
+        "5"
+      ],
+      "answer": 0,
+      "explanation": "A quarter is one of four equal groups.",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "2",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Understand",
+      "question": "A whole of 17 objects is separated into 7 and another part. How many are in the other part?",
+      "options": [
+        "7",
+        "11",
         "10"
       ],
       "answer": 2,
-      "explanation": "Repeated addition models equal groups.",
+      "explanation": "The two parts must sum to the whole.",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "2",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Understand",
+      "question": "There are 24 shells divided equally among 3 pupils. How many shells each?",
+      "options": [
+        "7",
+        "8",
+        "11"
+      ],
+      "answer": 1,
+      "explanation": "Share the whole into 3 equal groups.",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "2",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Understand",
+      "question": "8 counters are shared equally into two groups. How many counters in each group?",
+      "options": [
+        "4",
+        "5",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "Half of 8 is 4.",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "2",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Apply",
+      "question": "A set contains 20 counters divided into four equal parts. How many are in one part?",
+      "options": [
+        "7",
+        "4",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "A quarter is one of four equal groups.",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "2",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Apply",
+      "question": "A whole of 16 objects is separated into 6 and another part. How many are in the other part?",
+      "options": [
+        "11",
+        "10",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "The two parts must sum to the whole.",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "2",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Apply",
+      "question": "There are 21 shells divided equally among 3 pupils. How many shells each?",
+      "options": [
+        "7",
+        "10",
+        "6"
+      ],
+      "answer": 0,
+      "explanation": "Share the whole into 3 equal groups.",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "2",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Analyse",
+      "question": "16 counters are shared equally into two groups. How many counters in each group?",
+      "options": [
+        "9",
+        "7",
+        "8"
+      ],
+      "answer": 2,
+      "explanation": "Half of 16 is 8.",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 8
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "2",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Analyse",
-      "question": "A bar shows 12 counters in 3 groups. How many counters per group?",
+      "question": "A set contains 16 counters divided into four equal parts. How many are in one part?",
       "options": [
-        "2",
+        "3",
         "4",
         "6"
       ],
       "answer": 1,
-      "explanation": "Divide into equal groups.",
+      "explanation": "A quarter is one of four equal groups.",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 7
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "2",
@@ -8963,17 +8963,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.2",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Remember",
-      "question": "A garden has 13 equal rows with 3 plants each. How many plants altogether?",
+      "question": "A ribbon is divided into 5 equal parts; 2 are shaded. What fraction is shaded?",
       "options": [
-        "39",
-        "42",
-        "36"
+        "2/5",
+        "3/5",
+        "2/6"
       ],
       "answer": 0,
-      "explanation": "Multiply the number of rows by plants per row.",
+      "explanation": "The numerator is shaded parts and denominator is total equal parts.",
       "difficulty": "Grade-level",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -8982,17 +8982,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.5",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Remember",
-      "question": "A cooperative packs 14 baskets with 4 oranges each. How many oranges?",
+      "question": "Which fraction is equivalent to 1/2?",
       "options": [
-        "60",
-        "52",
-        "56"
+        "1/3",
+        "3/4",
+        "2/4"
       ],
       "answer": 2,
-      "explanation": "Repeated groups: 14 × 4 = 56.",
+      "explanation": "Two of four equal parts make one half.",
       "difficulty": "Grade-level",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -9001,17 +9001,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.6",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Remember",
-      "question": "What is half of 150?",
+      "question": "Which is greater: 2/8 or 3/8?",
       "options": [
-        "70",
-        "75",
-        "80"
+        "They are equal",
+        "3/8",
+        "2/8"
       ],
       "answer": 1,
-      "explanation": "Half means divide into two equal parts.",
+      "explanation": "With equal denominators compare the numerators.",
       "difficulty": "Grade-level",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -9020,17 +9020,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.4",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Remember",
-      "question": "A total of 96 shells is shared equally among 6 pupils. How many each?",
+      "question": "Add 1/4 and 2/4. What fraction is the sum?",
       "options": [
-        "16",
-        "18",
-        "14"
+        "3/4",
+        "3/8",
+        "2/4"
       ],
       "answer": 0,
-      "explanation": "96 ÷ 6 = 16.",
+      "explanation": "For like denominators add numerators and keep the denominator.",
       "difficulty": "Grade-level",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -9039,17 +9039,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.2",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Understand",
-      "question": "A garden has 17 equal rows with 3 plants each. How many plants altogether?",
+      "question": "A ribbon is divided into 5 equal parts; 3 are shaded. What fraction is shaded?",
       "options": [
-        "54",
-        "48",
-        "51"
+        "2/5",
+        "3/6",
+        "3/5"
       ],
       "answer": 2,
-      "explanation": "Multiply the number of rows by plants per row.",
+      "explanation": "The numerator is shaded parts and denominator is total equal parts.",
       "difficulty": "Grade-level",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -9058,17 +9058,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.5",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Understand",
-      "question": "A cooperative packs 18 baskets with 4 oranges each. How many oranges?",
+      "question": "Which fraction is equivalent to 1/2?",
       "options": [
-        "68",
-        "72",
-        "76"
+        "3/4",
+        "2/4",
+        "1/3"
       ],
       "answer": 1,
-      "explanation": "Repeated groups: 18 × 4 = 72.",
+      "explanation": "Two of four equal parts make one half.",
       "difficulty": "Grade-level",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -9077,17 +9077,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.6",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Understand",
-      "question": "What is half of 190?",
+      "question": "Which is greater: 2/8 or 3/8?",
       "options": [
-        "95",
-        "100",
-        "90"
+        "3/8",
+        "2/8",
+        "They are equal"
       ],
       "answer": 0,
-      "explanation": "Half means divide into two equal parts.",
+      "explanation": "With equal denominators compare the numerators.",
       "difficulty": "Grade-level",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -9096,17 +9096,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.4",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Understand",
-      "question": "A total of 120 shells is shared equally among 6 pupils. How many each?",
+      "question": "Add 1/4 and 2/4. What fraction is the sum?",
       "options": [
-        "22",
-        "18",
-        "20"
+        "3/8",
+        "2/4",
+        "3/4"
       ],
       "answer": 2,
-      "explanation": "120 ÷ 6 = 20.",
+      "explanation": "For like denominators add numerators and keep the denominator.",
       "difficulty": "Grade-level",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -9115,17 +9115,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.2",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Apply",
-      "question": "A garden has 21 equal rows with 3 plants each. How many plants altogether?",
+      "question": "A ribbon is divided into 5 equal parts; 1 are shaded. What fraction is shaded?",
       "options": [
-        "60",
-        "63",
-        "66"
+        "1/6",
+        "1/5",
+        "4/5"
       ],
       "answer": 1,
-      "explanation": "Multiply the number of rows by plants per row.",
+      "explanation": "The numerator is shaded parts and denominator is total equal parts.",
       "visual": {
         "kind": "array",
         "rows": 8,
@@ -9139,17 +9139,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.5",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Apply",
-      "question": "A cooperative packs 22 baskets with 4 oranges each. How many oranges?",
+      "question": "Which fraction is equivalent to 1/2?",
       "options": [
-        "88",
-        "92",
-        "84"
+        "2/4",
+        "1/3",
+        "3/4"
       ],
       "answer": 0,
-      "explanation": "Repeated groups: 22 × 4 = 88.",
+      "explanation": "Two of four equal parts make one half.",
       "visual": {
         "kind": "array",
         "rows": 8,
@@ -12345,130 +12345,16 @@
       "substrand": "PR",
       "topic": "Proportional Reasoning",
       "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Remember",
-      "question": "A garden has 13 equal rows with 3 plants each. How many plants altogether?",
-      "options": [
-        "42",
-        "36",
-        "39"
-      ],
-      "answer": 2,
-      "explanation": "Multiply the number of rows by plants per row.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12-reviewed"
-    },
-    {
-      "grade": "4",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Remember",
-      "question": "A cooperative packs 14 baskets with 4 oranges each. How many oranges?",
-      "options": [
-        "52",
-        "56",
-        "60"
-      ],
-      "answer": 1,
-      "explanation": "Repeated groups: 14 × 4 = 56.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12-reviewed"
-    },
-    {
-      "grade": "4",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Remember",
-      "question": "What is half of 150?",
-      "options": [
-        "75",
-        "80",
-        "70"
-      ],
-      "answer": 0,
-      "explanation": "Half means divide into two equal parts.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12-reviewed"
-    },
-    {
-      "grade": "4",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Remember",
-      "question": "A total of 96 shells is shared equally among 6 pupils. How many each?",
-      "options": [
-        "18",
-        "14",
-        "16"
-      ],
-      "answer": 2,
-      "explanation": "96 ÷ 6 = 16.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12-reviewed"
-    },
-    {
-      "grade": "4",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Understand",
-      "question": "A garden has 17 equal rows with 3 plants each. How many plants altogether?",
+      "question": "A group of 23 pupils is doubled. How many pupils are there now?",
       "options": [
         "48",
-        "51",
-        "54"
-      ],
-      "answer": 1,
-      "explanation": "Multiply the number of rows by plants per row.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12-reviewed"
-    },
-    {
-      "grade": "4",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Understand",
-      "question": "A cooperative packs 18 baskets with 4 oranges each. How many oranges?",
-      "options": [
-        "72",
-        "76",
-        "68"
-      ],
-      "answer": 0,
-      "explanation": "Repeated groups: 18 × 4 = 72.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12-reviewed"
-    },
-    {
-      "grade": "4",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Understand",
-      "question": "What is half of 190?",
-      "options": [
-        "100",
-        "90",
-        "95"
+        "23",
+        "46"
       ],
       "answer": 2,
-      "explanation": "Half means divide into two equal parts.",
+      "explanation": "Twice as many means multiply by two.",
       "difficulty": "Grade-level",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -12477,17 +12363,55 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Understand",
-      "question": "A total of 120 shells is shared equally among 6 pupils. How many each?",
+      "standard": "MT.4.NS.PR.3",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Remember",
+      "question": "Which decimal equals 4/10?",
       "options": [
-        "18",
-        "20",
-        "22"
+        "4.0",
+        "0.4",
+        "0.04"
       ],
       "answer": 1,
-      "explanation": "120 ÷ 6 = 20.",
+      "explanation": "Tenths are written in the first position after the decimal point.",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "4",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.4.NS.PR.4",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Remember",
+      "question": "Each book costs EC$5. What is the cost of 25 books?",
+      "options": [
+        "125",
+        "30",
+        "130"
+      ],
+      "answer": 0,
+      "explanation": "Use the unit rate 5 × 25.",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "4",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.4.NS.PR.3",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Remember",
+      "question": "Which is the greater fraction: 2/10 or 3/10?",
+      "options": [
+        "2/10",
+        "They are equal",
+        "3/10"
+      ],
+      "answer": 2,
+      "explanation": "For equal denominators, the larger numerator gives the larger fraction.",
       "difficulty": "Grade-level",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -12497,16 +12421,92 @@
       "substrand": "PR",
       "topic": "Proportional Reasoning",
       "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Apply",
-      "question": "A garden has 21 equal rows with 3 plants each. How many plants altogether?",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Understand",
+      "question": "A group of 27 pupils is doubled. How many pupils are there now?",
       "options": [
-        "63",
-        "66",
-        "60"
+        "27",
+        "54",
+        "56"
+      ],
+      "answer": 1,
+      "explanation": "Twice as many means multiply by two.",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "4",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.4.NS.PR.3",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Understand",
+      "question": "Which decimal equals 4/10?",
+      "options": [
+        "0.4",
+        "0.04",
+        "4.0"
       ],
       "answer": 0,
-      "explanation": "Multiply the number of rows by plants per row.",
+      "explanation": "Tenths are written in the first position after the decimal point.",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "4",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.4.NS.PR.4",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Understand",
+      "question": "Each book costs EC$5. What is the cost of 29 books?",
+      "options": [
+        "34",
+        "150",
+        "145"
+      ],
+      "answer": 2,
+      "explanation": "Use the unit rate 5 × 29.",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "4",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.4.NS.PR.3",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Understand",
+      "question": "Which is the greater fraction: 2/10 or 3/10?",
+      "options": [
+        "They are equal",
+        "3/10",
+        "2/10"
+      ],
+      "answer": 1,
+      "explanation": "For equal denominators, the larger numerator gives the larger fraction.",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "4",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.4.NS.PR.1",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Apply",
+      "question": "A group of 31 pupils is doubled. How many pupils are there now?",
+      "options": [
+        "62",
+        "64",
+        "31"
+      ],
+      "answer": 0,
+      "explanation": "Twice as many means multiply by two.",
       "visual": {
         "kind": "array",
         "rows": 8,
@@ -12520,17 +12520,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.NS.PR.3",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Apply",
-      "question": "A cooperative packs 22 baskets with 4 oranges each. How many oranges?",
+      "question": "Which decimal equals 4/10?",
       "options": [
-        "92",
-        "84",
-        "88"
+        "0.04",
+        "4.0",
+        "0.4"
       ],
       "answer": 2,
-      "explanation": "Repeated groups: 22 × 4 = 88.",
+      "explanation": "Tenths are written in the first position after the decimal point.",
       "visual": {
         "kind": "array",
         "rows": 8,
@@ -15905,57 +15905,57 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.5.NS.PR.2",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Remember",
-      "question": "19 crates each hold 23 mangoes. How many mangoes altogether?",
+      "question": "What is 25% of 124?",
       "options": [
-        "414",
-        "437",
-        "460"
+        "24.8",
+        "31",
+        "62"
       ],
       "answer": 1,
-      "explanation": "Multiply crates by mangoes per crate.",
+      "explanation": "25% is one quarter of a quantity.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.5.NS.PR.2",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Remember",
-      "question": "A drink stall uses 24 cups per batch. How many cups for 20 batches?",
+      "question": "Which decimal represents three quarters?",
       "options": [
-        "480",
-        "504",
-        "456"
+        "0.75",
+        "0.34",
+        "0.25"
       ],
       "answer": 0,
-      "explanation": "Multiply the number of equal batches by the cups per batch.",
+      "explanation": "3/4 equals 75/100 or 0.75.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.5.NS.PR.3",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Remember",
-      "question": "What is 25% of 184?",
+      "question": "21 items are packed in one box. How many items in 7 boxes?",
       "options": [
-        "50",
-        "42",
-        "46"
+        "126",
+        "168",
+        "147"
       ],
       "answer": 2,
-      "explanation": "25% equals one quarter.",
+      "explanation": "Multiply the unit rate by seven.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -15963,56 +15963,75 @@
       "substrand": "PR",
       "topic": "Proportional Reasoning",
       "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Remember",
-      "question": "A harvest of 572 mangoes is shared equally between 22 stalls. How many at each?",
+      "question": "A club has 22 members. A second club has three times as many. How many members in the second club?",
       "options": [
-        "24",
-        "26",
+        "88",
+        "66",
+        "44"
+      ],
+      "answer": 1,
+      "explanation": "Three times means multiply by three.",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "5",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.5.NS.PR.2",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Understand",
+      "question": "What is 25% of 140?",
+      "options": [
+        "35",
+        "70",
         "28"
       ],
-      "answer": 1,
-      "explanation": "Divide the total by the number of stalls.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "5",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Understand",
-      "question": "22 crates each hold 26 mangoes. How many mangoes altogether?",
-      "options": [
-        "572",
-        "598",
-        "546"
-      ],
       "answer": 0,
-      "explanation": "Multiply crates by mangoes per crate.",
+      "explanation": "25% is one quarter of a quantity.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.5.NS.PR.2",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Understand",
-      "question": "A drink stall uses 27 cups per batch. How many cups for 23 batches?",
+      "question": "Which decimal represents three quarters?",
       "options": [
-        "648",
-        "594",
-        "621"
+        "0.34",
+        "0.25",
+        "0.75"
       ],
       "answer": 2,
-      "explanation": "Multiply the number of equal batches by the cups per batch.",
+      "explanation": "3/4 equals 75/100 or 0.75.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "5",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.5.NS.PR.3",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Understand",
+      "question": "25 items are packed in one box. How many items in 7 boxes?",
+      "options": [
+        "200",
+        "175",
+        "150"
+      ],
+      "answer": 1,
+      "explanation": "Multiply the unit rate by seven.",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -16020,85 +16039,66 @@
       "substrand": "PR",
       "topic": "Proportional Reasoning",
       "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Understand",
-      "question": "What is 25% of 208?",
+      "question": "A club has 26 members. A second club has three times as many. How many members in the second club?",
       "options": [
-        "48",
+        "78",
         "52",
-        "56"
-      ],
-      "answer": 1,
-      "explanation": "25% equals one quarter.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "5",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Understand",
-      "question": "A harvest of 725 mangoes is shared equally between 25 stalls. How many at each?",
-      "options": [
-        "29",
-        "31",
-        "27"
+        "104"
       ],
       "answer": 0,
-      "explanation": "Divide the total by the number of stalls.",
+      "explanation": "Three times means multiply by three.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.5.NS.PR.2",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Apply",
-      "question": "25 crates each hold 29 mangoes. How many mangoes altogether?",
+      "question": "What is 25% of 156?",
       "options": [
-        "754",
-        "696",
-        "725"
+        "78",
+        "31.2",
+        "39"
       ],
       "answer": 2,
-      "explanation": "Multiply crates by mangoes per crate.",
+      "explanation": "25% is one quarter of a quantity.",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 7
       },
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.5.NS.PR.2",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Apply",
-      "question": "A drink stall uses 30 cups per batch. How many cups for 26 batches?",
+      "question": "Which decimal represents three quarters?",
       "options": [
-        "750",
-        "780",
-        "810"
+        "0.25",
+        "0.75",
+        "0.34"
       ],
       "answer": 1,
-      "explanation": "Multiply the number of equal batches by the cups per batch.",
+      "explanation": "3/4 equals 75/100 or 0.75.",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 6
       },
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -19466,38 +19466,38 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.6.NS.PR.5",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Remember",
-      "question": "19 crates each hold 23 mangoes. How many mangoes altogether?",
+      "question": "EC$343 is shared in the ratio 3:4. What is the larger share?",
       "options": [
-        "437",
-        "460",
-        "414"
+        "196",
+        "147",
+        "49"
       ],
       "answer": 0,
-      "explanation": "Multiply crates by mangoes per crate.",
+      "explanation": "There are seven shares; the larger receives four of them.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.6.NS.PR.2",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Remember",
-      "question": "A drink stall uses 24 cups per batch. How many cups for 20 batches?",
+      "question": "What is 25% of 328?",
       "options": [
-        "504",
-        "456",
-        "480"
+        "164",
+        "65.6",
+        "82"
       ],
       "answer": 2,
-      "explanation": "Multiply the number of equal batches by the cups per batch.",
+      "explanation": "Multiply by one quarter.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -19505,75 +19505,75 @@
       "substrand": "PR",
       "topic": "Proportional Reasoning",
       "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Remember",
-      "question": "What is 25% of 184?",
+      "question": "Which percentage is equal to 0.75?",
       "options": [
-        "42",
-        "46",
-        "50"
+        "0.75%",
+        "75%",
+        "7.5%"
       ],
       "answer": 1,
-      "explanation": "25% equals one quarter.",
+      "explanation": "0.75 × 100 = 75%.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.6.NS.PR.6",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Remember",
-      "question": "A harvest of 572 mangoes is shared equally between 22 stalls. How many at each?",
+      "question": "A farmer packs 28 bananas into each crate. How many in 20 crates?",
       "options": [
-        "26",
-        "28",
-        "24"
+        "560",
+        "532",
+        "588"
       ],
       "answer": 0,
-      "explanation": "Divide the total by the number of stalls.",
+      "explanation": "Multiply bananas per crate by number of crates.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.6.NS.PR.5",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Understand",
-      "question": "22 crates each hold 26 mangoes. How many mangoes altogether?",
+      "question": "EC$371 is shared in the ratio 3:4. What is the larger share?",
       "options": [
-        "598",
-        "546",
-        "572"
+        "159",
+        "53",
+        "212"
       ],
       "answer": 2,
-      "explanation": "Multiply crates by mangoes per crate.",
+      "explanation": "There are seven shares; the larger receives four of them.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.6.NS.PR.2",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Understand",
-      "question": "A drink stall uses 27 cups per batch. How many cups for 23 batches?",
+      "question": "What is 25% of 344?",
       "options": [
-        "594",
-        "621",
-        "648"
+        "68.8",
+        "86",
+        "172"
       ],
       "answer": 1,
-      "explanation": "Multiply the number of equal batches by the cups per batch.",
+      "explanation": "Multiply by one quarter.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -19581,85 +19581,85 @@
       "substrand": "PR",
       "topic": "Proportional Reasoning",
       "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Understand",
-      "question": "What is 25% of 208?",
+      "question": "Which percentage is equal to 0.75?",
       "options": [
-        "52",
-        "56",
-        "48"
+        "75%",
+        "7.5%",
+        "0.75%"
       ],
       "answer": 0,
-      "explanation": "25% equals one quarter.",
+      "explanation": "0.75 × 100 = 75%.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.6.NS.PR.6",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Understand",
-      "question": "A harvest of 725 mangoes is shared equally between 25 stalls. How many at each?",
+      "question": "A farmer packs 32 bananas into each crate. How many in 24 crates?",
       "options": [
-        "31",
-        "27",
-        "29"
+        "736",
+        "800",
+        "768"
       ],
       "answer": 2,
-      "explanation": "Divide the total by the number of stalls.",
+      "explanation": "Multiply bananas per crate by number of crates.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.6.NS.PR.5",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Apply",
-      "question": "25 crates each hold 29 mangoes. How many mangoes altogether?",
+      "question": "EC$399 is shared in the ratio 3:4. What is the larger share?",
       "options": [
-        "696",
-        "725",
-        "754"
+        "57",
+        "228",
+        "171"
       ],
       "answer": 1,
-      "explanation": "Multiply crates by mangoes per crate.",
+      "explanation": "There are seven shares; the larger receives four of them.",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 8
       },
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.6.NS.PR.2",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Apply",
-      "question": "A drink stall uses 30 cups per batch. How many cups for 26 batches?",
+      "question": "What is 25% of 360?",
       "options": [
-        "780",
-        "810",
-        "750"
+        "90",
+        "180",
+        "72"
       ],
       "answer": 0,
-      "explanation": "Multiply the number of equal batches by the cups per batch.",
+      "explanation": "Multiply by one quarter.",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 7
       },
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -29817,230 +29817,230 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Remember",
-      "question": "A set of 8 objects is divided into halves. How many in each half?",
+      "question": "A whole of 15 objects is separated into 5 and another part. How many are in the other part?",
       "options": [
-        "4",
-        "6",
-        "2"
+        "10",
+        "5",
+        "11"
       ],
       "answer": 0,
-      "explanation": "Two equal parts share the total equally.",
+      "explanation": "The two parts must sum to the whole.",
       "difficulty": "Developing",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "2",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Remember",
-      "question": "How many equal rows of 4 can be formed using 8 counters?",
+      "question": "There are 18 shells divided equally among 3 pupils. How many shells each?",
       "options": [
-        "4",
-        "0",
-        "2"
+        "9",
+        "5",
+        "6"
       ],
       "answer": 2,
-      "explanation": "Divide total counters by counters per row.",
+      "explanation": "Share the whole into 3 equal groups.",
       "difficulty": "Developing",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "2",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Understand",
-      "question": "Analyse the model or calculation: 3 bags contain 5 oranges each. How many altogether?",
+      "question": "Analyse the relationship and choose the correct result: 14 counters are shared equally into two groups. How many counters in each group?",
       "options": [
-        "13",
-        "15",
-        "17"
-      ],
-      "answer": 1,
-      "explanation": "Repeated addition models equal groups.",
-      "difficulty": "Developing",
-      "visual": {
-        "kind": "array",
-        "rows": 8,
-        "cols": 8
-      },
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "2",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
-      "question": "Analyse the model or calculation: A bar shows 16 counters in 4 groups. How many counters per group?",
-      "options": [
-        "4",
         "6",
-        "2"
-      ],
-      "answer": 0,
-      "explanation": "Divide into equal groups.",
-      "difficulty": "Developing",
-      "visual": {
-        "kind": "array",
-        "rows": 8,
-        "cols": 5
-      },
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "2",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
-      "question": "Analyse the model or calculation: A set of 4 objects is divided into halves. How many in each half?",
-      "options": [
-        "4",
-        "0",
-        "2"
-      ],
-      "answer": 2,
-      "explanation": "Two equal parts share the total equally.",
-      "difficulty": "Developing",
-      "visual": {
-        "kind": "array",
-        "rows": 8,
-        "cols": 6
-      },
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "2",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
-      "question": "Analyse the model or calculation: How many equal rows of 4 can be formed using 12 counters?",
-      "options": [
-        "1",
-        "3",
-        "5"
+        "7",
+        "8"
       ],
       "answer": 1,
-      "explanation": "Divide total counters by counters per row.",
-      "difficulty": "Developing",
-      "visual": {
-        "kind": "array",
-        "rows": 8,
-        "cols": 7
-      },
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "2",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Evaluate",
-      "question": "Which answer is supported by correct reasoning? 4 bags contain 5 oranges each. How many altogether?",
-      "options": [
-        "20 — Repeated addition models equal groups.",
-        "22 — The biggest guess is always correct.",
-        "18 — No counting or calculation is needed."
-      ],
-      "answer": 0,
-      "explanation": "Repeated addition models equal groups.",
+      "explanation": "Half of 14 is 7.",
       "difficulty": "Developing",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 8
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "2",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Evaluate",
-      "question": "Which answer is supported by correct reasoning? A bar shows 8 counters in 2 groups. How many counters per group?",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Apply",
+      "question": "Analyse the relationship and choose the correct result: A set contains 32 counters divided into four equal parts. How many are in one part?",
       "options": [
-        "6 — The biggest guess is always correct.",
-        "2 — No counting or calculation is needed.",
-        "4 — Divide into equal groups."
+        "8",
+        "10",
+        "7"
       ],
-      "answer": 2,
-      "explanation": "Divide into equal groups.",
+      "answer": 0,
+      "explanation": "A quarter is one of four equal groups.",
       "difficulty": "Developing",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 5
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "2",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Evaluate",
-      "question": "Which answer is supported by correct reasoning? A set of 6 objects is divided into halves. How many in each half?",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Analyse",
+      "question": "Analyse the relationship and choose the correct result: A whole of 14 objects is separated into 4 and another part. How many are in the other part?",
       "options": [
-        "1 — No counting or calculation is needed.",
-        "3 — Two equal parts share the total equally.",
-        "5 — The biggest guess is always correct."
+        "4",
+        "11",
+        "10"
       ],
-      "answer": 1,
-      "explanation": "Two equal parts share the total equally.",
+      "answer": 2,
+      "explanation": "The two parts must sum to the whole.",
       "difficulty": "Developing",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 6
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "2",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Evaluate",
-      "question": "Which answer is supported by correct reasoning? How many equal rows of 4 can be formed using 16 counters?",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Analyse",
+      "question": "Analyse the relationship and choose the correct result: There are 15 shells divided equally among 3 pupils. How many shells each?",
       "options": [
-        "4 — Divide total counters by counters per row.",
-        "6 — The biggest guess is always correct.",
-        "2 — No counting or calculation is needed."
+        "4",
+        "5",
+        "8"
       ],
-      "answer": 0,
-      "explanation": "Divide total counters by counters per row.",
+      "answer": 1,
+      "explanation": "Share the whole into 3 equal groups.",
       "difficulty": "Developing",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 7
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "2",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Evaluate",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: 12 counters are shared equally into two groups. How many counters in each group?",
+      "options": [
+        "6 — Half of 12 is 6.",
+        "7 — Guessing is sufficient.",
+        "5 — Numerators or rates do not matter."
+      ],
+      "answer": 0,
+      "explanation": "Half of 12 is 6.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "array",
+        "rows": 8,
+        "cols": 8
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "2",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Evaluate",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: A set contains 28 counters divided into four equal parts. How many are in one part?",
+      "options": [
+        "9 — Guessing is sufficient.",
+        "6 — Numerators or rates do not matter.",
+        "7 — A quarter is one of four equal groups."
+      ],
+      "answer": 2,
+      "explanation": "A quarter is one of four equal groups.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "array",
+        "rows": 8,
+        "cols": 5
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "2",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Evaluate",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: A whole of 18 objects is separated into 8 and another part. How many are in the other part?",
+      "options": [
+        "11 — Numerators or rates do not matter.",
+        "10 — The two parts must sum to the whole.",
+        "8 — Guessing is sufficient."
+      ],
+      "answer": 1,
+      "explanation": "The two parts must sum to the whole.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "array",
+        "rows": 8,
+        "cols": 6
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "2",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Evaluate",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: There are 12 shells divided equally among 3 pupils. How many shells each?",
+      "options": [
+        "4 — Share the whole into 3 equal groups.",
+        "7 — Guessing is sufficient.",
+        "3 — Numerators or rates do not matter."
+      ],
+      "answer": 0,
+      "explanation": "Share the whole into 3 equal groups.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "array",
+        "rows": 8,
+        "cols": 7
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "2",
@@ -33517,17 +33517,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.6",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Apply",
-      "question": "What is half of 230?",
+      "question": "Which is greater: 2/8 or 3/8?",
       "options": [
-        "120",
-        "110",
-        "115"
+        "2/8",
+        "They are equal",
+        "3/8"
       ],
       "answer": 2,
-      "explanation": "Half means divide into two equal parts.",
+      "explanation": "With equal denominators compare the numerators.",
       "difficulty": "Applied",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -33536,17 +33536,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.4",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Apply",
-      "question": "A total of 144 shells is shared equally among 6 pupils. How many each?",
+      "question": "Add 1/4 and 2/4. What fraction is the sum?",
       "options": [
-        "22",
-        "24",
-        "26"
+        "2/4",
+        "3/4",
+        "3/8"
       ],
       "answer": 1,
-      "explanation": "144 ÷ 6 = 24.",
+      "explanation": "For like denominators add numerators and keep the denominator.",
       "difficulty": "Applied",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -33555,17 +33555,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.2",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Analyse",
-      "question": "Analyse the number values and choose the correct result: A garden has 25 equal rows with 3 plants each. How many plants altogether?",
+      "question": "Analyse the relationship and choose the correct result: A ribbon is divided into 5 equal parts; 2 are shaded. What fraction is shaded?",
       "options": [
-        "75",
-        "78",
-        "72"
+        "2/5",
+        "3/5",
+        "2/6"
       ],
       "answer": 0,
-      "explanation": "Multiply the number of rows by plants per row.",
+      "explanation": "The numerator is shaded parts and denominator is total equal parts.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
@@ -33579,17 +33579,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.5",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Analyse",
-      "question": "Analyse the number values and choose the correct result: A cooperative packs 26 baskets with 4 oranges each. How many oranges?",
+      "question": "Analyse the relationship and choose the correct result: Which fraction is equivalent to 1/2?",
       "options": [
-        "108",
-        "100",
-        "104"
+        "1/3",
+        "3/4",
+        "2/4"
       ],
       "answer": 2,
-      "explanation": "Repeated groups: 26 × 4 = 104.",
+      "explanation": "Two of four equal parts make one half.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
@@ -33603,17 +33603,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.6",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Analyse",
-      "question": "Analyse the number values and choose the correct result: What is half of 270?",
+      "question": "Analyse the relationship and choose the correct result: Which is greater: 2/8 or 3/8?",
       "options": [
-        "130",
-        "135",
-        "140"
+        "They are equal",
+        "3/8",
+        "2/8"
       ],
       "answer": 1,
-      "explanation": "Half means divide into two equal parts.",
+      "explanation": "With equal denominators compare the numerators.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
@@ -33627,17 +33627,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.4",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Analyse",
-      "question": "Analyse the number values and choose the correct result: A total of 168 shells is shared equally among 6 pupils. How many each?",
+      "question": "Analyse the relationship and choose the correct result: Add 1/4 and 2/4. What fraction is the sum?",
       "options": [
-        "28",
-        "30",
-        "26"
+        "3/4",
+        "3/8",
+        "2/4"
       ],
       "answer": 0,
-      "explanation": "168 ÷ 6 = 28.",
+      "explanation": "For like denominators add numerators and keep the denominator.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
@@ -33651,17 +33651,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.2",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Evaluate",
-      "question": "Which statement best evaluates the proposed solution? A garden has 29 equal rows with 3 plants each. How many plants altogether?",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: A ribbon is divided into 5 equal parts; 3 are shaded. What fraction is shaded?",
       "options": [
-        "90 — The largest estimate is always right.",
-        "84 — No calculation is required.",
-        "87 — Multiply the number of rows by plants per row."
+        "2/5 — Guessing is sufficient.",
+        "3/6 — Numerators or rates do not matter.",
+        "3/5 — The numerator is shaded parts and denominator is total equal parts."
       ],
       "answer": 2,
-      "explanation": "Multiply the number of rows by plants per row.",
+      "explanation": "The numerator is shaded parts and denominator is total equal parts.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
@@ -33675,17 +33675,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.5",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Evaluate",
-      "question": "Which statement best evaluates the proposed solution? A cooperative packs 30 baskets with 4 oranges each. How many oranges?",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: Which fraction is equivalent to 1/2?",
       "options": [
-        "116 — No calculation is required.",
-        "120 — Repeated groups: 30 × 4 = 120.",
-        "124 — The largest estimate is always right."
+        "3/4 — Numerators or rates do not matter.",
+        "2/4 — Two of four equal parts make one half.",
+        "1/3 — Guessing is sufficient."
       ],
       "answer": 1,
-      "explanation": "Repeated groups: 30 × 4 = 120.",
+      "explanation": "Two of four equal parts make one half.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
@@ -33699,17 +33699,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.6",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Evaluate",
-      "question": "Which statement best evaluates the proposed solution? What is half of 310?",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: Which is greater: 2/8 or 3/8?",
       "options": [
-        "155 — Half means divide into two equal parts.",
-        "160 — The largest estimate is always right.",
-        "150 — No calculation is required."
+        "3/8 — With equal denominators compare the numerators.",
+        "2/8 — Guessing is sufficient.",
+        "They are equal — Numerators or rates do not matter."
       ],
       "answer": 0,
-      "explanation": "Half means divide into two equal parts.",
+      "explanation": "With equal denominators compare the numerators.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
@@ -33723,17 +33723,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.4",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Evaluate",
-      "question": "Which statement best evaluates the proposed solution? A total of 192 shells is shared equally among 6 pupils. How many each?",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: Add 1/4 and 2/4. What fraction is the sum?",
       "options": [
-        "34 — The largest estimate is always right.",
-        "30 — No calculation is required.",
-        "32 — 192 ÷ 6 = 32."
+        "3/8 — Guessing is sufficient.",
+        "2/4 — Numerators or rates do not matter.",
+        "3/4 — For like denominators add numerators and keep the denominator."
       ],
       "answer": 2,
-      "explanation": "192 ÷ 6 = 32.",
+      "explanation": "For like denominators add numerators and keep the denominator.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
@@ -37649,17 +37649,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.NS.PR.4",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Apply",
-      "question": "What is half of 230?",
+      "question": "Each book costs EC$5. What is the cost of 33 books?",
       "options": [
-        "110",
-        "115",
-        "120"
+        "170",
+        "165",
+        "38"
       ],
       "answer": 1,
-      "explanation": "Half means divide into two equal parts.",
+      "explanation": "Use the unit rate 5 × 33.",
       "difficulty": "Applied",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -37668,17 +37668,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.NS.PR.3",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Apply",
-      "question": "A total of 144 shells is shared equally among 6 pupils. How many each?",
+      "question": "Which is the greater fraction: 2/10 or 3/10?",
       "options": [
-        "24",
-        "26",
-        "22"
+        "3/10",
+        "2/10",
+        "They are equal"
       ],
       "answer": 0,
-      "explanation": "144 ÷ 6 = 24.",
+      "explanation": "For equal denominators, the larger numerator gives the larger fraction.",
       "difficulty": "Applied",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -37688,16 +37688,16 @@
       "substrand": "PR",
       "topic": "Proportional Reasoning",
       "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Analyse",
-      "question": "Analyse the number values and choose the correct result: A garden has 25 equal rows with 3 plants each. How many plants altogether?",
+      "question": "Analyse the relationship and choose the correct result: A group of 35 pupils is doubled. How many pupils are there now?",
       "options": [
-        "78",
         "72",
-        "75"
+        "35",
+        "70"
       ],
       "answer": 2,
-      "explanation": "Multiply the number of rows by plants per row.",
+      "explanation": "Twice as many means multiply by two.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
@@ -37711,17 +37711,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.NS.PR.3",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Analyse",
-      "question": "Analyse the number values and choose the correct result: A cooperative packs 26 baskets with 4 oranges each. How many oranges?",
+      "question": "Analyse the relationship and choose the correct result: Which decimal equals 4/10?",
       "options": [
-        "100",
-        "104",
-        "108"
+        "4.0",
+        "0.4",
+        "0.04"
       ],
       "answer": 1,
-      "explanation": "Repeated groups: 26 × 4 = 104.",
+      "explanation": "Tenths are written in the first position after the decimal point.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
@@ -37735,17 +37735,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.NS.PR.4",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Analyse",
-      "question": "Analyse the number values and choose the correct result: What is half of 270?",
+      "question": "Analyse the relationship and choose the correct result: Each book costs EC$5. What is the cost of 37 books?",
       "options": [
-        "135",
-        "140",
-        "130"
+        "185",
+        "42",
+        "190"
       ],
       "answer": 0,
-      "explanation": "Half means divide into two equal parts.",
+      "explanation": "Use the unit rate 5 × 37.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
@@ -37759,17 +37759,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.NS.PR.3",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Analyse",
-      "question": "Analyse the number values and choose the correct result: A total of 168 shells is shared equally among 6 pupils. How many each?",
+      "question": "Analyse the relationship and choose the correct result: Which is the greater fraction: 2/10 or 3/10?",
       "options": [
-        "30",
-        "26",
-        "28"
+        "2/10",
+        "They are equal",
+        "3/10"
       ],
       "answer": 2,
-      "explanation": "168 ÷ 6 = 28.",
+      "explanation": "For equal denominators, the larger numerator gives the larger fraction.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
@@ -37784,16 +37784,16 @@
       "substrand": "PR",
       "topic": "Proportional Reasoning",
       "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Evaluate",
-      "question": "Which statement best evaluates the proposed solution? A garden has 29 equal rows with 3 plants each. How many plants altogether?",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: A group of 39 pupils is doubled. How many pupils are there now?",
       "options": [
-        "84 — No calculation is required.",
-        "87 — Multiply the number of rows by plants per row.",
-        "90 — The largest estimate is always right."
+        "39 — Numerators or rates do not matter.",
+        "78 — Twice as many means multiply by two.",
+        "80 — Guessing is sufficient."
       ],
       "answer": 1,
-      "explanation": "Multiply the number of rows by plants per row.",
+      "explanation": "Twice as many means multiply by two.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
@@ -37807,17 +37807,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.NS.PR.3",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Evaluate",
-      "question": "Which statement best evaluates the proposed solution? A cooperative packs 30 baskets with 4 oranges each. How many oranges?",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: Which decimal equals 4/10?",
       "options": [
-        "120 — Repeated groups: 30 × 4 = 120.",
-        "124 — The largest estimate is always right.",
-        "116 — No calculation is required."
+        "0.4 — Tenths are written in the first position after the decimal point.",
+        "0.04 — Guessing is sufficient.",
+        "4.0 — Numerators or rates do not matter."
       ],
       "answer": 0,
-      "explanation": "Repeated groups: 30 × 4 = 120.",
+      "explanation": "Tenths are written in the first position after the decimal point.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
@@ -37831,17 +37831,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.NS.PR.4",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Evaluate",
-      "question": "Which statement best evaluates the proposed solution? What is half of 310?",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: Each book costs EC$5. What is the cost of 41 books?",
       "options": [
-        "160 — The largest estimate is always right.",
-        "150 — No calculation is required.",
-        "155 — Half means divide into two equal parts."
+        "46 — Guessing is sufficient.",
+        "210 — Numerators or rates do not matter.",
+        "205 — Use the unit rate 5 × 41."
       ],
       "answer": 2,
-      "explanation": "Half means divide into two equal parts.",
+      "explanation": "Use the unit rate 5 × 41.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
@@ -37855,17 +37855,17 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.NS.PR.3",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Evaluate",
-      "question": "Which statement best evaluates the proposed solution? A total of 192 shells is shared equally among 6 pupils. How many each?",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: Which is the greater fraction: 2/10 or 3/10?",
       "options": [
-        "30 — No calculation is required.",
-        "32 — 192 ÷ 6 = 32.",
-        "34 — The largest estimate is always right."
+        "They are equal — Numerators or rates do not matter.",
+        "3/10 — For equal denominators, the larger numerator gives the larger fraction.",
+        "2/10 — Guessing is sufficient."
       ],
       "answer": 1,
-      "explanation": "192 ÷ 6 = 32.",
+      "explanation": "For equal denominators, the larger numerator gives the larger fraction.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
@@ -42006,19 +42006,19 @@
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.5.NS.PR.3",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Apply",
-      "question": "What is 25% of 232?",
+      "question": "29 items are packed in one box. How many items in 7 boxes?",
       "options": [
-        "58",
-        "62",
-        "54"
+        "203",
+        "174",
+        "232"
       ],
       "answer": 0,
-      "explanation": "25% equals one quarter.",
+      "explanation": "Multiply the unit rate by seven.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -42026,186 +42026,90 @@
       "substrand": "PR",
       "topic": "Proportional Reasoning",
       "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Apply",
-      "question": "A harvest of 896 mangoes is shared equally between 28 stalls. How many at each?",
+      "question": "A club has 30 members. A second club has three times as many. How many members in the second club?",
       "options": [
-        "34",
-        "30",
-        "32"
-      ],
-      "answer": 2,
-      "explanation": "Divide the total by the number of stalls.",
-      "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "5",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: 28 crates each hold 32 mangoes. How many mangoes altogether?",
-      "options": [
-        "864",
-        "896",
-        "928"
-      ],
-      "answer": 1,
-      "explanation": "Multiply crates by mangoes per crate.",
-      "difficulty": "Extended",
-      "visual": {
-        "kind": "array",
-        "rows": 8,
-        "cols": 7
-      },
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "5",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: A drink stall uses 33 cups per batch. How many cups for 29 batches?",
-      "options": [
-        "957",
-        "990",
-        "924"
-      ],
-      "answer": 0,
-      "explanation": "Multiply the number of equal batches by the cups per batch.",
-      "difficulty": "Extended",
-      "visual": {
-        "kind": "array",
-        "rows": 8,
-        "cols": 4
-      },
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "5",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: What is 25% of 256?",
-      "options": [
-        "68",
         "60",
-        "64"
+        "120",
+        "90"
       ],
       "answer": 2,
-      "explanation": "25% equals one quarter.",
-      "difficulty": "Extended",
-      "visual": {
-        "kind": "array",
-        "rows": 8,
-        "cols": 5
-      },
-      "calibrationVersion": "OECS-2026-12"
+      "explanation": "Three times means multiply by three.",
+      "difficulty": "Applied",
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.5.NS.PR.2",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: A harvest of 1085 mangoes is shared equally between 31 stalls. How many at each?",
+      "question": "Analyse the relationship and choose the correct result: What is 25% of 172?",
       "options": [
-        "33",
-        "35",
-        "37"
+        "34.4",
+        "43",
+        "86"
       ],
       "answer": 1,
-      "explanation": "Divide the total by the number of stalls.",
-      "difficulty": "Extended",
-      "visual": {
-        "kind": "array",
-        "rows": 8,
-        "cols": 4
-      },
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "5",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: 31 crates each hold 35 mangoes. How many mangoes altogether?",
-      "options": [
-        "1,085 — Multiply crates by mangoes per crate.",
-        "1,120 — The greatest estimate is always correct.",
-        "1,050 — Calculation is not necessary."
-      ],
-      "answer": 0,
-      "explanation": "Multiply crates by mangoes per crate.",
+      "explanation": "25% is one quarter of a quantity.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 7
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: A drink stall uses 36 cups per batch. How many cups for 32 batches?",
+      "standard": "MT.5.NS.PR.2",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Analyse",
+      "question": "Analyse the relationship and choose the correct result: Which decimal represents three quarters?",
       "options": [
-        "1,188 — The greatest estimate is always correct.",
-        "1,116 — Calculation is not necessary.",
-        "1,152 — Multiply the number of equal batches by the cups per batch."
+        "0.75",
+        "0.34",
+        "0.25"
       ],
-      "answer": 2,
-      "explanation": "Multiply the number of equal batches by the cups per batch.",
+      "answer": 0,
+      "explanation": "3/4 equals 75/100 or 0.75.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 4
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: What is 25% of 280?",
+      "standard": "MT.5.NS.PR.3",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Analyse",
+      "question": "Analyse the relationship and choose the correct result: 33 items are packed in one box. How many items in 7 boxes?",
       "options": [
-        "66 — Calculation is not necessary.",
-        "70 — 25% equals one quarter.",
-        "74 — The greatest estimate is always correct."
+        "198",
+        "264",
+        "231"
       ],
-      "answer": 1,
-      "explanation": "25% equals one quarter.",
+      "answer": 2,
+      "explanation": "Multiply the unit rate by seven.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 5
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -42213,23 +42117,119 @@
       "substrand": "PR",
       "topic": "Proportional Reasoning",
       "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: A harvest of 1292 mangoes is shared equally between 34 stalls. How many at each?",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Analyse",
+      "question": "Analyse the relationship and choose the correct result: A club has 34 members. A second club has three times as many. How many members in the second club?",
       "options": [
-        "38 — Divide the total by the number of stalls.",
-        "40 — The greatest estimate is always correct.",
-        "36 — Calculation is not necessary."
+        "136",
+        "102",
+        "68"
+      ],
+      "answer": 1,
+      "explanation": "Three times means multiply by three.",
+      "difficulty": "Extended",
+      "visual": {
+        "kind": "array",
+        "rows": 8,
+        "cols": 4
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "5",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.5.NS.PR.2",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Evaluate",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: What is 25% of 188?",
+      "options": [
+        "47 — 25% is one quarter of a quantity.",
+        "94 — Guessing is sufficient.",
+        "37.6 — Numerators or rates do not matter."
       ],
       "answer": 0,
-      "explanation": "Divide the total by the number of stalls.",
+      "explanation": "25% is one quarter of a quantity.",
+      "difficulty": "Extended",
+      "visual": {
+        "kind": "array",
+        "rows": 8,
+        "cols": 7
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "5",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.5.NS.PR.2",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Evaluate",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: Which decimal represents three quarters?",
+      "options": [
+        "0.34 — Guessing is sufficient.",
+        "0.25 — Numerators or rates do not matter.",
+        "0.75 — 3/4 equals 75/100 or 0.75."
+      ],
+      "answer": 2,
+      "explanation": "3/4 equals 75/100 or 0.75.",
+      "difficulty": "Extended",
+      "visual": {
+        "kind": "array",
+        "rows": 8,
+        "cols": 4
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "5",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.5.NS.PR.3",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Evaluate",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: 37 items are packed in one box. How many items in 7 boxes?",
+      "options": [
+        "296 — Numerators or rates do not matter.",
+        "259 — Multiply the unit rate by seven.",
+        "222 — Guessing is sufficient."
+      ],
+      "answer": 1,
+      "explanation": "Multiply the unit rate by seven.",
+      "difficulty": "Extended",
+      "visual": {
+        "kind": "array",
+        "rows": 8,
+        "cols": 5
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "5",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.5.NS.PR.1",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
+      "bloomLevel": "Evaluate",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: A club has 38 members. A second club has three times as many. How many members in the second club?",
+      "options": [
+        "114 — Three times means multiply by three.",
+        "76 — Guessing is sufficient.",
+        "152 — Numerators or rates do not matter."
+      ],
+      "answer": 0,
+      "explanation": "Three times means multiply by three.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 6
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -46364,85 +46364,85 @@
       "substrand": "PR",
       "topic": "Proportional Reasoning",
       "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Apply",
-      "question": "What is 25% of 232?",
+      "question": "Which percentage is equal to 0.75?",
       "options": [
-        "62",
-        "54",
-        "58"
+        "7.5%",
+        "0.75%",
+        "75%"
       ],
       "answer": 2,
-      "explanation": "25% equals one quarter.",
+      "explanation": "0.75 × 100 = 75%.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.6.NS.PR.6",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Apply",
-      "question": "A harvest of 896 mangoes is shared equally between 28 stalls. How many at each?",
+      "question": "A farmer packs 36 bananas into each crate. How many in 28 crates?",
       "options": [
-        "30",
-        "32",
-        "34"
+        "1044",
+        "1008",
+        "972"
       ],
       "answer": 1,
-      "explanation": "Divide the total by the number of stalls.",
+      "explanation": "Multiply bananas per crate by number of crates.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.6.NS.PR.5",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: 28 crates each hold 32 mangoes. How many mangoes altogether?",
+      "question": "Analyse the relationship and choose the correct result: EC$427 is shared in the ratio 3:4. What is the larger share?",
       "options": [
-        "896",
-        "928",
-        "864"
+        "244",
+        "183",
+        "61"
       ],
       "answer": 0,
-      "explanation": "Multiply crates by mangoes per crate.",
+      "explanation": "There are seven shares; the larger receives four of them.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 8
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.6.NS.PR.2",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: A drink stall uses 33 cups per batch. How many cups for 29 batches?",
+      "question": "Analyse the relationship and choose the correct result: What is 25% of 376?",
       "options": [
-        "990",
-        "924",
-        "957"
+        "188",
+        "75.2",
+        "94"
       ],
       "answer": 2,
-      "explanation": "Multiply the number of equal batches by the cups per batch.",
+      "explanation": "Multiply by one quarter.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 5
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -46450,95 +46450,95 @@
       "substrand": "PR",
       "topic": "Proportional Reasoning",
       "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: What is 25% of 256?",
+      "question": "Analyse the relationship and choose the correct result: Which percentage is equal to 0.75?",
       "options": [
-        "60",
-        "64",
-        "68"
+        "0.75%",
+        "75%",
+        "7.5%"
       ],
       "answer": 1,
-      "explanation": "25% equals one quarter.",
+      "explanation": "0.75 × 100 = 75%.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 6
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.6.NS.PR.6",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: A harvest of 1085 mangoes is shared equally between 31 stalls. How many at each?",
+      "question": "Analyse the relationship and choose the correct result: A farmer packs 40 bananas into each crate. How many in 32 crates?",
       "options": [
-        "35",
-        "37",
-        "33"
+        "1280",
+        "1240",
+        "1320"
       ],
       "answer": 0,
-      "explanation": "Divide the total by the number of stalls.",
+      "explanation": "Multiply bananas per crate by number of crates.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 5
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.6.NS.PR.5",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: 31 crates each hold 35 mangoes. How many mangoes altogether?",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: EC$455 is shared in the ratio 3:4. What is the larger share?",
       "options": [
-        "1,120 — The greatest estimate is always correct.",
-        "1,050 — Calculation is not necessary.",
-        "1,085 — Multiply crates by mangoes per crate."
+        "195 — Guessing is sufficient.",
+        "65 — Numerators or rates do not matter.",
+        "260 — There are seven shares; the larger receives four of them."
       ],
       "answer": 2,
-      "explanation": "Multiply crates by mangoes per crate.",
+      "explanation": "There are seven shares; the larger receives four of them.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 8
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.6.NS.PR.2",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: A drink stall uses 36 cups per batch. How many cups for 32 batches?",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: What is 25% of 392?",
       "options": [
-        "1,116 — Calculation is not necessary.",
-        "1,152 — Multiply the number of equal batches by the cups per batch.",
-        "1,188 — The greatest estimate is always correct."
+        "78.4 — Numerators or rates do not matter.",
+        "98 — Multiply by one quarter.",
+        "196 — Guessing is sufficient."
       ],
       "answer": 1,
-      "explanation": "Multiply the number of equal batches by the cups per batch.",
+      "explanation": "Multiply by one quarter.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 5
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -46546,47 +46546,47 @@
       "substrand": "PR",
       "topic": "Proportional Reasoning",
       "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: What is 25% of 280?",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: Which percentage is equal to 0.75?",
       "options": [
-        "70 — 25% equals one quarter.",
-        "74 — The greatest estimate is always correct.",
-        "66 — Calculation is not necessary."
+        "75% — 0.75 × 100 = 75%.",
+        "7.5% — Guessing is sufficient.",
+        "0.75% — Numerators or rates do not matter."
       ],
       "answer": 0,
-      "explanation": "25% equals one quarter.",
+      "explanation": "0.75 × 100 = 75%.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 6
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "number",
       "substrand": "PR",
       "topic": "Proportional Reasoning",
-      "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.6.NS.PR.6",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: A harvest of 1292 mangoes is shared equally between 34 stalls. How many at each?",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: A farmer packs 44 bananas into each crate. How many in 36 crates?",
       "options": [
-        "40 — The greatest estimate is always correct.",
-        "36 — Calculation is not necessary.",
-        "38 — Divide the total by the number of stalls."
+        "1540 — Guessing is sufficient.",
+        "1628 — Numerators or rates do not matter.",
+        "1584 — Multiply bananas per crate by number of crates."
       ],
       "answer": 2,
-      "explanation": "Divide the total by the number of stalls.",
+      "explanation": "Multiply bananas per crate by number of crates.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 7
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
