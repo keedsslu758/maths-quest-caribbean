@@ -105,7 +105,7 @@
   if(badge)badge.textContent=isPilot?"Free pilot access":"Paid membership";
   const intro=$("cpeaAccessIntro");
   if(intro)intro.textContent=isPilot
-   ? "CPEA Practice is open to everyone free of charge during the pilot test. No payment or sign-in is required to practise. Sign in to save completed scores and allow teachers to monitor progress. Questions are grouped by the four OECS maths strands. Click A–C or A–D to answer."
+   ? "CPEA Practice is open to everyone free of charge during the pilot test. No payment or sign-in is required to practise. Sign in to save completed scores and allow teachers to monitor progress. Questions are grouped by the four OECS math strands. Click A–C or A–D to answer."
    : "CPEA Practice requires an active, verified Student, Teacher or School annual subscription. Sign in to access the questions and save results; click A–C or A–D to answer.";
   const foot=$("cpeaAccessFootnote");
   if(foot)foot.textContent=isPilot
