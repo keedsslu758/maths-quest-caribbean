@@ -1,3 +1,20 @@
+## Free CPEA pilot access (enabled 15 December 2026)
+**CPEA Practice is free to everyone during the pilot.** Guests can view questions, click choices and see a local round score without creating an account. Signed-in users can submit completed rounds to Supabase; classroom students' records remain visible to their teacher. No PayPal payment is needed for practice during the pilot. The subscription plans, payment URLs and verification workflow are retained but hidden from the public pricing section while pilot mode is active.
+
+Pilot access is controlled in the **private** database table `mqc_private.cpea_access_settings` (`singleton=true`). The public, read-only `mqc_cpea_pilot_enabled()` RPC lets the site show the correct free/paid message. `mqc_cpea_questions()` and `mqc_cpea_entitled()` allow anonymous question access **only while free pilot is enabled**. Anonymous users cannot call the authenticated scoring RPC or directly read private question tables; no user data is exposed through the guest feature.
+
+**All teachers are capped at 35 enrolled students, with or without a paid subscription.** The `mqc_private.join_student` function now checks the total enrollment associated with the teacher and uses a transaction lock to prevent concurrent sign-ups bypassing that cap. Existing student accounts can update their own display name without taking an additional seat. The paid school 400-seat ceiling remains in the existing active-school path; it does not override the per-teacher cap.
+
+To reinforce the paid restriction **after the pilot**, a trusted operator can run the following in the Supabase SQL editor:
+
+```sql
+update mqc_private.cpea_access_settings
+set free_pilot_enabled = false, updated_at = now()
+where singleton = true;
+```
+
+After a page refresh, unauthenticated/unpaid users will no longer receive questions and the pricing/payment section will reappear. Existing active verified memberships will still work. No pilot end date or automated cutover is scheduled. The previous private question bank and subscription records remain intact. Because pilot questions are intentionally shared with guests, copies may remain in users' browser caches or prior session data even after pilot mode ends; this is practice, not a secure exam.
+
 # Maths Quest Caribbean V6 online assessment backend
 
 **Project deployed:** Supabase project `szuszyrcnyfpjhgdlhmm` (shared with an existing application). Maths Quest tables all use the `mqc_` prefix so unrelated project data is untouched.
@@ -44,11 +61,11 @@ The QR codes provided by the owner have been recreated as resolution-independent
 ## Paid CPEA Practice: schema and security
 - `mqc_private.cpea_questions` contains **352 sourced questions** across all four strands, including **67 illustration descriptors**; `anon` and `authenticated` have no direct SELECT access.
 - `public.mqc_cpea_entitled()` checks current paid status against trusted, administrator-managed `mqc_subscriptions` records. Active means `status='active'`, `starts_at <= now()`, `ends_at > now()`.
-- `public.mqc_cpea_questions()` only returns questions after the above check (and includes answers because this is practice, not a proctored examination).
+- `public.mqc_cpea_questions()` only returns questions when free pilot is enabled or the above paid-status check succeeds (and includes answers because this is practice, not a proctored examination).
 - `public.mqc_cpea_submit(p_strand,p_answers)` verifies source question IDs, four-choice answers and paid access; the server saves the authoritative count in `mqc_cpea_results`.
 - `mqc_cpea_results` permits individual learners to read their own completed rounds, and teachers to read only results belonging to students in their own class. The website displays these in the teacher dashboard and offers a separate CPEA CSV.
 - `mqc_individual_students` and `mqc_register_individual_student` allow direct individual Student subscribers to register without a teacher code. They are restricted to CPEA Practice rather than the original classroom scoring workflow.
-- An active Teacher plan is limited to **35 new class students**; an active School plan is limited to **400 students across classes whose teachers are explicitly assigned to the school**. Existing pilot accounts retain ordinary login behavior, but do not unlock CPEA unless covered by a subscription.
+- Every Teacher account is limited to **35 enrolled students**, regardless of subscription or free pilot; an active School plan is limited to **400 students across classes whose teachers are explicitly assigned to the school**. Existing pilot accounts retain ordinary login behavior, but do not unlock CPEA unless covered by a subscription.
 - `mqc_school_teacher_memberships` is an admin-only association table. School links and payments must be independently verified before a trusted operator creates them. This is not a self-service school console yet.
 - The previous public CPEA JSON was deleted from the current GitHub branch, but historical commits may still contain the old material; access gating protects the current Supabase bank, not public Git history.
 - PayPal links alone do not prove payment, and no webhook or automatic entitlement activation is deployed. No subscription records were activated as part of the implementation.
