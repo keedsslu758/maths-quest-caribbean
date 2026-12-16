@@ -101,7 +101,7 @@
    if(!entitled){set("cpeaStatus","CPEA Practice is for active paid subscriptions only. Use the plan payment buttons, then arrange verified subscription activation.");return;}
    const questions=await MQC_API.cpeaQuestions();
    if(!Array.isArray(questions)||!questions.length)throw Error("No questions available.");
-   if(!questions.every(q=>labels[q.strand]&&Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<=3))throw Error("Invalid question data.");
+   if(!questions.every(q=>labels[q.strand]&&Array.isArray(q.options)&&(q.options.length===3||q.options.length===4)&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length))throw Error("Invalid question data.");
    state.questions=questions;state.paid=true;
    $("cpeaYear").replaceChildren();
    const all=document.createElement("option");all.value="all";all.textContent="All years";$("cpeaYear").append(all);
