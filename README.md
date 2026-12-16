@@ -88,6 +88,28 @@ The homepage includes a standalone **CPEA Practice** section. Its question contr
 
 For operational guidance see [Paid CPEA rollout](docs/CPEA-PAID-ROLLOUT.md).
 
+## Maths Discovery Lab 2.0 — original interactive manipulatives
+The student learning workspace now provides **12 independently implemented mathematics tools**, based on widely used mathematical models rather than copying or embedding third-party software:
+
+| Discovery model | Maths strand/skill |
+| --- | --- |
+| Fraction Studio | Number Sense: fraction parts, comparison and operations |
+| Pegboard Geometry | Geometric Thinking: polygons, coordinates, area and perimeter |
+| Time Explorer | Measurement: clock hands, elapsed time and conversions |
+| Maths Word Cards | Vocabulary: mathematical terms and their meaning |
+| Number Chart | Number Sense: counting, patterns and multiples |
+| Ten-Frame Builder | Number Sense: number bonds, grouping and early operations |
+| Number Line | Number Sense: location, addition and subtraction jumps |
+| Base-Ten Builder | Number Sense: place value and regrouping |
+| Bead Rack | Number Sense: groups of five and ten |
+| Array Multiplication | Number Sense: rectangular arrays and distributive property |
+| Pattern Tiles | Geometry: polygons, patterns and symmetry |
+| Maths Whiteboard | Reasoning, representing and mathematical working |
+
+**Every tool has one independent ten-question mission**, with exactly two items at each of **Remember, Understand, Apply, Analyse and Evaluate** (120 independently written items). Questions give instant multiple-choice feedback and a local score /10 with a per-level breakdown. This is a pilot content set; teacher verification of accuracy, Bloom levels and OECS alignment is recommended.
+
+Source files: `discovery-lab.js`, `data/discovery-missions.json`. No third-party software, source files, graphics, branding, API, or embed are used. The legacy EC dollar model remains available in the prior application code but is not offered in the new 12-tool lab. Model interactions are independent of assessment responses: students use the model to think and then select an answer. **Discovery mission scores are session-only and are not yet integrated into teacher reports or saved to Supabase**.
+
 ## Learning content
 - **560 whole-strand questions plus 2,280 sub-strand questions = 2,840 items across 142 twenty-question sets.**
 - Select grade, strand, whole-strand or an age-appropriate sub-strand; choose game or formal practice.
