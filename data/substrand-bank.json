@@ -6055,14 +6055,14 @@
       "standard": "MT.2.NS.PR.5",
       "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Remember",
-      "question": "A set contains 24 counters divided into four equal parts. How many are in one part?",
+      "question": "A set contains 20 counters divided into four equal parts. How many are in one part?",
       "options": [
-        "6",
-        "8",
-        "5"
+        "5",
+        "7",
+        "4"
       ],
       "answer": 0,
-      "explanation": "A quarter is one of four equal groups.",
+      "explanation": "Divide the whole into four equal groups.",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
@@ -6134,7 +6134,7 @@
         "5"
       ],
       "answer": 2,
-      "explanation": "A quarter is one of four equal groups.",
+      "explanation": "Divide the whole into four equal groups.",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
@@ -6211,7 +6211,7 @@
         "6"
       ],
       "answer": 1,
-      "explanation": "A quarter is one of four equal groups.",
+      "explanation": "Divide the whole into four equal groups.",
       "visual": {
         "kind": "array",
         "rows": 8,
@@ -29882,14 +29882,14 @@
       "standard": "MT.2.NS.PR.5",
       "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Apply",
-      "question": "Analyse the relationship and choose the correct result: A set contains 32 counters divided into four equal parts. How many are in one part?",
+      "question": "Analyse the relationship and choose the correct result: A set contains 20 counters divided into four equal parts. How many are in one part?",
       "options": [
-        "8",
-        "10",
-        "7"
+        "5",
+        "7",
+        "4"
       ],
       "answer": 0,
-      "explanation": "A quarter is one of four equal groups.",
+      "explanation": "Divide the whole into four equal groups.",
       "difficulty": "Developing",
       "visual": {
         "kind": "array",
@@ -29978,14 +29978,14 @@
       "standard": "MT.2.NS.PR.5",
       "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the choices and select the mathematically justified conclusion: A set contains 28 counters divided into four equal parts. How many are in one part?",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: A set contains 20 counters divided into four equal parts. How many are in one part?",
       "options": [
-        "9 — Guessing is sufficient.",
-        "6 — Numerators or rates do not matter.",
-        "7 — A quarter is one of four equal groups."
+        "5 — A quarter is one of four equal groups.",
+        "7 — The largest guess is always correct.",
+        "4 — No counting or calculation is needed."
       ],
-      "answer": 2,
-      "explanation": "A quarter is one of four equal groups.",
+      "answer": 0,
+      "explanation": "Divide the whole into four equal groups.",
       "difficulty": "Developing",
       "visual": {
         "kind": "array",
