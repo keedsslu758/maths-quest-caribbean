@@ -134,6 +134,41 @@ function renderCpeaIllustration(spec,host){
   node("polygon",{points:"485,43 407,170 561,170",fill:"#d0eae6",stroke:"#266a76","stroke-width":3});
   line(485,43,485,186);line(407,170,485,186);line(561,170,485,186);
   label(485,215,"B: square pyramid",17);
+
+ }else if(kind==="dotSquares"){
+  const counts=spec.counts||[1,4,9,16];
+  counts.forEach((n,j)=>{
+   const side=Math.round(Math.sqrt(n)),ox=55+j*170,oy=55;
+   for(let row=0;row<side;row++)for(let col=0;col<side;col++){
+     node("circle",{cx:ox+col*20,cy:oy+row*20,r:6,fill:"#216c80"});
+   }
+   label(ox+28,156,"Figure "+(j+1));label(ox+28,180,n+" dots",13);
+  });
+ }else if(kind==="fractionCards"){
+  const names=spec.labels||[],values=spec.values||[];
+  names.forEach((name,i)=>{
+    const x=70+i*215;box(x,52,170,103,i%2?"#d9f5e6":"#fff3d8");
+    label(x+85,93,name,18);label(x+85,125,values[i],23);
+  });
+ }else if(kind==="tank"){
+  const x=236,y=70,w=220,h=102;
+  node("polygon",{points:`${x},${y} ${x+55},${y-40} ${x+w+55},${y-40} ${x+w},${y}`,fill:"#d9eef5",stroke:"#2b6d80","stroke-width":3});
+  node("polygon",{points:`${x+w},${y} ${x+w+55},${y-40} ${x+w+55},${y+h-40} ${x+w},${y+h}`,fill:"#a0ccdc",stroke:"#2b6d80","stroke-width":3});
+  box(x,y,w,h,"#dcf2f8");label(x+w/2,y+h+27,spec.length+" m",18);
+  label(x+w+77,y+20,spec.width+" m",17);label(x-30,y+h/2,spec.height+" m",17);
+ }else if(kind==="pipe"){
+  node("circle",{cx:360,cy:109,r:87,fill:"#9dcbcb",stroke:"#1a6073","stroke-width":3});
+  node("circle",{cx:360,cy:109,r:47,fill:"#ffffff",stroke:"#1a6073","stroke-width":3});
+  line(360,109,447,109);line(360,109,407,109);
+  label(535,80,"Outer radius "+spec.outer+" cm",15);
+  label(535,105,"Inner radius "+spec.inner+" cm",15);
+ }else if(kind==="fractionCircles"){
+  const total=Number(spec.total)||16,shaded=Number(spec.shaded)||6;
+  for(let i=0;i<total;i++){
+    const col=i%4,row=Math.floor(i/4);
+    node("circle",{cx:280+col*49,cy:38+row*44,r:16,fill:i<shaded?"#376b7f":"white",stroke:"#27647b","stroke-width":2});
+  }
+  label(360,214,shaded+" shaded · "+(total-shaded)+" unshaded",15);
  }else return;
  host.append(svg);host.hidden=false;
 }
