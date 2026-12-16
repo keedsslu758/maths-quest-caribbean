@@ -97,6 +97,9 @@ const MQC_API = (() => {
   }
   // Anonymous users can load pilot questions, while signed-in users retain
   // authenticated requests and can save their scores to classroom reports.
+  async function cpeaPilotEnabled(){
+    return request("/rest/v1/rpc/mqc_cpea_pilot_enabled",{method:"POST",body:{},auth:!!session?.access_token});
+  }
   async function cpeaEntitled(){
     return request("/rest/v1/rpc/mqc_cpea_entitled",{
       method:"POST",body:{},auth:!!session?.access_token
@@ -108,6 +111,6 @@ const MQC_API = (() => {
     });
   }
   async function cpeaSubmit(strand,answers){return rpc("mqc_cpea_submit",{p_strand:strand,p_answers:answers});}
-  return { cpeaEntitled,cpeaQuestions,cpeaSubmit, register, signIn, signOut, user, profile, enroll, report, submit,
+  return { cpeaPilotEnabled,cpeaEntitled,cpeaQuestions,cpeaSubmit, register, signIn, signOut, user, profile, enroll, report, submit,
     verifyStudentCode, hasSession: () => !!session?.access_token };
 })();
