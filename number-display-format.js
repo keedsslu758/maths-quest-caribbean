@@ -9,7 +9,7 @@
  * Ambiguous unspaced strings such as "1,234" are interpreted as one number.
  */
 (function () {
-  const GROUPS = /(^|[^\d,])(\d{1,3}(?:,\d{3})+)(?=$|[^\d,])/g;
+  const GROUPS = /(^|[^\d])(\d{1,3}(?:,\d{3})+)(?!\d)/g;
   function format(value) {
     if (typeof value !== "string") return value;
     return value.replace(GROUPS, (_match, before, numeric) =>
