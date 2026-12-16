@@ -106,7 +106,7 @@
    $("cpeaYear").replaceChildren();
    const all=document.createElement("option");all.value="all";all.textContent="All years";$("cpeaYear").append(all);
    [...new Set(questions.map(q=>q.sourceYear))].sort((a,b)=>b-a).forEach(y=>{
-    const o=document.createElement("option");o.value=String(y);o.textContent=String(y);$("cpeaYear").append(o);
+    const o=document.createElement("option");o.value=String(y);o.textContent=Number(y)===0?"Undated paper":String(y);$("cpeaYear").append(o);
    });
    controls(true);start();
   }catch(error){set("cpeaStatus","CPEA Practice is unavailable: "+error.message);}
