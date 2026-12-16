@@ -244,6 +244,7 @@ async function logout(){
   $('studentView').classList.add('hidden');$('teacherView').classList.add('hidden');
   $('loginPassword').value='';$('loginCode').value='';$('loginNotice').textContent='';
   try{await MQC_API.signOut();}catch(error){$('loginNotice').textContent='Local session cleared. '+error.message;}
+  if(window.MQC_CPEA)window.MQC_CPEA.refresh().catch(error=>console.warn('CPEA refresh:',error.message));
 }
 function visualTools(){
   const v=$('visualTool');v.replaceChildren();
