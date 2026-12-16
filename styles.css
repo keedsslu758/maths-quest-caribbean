@@ -339,3 +339,7 @@ main{max-width:1120px}
 .cpea-teacher-results{margin:24px 0 0;padding:16px;border:1px solid #bcdfd1;border-radius:14px;background:#f4fff7}
 .cpea-teacher-results h3{margin:0 0 12px;color:#165e58}
 .cpea-teacher-results .assessment-table{min-width:510px}
+
+/* Pilot flag: do not display payment/checkout cards while free practice is open. */
+#annualPricing[hidden]{display:none!important}
+.cpea-paid-label{color:#155d45;background:#d9f6e7;border-color:#8bd4b1}
