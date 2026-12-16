@@ -130,11 +130,19 @@
   $("discoveryQuestion").textContent=q.question;$("discoveryScore").textContent=score+" / "+index+" correct";
   $("discoveryNext").hidden=true;$("discoveryFeedback").replaceChildren();
   const holder=$("discoveryAnswers");holder.replaceChildren();
-  q.options.forEach((text,i)=>{
+  // Randomise option positions per question while tracking the original correct answer.
+  // Fisher-Yates shuffles all choices, so scoring remains accurate after reordering.
+  const shuffled=q.options.map((text,originalIndex)=>({text,originalIndex}));
+  for(let i=shuffled.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+  }
+  const correctIndex=shuffled.findIndex(x=>x.originalIndex===q.answer);
+  shuffled.forEach(({text},i)=>{
    const b=B(String.fromCharCode(65+i)+". "+text,()=>{
-    if(answered)return;answered=true;const right=i===q.answer;if(right)score++;
-    for(const [j,x] of [...holder.children].entries()){x.disabled=true;x.classList.toggle("is-correct",j===q.answer);x.classList.toggle("is-incorrect",j===i&&!right);}
-    const fb=$("discoveryFeedback");const h=document.createElement("strong");h.textContent=right?"Correct!":"Correct choice: "+String.fromCharCode(65+q.answer);const p=document.createElement("p");p.textContent=q.explanation;fb.append(h,p);
+    if(answered)return;answered=true;const right=i===correctIndex;if(right)score++;
+    for(const [j,x] of [...holder.children].entries()){x.disabled=true;x.classList.toggle("is-correct",j===correctIndex);x.classList.toggle("is-incorrect",j===i&&!right);}
+    const fb=$("discoveryFeedback");const h=document.createElement("strong");h.textContent=right?"Correct!":"Correct choice: "+String.fromCharCode(65+correctIndex);const p=document.createElement("p");p.textContent=q.explanation;fb.append(h,p);
     marks.push({level:q.level,right});$("discoveryScore").textContent=score+" / "+(index+1)+" correct";
     $("discoveryNext").hidden=false;$("discoveryNext").textContent=index===9?"View results":"Next question";
    });b.classList.add("discovery-option");holder.append(b);
