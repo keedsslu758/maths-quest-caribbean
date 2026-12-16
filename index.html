@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#123d63">
   <meta name="description" content="Maths Quest Caribbean: primary mathematics practice for Kindergarten to Grade 6.">
   <title>Maths Quest Caribbean</title>
-  <link rel="stylesheet" href="styles.css?v=7.4">
-  <script src="online.js?v=9" defer></script>
+  <link rel="stylesheet" href="styles.css?v=7.5">
+  <script src="online.js?v=10" defer></script>
   <script src="question-visuals.js?v=6" defer></script>
-  <script src="app.js?v=9" defer></script>
+  <script src="app.js?v=10" defer></script>
   <script src="cpea-diagrams.js?v=4" defer></script>
-  <script src="cpea-practice.js?v=6" defer></script>
+  <script src="cpea-practice.js?v=7" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -21,7 +21,7 @@
     </div>
   </header>
   <main><section id="loginView" class="panel login-panel"><p class="eyebrow">WELCOME TO YOUR ISLAND ADVENTURE</p><h2>Sign in to Maths Quest</h2><p>Online test version. Use fictional student names and test accounts until the school privacy and security review is complete.</p><label for="authAction">Account action</label><select id="authAction"><option value="signin">Sign in</option><option value="signup">Create account</option></select><label for="loginName">Display name (required when creating an account)</label><input id="loginName" maxlength="80" autocomplete="nickname" placeholder="e.g. Student A"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"><label for="loginCode">Class code</label><input id="loginCode" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="e.g. SL7K29"><p class="muted">Classroom students: enter your teacher’s six-character class code every time you sign in. Individual Student subscribers: leave the class code empty when creating or signing into an individual account. Teachers: your code is created when your account is set up.</p><div class="mode-buttons"><button id="loginStudent" class="primary-button" type="button">Student login</button><button id="loginTeacher" class="secondary-button" type="button">Teacher login</button></div><p id="loginNotice" aria-live="polite"></p></section>
-<section id="annualPricing" class="panel subscription-pricing" aria-labelledby="pricingHeading">
+<section id="annualPricing" class="panel subscription-pricing" aria-labelledby="pricingHeading" hidden>
   <div class="pricing-heading">
     <p class="eyebrow">MATHS QUEST CARIBBEAN MEMBERSHIP</p>
     <h2 id="pricingHeading">Annual subscription plans</h2>
@@ -66,8 +66,8 @@
 <section id="cpeaPractice" class="panel cpea-practice" aria-labelledby="cpeaHeading">
   <div class="cpea-intro">
     <p class="eyebrow">PAST-PAPER MATHEMATICS REVIEW</p>
-    <h2 id="cpeaHeading">CPEA Practice <span class="cpea-paid-label">Free pilot access</span></h2>
-    <p>CPEA Practice is open to everyone free of charge during the pilot test. No payment or sign-in is needed to try questions. Sign in to save completed scores and allow class teachers to review progress. Practice maths questions grouped by the four OECS strands. Click an answer choice (A–C or A–D, matching the original paper format). Receive immediate feedback and an explanation.</p>
+    <h2 id="cpeaHeading">CPEA Practice <span id="cpeaAccessBadge" class="cpea-paid-label">Free pilot access</span></h2>
+    <p id="cpeaAccessIntro">CPEA Practice is open to everyone free of charge during the pilot test. No payment or sign-in is needed to try questions. Sign in to save completed scores and allow class teachers to review progress. Practice maths questions grouped by the four OECS strands. Click an answer choice (A–C or A–D, matching the original paper format). Receive immediate feedback and an explanation.</p>
     <p class="cpea-origin"><strong>352 questions from 25 assessment papers, with 67 illustrated questions.</strong> Source-paper, strand and year filters help students focus their revision.</p>
     <p class="cpea-origin">Questions are selected from the uploaded Saint Lucia CPEA mock papers (including 2022 and 2026), Grade 5 annual assessments (2023–2024), and Guyana National Grade Six assessments (2008–2019). They are labelled by source paper; undated mock papers are identified as such. Some written-response and visual questions are adapted. <strong>This is revision practice, not an official CPEA examination.</strong></p>
   </div>
@@ -103,7 +103,7 @@
     <div id="cpeaFeedback" class="cpea-feedback" aria-live="polite"></div>
     <button id="cpeaNext" class="primary-button" type="button" hidden>Next question</button>
   </div>
-  <p class="cpea-footnote">During the free pilot, visitors can practise without registering; guest results appear only in the current session. Signed-in students’ completed scores are verified and saved online, and their enrolled teachers can view them in the class dashboard. Each teacher account supports a maximum of 35 students.</p>
+  <p id="cpeaAccessFootnote" class="cpea-footnote">During the free pilot, visitors can practise without registering; guest results appear only in the current session. Signed-in students’ completed scores are verified and saved online, and their enrolled teachers can view them in the class dashboard. Each teacher account supports a maximum of 35 students.</p>
 </section>
 <div id="workspace" class="hidden"><div class="session-bar"><strong id="signedIn"></strong><button id="logout" class="secondary-button" type="button">Log out</button></div>
     <nav hidden class="role-switch" aria-label="Choose workspace">
