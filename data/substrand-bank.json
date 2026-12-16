@@ -5702,7 +5702,7 @@
       "topic": "Understanding Numbers",
       "standard": "MT.2.NS.UN.1",
       "standardText": "OECS Grade 2 UN: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Remember",
       "question": "What number comes immediately before 61?",
       "options": [
         "62",
@@ -5720,7 +5720,7 @@
       "topic": "Understanding Numbers",
       "standard": "MT.2.NS.UN.1",
       "standardText": "OECS Grade 2 UN: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Remember",
       "question": "Which is greatest: 60, 65, 68?",
       "options": [
         "65",
@@ -5756,7 +5756,7 @@
       "topic": "Understanding Numbers",
       "standard": "MT.2.NS.UN.1",
       "standardText": "OECS Grade 2 UN: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "What is the value of the tens digit in 82?",
       "options": [
         "90",
@@ -5774,7 +5774,7 @@
       "topic": "Understanding Numbers",
       "standard": "MT.2.NS.UN.1",
       "standardText": "OECS Grade 2 UN: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "What number comes immediately before 89?",
       "options": [
         "86",
@@ -5792,7 +5792,7 @@
       "topic": "Understanding Numbers",
       "standard": "MT.2.NS.UN.1",
       "standardText": "OECS Grade 2 UN: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "Which is greatest: 33, 38, 41?",
       "options": [
         "41",
@@ -5810,7 +5810,7 @@
       "topic": "Understanding Numbers",
       "standard": "MT.2.NS.UN.1",
       "standardText": "OECS Grade 2 UN: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Apply",
       "question": "Which numeral is 4 tens and 8 ones?",
       "options": [
         "58",
@@ -5828,7 +5828,7 @@
       "topic": "Understanding Numbers",
       "standard": "MT.2.NS.UN.1",
       "standardText": "OECS Grade 2 UN: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Apply",
       "question": "What is the value of the tens digit in 55?",
       "options": [
         "40",
@@ -5882,7 +5882,7 @@
       "topic": "Operational Sense",
       "standard": "MT.2.NS.OS.2",
       "standardText": "OECS Grade 2 OS: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Remember",
       "question": "There are 3 groups of 5 counters. How many counters?",
       "options": [
         "17",
@@ -5900,7 +5900,7 @@
       "topic": "Operational Sense",
       "standard": "MT.2.NS.OS.3",
       "standardText": "OECS Grade 2 OS: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Remember",
       "question": "A class has 60 pencils and shares 7 with another class. How many remain?",
       "options": [
         "51",
@@ -5936,7 +5936,7 @@
       "topic": "Operational Sense",
       "standard": "MT.2.NS.OS.3",
       "standardText": "OECS Grade 2 OS: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "Calculate 66 − 9.",
       "options": [
         "59",
@@ -5954,7 +5954,7 @@
       "topic": "Operational Sense",
       "standard": "MT.2.NS.OS.2",
       "standardText": "OECS Grade 2 OS: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "There are 4 groups of 5 counters. How many counters?",
       "options": [
         "18",
@@ -5972,7 +5972,7 @@
       "topic": "Operational Sense",
       "standard": "MT.2.NS.OS.3",
       "standardText": "OECS Grade 2 OS: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "A class has 52 pencils and shares 4 with another class. How many remain?",
       "options": [
         "48",
@@ -5990,7 +5990,7 @@
       "topic": "Operational Sense",
       "standard": "MT.2.NS.OS.2",
       "standardText": "OECS Grade 2 OS: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Apply",
       "question": "Calculate 55 + 20.",
       "options": [
         "80",
@@ -6013,7 +6013,7 @@
       "topic": "Operational Sense",
       "standard": "MT.2.NS.OS.3",
       "standardText": "OECS Grade 2 OS: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Apply",
       "question": "Calculate 58 − 6.",
       "options": [
         "50",
@@ -6072,7 +6072,7 @@
       "topic": "Proportional Reasoning",
       "standard": "MT.2.NS.PR.5",
       "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Remember",
       "question": "A whole of 17 objects is separated into 7 and another part. How many are in the other part?",
       "options": [
         "7",
@@ -6090,7 +6090,7 @@
       "topic": "Proportional Reasoning",
       "standard": "MT.2.NS.PR.5",
       "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Remember",
       "question": "There are 24 shells divided equally among 3 pupils. How many shells each?",
       "options": [
         "7",
@@ -6126,7 +6126,7 @@
       "topic": "Proportional Reasoning",
       "standard": "MT.2.NS.PR.5",
       "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "A set contains 20 counters divided into four equal parts. How many are in one part?",
       "options": [
         "7",
@@ -6144,7 +6144,7 @@
       "topic": "Proportional Reasoning",
       "standard": "MT.2.NS.PR.5",
       "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "A whole of 16 objects is separated into 6 and another part. How many are in the other part?",
       "options": [
         "11",
@@ -6162,7 +6162,7 @@
       "topic": "Proportional Reasoning",
       "standard": "MT.2.NS.PR.5",
       "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "There are 21 shells divided equally among 3 pupils. How many shells each?",
       "options": [
         "7",
@@ -6180,7 +6180,7 @@
       "topic": "Proportional Reasoning",
       "standard": "MT.2.NS.PR.5",
       "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Apply",
       "question": "16 counters are shared equally into two groups. How many counters in each group?",
       "options": [
         "9",
@@ -6203,7 +6203,7 @@
       "topic": "Proportional Reasoning",
       "standard": "MT.2.NS.PR.5",
       "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Apply",
       "question": "A set contains 16 counters divided into four equal parts. How many are in one part?",
       "options": [
         "3",
@@ -6262,7 +6262,7 @@
       "topic": "Number Pattern",
       "standard": "MT.2.NS.NP.1",
       "standardText": "OECS Grade 2 NP: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Remember",
       "question": "How much does the sequence 18, 28, 38 increase each step?",
       "options": [
         "12",
@@ -6280,7 +6280,7 @@
       "topic": "Number Pattern",
       "standard": "MT.2.NS.NP.1",
       "standardText": "OECS Grade 2 NP: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Remember",
       "question": "A pattern starts at 19 and increases by 20. What is its third term?",
       "options": [
         "39",
@@ -6316,7 +6316,7 @@
       "topic": "Number Pattern",
       "standard": "MT.2.NS.NP.1",
       "standardText": "OECS Grade 2 NP: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "What number precedes 26 when skip-counting by 5?",
       "options": [
         "26",
@@ -6339,7 +6339,7 @@
       "topic": "Number Pattern",
       "standard": "MT.2.NS.NP.1",
       "standardText": "OECS Grade 2 NP: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "How much does the sequence 22, 32, 42 increase each step?",
       "options": [
         "8",
@@ -6362,7 +6362,7 @@
       "topic": "Number Pattern",
       "standard": "MT.2.NS.NP.1",
       "standardText": "OECS Grade 2 NP: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "A pattern starts at 23 and increases by 20. What is its third term?",
       "options": [
         "63",
@@ -6385,7 +6385,7 @@
       "topic": "Number Pattern",
       "standard": "MT.2.NS.NP.1",
       "standardText": "OECS Grade 2 NP: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Apply",
       "question": "What comes next: 24, 26, 28, ___?",
       "options": [
         "32",
@@ -6408,7 +6408,7 @@
       "topic": "Number Pattern",
       "standard": "MT.2.NS.NP.1",
       "standardText": "OECS Grade 2 NP: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Apply",
       "question": "What number precedes 30 when skip-counting by 5?",
       "options": [
         "20",
@@ -6467,7 +6467,7 @@
       "topic": "Linear Measurement",
       "standard": "MT.2.M.LM.1",
       "standardText": "OECS Grade 2 LM: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Remember",
       "question": "A container has 28 cm and loses 11 cm. How much is left?",
       "options": [
         "19",
@@ -6485,7 +6485,7 @@
       "topic": "Linear Measurement",
       "standard": "MT.2.M.LM.1",
       "standardText": "OECS Grade 2 LM: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Remember",
       "question": "Which measurement is greater: 25, 27 or 29 cm?",
       "options": [
         "27",
@@ -6521,7 +6521,7 @@
       "topic": "Linear Measurement",
       "standard": "MT.2.M.LM.1",
       "standardText": "OECS Grade 2 LM: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "Two objects measure 31 cm and 14 cm. What is their combined measure?",
       "options": [
         "47",
@@ -6539,7 +6539,7 @@
       "topic": "Linear Measurement",
       "standard": "MT.2.M.LM.1",
       "standardText": "OECS Grade 2 LM: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "A container has 32 cm and loses 8 cm. How much is left?",
       "options": [
         "22",
@@ -6557,7 +6557,7 @@
       "topic": "Linear Measurement",
       "standard": "MT.2.M.LM.1",
       "standardText": "OECS Grade 2 LM: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "Which measurement is greater: 29, 31 or 33 cm?",
       "options": [
         "33",
@@ -6575,7 +6575,7 @@
       "topic": "Linear Measurement",
       "standard": "MT.2.M.LM.1",
       "standardText": "OECS Grade 2 LM: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Apply",
       "question": "A first object measures 34 cm and another measures 10 cm. What is the difference?",
       "options": [
         "26",
@@ -6597,7 +6597,7 @@
       "topic": "Linear Measurement",
       "standard": "MT.2.M.LM.1",
       "standardText": "OECS Grade 2 LM: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Apply",
       "question": "Two objects measure 35 cm and 11 cm. What is their combined measure?",
       "options": [
         "44",
@@ -6655,7 +6655,7 @@
       "topic": "Measuring Capacity",
       "standard": "MT.2.M.MC.1",
       "standardText": "OECS Grade 2 MC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Remember",
       "question": "A container has 28 L and loses 11 L. How much is left?",
       "options": [
         "19",
@@ -6673,7 +6673,7 @@
       "topic": "Measuring Capacity",
       "standard": "MT.2.M.MC.1",
       "standardText": "OECS Grade 2 MC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Remember",
       "question": "Which measurement is greater: 25, 27 or 29 L?",
       "options": [
         "27",
@@ -6709,7 +6709,7 @@
       "topic": "Measuring Capacity",
       "standard": "MT.2.M.MC.1",
       "standardText": "OECS Grade 2 MC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "Two objects measure 31 L and 14 L. What is their combined measure?",
       "options": [
         "47",
@@ -6727,7 +6727,7 @@
       "topic": "Measuring Capacity",
       "standard": "MT.2.M.MC.1",
       "standardText": "OECS Grade 2 MC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "A container has 32 L and loses 8 L. How much is left?",
       "options": [
         "22",
@@ -6745,7 +6745,7 @@
       "topic": "Measuring Capacity",
       "standard": "MT.2.M.MC.1",
       "standardText": "OECS Grade 2 MC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "Which measurement is greater: 29, 31 or 33 L?",
       "options": [
         "33",
@@ -6763,7 +6763,7 @@
       "topic": "Measuring Capacity",
       "standard": "MT.2.M.MC.1",
       "standardText": "OECS Grade 2 MC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Apply",
       "question": "A first object measures 34 L and another measures 10 L. What is the difference?",
       "options": [
         "26",
@@ -6793,7 +6793,7 @@
       "topic": "Measuring Capacity",
       "standard": "MT.2.M.MC.1",
       "standardText": "OECS Grade 2 MC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Apply",
       "question": "Two objects measure 35 L and 11 L. What is their combined measure?",
       "options": [
         "44",
@@ -6859,7 +6859,7 @@
       "topic": "Measuring Mass",
       "standard": "MT.2.M.MM.1",
       "standardText": "OECS Grade 2 MM: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Remember",
       "question": "A container has 28 kg and loses 11 kg. How much is left?",
       "options": [
         "19",
@@ -6877,7 +6877,7 @@
       "topic": "Measuring Mass",
       "standard": "MT.2.M.MM.1",
       "standardText": "OECS Grade 2 MM: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Remember",
       "question": "Which measurement is greater: 25, 27 or 29 kg?",
       "options": [
         "27",
@@ -6913,7 +6913,7 @@
       "topic": "Measuring Mass",
       "standard": "MT.2.M.MM.1",
       "standardText": "OECS Grade 2 MM: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "Two objects measure 31 kg and 14 kg. What is their combined measure?",
       "options": [
         "47",
@@ -6931,7 +6931,7 @@
       "topic": "Measuring Mass",
       "standard": "MT.2.M.MM.1",
       "standardText": "OECS Grade 2 MM: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "A container has 32 kg and loses 8 kg. How much is left?",
       "options": [
         "22",
@@ -6949,7 +6949,7 @@
       "topic": "Measuring Mass",
       "standard": "MT.2.M.MM.1",
       "standardText": "OECS Grade 2 MM: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "Which measurement is greater: 29, 31 or 33 kg?",
       "options": [
         "33",
@@ -6967,7 +6967,7 @@
       "topic": "Measuring Mass",
       "standard": "MT.2.M.MM.1",
       "standardText": "OECS Grade 2 MM: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Apply",
       "question": "A first object measures 34 kg and another measures 10 kg. What is the difference?",
       "options": [
         "26",
@@ -6997,7 +6997,7 @@
       "topic": "Measuring Mass",
       "standard": "MT.2.M.MM.1",
       "standardText": "OECS Grade 2 MM: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Apply",
       "question": "Two objects measure 35 kg and 11 kg. What is their combined measure?",
       "options": [
         "44",
@@ -7063,7 +7063,7 @@
       "topic": "Understanding Time",
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Remember",
       "question": "A calendar shows school on Monday, Tuesday, Wednesday, Thursday and Friday. How many school days?",
       "options": [
         "7",
@@ -7081,7 +7081,7 @@
       "topic": "Understanding Time",
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Remember",
       "question": "A lesson runs from 7:00 to 8:00. How many minutes long is it?",
       "options": [
         "55",
@@ -7117,7 +7117,7 @@
       "topic": "Understanding Time",
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "A clock reads 9:30 a.m. How many minutes remain until 10:00 a.m.?",
       "options": [
         "35",
@@ -7135,7 +7135,7 @@
       "topic": "Understanding Time",
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "A calendar shows school on Monday, Tuesday, Wednesday, Thursday and Friday. How many school days?",
       "options": [
         "3",
@@ -7153,7 +7153,7 @@
       "topic": "Understanding Time",
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "A lesson runs from 7:00 to 8:00. How many minutes long is it?",
       "options": [
         "60",
@@ -7171,7 +7171,7 @@
       "topic": "Understanding Time",
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Apply",
       "question": "Half an hour after 8:00 a.m. is what minute number past the hour?",
       "options": [
         "35",
@@ -7194,7 +7194,7 @@
       "topic": "Understanding Time",
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Apply",
       "question": "A clock reads 9:30 a.m. How many minutes remain until 10:00 a.m.?",
       "options": [
         "25",
@@ -7253,7 +7253,7 @@
       "topic": "Money Works",
       "standard": "MT.2.M.MW.1",
       "standardText": "OECS Grade 2 MW: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Remember",
       "question": "Two pencils cost EC$7 each. How much for two?",
       "options": [
         "16",
@@ -7271,7 +7271,7 @@
       "topic": "Money Works",
       "standard": "MT.2.M.MW.1",
       "standardText": "OECS Grade 2 MW: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Remember",
       "question": "A toy costs EC$8. Two children each buy one. How much do they pay altogether?",
       "options": [
         "14",
@@ -7307,7 +7307,7 @@
       "topic": "Money Works",
       "standard": "MT.2.M.MW.1",
       "standardText": "OECS Grade 2 MW: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "A child buys goods for EC$10 and pays EC$20. What change is due?",
       "options": [
         "12",
@@ -7325,7 +7325,7 @@
       "topic": "Money Works",
       "standard": "MT.2.M.MW.1",
       "standardText": "OECS Grade 2 MW: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "Two pencils cost EC$6 each. How much for two?",
       "options": [
         "10",
@@ -7343,7 +7343,7 @@
       "topic": "Money Works",
       "standard": "MT.2.M.MW.1",
       "standardText": "OECS Grade 2 MW: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "A toy costs EC$7. Two children each buy one. How much do they pay altogether?",
       "options": [
         "14",
@@ -7361,7 +7361,7 @@
       "topic": "Money Works",
       "standard": "MT.2.M.MW.1",
       "standardText": "OECS Grade 2 MW: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Apply",
       "question": "A snack costs EC$8 and a fruit costs EC$4. What is the total?",
       "options": [
         "14",
@@ -7383,7 +7383,7 @@
       "topic": "Money Works",
       "standard": "MT.2.M.MW.1",
       "standardText": "OECS Grade 2 MW: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Apply",
       "question": "A child buys goods for EC$9 and pays EC$20. What change is due?",
       "options": [
         "9",
@@ -7987,7 +7987,7 @@
       "topic": "Data Collection",
       "standard": "MT.2.DH.DC.1",
       "standardText": "OECS Grade 2 DC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Remember",
       "question": "Which is the greatest tally: 13, 10, or 6?",
       "options": [
         "15",
@@ -8005,7 +8005,7 @@
       "topic": "Data Collection",
       "standard": "MT.2.DH.DC.1",
       "standardText": "OECS Grade 2 DC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Remember",
       "question": "A graph has 14 mango and 11 banana votes. How many total votes are shown?",
       "options": [
         "23",
@@ -8041,7 +8041,7 @@
       "topic": "Data Collection",
       "standard": "MT.2.DH.DC.1",
       "standardText": "OECS Grade 2 DC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "A bar chart has 16 cricket votes and 9 netball votes. How many more chose cricket?",
       "options": [
         "9",
@@ -8059,7 +8059,7 @@
       "topic": "Data Collection",
       "standard": "MT.2.DH.DC.1",
       "standardText": "OECS Grade 2 DC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "Which is the greatest tally: 17, 14, or 10?",
       "options": [
         "15",
@@ -8077,7 +8077,7 @@
       "topic": "Data Collection",
       "standard": "MT.2.DH.DC.1",
       "standardText": "OECS Grade 2 DC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "A graph has 18 mango and 15 banana votes. How many total votes are shown?",
       "options": [
         "33",
@@ -8095,7 +8095,7 @@
       "topic": "Data Collection",
       "standard": "MT.2.DH.DC.1",
       "standardText": "OECS Grade 2 DC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Apply",
       "question": "A pictograph shows 19 mango, 16 banana and 12 orange choices. How many responses?",
       "options": [
         "49",
@@ -8127,7 +8127,7 @@
       "topic": "Data Collection",
       "standard": "MT.2.DH.DC.1",
       "standardText": "OECS Grade 2 DC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Apply",
       "question": "A bar chart has 20 cricket votes and 13 netball votes. How many more chose cricket?",
       "options": [
         "5",
@@ -8195,7 +8195,7 @@
       "topic": "Data Representation",
       "standard": "MT.2.DH.DR.1",
       "standardText": "OECS Grade 2 DR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Remember",
       "question": "Which is the greatest tally: 13, 10, or 6?",
       "options": [
         "15",
@@ -8213,7 +8213,7 @@
       "topic": "Data Representation",
       "standard": "MT.2.DH.DR.1",
       "standardText": "OECS Grade 2 DR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Remember",
       "question": "A graph has 14 mango and 11 banana votes. How many total votes are shown?",
       "options": [
         "23",
@@ -8249,7 +8249,7 @@
       "topic": "Data Representation",
       "standard": "MT.2.DH.DR.1",
       "standardText": "OECS Grade 2 DR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "A bar chart has 16 cricket votes and 9 netball votes. How many more chose cricket?",
       "options": [
         "9",
@@ -8267,7 +8267,7 @@
       "topic": "Data Representation",
       "standard": "MT.2.DH.DR.1",
       "standardText": "OECS Grade 2 DR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "Which is the greatest tally: 17, 14, or 10?",
       "options": [
         "15",
@@ -8285,7 +8285,7 @@
       "topic": "Data Representation",
       "standard": "MT.2.DH.DR.1",
       "standardText": "OECS Grade 2 DR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "A graph has 18 mango and 15 banana votes. How many total votes are shown?",
       "options": [
         "33",
@@ -8303,7 +8303,7 @@
       "topic": "Data Representation",
       "standard": "MT.2.DH.DR.1",
       "standardText": "OECS Grade 2 DR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Apply",
       "question": "A pictograph shows 19 mango, 16 banana and 12 orange choices. How many responses?",
       "options": [
         "49",
@@ -8335,7 +8335,7 @@
       "topic": "Data Representation",
       "standard": "MT.2.DH.DR.1",
       "standardText": "OECS Grade 2 DR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Apply",
       "question": "A bar chart has 20 cricket votes and 13 netball votes. How many more chose cricket?",
       "options": [
         "5",
@@ -8403,7 +8403,7 @@
       "topic": "Data Interpretation",
       "standard": "MT.2.DH.DI.1",
       "standardText": "OECS Grade 2 DI: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Remember",
       "question": "Which is the greatest tally: 13, 10, or 6?",
       "options": [
         "15",
@@ -8421,7 +8421,7 @@
       "topic": "Data Interpretation",
       "standard": "MT.2.DH.DI.1",
       "standardText": "OECS Grade 2 DI: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Remember",
       "question": "A graph has 14 mango and 11 banana votes. How many total votes are shown?",
       "options": [
         "23",
@@ -8457,7 +8457,7 @@
       "topic": "Data Interpretation",
       "standard": "MT.2.DH.DI.1",
       "standardText": "OECS Grade 2 DI: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "A bar chart has 16 cricket votes and 9 netball votes. How many more chose cricket?",
       "options": [
         "9",
@@ -8475,7 +8475,7 @@
       "topic": "Data Interpretation",
       "standard": "MT.2.DH.DI.1",
       "standardText": "OECS Grade 2 DI: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "Which is the greatest tally: 17, 14, or 10?",
       "options": [
         "15",
@@ -8493,7 +8493,7 @@
       "topic": "Data Interpretation",
       "standard": "MT.2.DH.DI.1",
       "standardText": "OECS Grade 2 DI: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Understand",
       "question": "A graph has 18 mango and 15 banana votes. How many total votes are shown?",
       "options": [
         "33",
@@ -8511,7 +8511,7 @@
       "topic": "Data Interpretation",
       "standard": "MT.2.DH.DI.1",
       "standardText": "OECS Grade 2 DI: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Apply",
       "question": "A pictograph shows 19 mango, 16 banana and 12 orange choices. How many responses?",
       "options": [
         "49",
@@ -8543,7 +8543,7 @@
       "topic": "Data Interpretation",
       "standard": "MT.2.DH.DI.1",
       "standardText": "OECS Grade 2 DI: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Apply",
       "question": "A bar chart has 20 cricket votes and 13 netball votes. How many more chose cricket?",
       "options": [
         "5",
@@ -29359,7 +29359,7 @@
       "topic": "Understanding Numbers",
       "standard": "MT.2.NS.UN.1",
       "standardText": "OECS Grade 2 UN: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Remember",
+      "bloomLevel": "Apply",
       "question": "What number comes immediately before 62?",
       "options": [
         "61",
@@ -29378,7 +29378,7 @@
       "topic": "Understanding Numbers",
       "standard": "MT.2.NS.UN.1",
       "standardText": "OECS Grade 2 UN: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Remember",
+      "bloomLevel": "Apply",
       "question": "Which is greatest: 61, 66, 69?",
       "options": [
         "72",
@@ -29397,7 +29397,7 @@
       "topic": "Understanding Numbers",
       "standard": "MT.2.NS.UN.1",
       "standardText": "OECS Grade 2 UN: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Analyse",
       "question": "Analyse the model or calculation: Which numeral is 7 tens and 6 ones?",
       "options": [
         "66",
@@ -29421,7 +29421,7 @@
       "topic": "Understanding Numbers",
       "standard": "MT.2.NS.UN.1",
       "standardText": "OECS Grade 2 UN: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Analyse",
       "question": "Analyse the model or calculation: What is the value of the tens digit in 83?",
       "options": [
         "80",
@@ -29589,7 +29589,7 @@
       "topic": "Operational Sense",
       "standard": "MT.2.NS.OS.2",
       "standardText": "OECS Grade 2 OS: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Remember",
+      "bloomLevel": "Apply",
       "question": "There are 5 groups of 5 counters. How many counters?",
       "options": [
         "25",
@@ -29608,7 +29608,7 @@
       "topic": "Operational Sense",
       "standard": "MT.2.NS.OS.3",
       "standardText": "OECS Grade 2 OS: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Remember",
+      "bloomLevel": "Apply",
       "question": "A class has 64 pencils and shares 8 with another class. How many remain?",
       "options": [
         "58",
@@ -29627,7 +29627,7 @@
       "topic": "Operational Sense",
       "standard": "MT.2.NS.OS.2",
       "standardText": "OECS Grade 2 OS: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Analyse",
       "question": "Analyse the model or calculation: Calculate 67 + 15.",
       "options": [
         "77",
@@ -29651,7 +29651,7 @@
       "topic": "Operational Sense",
       "standard": "MT.2.NS.OS.3",
       "standardText": "OECS Grade 2 OS: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Analyse",
       "question": "Analyse the model or calculation: Calculate 50 − 3.",
       "options": [
         "47",
@@ -29819,7 +29819,7 @@
       "topic": "Proportional Reasoning",
       "standard": "MT.2.NS.PR.5",
       "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
-      "bloomLevel": "Remember",
+      "bloomLevel": "Apply",
       "question": "A whole of 15 objects is separated into 5 and another part. How many are in the other part?",
       "options": [
         "10",
@@ -29838,7 +29838,7 @@
       "topic": "Proportional Reasoning",
       "standard": "MT.2.NS.PR.5",
       "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
-      "bloomLevel": "Remember",
+      "bloomLevel": "Apply",
       "question": "There are 18 shells divided equally among 3 pupils. How many shells each?",
       "options": [
         "9",
@@ -29857,7 +29857,7 @@
       "topic": "Proportional Reasoning",
       "standard": "MT.2.NS.PR.5",
       "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Analyse",
       "question": "Analyse the relationship and choose the correct result: 14 counters are shared equally into two groups. How many counters in each group?",
       "options": [
         "6",
@@ -29881,7 +29881,7 @@
       "topic": "Proportional Reasoning",
       "standard": "MT.2.NS.PR.5",
       "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Analyse",
       "question": "Analyse the relationship and choose the correct result: A set contains 20 counters divided into four equal parts. How many are in one part?",
       "options": [
         "5",
@@ -30049,7 +30049,7 @@
       "topic": "Number Pattern",
       "standard": "MT.2.NS.NP.1",
       "standardText": "OECS Grade 2 NP: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Remember",
+      "bloomLevel": "Apply",
       "question": "How much does the sequence 26, 36, 46 increase each step?",
       "options": [
         "10",
@@ -30068,7 +30068,7 @@
       "topic": "Number Pattern",
       "standard": "MT.2.NS.NP.1",
       "standardText": "OECS Grade 2 NP: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Remember",
+      "bloomLevel": "Apply",
       "question": "A pattern starts at 27 and increases by 20. What is its third term?",
       "options": [
         "87",
@@ -30087,7 +30087,7 @@
       "topic": "Number Pattern",
       "standard": "MT.2.NS.NP.1",
       "standardText": "OECS Grade 2 NP: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Analyse",
       "question": "Analyse the model or calculation: What comes next: 28, 30, 32, ___?",
       "options": [
         "32",
@@ -30111,7 +30111,7 @@
       "topic": "Number Pattern",
       "standard": "MT.2.NS.NP.1",
       "standardText": "OECS Grade 2 NP: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Analyse",
       "question": "Analyse the model or calculation: What number precedes 34 when skip-counting by 5?",
       "options": [
         "29",
@@ -30279,7 +30279,7 @@
       "topic": "Linear Measurement",
       "standard": "MT.2.M.LM.1",
       "standardText": "OECS Grade 2 LM: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Remember",
+      "bloomLevel": "Apply",
       "question": "A container has 36 cm and loses 12 cm. How much is left?",
       "options": [
         "24",
@@ -30298,7 +30298,7 @@
       "topic": "Linear Measurement",
       "standard": "MT.2.M.LM.1",
       "standardText": "OECS Grade 2 LM: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Remember",
+      "bloomLevel": "Apply",
       "question": "Which measurement is greater: 33, 35 or 37 cm?",
       "options": [
         "39",
@@ -30317,7 +30317,7 @@
       "topic": "Linear Measurement",
       "standard": "MT.2.M.LM.1",
       "standardText": "OECS Grade 2 LM: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Analyse",
       "question": "Analyse the model or calculation: A first object measures 38 cm and another measures 14 cm. What is the difference?",
       "options": [
         "22",
@@ -30340,7 +30340,7 @@
       "topic": "Linear Measurement",
       "standard": "MT.2.M.LM.1",
       "standardText": "OECS Grade 2 LM: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Analyse",
       "question": "Analyse the model or calculation: Two objects measure 39 cm and 8 cm. What is their combined measure?",
       "options": [
         "47",
@@ -30501,7 +30501,7 @@
       "topic": "Measuring Capacity",
       "standard": "MT.2.M.MC.1",
       "standardText": "OECS Grade 2 MC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Remember",
+      "bloomLevel": "Apply",
       "question": "A container has 36 L and loses 12 L. How much is left?",
       "options": [
         "24",
@@ -30520,7 +30520,7 @@
       "topic": "Measuring Capacity",
       "standard": "MT.2.M.MC.1",
       "standardText": "OECS Grade 2 MC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Remember",
+      "bloomLevel": "Apply",
       "question": "Which measurement is greater: 33, 35 or 37 L?",
       "options": [
         "39",
@@ -30539,7 +30539,7 @@
       "topic": "Measuring Capacity",
       "standard": "MT.2.M.MC.1",
       "standardText": "OECS Grade 2 MC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Analyse",
       "question": "Analyse the model or calculation: A first object measures 38 L and another measures 14 L. What is the difference?",
       "options": [
         "22",
@@ -30570,7 +30570,7 @@
       "topic": "Measuring Capacity",
       "standard": "MT.2.M.MC.1",
       "standardText": "OECS Grade 2 MC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Analyse",
       "question": "Analyse the model or calculation: Two objects measure 39 L and 8 L. What is their combined measure?",
       "options": [
         "47",
@@ -30787,7 +30787,7 @@
       "topic": "Measuring Mass",
       "standard": "MT.2.M.MM.1",
       "standardText": "OECS Grade 2 MM: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Remember",
+      "bloomLevel": "Apply",
       "question": "A container has 36 kg and loses 12 kg. How much is left?",
       "options": [
         "24",
@@ -30806,7 +30806,7 @@
       "topic": "Measuring Mass",
       "standard": "MT.2.M.MM.1",
       "standardText": "OECS Grade 2 MM: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Remember",
+      "bloomLevel": "Apply",
       "question": "Which measurement is greater: 33, 35 or 37 kg?",
       "options": [
         "39",
@@ -30825,7 +30825,7 @@
       "topic": "Measuring Mass",
       "standard": "MT.2.M.MM.1",
       "standardText": "OECS Grade 2 MM: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Analyse",
       "question": "Analyse the model or calculation: A first object measures 38 kg and another measures 14 kg. What is the difference?",
       "options": [
         "22",
@@ -30856,7 +30856,7 @@
       "topic": "Measuring Mass",
       "standard": "MT.2.M.MM.1",
       "standardText": "OECS Grade 2 MM: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Analyse",
       "question": "Analyse the model or calculation: Two objects measure 39 kg and 8 kg. What is their combined measure?",
       "options": [
         "47",
@@ -31073,7 +31073,7 @@
       "topic": "Understanding Time",
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Remember",
+      "bloomLevel": "Apply",
       "question": "A calendar shows school on Monday, Tuesday, Wednesday, Thursday and Friday. How many school days?",
       "options": [
         "5",
@@ -31092,7 +31092,7 @@
       "topic": "Understanding Time",
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Remember",
+      "bloomLevel": "Apply",
       "question": "A lesson runs from 7:00 to 8:00. How many minutes long is it?",
       "options": [
         "65",
@@ -31111,7 +31111,7 @@
       "topic": "Understanding Time",
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Analyse",
       "question": "Analyse the model or calculation: Half an hour after 8:00 a.m. is what minute number past the hour?",
       "options": [
         "25",
@@ -31135,7 +31135,7 @@
       "topic": "Understanding Time",
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Analyse",
       "question": "Analyse the model or calculation: A clock reads 9:30 a.m. How many minutes remain until 10:00 a.m.?",
       "options": [
         "30",
@@ -31303,7 +31303,7 @@
       "topic": "Money Works",
       "standard": "MT.2.M.MW.1",
       "standardText": "OECS Grade 2 MW: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Remember",
+      "bloomLevel": "Apply",
       "question": "Two pencils cost EC$5 each. How much for two?",
       "options": [
         "10",
@@ -31322,7 +31322,7 @@
       "topic": "Money Works",
       "standard": "MT.2.M.MW.1",
       "standardText": "OECS Grade 2 MW: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Remember",
+      "bloomLevel": "Apply",
       "question": "A toy costs EC$6. Two children each buy one. How much do they pay altogether?",
       "options": [
         "14",
@@ -31341,7 +31341,7 @@
       "topic": "Money Works",
       "standard": "MT.2.M.MW.1",
       "standardText": "OECS Grade 2 MW: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Analyse",
       "question": "Analyse the model or calculation: A snack costs EC$7 and a fruit costs EC$4. What is the total?",
       "options": [
         "9",
@@ -31364,7 +31364,7 @@
       "topic": "Money Works",
       "standard": "MT.2.M.MW.1",
       "standardText": "OECS Grade 2 MW: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Analyse",
       "question": "Analyse the model or calculation: A child buys goods for EC$13 and pays EC$20. What change is due?",
       "options": [
         "7",
@@ -32153,7 +32153,7 @@
       "topic": "Data Collection",
       "standard": "MT.2.DH.DC.1",
       "standardText": "OECS Grade 2 DC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Remember",
+      "bloomLevel": "Apply",
       "question": "Which is the greatest tally: 21, 18, or 14?",
       "options": [
         "21",
@@ -32172,7 +32172,7 @@
       "topic": "Data Collection",
       "standard": "MT.2.DH.DC.1",
       "standardText": "OECS Grade 2 DC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Remember",
+      "bloomLevel": "Apply",
       "question": "A graph has 22 mango and 19 banana votes. How many total votes are shown?",
       "options": [
         "43",
@@ -32191,7 +32191,7 @@
       "topic": "Data Collection",
       "standard": "MT.2.DH.DC.1",
       "standardText": "OECS Grade 2 DC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Analyse",
       "question": "Analyse the model or calculation: A pictograph shows 23 mango, 20 banana and 16 orange choices. How many responses?",
       "options": [
         "57",
@@ -32224,7 +32224,7 @@
       "topic": "Data Collection",
       "standard": "MT.2.DH.DC.1",
       "standardText": "OECS Grade 2 DC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Analyse",
       "question": "Analyse the model or calculation: A bar chart has 24 cricket votes and 17 netball votes. How many more chose cricket?",
       "options": [
         "7",
@@ -32455,7 +32455,7 @@
       "topic": "Data Representation",
       "standard": "MT.2.DH.DR.1",
       "standardText": "OECS Grade 2 DR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Remember",
+      "bloomLevel": "Apply",
       "question": "Which is the greatest tally: 21, 18, or 14?",
       "options": [
         "21",
@@ -32474,7 +32474,7 @@
       "topic": "Data Representation",
       "standard": "MT.2.DH.DR.1",
       "standardText": "OECS Grade 2 DR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Remember",
+      "bloomLevel": "Apply",
       "question": "A graph has 22 mango and 19 banana votes. How many total votes are shown?",
       "options": [
         "43",
@@ -32493,7 +32493,7 @@
       "topic": "Data Representation",
       "standard": "MT.2.DH.DR.1",
       "standardText": "OECS Grade 2 DR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Analyse",
       "question": "Analyse the model or calculation: A pictograph shows 23 mango, 20 banana and 16 orange choices. How many responses?",
       "options": [
         "57",
@@ -32526,7 +32526,7 @@
       "topic": "Data Representation",
       "standard": "MT.2.DH.DR.1",
       "standardText": "OECS Grade 2 DR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Analyse",
       "question": "Analyse the model or calculation: A bar chart has 24 cricket votes and 17 netball votes. How many more chose cricket?",
       "options": [
         "7",
@@ -32757,7 +32757,7 @@
       "topic": "Data Interpretation",
       "standard": "MT.2.DH.DI.1",
       "standardText": "OECS Grade 2 DI: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Remember",
+      "bloomLevel": "Apply",
       "question": "Which is the greatest tally: 21, 18, or 14?",
       "options": [
         "21",
@@ -32776,7 +32776,7 @@
       "topic": "Data Interpretation",
       "standard": "MT.2.DH.DI.1",
       "standardText": "OECS Grade 2 DI: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Remember",
+      "bloomLevel": "Apply",
       "question": "A graph has 22 mango and 19 banana votes. How many total votes are shown?",
       "options": [
         "43",
@@ -32795,7 +32795,7 @@
       "topic": "Data Interpretation",
       "standard": "MT.2.DH.DI.1",
       "standardText": "OECS Grade 2 DI: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
+      "bloomLevel": "Analyse",
       "question": "Analyse the model or calculation: A pictograph shows 23 mango, 20 banana and 16 orange choices. How many responses?",
       "options": [
         "57",
@@ -32828,7 +32828,7 @@
       "topic": "Data Interpretation",
       "standard": "MT.2.DH.DI.1",
       "standardText": "OECS Grade 2 DI: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Analyse",
       "question": "Analyse the model or calculation: A bar chart has 24 cricket votes and 17 netball votes. How many more chose cricket?",
       "options": [
         "7",
