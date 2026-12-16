@@ -58,15 +58,15 @@ These prices are displayed on the homepage and registered in Supabase tables `mq
 ## CPEA Practice — paid-only past-paper maths practice (pilot)
 The homepage includes a standalone **CPEA Practice** section. Its question controls remain locked until the person signs in with a **verified, active annual subscription**. The public-site question JSON has been deleted. The site calls `mqc_cpea_entitled` and only then retrieves the bank through `mqc_cpea_questions`; the SQL functions re-check entitlement, so modifying the browser cannot bypass the subscription gate.
 
-- **174 curated multiple-choice items from 20 uploaded papers** (2008–2024); **46 include redrawn illustrations** checked against source pages.
-- Strand distribution: Number Sense **93**, Understanding Measurement **30**, Geometric Thinking **27**, Data Handling **24**.
-- Filters: strand, year, search term and 10/20/all matching questions. Every item has four clickable answers, feedback, a solution and a source reference. Some written-response items are marked as adapted.
+- **352 curated multiple-choice items from 25 uploaded papers** (2008–2026, plus two undated district mock papers); **56 include source-based redrawn illustrations**. The five newest papers contributed 178 questions.
+- Strand distribution: Number Sense **200**, Understanding Measurement **79**, Geometric Thinking **39**, Data Handling **34**.
+- Filters: strand, year, search term and 10/20/all matching questions. Each item retains the original three-choice format or uses four choices for previously adapted past-paper questions, with clickable answers, feedback, an explanation and a source reference. Some written-response items are marked as adapted.
 - Drawings include shaded-square and matchstick patterns, time clocks, area and perimeter figures, geometry diagrams, charts and tables. These are redrawn *practice visuals*, not guaranteed facsimiles of every figure in every source.
-- The uploaded sources are 2023–2024 Grade 5 annual assessments and 2008–2019 Guyana National Grade Six Assessment papers; they are **not all official CPEA examination papers**.
+- The uploaded sources include Montessori Centre CPEA Mock 2022, District One and District 8 CPEA mocks 2026, two undated District VII and District 2 mocks, 2023–2024 Grade 5 annual assessments, and 2008–2019 Guyana National Grade Six papers. The combined bank is **practice content, not exclusively official CPEA examination questions**.
 - All CPEA questions and answer keys are in the private `mqc_private.cpea_questions` table. The source code is `cpea-practice.js`, with visual rendering in `cpea-diagrams.js`. Old CPEA bank versions remain visible in public GitHub history; treat the content as study material, not a secure examination.
 - Final answers are checked and scored through `mqc_cpea_submit`. Scores are stored in `mqc_cpea_results` and appear in enrolled teachers' dashboards and CPEA CSV exports. RLS restricts access to each pupil and their class teacher.
 - Teacher subscriptions allow up to **35 class pupils**; School subscriptions support up to **400 pupils across administrator-linked classes**; individual Student subscribers can create their account without a class code and access CPEA Practice after activation.
-- The current bank is a **verified curated subset**, not all diagram questions in every exam. Further teacher checking is required before treating it as an official assessment resource.
+- The current bank is a **curated subset**, not every question in every exam. Items with unreadable figure details or ambiguous keys are excluded. Further teacher checking is required before treating it as an official assessment resource.
 - PayPal payment links do **not** activate access by themselves. There are presently no auto-activated customers. A trusted administrator must verify payment in PayPal and provision the corresponding subscription in Supabase.
 
 For operational guidance see [Paid CPEA rollout](docs/CPEA-PAID-ROLLOUT.md).
