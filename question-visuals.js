@@ -16,7 +16,7 @@ function renderQuestionVisual(question){
   function el(tag,attributes={},label){
     const e=document.createElementNS(ns,tag);
     for(const [key,val] of Object.entries(attributes))e.setAttribute(key,String(val));
-    if(label!==undefined)e.textContent=String(label);
+    if(label!==undefined)e.textContent=window.MQC_formatNumberGroups(String(label));
     svg.appendChild(e);
     return e;
   }
