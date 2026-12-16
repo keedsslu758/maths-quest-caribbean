@@ -1842,16 +1842,16 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Understand",
-      "question": "Half an hour after 8:00 a.m. is what minute number past the hour?",
+      "question": "A lesson starts at 10:00 a.m. and ends half an hour later. How many minutes does it last?",
       "options": [
         "30",
-        "35",
-        "25"
+        "20",
+        "40"
       ],
       "answer": 0,
       "explanation": "Half an hour is 30 minutes.",
       "difficulty": "Developing",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "2",
@@ -2642,14 +2642,14 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Understand",
-      "question": "A class starts at 10:00 a.m. and ends at 10:45 a.m. How many minutes has passed?",
+      "question": "A class begins at 10:00 a.m. and lasts 30 minutes. At what time does it end?",
       "options": [
-        "30",
-        "45",
-        "60"
+        "10:15 a.m.",
+        "10:45 a.m.",
+        "10:30 a.m."
       ],
-      "answer": 1,
-      "explanation": "Three quarter hours make 45 minutes.",
+      "answer": 2,
+      "explanation": "Half past is 30 minutes after the hour.",
       "difficulty": "Grade-level",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -7537,16 +7537,16 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Apply",
-      "question": "Half an hour after 8:00 a.m. is what minute number past the hour?",
+      "question": "A lesson starts at 9:00 a.m. and ends half an hour later. How many minutes does it last?",
       "options": [
-        "35",
-        "25",
+        "20",
+        "40",
         "30"
       ],
       "answer": 2,
       "explanation": "Half an hour is 30 minutes.",
       "difficulty": "Developing",
-      "calibrationVersion": "OECS-2026-12",
+      "calibrationVersion": "OECS-2026-12-reviewed",
       "visual": {
         "kind": "clock",
         "hour": 3,
@@ -7615,11 +7615,11 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Analyse",
-      "question": "Analyse the model or calculation: Half an hour after 8:00 a.m. is what minute number past the hour?",
+      "question": "Analyse the clock information and calculate the result: A lesson starts at 8:00 a.m. and ends half an hour later. How many minutes does it last?",
       "options": [
-        "25",
+        "40",
         "30",
-        "35"
+        "20"
       ],
       "answer": 1,
       "explanation": "Half an hour is 30 minutes.",
@@ -7629,7 +7629,7 @@
         "hour": 3,
         "minute": 0
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "2",
@@ -7685,11 +7685,11 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Evaluate",
-      "question": "Which answer is supported by correct reasoning? Half an hour after 8:00 a.m. is what minute number past the hour?",
+      "question": "Evaluate the time calculation and select the supported conclusion: A lesson starts at 7:00 a.m. and ends half an hour later. How many minutes does it last?",
       "options": [
         "30 — Half an hour is 30 minutes.",
-        "35 — The biggest guess is always correct.",
-        "25 — No counting or calculation is needed."
+        "20 — The shortest guess must be true.",
+        "40 — We do not need to count minutes."
       ],
       "answer": 0,
       "explanation": "Half an hour is 30 minutes.",
@@ -7699,7 +7699,7 @@
         "hour": 3,
         "minute": 0
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "2",
@@ -8553,16 +8553,21 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Apply",
-      "question": "A meeting starts at 9:15 a.m. and lasts 30 minutes. At what time does it end?",
+      "question": "A class begins at 9:00 a.m. and lasts 30 minutes. At what time does it end?",
       "options": [
-        "9:30 a.m.",
         "9:45 a.m.",
-        "10:00 a.m."
+        "9:30 a.m.",
+        "9:15 a.m."
       ],
       "answer": 1,
-      "explanation": "Quarter past plus half an hour equals quarter to the next hour.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12-reviewed"
+      "explanation": "Half past is 30 minutes after the hour.",
+      "difficulty": "Applied",
+      "calibrationVersion": "OECS-2026-12-reviewed",
+      "visual": {
+        "kind": "clock",
+        "hour": 3,
+        "minute": 10
+      }
     },
     {
       "grade": "3",
@@ -8626,15 +8631,15 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Analyse",
-      "question": "A lesson begins at 8:00 a.m. and lasts 30 minutes. At what hour and minute does it end?",
+      "question": "Analyse the clock information and calculate the result: A class begins at 8:00 a.m. and lasts 30 minutes. At what time does it end?",
       "options": [
-        "8:15 a.m.",
         "8:30 a.m.",
+        "8:15 a.m.",
         "8:45 a.m."
       ],
-      "answer": 1,
-      "explanation": "Half an hour is 30 minutes.",
-      "difficulty": "Applied",
+      "answer": 0,
+      "explanation": "Half past is 30 minutes after the hour.",
+      "difficulty": "Extended",
       "visual": {
         "kind": "clock",
         "hour": 3,
@@ -8696,14 +8701,14 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate these conclusions and select the justified one: A lesson begins at 8:00 a.m. and lasts 30 minutes. At what hour and minute does it end?",
+      "question": "Evaluate the time calculation and select the supported conclusion: A class begins at 7:00 a.m. and lasts 30 minutes. At what time does it end?",
       "options": [
-        "8:45 a.m. — The larger estimate is necessarily correct.",
-        "8:15 a.m. — No calculation is needed.",
-        "8:30 a.m. — Half an hour is 30 minutes."
+        "7:15 a.m. — The shortest guess must be true.",
+        "7:45 a.m. — We do not need to count minutes.",
+        "7:30 a.m. — Half past is 30 minutes after the hour."
       ],
       "answer": 2,
-      "explanation": "Half an hour is 30 minutes.",
+      "explanation": "Half past is 30 minutes after the hour.",
       "difficulty": "Extended",
       "visual": {
         "kind": "clock",
