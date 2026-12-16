@@ -343,3 +343,37 @@ main{max-width:1120px}
 /* Pilot flag: do not display payment/checkout cards while free practice is open. */
 #annualPricing[hidden]{display:none!important}
 .cpea-paid-label{color:#155d45;background:#d9f6e7;border-color:#8bd4b1}
+
+/* Discovery Lab 2.0: original interactive mathematics models and missions. */
+.discovery-lab{background:linear-gradient(155deg,#fafffa,#f1fbf6);border:2px solid #b2dbcc}
+.discovery-lab .eyebrow{color:#207b65}
+.discovery-lab>p{line-height:1.55;max-width:850px}
+.discovery-toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:18px 0 10px}
+.discovery-toolbar label{display:grid;gap:6px;flex:1;min-width:225px;font-weight:750;color:#26545a}
+.discovery-toolbar select{background:white;border:1px solid #91c8b9;border-radius:10px;padding:11px;color:#184d56;font:inherit;width:100%}
+.discovery-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:#ebf7ee;padding:12px;border:1px solid #c5e0d6;border-radius:12px;margin-bottom:12px}
+.discovery-slider{min-width:120px;flex:1;display:grid;gap:5px;font-size:.86rem;color:#235963}
+.discovery-slider input{width:100%;accent-color:#228a7f;cursor:pointer}
+.discovery-slider strong{color:#165d54}
+.discovery-tool-btn{background:white;border:1px solid #75b7ae;border-radius:10px;padding:10px 12px;color:#175b65;font:inherit;font-weight:700;cursor:pointer}
+.discovery-tool-btn:hover:not(:disabled){background:#e3f8eb}
+.discovery-tool-btn:focus-visible,.discovery-toolbar select:focus-visible{outline:3px solid #198c96;outline-offset:2px}
+.discovery-stage{background:white;border:1px solid #c7e3da;border-radius:16px;min-height:245px;padding:12px;overflow:hidden;text-align:center}
+.discovery-stage svg{display:block;width:100%;height:auto;max-height:300px}
+.discovery-whiteboard{display:block;width:100%;height:auto;max-width:720px;touch-action:none;border:1px solid #a8d8d3;border-radius:10px;background:white;margin:8px auto;cursor:crosshair}
+.discovery-mission{margin-top:18px;padding:18px;border:1px solid #b7dbd2;border-radius:15px;background:#fff}
+.discovery-mission-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.discovery-mission-heading h3{margin:0;color:#19595d}
+.discovery-mission-heading strong{color:#0a806a}
+.discovery-taxonomy{font-size:.86rem;font-weight:800;color:#3a737c;margin:10px 0}
+.discovery-question{font-size:1.12rem;line-height:1.55;font-weight:700;color:#153e4a}
+.discovery-answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.discovery-answers .discovery-option{border:1px solid #9bc9bc;border-radius:12px;padding:13px 12px;min-height:54px;white-space:normal;text-align:left;background:#fafffa;font-size:.92rem}
+.discovery-answers .discovery-option:disabled{opacity:1;cursor:default}
+.discovery-answers .discovery-option.is-correct{border-color:#1b925f;background:#d9f4e4}
+.discovery-answers .discovery-option.is-incorrect{border-color:#c56d57;background:#ffece5}
+.discovery-feedback{color:#20586a;line-height:1.5;margin-bottom:12px}
+.discovery-feedback p{margin:4px 0}
+.discovery-action-row{display:flex;flex-wrap:wrap;gap:10px}
+.discovery-footnote{font-size:.79rem;color:#536e70;margin:17px 0 0;line-height:1.6}
+@media(max-width:680px){.discovery-answers{grid-template-columns:1fr}.discovery-toolbar label{min-width:100%}.discovery-mission{padding:13px}.discovery-controls{gap:9px}.discovery-stage{min-height:140px}}
