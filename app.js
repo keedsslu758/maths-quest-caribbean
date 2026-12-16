@@ -382,12 +382,12 @@ async function saveRound(){
 
 async function init() {
   try {
-    const response = await fetch("data/question-bank.json");
+    const response = await fetch("data/question-bank.json?v=oecs-2026-12-2", {cache:"no-cache"});
     if (!response.ok) throw new Error("Question bank request failed (" + response.status + ")");
     const data = await response.json();
     if (!data || !Array.isArray(data.questions)) throw new Error("The question bank has an invalid format.");
     bank = decorateQuestions(data.questions);
-    const extra = await fetch('data/substrand-bank.json');
+    const extra = await fetch('data/substrand-bank.json?v=oecs-2026-12-2', {cache:'no-cache'});
     if (!extra.ok) throw new Error('Sub-strand bank unavailable');
     const additional = await extra.json(); focused=decorateQuestions(additional.questions); groups=additional.groups; refreshTopics();
     selectRound();
