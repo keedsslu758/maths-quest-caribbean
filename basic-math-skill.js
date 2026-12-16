@@ -32,7 +32,7 @@ function status(){el("basicQuestionNumber").textContent=(i+1)+" / "+qs.length;el
 function show(){
  stopClocks();
  if(i>=qs.length){finish();return;}
- active=true;locked=false;const q=qs[i];el("basicPrompt").textContent=q.prompt;el("basicTopic").textContent=q.topic;el("basicFeedback").textContent="";el("basicFeedback").className="basic-feedback";
+ active=true;locked=false;const q=qs[i];el("basicPrompt").textContent=window.MQC_formatNumberGroups(q.prompt);el("basicTopic").textContent=q.topic;el("basicFeedback").textContent="";el("basicFeedback").className="basic-feedback";
  el("basicInput").value="";el("basicInput").disabled=false;el("basicSubmit").disabled=false;el("basicTimer").textContent="10.0 s";el("basicTimerFill").style.width="100%";status();
  deadline=performance.now()+10000;el("basicInput").focus({preventScroll:true});
  timer=setInterval(()=>{if(!active||locked)return;const remain=Math.max(0,deadline-performance.now());el("basicTimer").textContent=(remain/1000).toFixed(1)+" s";el("basicTimerFill").style.width=(remain/100)+"%";if(remain<=0)grade(null,true);},40);
@@ -43,13 +43,13 @@ function grade(value,expired){
  locked=true;const q=qs[i],ok=!expired&&Number.isFinite(value)&&value===q.answer;
  if(ok)correct++;else wrong++;
  log.push({q:q.prompt,a:q.answer,value:value,ok:ok,expired:!!expired});
- el("basicFeedback").textContent=(ok?"✅ Correct! ":expired?"⏱ Time is up. ":"Not quite. ")+q.why;el("basicFeedback").className="basic-feedback "+(ok?"basic-good":"basic-try");
+ el("basicFeedback").textContent=(ok?"✅ Correct! ":expired?"⏱ Time is up. ":"Not quite. ")+window.MQC_formatNumberGroups(q.why);el("basicFeedback").className="basic-feedback "+(ok?"basic-good":"basic-try");
  el("basicInput").disabled=true;el("basicSubmit").disabled=true;el("basicTimerFill").style.width="0%";el("basicTimer").textContent="0.0 s";stopClocks();status();i++;nextTimer=setTimeout(show,950);
 }
 function finish(){
  active=false;locked=true;stopClocks();el("basicPlay").hidden=true;el("basicResults").hidden=false;el("basicStart").disabled=false;el("basicStart").textContent="Play another round";
  el("basicFinishSummary").textContent="Score: "+correct+" / "+qs.length+" ("+Math.round(correct/qs.length*100)+"%). Incorrect or timed out: "+wrong+".";
- const list=el("basicReview");list.replaceChildren();log.forEach(x=>{const li=document.createElement("li");li.textContent=(x.ok?"✓ ":"✗ ")+x.q+" Answer: "+x.a+(x.expired?" (time expired)":x.ok?"":" (you entered "+(x.value===null?"nothing":x.value)+")");list.append(li);});
+ const list=el("basicReview");list.replaceChildren();log.forEach(x=>{const li=document.createElement("li");li.textContent=(x.ok?"✓ ":"✗ ")+x.q+" Answer: "+x.a+(x.expired?" (time expired)":x.ok?"":" (you entered "+(x.value===null?"nothing":x.value)+")");li.textContent=window.MQC_formatNumberGroups(li.textContent);list.append(li);});
 }
 function stop(){active=false;locked=true;stopClocks();el("basicPlay").hidden=true;el("basicResults").hidden=true;el("basicStart").disabled=false;el("basicStart").textContent="Start ten-second challenge";}
 function start(){
