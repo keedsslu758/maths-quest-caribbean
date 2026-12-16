@@ -184,6 +184,11 @@ function renderCpeaIllustration(spec,host){
      node("circle",{cx:ox+x*step,cy:oy-y*step,r:6,fill:"#d35b49",stroke:"#923e37","stroke-width":2});
    });
   }
+ }else if(kind==="triangleArea"){
+   node("polygon",{points:"210,182 510,182 345,42",fill:"#e3f5e7",stroke:"#246e75","stroke-width":3});
+   node("line",{x1:345,y1:42,x2:345,y2:182,stroke:"#a05b41","stroke-width":2,"stroke-dasharray":"5 4"});
+   label(360,207,"Base "+spec.base+" mm",17);
+   label(400,116,"Height "+spec.height+" mm",16);
  }else return;
  host.append(svg);host.hidden=false;
 }
