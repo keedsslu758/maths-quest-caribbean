@@ -377,3 +377,12 @@ main{max-width:1120px}
 .discovery-action-row{display:flex;flex-wrap:wrap;gap:10px}
 .discovery-footnote{font-size:.79rem;color:#536e70;margin:17px 0 0;line-height:1.6}
 @media(max-width:680px){.discovery-answers{grid-template-columns:1fr}.discovery-toolbar label{min-width:100%}.discovery-mission{padding:13px}.discovery-controls{gap:9px}.discovery-stage{min-height:140px}}
+
+/* Section artwork: preserve the original 8:3 banner and adapt to smaller screens. */
+.section-banner{width:100%;margin:0 auto 1.25rem;overflow:hidden;border-radius:18px;box-shadow:0 10px 28px rgba(4,45,75,.16);background:#d2f4fb}
+.section-banner[hidden]{display:none}
+.section-banner img{display:block;width:100%;height:auto;aspect-ratio:8/3;object-fit:contain}
+.site-header>.homepage-banner{max-width:1300px;margin:0 auto 1rem;border-radius:0 0 18px 18px}
+.cpea-practice>.section-banner{margin-bottom:1.5rem}
+.setup-panel>.section-banner{flex:0 0 100%;max-width:100%;grid-column:1/-1}
+@media(max-width:650px){.section-banner{border-radius:10px;margin-bottom:1rem}.site-header>.homepage-banner{border-radius:0 0 10px 10px}}
