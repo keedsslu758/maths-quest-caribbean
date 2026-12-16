@@ -413,3 +413,22 @@ main{max-width:1120px}
 .basic-results h3{margin:0 0 10px;color:#176d68}.basic-results details{margin-top:13px}
 .basic-results li{margin:7px 0;line-height:1.5}
 @media(max-width:650px){.basic-settings{grid-template-columns:1fr}.basic-play,.basic-results{padding:15px}.basic-stats{font-size:.82rem}.basic-prompt{font-size:1.65rem}}
+
+/* Advance Challenge: optional Grades 5–6 competition-style practice. */
+.advance-mode-choice{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:15px;border-radius:14px;background:#fff7dd;border:1px solid #f0d88d;margin:12px 0}
+.advance-mode-choice strong{width:100%;color:#674d14}
+.advance-mode-choice label{display:inline-flex;align-items:center;gap:7px;background:#fff;padding:10px 13px;border:1px solid #d2dfe7;border-radius:9px;font-weight:750}
+.advance-mode-choice small{flex:1 0 100%;color:#60562f;line-height:1.4}
+.advance-mode-choice [hidden]{display:none!important}
+.advance-challenge-panel{border:2px solid #f2d475;background:linear-gradient(145deg,#fffdf4,#eff9ff)}
+.advance-challenge-panel .eyebrow{color:#a16b19}
+.advance-challenge-panel p{line-height:1.5}
+.advanced-note{font-size:.82rem;color:#536b7a}
+.advanced-actions{display:flex;align-items:end;flex-wrap:wrap;gap:13px;margin:16px 0}
+.advanced-actions label{display:grid;gap:6px;min-width:240px;font-weight:750}
+.advanced-actions select{min-height:44px;border:1px solid #a8c7d2;border-radius:9px;padding:10px;background:white;font:inherit;color:#173650}
+.advanced-progress{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:18px 0;font-size:.95rem;color:#3c6373}
+#advQuestion{font-size:1.3rem;line-height:1.5;margin:14px 0 20px}
+#advChoices{margin:12px 0}
+#advGame[hidden],#advResults[hidden]{display:none!important}
+@media(max-width:650px){.advanced-actions label{min-width:100%}.advance-mode-choice label{width:100%}}
