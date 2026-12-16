@@ -8456,16 +8456,16 @@
       "standard": "MT.3.NS.UN.1",
       "standardText": "OECS Grade 3: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "Which number is 420 plus 0?",
+      "question": "Which numeral is 400 + 41?",
       "options": [
-        "420",
-        "470",
-        "370"
+        "441",
+        "451",
+        "431"
       ],
       "answer": 0,
-      "explanation": "Combine the place values to obtain 420.",
+      "explanation": "Combine 400 and 41 to obtain 441.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -8475,16 +8475,16 @@
       "standard": "MT.3.NS.UN.1",
       "standardText": "OECS Grade 3: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "What is the value of the digit in the hundreds place of 440?",
+      "question": "What is the value of the digit in the hundreds place of 432?",
       "options": [
         "500",
         "300",
         "400"
       ],
       "answer": 2,
-      "explanation": "The leading digit is worth 400.",
+      "explanation": "The leading digit represents 400.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -8494,16 +8494,16 @@
       "standard": "MT.3.NS.UN.1",
       "standardText": "OECS Grade 3: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "Round 460 to the nearest 100.",
+      "question": "Round 423 to the nearest 100.",
       "options": [
+        "300",
         "400",
-        "500",
-        "600"
+        "500"
       ],
       "answer": 1,
-      "explanation": "Find the nearest multiple of 100.",
+      "explanation": "The nearest multiple of 100 is 400.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -8513,16 +8513,16 @@
       "standard": "MT.3.NS.UN.1",
       "standardText": "OECS Grade 3: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "Which is largest: 480, 530, or 580?",
+      "question": "Which is the greatest number: 414, 439, or 464?",
       "options": [
-        "580",
-        "630",
-        "530"
+        "464",
+        "489",
+        "439"
       ],
       "answer": 0,
-      "explanation": "Compare the digits in the highest place.",
+      "explanation": "Compare the highest digits and then the remaining place values.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -8532,16 +8532,16 @@
       "standard": "MT.3.NS.UN.1",
       "standardText": "OECS Grade 3: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "Which number is 480 plus 0?",
+      "question": "Which numeral is 400 + 5?",
       "options": [
-        "530",
-        "430",
-        "480"
+        "415",
+        "395",
+        "405"
       ],
       "answer": 2,
-      "explanation": "Combine the place values to obtain 480.",
+      "explanation": "Combine 400 and 5 to obtain 405.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -8551,35 +8551,35 @@
       "standard": "MT.3.NS.UN.1",
       "standardText": "OECS Grade 3: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "What is the value of the digit in the hundreds place of 500?",
+      "question": "What is the value of the digit in the hundreds place of 446?",
+      "options": [
+        "300",
+        "400",
+        "500"
+      ],
+      "answer": 1,
+      "explanation": "The leading digit represents 400.",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "3",
+      "strand": "number",
+      "substrand": "UN",
+      "topic": "Understanding Numbers",
+      "standard": "MT.3.NS.UN.1",
+      "standardText": "OECS Grade 3: UN tasks with grade-appropriate number size and operations.",
+      "bloomLevel": "Understand",
+      "question": "Round 437 to the nearest 100.",
       "options": [
         "400",
         "500",
-        "600"
-      ],
-      "answer": 1,
-      "explanation": "The leading digit is worth 500.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "3",
-      "strand": "number",
-      "substrand": "UN",
-      "topic": "Understanding Numbers",
-      "standard": "MT.3.NS.UN.1",
-      "standardText": "OECS Grade 3: UN tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Understand",
-      "question": "Round 520 to the nearest 100.",
-      "options": [
-        "500",
-        "600",
-        "400"
+        "300"
       ],
       "answer": 0,
-      "explanation": "Find the nearest multiple of 100.",
+      "explanation": "The nearest multiple of 100 is 400.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -8589,16 +8589,16 @@
       "standard": "MT.3.NS.UN.1",
       "standardText": "OECS Grade 3: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "Which is largest: 540, 590, or 640?",
+      "question": "Which is the greatest number: 528, 553, or 578?",
       "options": [
-        "690",
-        "590",
-        "640"
+        "603",
+        "553",
+        "578"
       ],
       "answer": 2,
-      "explanation": "Compare the digits in the highest place.",
+      "explanation": "Compare the highest digits and then the remaining place values.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -8608,16 +8608,16 @@
       "standard": "MT.3.NS.UN.1",
       "standardText": "OECS Grade 3: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Which number is 540 plus 0?",
+      "question": "Which numeral is 500 + 19?",
       "options": [
-        "490",
-        "540",
-        "590"
+        "509",
+        "519",
+        "529"
       ],
       "answer": 1,
-      "explanation": "Combine the place values to obtain 540.",
+      "explanation": "Combine 500 and 19 to obtain 519.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -8627,16 +8627,16 @@
       "standard": "MT.3.NS.UN.1",
       "standardText": "OECS Grade 3: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "What is the value of the digit in the hundreds place of 560?",
+      "question": "What is the value of the digit in the hundreds place of 510?",
       "options": [
         "500",
         "600",
         "400"
       ],
       "answer": 0,
-      "explanation": "The leading digit is worth 500.",
+      "explanation": "The leading digit represents 500.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -8846,16 +8846,35 @@
       "standard": "MT.3.NS.PR.1",
       "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "9 crates each hold 7 mangoes. How many mangoes altogether?",
+      "question": "A garden has 13 equal rows with 3 plants each. How many plants altogether?",
       "options": [
-        "63",
-        "70",
+        "39",
+        "42",
+        "36"
+      ],
+      "answer": 0,
+      "explanation": "Multiply the number of rows by plants per row.",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "3",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.3.NS.PR.1",
+      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "bloomLevel": "Remember",
+      "question": "A cooperative packs 14 baskets with 4 oranges each. How many oranges?",
+      "options": [
+        "60",
+        "52",
         "56"
       ],
-      "answer": 0,
-      "explanation": "Multiply crates by mangoes per crate.",
+      "answer": 2,
+      "explanation": "Repeated groups: 14 × 4 = 56.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -8865,16 +8884,16 @@
       "standard": "MT.3.NS.PR.1",
       "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "A drink stall uses 8 cups per batch. How many cups for 10 batches?",
+      "question": "What is half of 150?",
       "options": [
-        "88",
-        "72",
+        "70",
+        "75",
         "80"
       ],
-      "answer": 2,
-      "explanation": "Multiply the number of equal batches by the cups per batch.",
+      "answer": 1,
+      "explanation": "Half means divide into two equal parts.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -8884,35 +8903,16 @@
       "standard": "MT.3.NS.PR.1",
       "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "What is half of 80?",
+      "question": "A total of 96 shells is shared equally among 6 pupils. How many each?",
       "options": [
-        "36",
-        "40",
-        "44"
-      ],
-      "answer": 1,
-      "explanation": "Divide by 2 to find half.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "3",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Remember",
-      "question": "A harvest of 120 mangoes is shared equally between 12 stalls. How many at each?",
-      "options": [
-        "10",
-        "12",
-        "8"
+        "16",
+        "18",
+        "14"
       ],
       "answer": 0,
-      "explanation": "Divide the total by the number of stalls.",
+      "explanation": "96 ÷ 6 = 16.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -8922,16 +8922,16 @@
       "standard": "MT.3.NS.PR.1",
       "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "12 crates each hold 10 mangoes. How many mangoes altogether?",
+      "question": "A garden has 17 equal rows with 3 plants each. How many plants altogether?",
       "options": [
-        "130",
-        "110",
-        "120"
+        "54",
+        "48",
+        "51"
       ],
       "answer": 2,
-      "explanation": "Multiply crates by mangoes per crate.",
+      "explanation": "Multiply the number of rows by plants per row.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -8941,16 +8941,16 @@
       "standard": "MT.3.NS.PR.1",
       "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "A drink stall uses 11 cups per batch. How many cups for 13 batches?",
+      "question": "A cooperative packs 18 baskets with 4 oranges each. How many oranges?",
       "options": [
-        "132",
-        "143",
-        "154"
+        "68",
+        "72",
+        "76"
       ],
       "answer": 1,
-      "explanation": "Multiply the number of equal batches by the cups per batch.",
+      "explanation": "Repeated groups: 18 × 4 = 72.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -8960,16 +8960,16 @@
       "standard": "MT.3.NS.PR.1",
       "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "What is half of 104?",
+      "question": "What is half of 190?",
       "options": [
-        "52",
-        "56",
-        "48"
+        "95",
+        "100",
+        "90"
       ],
       "answer": 0,
-      "explanation": "Divide by 2 to find half.",
+      "explanation": "Half means divide into two equal parts.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -8979,16 +8979,16 @@
       "standard": "MT.3.NS.PR.1",
       "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "A harvest of 195 mangoes is shared equally between 15 stalls. How many at each?",
+      "question": "A total of 120 shells is shared equally among 6 pupils. How many each?",
       "options": [
-        "15",
-        "11",
-        "13"
+        "22",
+        "18",
+        "20"
       ],
       "answer": 2,
-      "explanation": "Divide the total by the number of stalls.",
+      "explanation": "120 ÷ 6 = 20.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -8998,21 +8998,21 @@
       "standard": "MT.3.NS.PR.1",
       "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "15 crates each hold 13 mangoes. How many mangoes altogether?",
+      "question": "A garden has 21 equal rows with 3 plants each. How many plants altogether?",
       "options": [
-        "182",
-        "195",
-        "208"
+        "60",
+        "63",
+        "66"
       ],
       "answer": 1,
-      "explanation": "Multiply crates by mangoes per crate.",
+      "explanation": "Multiply the number of rows by plants per row.",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 9
       },
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9022,21 +9022,21 @@
       "standard": "MT.3.NS.PR.1",
       "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "A drink stall uses 14 cups per batch. How many cups for 16 batches?",
+      "question": "A cooperative packs 22 baskets with 4 oranges each. How many oranges?",
       "options": [
-        "224",
-        "238",
-        "210"
+        "88",
+        "92",
+        "84"
       ],
       "answer": 0,
-      "explanation": "Multiply the number of equal batches by the cups per batch.",
+      "explanation": "Repeated groups: 22 × 4 = 88.",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 8
       },
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -11817,16 +11817,16 @@
       "standard": "MT.4.NS.UN.1",
       "standardText": "OECS Grade 4: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "Which number is 4,200 plus 0?",
+      "question": "Which numeral is 4,000 + 291?",
       "options": [
-        "4,700",
-        "3,700",
-        "4,200"
+        "4,391",
+        "4,191",
+        "4,291"
       ],
       "answer": 2,
-      "explanation": "Combine the place values to obtain 4,200.",
+      "explanation": "Combine 4,000 and 291 to obtain 4,291.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -11836,16 +11836,16 @@
       "standard": "MT.4.NS.UN.1",
       "standardText": "OECS Grade 4: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "What is the value of the digit in the thousands place of 4,400?",
+      "question": "What is the value of the digit in the thousands place of 4,082?",
       "options": [
         "3,000",
         "4,000",
         "5,000"
       ],
       "answer": 1,
-      "explanation": "The leading digit is worth 4,000.",
+      "explanation": "The leading digit represents 4,000.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -11855,16 +11855,16 @@
       "standard": "MT.4.NS.UN.1",
       "standardText": "OECS Grade 4: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "Round 4,600 to the nearest 1,000.",
+      "question": "Round 4,373 to the nearest 1,000.",
       "options": [
+        "4,000",
         "5,000",
-        "6,000",
-        "4,000"
+        "3,000"
       ],
       "answer": 0,
-      "explanation": "Find the nearest multiple of 1,000.",
+      "explanation": "The nearest multiple of 1,000 is 4,000.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -11874,16 +11874,16 @@
       "standard": "MT.4.NS.UN.1",
       "standardText": "OECS Grade 4: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "Which is largest: 4,800, 5,300, or 5,800?",
+      "question": "Which is the greatest number: 4,164, 4,414, or 4,664?",
       "options": [
-        "6,300",
-        "5,300",
-        "5,800"
+        "4,914",
+        "4,414",
+        "4,664"
       ],
       "answer": 2,
-      "explanation": "Compare the digits in the highest place.",
+      "explanation": "Compare the highest digits and then the remaining place values.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -11893,16 +11893,16 @@
       "standard": "MT.4.NS.UN.1",
       "standardText": "OECS Grade 4: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "Which number is 4,800 plus 0?",
+      "question": "Which numeral is 4,000 + 455?",
       "options": [
-        "4,300",
-        "4,800",
-        "5,300"
+        "4,355",
+        "4,455",
+        "4,555"
       ],
       "answer": 1,
-      "explanation": "Combine the place values to obtain 4,800.",
+      "explanation": "Combine 4,000 and 455 to obtain 4,455.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -11912,35 +11912,35 @@
       "standard": "MT.4.NS.UN.1",
       "standardText": "OECS Grade 4: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "What is the value of the digit in the thousands place of 5,000?",
+      "question": "What is the value of the digit in the thousands place of 4,246?",
+      "options": [
+        "4,000",
+        "5,000",
+        "3,000"
+      ],
+      "answer": 0,
+      "explanation": "The leading digit represents 4,000.",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "4",
+      "strand": "number",
+      "substrand": "UN",
+      "topic": "Understanding Numbers",
+      "standard": "MT.4.NS.UN.1",
+      "standardText": "OECS Grade 4: UN tasks with grade-appropriate number size and operations.",
+      "bloomLevel": "Understand",
+      "question": "Round 4,037 to the nearest 1,000.",
       "options": [
         "5,000",
-        "6,000",
+        "3,000",
         "4,000"
       ],
-      "answer": 0,
-      "explanation": "The leading digit is worth 5,000.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "4",
-      "strand": "number",
-      "substrand": "UN",
-      "topic": "Understanding Numbers",
-      "standard": "MT.4.NS.UN.1",
-      "standardText": "OECS Grade 4: UN tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Understand",
-      "question": "Round 5,200 to the nearest 1,000.",
-      "options": [
-        "6,000",
-        "4,000",
-        "5,000"
-      ],
       "answer": 2,
-      "explanation": "Find the nearest multiple of 1,000.",
+      "explanation": "The nearest multiple of 1,000 is 4,000.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -11950,16 +11950,16 @@
       "standard": "MT.4.NS.UN.1",
       "standardText": "OECS Grade 4: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "Which is largest: 5,400, 5,900, or 6,400?",
+      "question": "Which is the greatest number: 5,328, 5,578, or 5,828?",
       "options": [
-        "5,900",
-        "6,400",
-        "6,900"
+        "5,578",
+        "5,828",
+        "6,078"
       ],
       "answer": 1,
-      "explanation": "Compare the digits in the highest place.",
+      "explanation": "Compare the highest digits and then the remaining place values.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -11969,16 +11969,16 @@
       "standard": "MT.4.NS.UN.1",
       "standardText": "OECS Grade 4: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Which number is 5,400 plus 0?",
+      "question": "Which numeral is 5,000 + 119?",
       "options": [
-        "5,400",
-        "5,900",
-        "4,900"
+        "5,119",
+        "5,219",
+        "5,019"
       ],
       "answer": 0,
-      "explanation": "Combine the place values to obtain 5,400.",
+      "explanation": "Combine 5,000 and 119 to obtain 5,119.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -11988,16 +11988,16 @@
       "standard": "MT.4.NS.UN.1",
       "standardText": "OECS Grade 4: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "What is the value of the digit in the thousands place of 5,600?",
+      "question": "What is the value of the digit in the thousands place of 5,410?",
       "options": [
         "6,000",
         "4,000",
         "5,000"
       ],
       "answer": 2,
-      "explanation": "The leading digit is worth 5,000.",
+      "explanation": "The leading digit represents 5,000.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -12207,16 +12207,16 @@
       "standard": "MT.4.NS.PR.1",
       "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "9 crates each hold 7 mangoes. How many mangoes altogether?",
+      "question": "A garden has 13 equal rows with 3 plants each. How many plants altogether?",
       "options": [
-        "70",
-        "56",
-        "63"
+        "42",
+        "36",
+        "39"
       ],
       "answer": 2,
-      "explanation": "Multiply crates by mangoes per crate.",
+      "explanation": "Multiply the number of rows by plants per row.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -12226,35 +12226,92 @@
       "standard": "MT.4.NS.PR.1",
       "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "A drink stall uses 8 cups per batch. How many cups for 10 batches?",
+      "question": "A cooperative packs 14 baskets with 4 oranges each. How many oranges?",
+      "options": [
+        "52",
+        "56",
+        "60"
+      ],
+      "answer": 1,
+      "explanation": "Repeated groups: 14 × 4 = 56.",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "4",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.4.NS.PR.1",
+      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
+      "bloomLevel": "Remember",
+      "question": "What is half of 150?",
+      "options": [
+        "75",
+        "80",
+        "70"
+      ],
+      "answer": 0,
+      "explanation": "Half means divide into two equal parts.",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "4",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.4.NS.PR.1",
+      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
+      "bloomLevel": "Remember",
+      "question": "A total of 96 shells is shared equally among 6 pupils. How many each?",
+      "options": [
+        "18",
+        "14",
+        "16"
+      ],
+      "answer": 2,
+      "explanation": "96 ÷ 6 = 16.",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "4",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.4.NS.PR.1",
+      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
+      "bloomLevel": "Understand",
+      "question": "A garden has 17 equal rows with 3 plants each. How many plants altogether?",
+      "options": [
+        "48",
+        "51",
+        "54"
+      ],
+      "answer": 1,
+      "explanation": "Multiply the number of rows by plants per row.",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "4",
+      "strand": "number",
+      "substrand": "PR",
+      "topic": "Proportional Reasoning",
+      "standard": "MT.4.NS.PR.1",
+      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
+      "bloomLevel": "Understand",
+      "question": "A cooperative packs 18 baskets with 4 oranges each. How many oranges?",
       "options": [
         "72",
-        "80",
-        "88"
-      ],
-      "answer": 1,
-      "explanation": "Multiply the number of equal batches by the cups per batch.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "4",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Remember",
-      "question": "What is half of 80?",
-      "options": [
-        "40",
-        "44",
-        "36"
+        "76",
+        "68"
       ],
       "answer": 0,
-      "explanation": "Divide by 2 to find half.",
+      "explanation": "Repeated groups: 18 × 4 = 72.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -12263,17 +12320,17 @@
       "topic": "Proportional Reasoning",
       "standard": "MT.4.NS.PR.1",
       "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Remember",
-      "question": "A harvest of 120 mangoes is shared equally between 12 stalls. How many at each?",
+      "bloomLevel": "Understand",
+      "question": "What is half of 190?",
       "options": [
-        "12",
-        "8",
-        "10"
+        "100",
+        "90",
+        "95"
       ],
       "answer": 2,
-      "explanation": "Divide the total by the number of stalls.",
+      "explanation": "Half means divide into two equal parts.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -12283,73 +12340,16 @@
       "standard": "MT.4.NS.PR.1",
       "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "12 crates each hold 10 mangoes. How many mangoes altogether?",
+      "question": "A total of 120 shells is shared equally among 6 pupils. How many each?",
       "options": [
-        "110",
-        "120",
-        "130"
+        "18",
+        "20",
+        "22"
       ],
       "answer": 1,
-      "explanation": "Multiply crates by mangoes per crate.",
+      "explanation": "120 ÷ 6 = 20.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "4",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Understand",
-      "question": "A drink stall uses 11 cups per batch. How many cups for 13 batches?",
-      "options": [
-        "143",
-        "154",
-        "132"
-      ],
-      "answer": 0,
-      "explanation": "Multiply the number of equal batches by the cups per batch.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "4",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Understand",
-      "question": "What is half of 104?",
-      "options": [
-        "56",
-        "48",
-        "52"
-      ],
-      "answer": 2,
-      "explanation": "Divide by 2 to find half.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "4",
-      "strand": "number",
-      "substrand": "PR",
-      "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Understand",
-      "question": "A harvest of 195 mangoes is shared equally between 15 stalls. How many at each?",
-      "options": [
-        "11",
-        "13",
-        "15"
-      ],
-      "answer": 1,
-      "explanation": "Divide the total by the number of stalls.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -12359,21 +12359,21 @@
       "standard": "MT.4.NS.PR.1",
       "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "15 crates each hold 13 mangoes. How many mangoes altogether?",
+      "question": "A garden has 21 equal rows with 3 plants each. How many plants altogether?",
       "options": [
-        "195",
-        "208",
-        "182"
+        "63",
+        "66",
+        "60"
       ],
       "answer": 0,
-      "explanation": "Multiply crates by mangoes per crate.",
+      "explanation": "Multiply the number of rows by plants per row.",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 6
       },
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -12383,21 +12383,21 @@
       "standard": "MT.4.NS.PR.1",
       "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "A drink stall uses 14 cups per batch. How many cups for 16 batches?",
+      "question": "A cooperative packs 22 baskets with 4 oranges each. How many oranges?",
       "options": [
-        "238",
-        "210",
-        "224"
+        "92",
+        "84",
+        "88"
       ],
       "answer": 2,
-      "explanation": "Multiply the number of equal batches by the cups per batch.",
+      "explanation": "Repeated groups: 22 × 4 = 88.",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 5
       },
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -15378,16 +15378,16 @@
       "standard": "MT.5.NS.UN.1",
       "standardText": "OECS Grade 5: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "Which number is 42,000 plus 0?",
+      "question": "Which numeral is 40,000 + 791?",
       "options": [
-        "37,000",
-        "42,000",
-        "47,000"
+        "39,791",
+        "40,791",
+        "41,791"
       ],
       "answer": 1,
-      "explanation": "Combine the place values to obtain 42,000.",
+      "explanation": "Combine 40,000 and 791 to obtain 40,791.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -15397,16 +15397,16 @@
       "standard": "MT.5.NS.UN.1",
       "standardText": "OECS Grade 5: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "What is the value of the digit in the ten-thousands place of 44,000?",
+      "question": "What is the value of the digit in the ten-thousands place of 41,582?",
       "options": [
         "40,000",
         "50,000",
         "30,000"
       ],
       "answer": 0,
-      "explanation": "The leading digit is worth 40,000.",
+      "explanation": "The leading digit represents 40,000.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -15416,16 +15416,16 @@
       "standard": "MT.5.NS.UN.1",
       "standardText": "OECS Grade 5: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "Round 46,000 to the nearest 1,000.",
+      "question": "Round 42,373 to the nearest 1,000.",
       "options": [
-        "47,000",
-        "45,000",
-        "46,000"
+        "43,000",
+        "41,000",
+        "42,000"
       ],
       "answer": 2,
-      "explanation": "Find the nearest multiple of 1,000.",
+      "explanation": "The nearest multiple of 1,000 is 42,000.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -15435,16 +15435,16 @@
       "standard": "MT.5.NS.UN.1",
       "standardText": "OECS Grade 5: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "Which is largest: 48,000, 53,000, or 58,000?",
+      "question": "Which is the greatest number: 43,164, 45,664, or 48,164?",
       "options": [
-        "53,000",
-        "58,000",
-        "63,000"
+        "45,664",
+        "48,164",
+        "50,664"
       ],
       "answer": 1,
-      "explanation": "Compare the digits in the highest place.",
+      "explanation": "Compare the highest digits and then the remaining place values.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -15454,16 +15454,16 @@
       "standard": "MT.5.NS.UN.1",
       "standardText": "OECS Grade 5: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "Which number is 48,000 plus 0?",
+      "question": "Which numeral is 40,000 + 3,955?",
       "options": [
-        "48,000",
-        "53,000",
-        "43,000"
+        "43,955",
+        "44,955",
+        "42,955"
       ],
       "answer": 0,
-      "explanation": "Combine the place values to obtain 48,000.",
+      "explanation": "Combine 40,000 and 3,955 to obtain 43,955.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -15473,35 +15473,35 @@
       "standard": "MT.5.NS.UN.1",
       "standardText": "OECS Grade 5: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "What is the value of the digit in the ten-thousands place of 50,000?",
+      "question": "What is the value of the digit in the ten-thousands place of 44,746?",
       "options": [
-        "60,000",
+        "50,000",
+        "30,000",
+        "40,000"
+      ],
+      "answer": 2,
+      "explanation": "The leading digit represents 40,000.",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "5",
+      "strand": "number",
+      "substrand": "UN",
+      "topic": "Understanding Numbers",
+      "standard": "MT.5.NS.UN.1",
+      "standardText": "OECS Grade 5: UN tasks with grade-appropriate number size and operations.",
+      "bloomLevel": "Understand",
+      "question": "Round 40,537 to the nearest 1,000.",
+      "options": [
         "40,000",
-        "50,000"
-      ],
-      "answer": 2,
-      "explanation": "The leading digit is worth 50,000.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "5",
-      "strand": "number",
-      "substrand": "UN",
-      "topic": "Understanding Numbers",
-      "standard": "MT.5.NS.UN.1",
-      "standardText": "OECS Grade 5: UN tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Understand",
-      "question": "Round 52,000 to the nearest 1,000.",
-      "options": [
-        "51,000",
-        "52,000",
-        "53,000"
+        "41,000",
+        "42,000"
       ],
       "answer": 1,
-      "explanation": "Find the nearest multiple of 1,000.",
+      "explanation": "The nearest multiple of 1,000 is 41,000.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -15511,16 +15511,16 @@
       "standard": "MT.5.NS.UN.1",
       "standardText": "OECS Grade 5: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "Which is largest: 54,000, 59,000, or 64,000?",
+      "question": "Which is the greatest number: 51,328, 53,828, or 56,328?",
       "options": [
-        "64,000",
-        "69,000",
-        "59,000"
+        "56,328",
+        "58,828",
+        "53,828"
       ],
       "answer": 0,
-      "explanation": "Compare the digits in the highest place.",
+      "explanation": "Compare the highest digits and then the remaining place values.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -15530,16 +15530,16 @@
       "standard": "MT.5.NS.UN.1",
       "standardText": "OECS Grade 5: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Which number is 54,000 plus 0?",
+      "question": "Which numeral is 50,000 + 2,119?",
       "options": [
-        "59,000",
-        "49,000",
-        "54,000"
+        "53,119",
+        "51,119",
+        "52,119"
       ],
       "answer": 2,
-      "explanation": "Combine the place values to obtain 54,000.",
+      "explanation": "Combine 50,000 and 2,119 to obtain 52,119.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -15549,16 +15549,16 @@
       "standard": "MT.5.NS.UN.1",
       "standardText": "OECS Grade 5: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "What is the value of the digit in the ten-thousands place of 56,000?",
+      "question": "What is the value of the digit in the ten-thousands place of 52,910?",
       "options": [
         "40,000",
         "50,000",
         "60,000"
       ],
       "answer": 1,
-      "explanation": "The leading digit is worth 50,000.",
+      "explanation": "The leading digit represents 50,000.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -18939,16 +18939,16 @@
       "standard": "MT.6.NS.UN.1",
       "standardText": "OECS Grade 6: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "Which number is 4,200,000 plus 0?",
+      "question": "Which numeral is 4,000,000 + 7,973?",
       "options": [
-        "4,200,000",
-        "4,700,000",
-        "3,700,000"
+        "4,007,973",
+        "4,107,973",
+        "3,907,973"
       ],
       "answer": 0,
-      "explanation": "Combine the place values to obtain 4,200,000.",
+      "explanation": "Combine 4,000,000 and 7,973 to obtain 4,007,973.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -18958,16 +18958,16 @@
       "standard": "MT.6.NS.UN.1",
       "standardText": "OECS Grade 6: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "What is the value of the digit in the millions place of 4,400,000?",
+      "question": "What is the value of the digit in the millions place of 4,015,946?",
       "options": [
         "5,000,000",
         "3,000,000",
         "4,000,000"
       ],
       "answer": 2,
-      "explanation": "The leading digit is worth 4,000,000.",
+      "explanation": "The leading digit represents 4,000,000.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -18977,16 +18977,16 @@
       "standard": "MT.6.NS.UN.1",
       "standardText": "OECS Grade 6: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "Round 4,600,000 to the nearest 1,000.",
+      "question": "Round 4,023,919 to the nearest 1,000.",
       "options": [
-        "4,599,000",
-        "4,600,000",
-        "4,601,000"
+        "4,023,000",
+        "4,024,000",
+        "4,025,000"
       ],
       "answer": 1,
-      "explanation": "Find the nearest multiple of 1,000.",
+      "explanation": "The nearest multiple of 1,000 is 4,024,000.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -18996,16 +18996,16 @@
       "standard": "MT.6.NS.UN.1",
       "standardText": "OECS Grade 6: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "Which is largest: 4,800,000, 5,300,000, or 5,800,000?",
+      "question": "Which is the greatest number: 4,031,892, 4,281,892, or 4,531,892?",
       "options": [
-        "5,800,000",
-        "6,300,000",
-        "5,300,000"
+        "4,531,892",
+        "4,781,892",
+        "4,281,892"
       ],
       "answer": 0,
-      "explanation": "Compare the digits in the highest place.",
+      "explanation": "Compare the highest digits and then the remaining place values.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -19015,16 +19015,16 @@
       "standard": "MT.6.NS.UN.1",
       "standardText": "OECS Grade 6: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "Which number is 4,800,000 plus 0?",
+      "question": "Which numeral is 4,000,000 + 39,865?",
       "options": [
-        "5,300,000",
-        "4,300,000",
-        "4,800,000"
+        "4,139,865",
+        "3,939,865",
+        "4,039,865"
       ],
       "answer": 2,
-      "explanation": "Combine the place values to obtain 4,800,000.",
+      "explanation": "Combine 4,000,000 and 39,865 to obtain 4,039,865.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -19034,16 +19034,16 @@
       "standard": "MT.6.NS.UN.1",
       "standardText": "OECS Grade 6: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "What is the value of the digit in the millions place of 5,000,000?",
+      "question": "What is the value of the digit in the millions place of 4,047,838?",
       "options": [
+        "3,000,000",
         "4,000,000",
-        "5,000,000",
-        "6,000,000"
+        "5,000,000"
       ],
       "answer": 1,
-      "explanation": "The leading digit is worth 5,000,000.",
+      "explanation": "The leading digit represents 4,000,000.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -19053,16 +19053,16 @@
       "standard": "MT.6.NS.UN.1",
       "standardText": "OECS Grade 6: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "Round 5,200,000 to the nearest 1,000.",
+      "question": "Round 4,055,811 to the nearest 1,000.",
       "options": [
-        "5,200,000",
-        "5,201,000",
-        "5,199,000"
+        "4,056,000",
+        "4,057,000",
+        "4,055,000"
       ],
       "answer": 0,
-      "explanation": "Find the nearest multiple of 1,000.",
+      "explanation": "The nearest multiple of 1,000 is 4,056,000.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -19072,16 +19072,16 @@
       "standard": "MT.6.NS.UN.1",
       "standardText": "OECS Grade 6: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "Which is largest: 5,400,000, 5,900,000, or 6,400,000?",
+      "question": "Which is the greatest number: 5,063,784, 5,313,784, or 5,563,784?",
       "options": [
-        "6,900,000",
-        "5,900,000",
-        "6,400,000"
+        "5,813,784",
+        "5,313,784",
+        "5,563,784"
       ],
       "answer": 2,
-      "explanation": "Compare the digits in the highest place.",
+      "explanation": "Compare the highest digits and then the remaining place values.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -19091,16 +19091,16 @@
       "standard": "MT.6.NS.UN.1",
       "standardText": "OECS Grade 6: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Which number is 5,400,000 plus 0?",
+      "question": "Which numeral is 5,000,000 + 71,757?",
       "options": [
-        "4,900,000",
-        "5,400,000",
-        "5,900,000"
+        "4,971,757",
+        "5,071,757",
+        "5,171,757"
       ],
       "answer": 1,
-      "explanation": "Combine the place values to obtain 5,400,000.",
+      "explanation": "Combine 5,000,000 and 71,757 to obtain 5,071,757.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -19110,16 +19110,16 @@
       "standard": "MT.6.NS.UN.1",
       "standardText": "OECS Grade 6: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "What is the value of the digit in the millions place of 5,600,000?",
+      "question": "What is the value of the digit in the millions place of 5,079,730?",
       "options": [
         "5,000,000",
         "6,000,000",
         "4,000,000"
       ],
       "answer": 0,
-      "explanation": "The leading digit is worth 5,000,000.",
+      "explanation": "The leading digit represents 5,000,000.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -32800,16 +32800,16 @@
       "standard": "MT.3.NS.UN.1",
       "standardText": "OECS Grade 3: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Round 580 to the nearest 100.",
+      "question": "Round 501 to the nearest 100.",
       "options": [
-        "700",
-        "500",
-        "600"
+        "600",
+        "400",
+        "500"
       ],
       "answer": 2,
-      "explanation": "Find the nearest multiple of 100.",
+      "explanation": "The nearest multiple of 100 is 500.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -32819,16 +32819,16 @@
       "standard": "MT.3.NS.UN.1",
       "standardText": "OECS Grade 3: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Which is largest: 600, 650, or 700?",
+      "question": "Which is the greatest number: 542, 567, or 592?",
       "options": [
-        "650",
-        "700",
-        "750"
+        "567",
+        "592",
+        "617"
       ],
       "answer": 1,
-      "explanation": "Compare the digits in the highest place.",
+      "explanation": "Compare the highest digits and then the remaining place values.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -32838,21 +32838,21 @@
       "standard": "MT.3.NS.UN.1",
       "standardText": "OECS Grade 3: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Which number is 600 plus 0?",
+      "question": "Analyse the number values and choose the correct result: Which numeral is 500 + 33?",
       "options": [
-        "600",
-        "650",
-        "550"
+        "533",
+        "543",
+        "523"
       ],
       "answer": 0,
-      "explanation": "Combine the place values to obtain 600.",
+      "explanation": "Combine 500 and 33 to obtain 533.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 411,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -32862,21 +32862,21 @@
       "standard": "MT.3.NS.UN.1",
       "standardText": "OECS Grade 3: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: What is the value of the digit in the hundreds place of 620?",
+      "question": "Analyse the number values and choose the correct result: What is the value of the digit in the hundreds place of 524?",
       "options": [
-        "700",
-        "500",
-        "600"
+        "600",
+        "400",
+        "500"
       ],
       "answer": 2,
-      "explanation": "The leading digit is worth 600.",
+      "explanation": "The leading digit represents 500.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 422,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -32886,21 +32886,21 @@
       "standard": "MT.3.NS.UN.1",
       "standardText": "OECS Grade 3: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Round 640 to the nearest 100.",
+      "question": "Analyse the number values and choose the correct result: Round 615 to the nearest 100.",
       "options": [
         "500",
         "600",
         "700"
       ],
       "answer": 1,
-      "explanation": "Find the nearest multiple of 100.",
+      "explanation": "The nearest multiple of 100 is 600.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 433,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -32910,21 +32910,21 @@
       "standard": "MT.3.NS.UN.1",
       "standardText": "OECS Grade 3: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Which is largest: 660, 710, or 760?",
+      "question": "Analyse the number values and choose the correct result: Which is the greatest number: 606, 631, or 656?",
       "options": [
-        "760",
-        "810",
-        "710"
+        "656",
+        "681",
+        "631"
       ],
       "answer": 0,
-      "explanation": "Compare the digits in the highest place.",
+      "explanation": "Compare the highest digits and then the remaining place values.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 394,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -32934,21 +32934,21 @@
       "standard": "MT.3.NS.UN.1",
       "standardText": "OECS Grade 3: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Which number is 660 plus 0?",
+      "question": "Which statement best evaluates the proposed solution? Which numeral is 600 + 47?",
       "options": [
-        "710 — The greatest estimate is always correct.",
-        "610 — Calculation is not necessary.",
-        "660 — Combine the place values to obtain 660."
+        "657 — The largest estimate is always right.",
+        "637 — No calculation is required.",
+        "647 — Combine 600 and 47 to obtain 647."
       ],
       "answer": 2,
-      "explanation": "Combine the place values to obtain 660.",
+      "explanation": "Combine 600 and 47 to obtain 647.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 405,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -32958,21 +32958,21 @@
       "standard": "MT.3.NS.UN.1",
       "standardText": "OECS Grade 3: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: What is the value of the digit in the hundreds place of 680?",
+      "question": "Which statement best evaluates the proposed solution? What is the value of the digit in the hundreds place of 638?",
       "options": [
-        "500 — Calculation is not necessary.",
-        "600 — The leading digit is worth 600.",
-        "700 — The greatest estimate is always correct."
+        "500 — No calculation is required.",
+        "600 — The leading digit represents 600.",
+        "700 — The largest estimate is always right."
       ],
       "answer": 1,
-      "explanation": "The leading digit is worth 600.",
+      "explanation": "The leading digit represents 600.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 416,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -32982,21 +32982,21 @@
       "standard": "MT.3.NS.UN.1",
       "standardText": "OECS Grade 3: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Round 700 to the nearest 100.",
+      "question": "Which statement best evaluates the proposed solution? Round 629 to the nearest 100.",
       "options": [
-        "700 — Find the nearest multiple of 100.",
-        "800 — The greatest estimate is always correct.",
-        "600 — Calculation is not necessary."
+        "600 — The nearest multiple of 100 is 600.",
+        "700 — The largest estimate is always right.",
+        "500 — No calculation is required."
       ],
       "answer": 0,
-      "explanation": "Find the nearest multiple of 100.",
+      "explanation": "The nearest multiple of 100 is 600.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 427,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33006,21 +33006,21 @@
       "standard": "MT.3.NS.UN.1",
       "standardText": "OECS Grade 3: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Which is largest: 720, 770, or 820?",
+      "question": "Which statement best evaluates the proposed solution? Which is the greatest number: 620, 645, or 670?",
       "options": [
-        "870 — The greatest estimate is always correct.",
-        "770 — Calculation is not necessary.",
-        "820 — Compare the digits in the highest place."
+        "695 — The largest estimate is always right.",
+        "645 — No calculation is required.",
+        "670 — Compare the highest digits and then the remaining place values."
       ],
       "answer": 2,
-      "explanation": "Compare the digits in the highest place.",
+      "explanation": "Compare the highest digits and then the remaining place values.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 438,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33260,16 +33260,16 @@
       "standard": "MT.3.NS.PR.1",
       "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "What is half of 128?",
+      "question": "What is half of 230?",
       "options": [
-        "68",
-        "60",
-        "64"
+        "120",
+        "110",
+        "115"
       ],
       "answer": 2,
-      "explanation": "Divide by 2 to find half.",
+      "explanation": "Half means divide into two equal parts.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33279,16 +33279,16 @@
       "standard": "MT.3.NS.PR.1",
       "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "A harvest of 288 mangoes is shared equally between 18 stalls. How many at each?",
+      "question": "A total of 144 shells is shared equally among 6 pupils. How many each?",
       "options": [
-        "14",
-        "16",
-        "18"
+        "22",
+        "24",
+        "26"
       ],
       "answer": 1,
-      "explanation": "Divide the total by the number of stalls.",
+      "explanation": "144 ÷ 6 = 24.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33298,21 +33298,21 @@
       "standard": "MT.3.NS.PR.1",
       "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: 18 crates each hold 16 mangoes. How many mangoes altogether?",
+      "question": "Analyse the number values and choose the correct result: A garden has 25 equal rows with 3 plants each. How many plants altogether?",
       "options": [
-        "288",
-        "304",
-        "272"
+        "75",
+        "78",
+        "72"
       ],
       "answer": 0,
-      "explanation": "Multiply crates by mangoes per crate.",
+      "explanation": "Multiply the number of rows by plants per row.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 9
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33322,21 +33322,21 @@
       "standard": "MT.3.NS.PR.1",
       "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: A drink stall uses 17 cups per batch. How many cups for 19 batches?",
+      "question": "Analyse the number values and choose the correct result: A cooperative packs 26 baskets with 4 oranges each. How many oranges?",
       "options": [
-        "340",
-        "306",
-        "323"
+        "108",
+        "100",
+        "104"
       ],
       "answer": 2,
-      "explanation": "Multiply the number of equal batches by the cups per batch.",
+      "explanation": "Repeated groups: 26 × 4 = 104.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 6
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33346,21 +33346,21 @@
       "standard": "MT.3.NS.PR.1",
       "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: What is half of 152?",
+      "question": "Analyse the number values and choose the correct result: What is half of 270?",
       "options": [
-        "72",
-        "76",
-        "80"
+        "130",
+        "135",
+        "140"
       ],
       "answer": 1,
-      "explanation": "Divide by 2 to find half.",
+      "explanation": "Half means divide into two equal parts.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 7
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33370,21 +33370,21 @@
       "standard": "MT.3.NS.PR.1",
       "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: A harvest of 399 mangoes is shared equally between 21 stalls. How many at each?",
+      "question": "Analyse the number values and choose the correct result: A total of 168 shells is shared equally among 6 pupils. How many each?",
       "options": [
-        "19",
-        "21",
-        "17"
+        "28",
+        "30",
+        "26"
       ],
       "answer": 0,
-      "explanation": "Divide the total by the number of stalls.",
+      "explanation": "168 ÷ 6 = 28.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 6
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33394,21 +33394,21 @@
       "standard": "MT.3.NS.PR.1",
       "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: 21 crates each hold 19 mangoes. How many mangoes altogether?",
+      "question": "Which statement best evaluates the proposed solution? A garden has 29 equal rows with 3 plants each. How many plants altogether?",
       "options": [
-        "418 — The greatest estimate is always correct.",
-        "380 — Calculation is not necessary.",
-        "399 — Multiply crates by mangoes per crate."
+        "90 — The largest estimate is always right.",
+        "84 — No calculation is required.",
+        "87 — Multiply the number of rows by plants per row."
       ],
       "answer": 2,
-      "explanation": "Multiply crates by mangoes per crate.",
+      "explanation": "Multiply the number of rows by plants per row.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 9
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33418,21 +33418,21 @@
       "standard": "MT.3.NS.PR.1",
       "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: A drink stall uses 20 cups per batch. How many cups for 22 batches?",
+      "question": "Which statement best evaluates the proposed solution? A cooperative packs 30 baskets with 4 oranges each. How many oranges?",
       "options": [
-        "420 — Calculation is not necessary.",
-        "440 — Multiply the number of equal batches by the cups per batch.",
-        "460 — The greatest estimate is always correct."
+        "116 — No calculation is required.",
+        "120 — Repeated groups: 30 × 4 = 120.",
+        "124 — The largest estimate is always right."
       ],
       "answer": 1,
-      "explanation": "Multiply the number of equal batches by the cups per batch.",
+      "explanation": "Repeated groups: 30 × 4 = 120.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 6
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33442,21 +33442,21 @@
       "standard": "MT.3.NS.PR.1",
       "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: What is half of 176?",
+      "question": "Which statement best evaluates the proposed solution? What is half of 310?",
       "options": [
-        "88 — Divide by 2 to find half.",
-        "92 — The greatest estimate is always correct.",
-        "84 — Calculation is not necessary."
+        "155 — Half means divide into two equal parts.",
+        "160 — The largest estimate is always right.",
+        "150 — No calculation is required."
       ],
       "answer": 0,
-      "explanation": "Divide by 2 to find half.",
+      "explanation": "Half means divide into two equal parts.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 7
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33466,21 +33466,21 @@
       "standard": "MT.3.NS.PR.1",
       "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: A harvest of 528 mangoes is shared equally between 24 stalls. How many at each?",
+      "question": "Which statement best evaluates the proposed solution? A total of 192 shells is shared equally among 6 pupils. How many each?",
       "options": [
-        "24 — The greatest estimate is always correct.",
-        "20 — Calculation is not necessary.",
-        "22 — Divide the total by the number of stalls."
+        "34 — The largest estimate is always right.",
+        "30 — No calculation is required.",
+        "32 — 192 ÷ 6 = 32."
       ],
       "answer": 2,
-      "explanation": "Divide the total by the number of stalls.",
+      "explanation": "192 ÷ 6 = 32.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 8
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -36922,16 +36922,16 @@
       "standard": "MT.4.NS.UN.1",
       "standardText": "OECS Grade 4: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Round 5,800 to the nearest 1,000.",
+      "question": "Round 5,201 to the nearest 1,000.",
       "options": [
+        "4,000",
         "5,000",
-        "6,000",
-        "7,000"
+        "6,000"
       ],
       "answer": 1,
-      "explanation": "Find the nearest multiple of 1,000.",
+      "explanation": "The nearest multiple of 1,000 is 5,000.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -36941,16 +36941,16 @@
       "standard": "MT.4.NS.UN.1",
       "standardText": "OECS Grade 4: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Which is largest: 6,000, 6,500, or 7,000?",
+      "question": "Which is the greatest number: 5,492, 5,742, or 5,992?",
       "options": [
-        "7,000",
-        "7,500",
-        "6,500"
+        "5,992",
+        "6,242",
+        "5,742"
       ],
       "answer": 0,
-      "explanation": "Compare the digits in the highest place.",
+      "explanation": "Compare the highest digits and then the remaining place values.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -36960,21 +36960,21 @@
       "standard": "MT.4.NS.UN.1",
       "standardText": "OECS Grade 4: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Which number is 6,000 plus 0?",
+      "question": "Analyse the number values and choose the correct result: Which numeral is 5,000 + 283?",
       "options": [
-        "6,500",
-        "5,500",
-        "6,000"
+        "5,383",
+        "5,183",
+        "5,283"
       ],
       "answer": 2,
-      "explanation": "Combine the place values to obtain 6,000.",
+      "explanation": "Combine 5,000 and 283 to obtain 5,283.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 431,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -36984,21 +36984,21 @@
       "standard": "MT.4.NS.UN.1",
       "standardText": "OECS Grade 4: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: What is the value of the digit in the thousands place of 6,200?",
+      "question": "Analyse the number values and choose the correct result: What is the value of the digit in the thousands place of 5,074?",
       "options": [
+        "4,000",
         "5,000",
-        "6,000",
-        "7,000"
+        "6,000"
       ],
       "answer": 1,
-      "explanation": "The leading digit is worth 6,000.",
+      "explanation": "The leading digit represents 5,000.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 442,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -37008,21 +37008,21 @@
       "standard": "MT.4.NS.UN.1",
       "standardText": "OECS Grade 4: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Round 6,400 to the nearest 1,000.",
+      "question": "Analyse the number values and choose the correct result: Round 6,365 to the nearest 1,000.",
       "options": [
         "6,000",
         "7,000",
         "5,000"
       ],
       "answer": 0,
-      "explanation": "Find the nearest multiple of 1,000.",
+      "explanation": "The nearest multiple of 1,000 is 6,000.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 453,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -37032,21 +37032,21 @@
       "standard": "MT.4.NS.UN.1",
       "standardText": "OECS Grade 4: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Which is largest: 6,600, 7,100, or 7,600?",
+      "question": "Analyse the number values and choose the correct result: Which is the greatest number: 6,156, 6,406, or 6,656?",
       "options": [
-        "8,100",
-        "7,100",
-        "7,600"
+        "6,906",
+        "6,406",
+        "6,656"
       ],
       "answer": 2,
-      "explanation": "Compare the digits in the highest place.",
+      "explanation": "Compare the highest digits and then the remaining place values.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 414,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -37056,21 +37056,21 @@
       "standard": "MT.4.NS.UN.1",
       "standardText": "OECS Grade 4: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Which number is 6,600 plus 0?",
+      "question": "Which statement best evaluates the proposed solution? Which numeral is 6,000 + 447?",
       "options": [
-        "6,100 — Calculation is not necessary.",
-        "6,600 — Combine the place values to obtain 6,600.",
-        "7,100 — The greatest estimate is always correct."
+        "6,347 — No calculation is required.",
+        "6,447 — Combine 6,000 and 447 to obtain 6,447.",
+        "6,547 — The largest estimate is always right."
       ],
       "answer": 1,
-      "explanation": "Combine the place values to obtain 6,600.",
+      "explanation": "Combine 6,000 and 447 to obtain 6,447.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 425,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -37080,21 +37080,21 @@
       "standard": "MT.4.NS.UN.1",
       "standardText": "OECS Grade 4: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: What is the value of the digit in the thousands place of 6,800?",
+      "question": "Which statement best evaluates the proposed solution? What is the value of the digit in the thousands place of 6,238?",
       "options": [
-        "6,000 — The leading digit is worth 6,000.",
-        "7,000 — The greatest estimate is always correct.",
-        "5,000 — Calculation is not necessary."
+        "6,000 — The leading digit represents 6,000.",
+        "7,000 — The largest estimate is always right.",
+        "5,000 — No calculation is required."
       ],
       "answer": 0,
-      "explanation": "The leading digit is worth 6,000.",
+      "explanation": "The leading digit represents 6,000.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 436,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -37104,21 +37104,21 @@
       "standard": "MT.4.NS.UN.1",
       "standardText": "OECS Grade 4: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Round 7,000 to the nearest 1,000.",
+      "question": "Which statement best evaluates the proposed solution? Round 6,029 to the nearest 1,000.",
       "options": [
-        "8,000 — The greatest estimate is always correct.",
-        "6,000 — Calculation is not necessary.",
-        "7,000 — Find the nearest multiple of 1,000."
+        "7,000 — The largest estimate is always right.",
+        "5,000 — No calculation is required.",
+        "6,000 — The nearest multiple of 1,000 is 6,000."
       ],
       "answer": 2,
-      "explanation": "Find the nearest multiple of 1,000.",
+      "explanation": "The nearest multiple of 1,000 is 6,000.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 447,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -37128,21 +37128,21 @@
       "standard": "MT.4.NS.UN.1",
       "standardText": "OECS Grade 4: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Which is largest: 7,200, 7,700, or 8,200?",
+      "question": "Which statement best evaluates the proposed solution? Which is the greatest number: 6,320, 6,570, or 6,820?",
       "options": [
-        "7,700 — Calculation is not necessary.",
-        "8,200 — Compare the digits in the highest place.",
-        "8,700 — The greatest estimate is always correct."
+        "6,570 — No calculation is required.",
+        "6,820 — Compare the highest digits and then the remaining place values.",
+        "7,070 — The largest estimate is always right."
       ],
       "answer": 1,
-      "explanation": "Compare the digits in the highest place.",
+      "explanation": "Compare the highest digits and then the remaining place values.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 458,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -37382,16 +37382,16 @@
       "standard": "MT.4.NS.PR.1",
       "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "What is half of 128?",
+      "question": "What is half of 230?",
       "options": [
-        "60",
-        "64",
-        "68"
+        "110",
+        "115",
+        "120"
       ],
       "answer": 1,
-      "explanation": "Divide by 2 to find half.",
+      "explanation": "Half means divide into two equal parts.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -37401,16 +37401,16 @@
       "standard": "MT.4.NS.PR.1",
       "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "A harvest of 288 mangoes is shared equally between 18 stalls. How many at each?",
+      "question": "A total of 144 shells is shared equally among 6 pupils. How many each?",
       "options": [
-        "16",
-        "18",
-        "14"
+        "24",
+        "26",
+        "22"
       ],
       "answer": 0,
-      "explanation": "Divide the total by the number of stalls.",
+      "explanation": "144 ÷ 6 = 24.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -37420,21 +37420,21 @@
       "standard": "MT.4.NS.PR.1",
       "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: 18 crates each hold 16 mangoes. How many mangoes altogether?",
+      "question": "Analyse the number values and choose the correct result: A garden has 25 equal rows with 3 plants each. How many plants altogether?",
       "options": [
-        "304",
-        "272",
-        "288"
+        "78",
+        "72",
+        "75"
       ],
       "answer": 2,
-      "explanation": "Multiply crates by mangoes per crate.",
+      "explanation": "Multiply the number of rows by plants per row.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 6
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -37444,21 +37444,21 @@
       "standard": "MT.4.NS.PR.1",
       "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: A drink stall uses 17 cups per batch. How many cups for 19 batches?",
+      "question": "Analyse the number values and choose the correct result: A cooperative packs 26 baskets with 4 oranges each. How many oranges?",
       "options": [
-        "306",
-        "323",
-        "340"
+        "100",
+        "104",
+        "108"
       ],
       "answer": 1,
-      "explanation": "Multiply the number of equal batches by the cups per batch.",
+      "explanation": "Repeated groups: 26 × 4 = 104.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 3
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -37468,21 +37468,21 @@
       "standard": "MT.4.NS.PR.1",
       "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: What is half of 152?",
+      "question": "Analyse the number values and choose the correct result: What is half of 270?",
       "options": [
-        "76",
-        "80",
-        "72"
+        "135",
+        "140",
+        "130"
       ],
       "answer": 0,
-      "explanation": "Divide by 2 to find half.",
+      "explanation": "Half means divide into two equal parts.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 4
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -37492,21 +37492,21 @@
       "standard": "MT.4.NS.PR.1",
       "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: A harvest of 399 mangoes is shared equally between 21 stalls. How many at each?",
+      "question": "Analyse the number values and choose the correct result: A total of 168 shells is shared equally among 6 pupils. How many each?",
       "options": [
-        "21",
-        "17",
-        "19"
+        "30",
+        "26",
+        "28"
       ],
       "answer": 2,
-      "explanation": "Divide the total by the number of stalls.",
+      "explanation": "168 ÷ 6 = 28.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 3
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -37516,21 +37516,21 @@
       "standard": "MT.4.NS.PR.1",
       "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: 21 crates each hold 19 mangoes. How many mangoes altogether?",
+      "question": "Which statement best evaluates the proposed solution? A garden has 29 equal rows with 3 plants each. How many plants altogether?",
       "options": [
-        "380 — Calculation is not necessary.",
-        "399 — Multiply crates by mangoes per crate.",
-        "418 — The greatest estimate is always correct."
+        "84 — No calculation is required.",
+        "87 — Multiply the number of rows by plants per row.",
+        "90 — The largest estimate is always right."
       ],
       "answer": 1,
-      "explanation": "Multiply crates by mangoes per crate.",
+      "explanation": "Multiply the number of rows by plants per row.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 6
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -37540,21 +37540,21 @@
       "standard": "MT.4.NS.PR.1",
       "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: A drink stall uses 20 cups per batch. How many cups for 22 batches?",
+      "question": "Which statement best evaluates the proposed solution? A cooperative packs 30 baskets with 4 oranges each. How many oranges?",
       "options": [
-        "440 — Multiply the number of equal batches by the cups per batch.",
-        "460 — The greatest estimate is always correct.",
-        "420 — Calculation is not necessary."
+        "120 — Repeated groups: 30 × 4 = 120.",
+        "124 — The largest estimate is always right.",
+        "116 — No calculation is required."
       ],
       "answer": 0,
-      "explanation": "Multiply the number of equal batches by the cups per batch.",
+      "explanation": "Repeated groups: 30 × 4 = 120.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 3
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -37564,21 +37564,21 @@
       "standard": "MT.4.NS.PR.1",
       "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: What is half of 176?",
+      "question": "Which statement best evaluates the proposed solution? What is half of 310?",
       "options": [
-        "92 — The greatest estimate is always correct.",
-        "84 — Calculation is not necessary.",
-        "88 — Divide by 2 to find half."
+        "160 — The largest estimate is always right.",
+        "150 — No calculation is required.",
+        "155 — Half means divide into two equal parts."
       ],
       "answer": 2,
-      "explanation": "Divide by 2 to find half.",
+      "explanation": "Half means divide into two equal parts.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 4
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -37588,21 +37588,21 @@
       "standard": "MT.4.NS.PR.1",
       "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: A harvest of 528 mangoes is shared equally between 24 stalls. How many at each?",
+      "question": "Which statement best evaluates the proposed solution? A total of 192 shells is shared equally among 6 pupils. How many each?",
       "options": [
-        "20 — Calculation is not necessary.",
-        "22 — Divide the total by the number of stalls.",
-        "24 — The greatest estimate is always correct."
+        "30 — No calculation is required.",
+        "32 — 192 ÷ 6 = 32.",
+        "34 — The largest estimate is always right."
       ],
       "answer": 1,
-      "explanation": "Divide the total by the number of stalls.",
+      "explanation": "192 ÷ 6 = 32.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 5
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -41279,16 +41279,16 @@
       "standard": "MT.5.NS.UN.1",
       "standardText": "OECS Grade 5: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Round 58,000 to the nearest 1,000.",
+      "question": "Round 53,701 to the nearest 1,000.",
       "options": [
-        "58,000",
-        "59,000",
-        "57,000"
+        "54,000",
+        "55,000",
+        "53,000"
       ],
       "answer": 0,
-      "explanation": "Find the nearest multiple of 1,000.",
+      "explanation": "The nearest multiple of 1,000 is 54,000.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -41298,16 +41298,16 @@
       "standard": "MT.5.NS.UN.1",
       "standardText": "OECS Grade 5: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Which is largest: 60,000, 65,000, or 70,000?",
+      "question": "Which is the greatest number: 54,492, 56,992, or 59,492?",
       "options": [
-        "75,000",
-        "65,000",
-        "70,000"
+        "61,992",
+        "56,992",
+        "59,492"
       ],
       "answer": 2,
-      "explanation": "Compare the digits in the highest place.",
+      "explanation": "Compare the highest digits and then the remaining place values.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -41317,21 +41317,21 @@
       "standard": "MT.5.NS.UN.1",
       "standardText": "OECS Grade 5: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Which number is 60,000 plus 0?",
+      "question": "Analyse the number values and choose the correct result: Which numeral is 50,000 + 283?",
       "options": [
-        "55,000",
-        "60,000",
-        "65,000"
+        "49,283",
+        "50,283",
+        "51,283"
       ],
       "answer": 1,
-      "explanation": "Combine the place values to obtain 60,000.",
+      "explanation": "Combine 50,000 and 283 to obtain 50,283.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 451,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -41341,21 +41341,21 @@
       "standard": "MT.5.NS.UN.1",
       "standardText": "OECS Grade 5: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: What is the value of the digit in the ten-thousands place of 62,000?",
+      "question": "Analyse the number values and choose the correct result: What is the value of the digit in the ten-thousands place of 51,074?",
       "options": [
+        "50,000",
         "60,000",
-        "70,000",
-        "50,000"
+        "40,000"
       ],
       "answer": 0,
-      "explanation": "The leading digit is worth 60,000.",
+      "explanation": "The leading digit represents 50,000.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 462,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -41365,21 +41365,21 @@
       "standard": "MT.5.NS.UN.1",
       "standardText": "OECS Grade 5: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Round 64,000 to the nearest 1,000.",
+      "question": "Analyse the number values and choose the correct result: Round 61,865 to the nearest 1,000.",
       "options": [
-        "65,000",
         "63,000",
-        "64,000"
+        "61,000",
+        "62,000"
       ],
       "answer": 2,
-      "explanation": "Find the nearest multiple of 1,000.",
+      "explanation": "The nearest multiple of 1,000 is 62,000.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 473,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -41389,21 +41389,21 @@
       "standard": "MT.5.NS.UN.1",
       "standardText": "OECS Grade 5: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Which is largest: 66,000, 71,000, or 76,000?",
+      "question": "Analyse the number values and choose the correct result: Which is the greatest number: 62,656, 65,156, or 67,656?",
       "options": [
-        "71,000",
-        "76,000",
-        "81,000"
+        "65,156",
+        "67,656",
+        "70,156"
       ],
       "answer": 1,
-      "explanation": "Compare the digits in the highest place.",
+      "explanation": "Compare the highest digits and then the remaining place values.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 434,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -41413,21 +41413,21 @@
       "standard": "MT.5.NS.UN.1",
       "standardText": "OECS Grade 5: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Which number is 66,000 plus 0?",
+      "question": "Which statement best evaluates the proposed solution? Which numeral is 60,000 + 3,447?",
       "options": [
-        "66,000 — Combine the place values to obtain 66,000.",
-        "71,000 — The greatest estimate is always correct.",
-        "61,000 — Calculation is not necessary."
+        "63,447 — Combine 60,000 and 3,447 to obtain 63,447.",
+        "64,447 — The largest estimate is always right.",
+        "62,447 — No calculation is required."
       ],
       "answer": 0,
-      "explanation": "Combine the place values to obtain 66,000.",
+      "explanation": "Combine 60,000 and 3,447 to obtain 63,447.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 445,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -41437,21 +41437,21 @@
       "standard": "MT.5.NS.UN.1",
       "standardText": "OECS Grade 5: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: What is the value of the digit in the ten-thousands place of 68,000?",
+      "question": "Which statement best evaluates the proposed solution? What is the value of the digit in the ten-thousands place of 64,238?",
       "options": [
-        "70,000 — The greatest estimate is always correct.",
-        "50,000 — Calculation is not necessary.",
-        "60,000 — The leading digit is worth 60,000."
+        "70,000 — The largest estimate is always right.",
+        "50,000 — No calculation is required.",
+        "60,000 — The leading digit represents 60,000."
       ],
       "answer": 2,
-      "explanation": "The leading digit is worth 60,000.",
+      "explanation": "The leading digit represents 60,000.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 456,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -41461,21 +41461,21 @@
       "standard": "MT.5.NS.UN.1",
       "standardText": "OECS Grade 5: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Round 70,000 to the nearest 1,000.",
+      "question": "Which statement best evaluates the proposed solution? Round 60,029 to the nearest 1,000.",
       "options": [
-        "69,000 — Calculation is not necessary.",
-        "70,000 — Find the nearest multiple of 1,000.",
-        "71,000 — The greatest estimate is always correct."
+        "59,000 — No calculation is required.",
+        "60,000 — The nearest multiple of 1,000 is 60,000.",
+        "61,000 — The largest estimate is always right."
       ],
       "answer": 1,
-      "explanation": "Find the nearest multiple of 1,000.",
+      "explanation": "The nearest multiple of 1,000 is 60,000.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 467,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -41485,21 +41485,21 @@
       "standard": "MT.5.NS.UN.1",
       "standardText": "OECS Grade 5: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Which is largest: 72,000, 77,000, or 82,000?",
+      "question": "Which statement best evaluates the proposed solution? Which is the greatest number: 60,820, 63,320, or 65,820?",
       "options": [
-        "82,000 — Compare the digits in the highest place.",
-        "87,000 — The greatest estimate is always correct.",
-        "77,000 — Calculation is not necessary."
+        "65,820 — Compare the highest digits and then the remaining place values.",
+        "68,320 — The largest estimate is always right.",
+        "63,320 — No calculation is required."
       ],
       "answer": 0,
-      "explanation": "Compare the digits in the highest place.",
+      "explanation": "Compare the highest digits and then the remaining place values.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 478,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -45636,16 +45636,16 @@
       "standard": "MT.6.NS.UN.1",
       "standardText": "OECS Grade 6: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Round 5,800,000 to the nearest 1,000.",
+      "question": "Round 5,087,703 to the nearest 1,000.",
       "options": [
-        "5,801,000",
-        "5,799,000",
-        "5,800,000"
+        "5,089,000",
+        "5,087,000",
+        "5,088,000"
       ],
       "answer": 2,
-      "explanation": "Find the nearest multiple of 1,000.",
+      "explanation": "The nearest multiple of 1,000 is 5,088,000.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -45655,16 +45655,16 @@
       "standard": "MT.6.NS.UN.1",
       "standardText": "OECS Grade 6: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Which is largest: 6,000,000, 6,500,000, or 7,000,000?",
+      "question": "Which is the greatest number: 5,095,676, 5,345,676, or 5,595,676?",
       "options": [
-        "6,500,000",
-        "7,000,000",
-        "7,500,000"
+        "5,345,676",
+        "5,595,676",
+        "5,845,676"
       ],
       "answer": 1,
-      "explanation": "Compare the digits in the highest place.",
+      "explanation": "Compare the highest digits and then the remaining place values.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -45674,21 +45674,21 @@
       "standard": "MT.6.NS.UN.1",
       "standardText": "OECS Grade 6: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Which number is 6,000,000 plus 0?",
+      "question": "Analyse the number values and choose the correct result: Which numeral is 5,000,000 + 103,649?",
       "options": [
-        "6,000,000",
-        "6,500,000",
-        "5,500,000"
+        "5,103,649",
+        "5,203,649",
+        "5,003,649"
       ],
       "answer": 0,
-      "explanation": "Combine the place values to obtain 6,000,000.",
+      "explanation": "Combine 5,000,000 and 103,649 to obtain 5,103,649.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 471,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -45698,21 +45698,21 @@
       "standard": "MT.6.NS.UN.1",
       "standardText": "OECS Grade 6: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: What is the value of the digit in the millions place of 6,200,000?",
+      "question": "Analyse the number values and choose the correct result: What is the value of the digit in the millions place of 5,111,622?",
       "options": [
-        "7,000,000",
-        "5,000,000",
-        "6,000,000"
+        "6,000,000",
+        "4,000,000",
+        "5,000,000"
       ],
       "answer": 2,
-      "explanation": "The leading digit is worth 6,000,000.",
+      "explanation": "The leading digit represents 5,000,000.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 482,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -45722,21 +45722,21 @@
       "standard": "MT.6.NS.UN.1",
       "standardText": "OECS Grade 6: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Round 6,400,000 to the nearest 1,000.",
+      "question": "Analyse the number values and choose the correct result: Round 6,119,595 to the nearest 1,000.",
       "options": [
-        "6,399,000",
-        "6,400,000",
-        "6,401,000"
+        "6,119,000",
+        "6,120,000",
+        "6,121,000"
       ],
       "answer": 1,
-      "explanation": "Find the nearest multiple of 1,000.",
+      "explanation": "The nearest multiple of 1,000 is 6,120,000.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 493,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -45746,21 +45746,21 @@
       "standard": "MT.6.NS.UN.1",
       "standardText": "OECS Grade 6: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Which is largest: 6,600,000, 7,100,000, or 7,600,000?",
+      "question": "Analyse the number values and choose the correct result: Which is the greatest number: 6,127,568, 6,377,568, or 6,627,568?",
       "options": [
-        "7,600,000",
-        "8,100,000",
-        "7,100,000"
+        "6,627,568",
+        "6,877,568",
+        "6,377,568"
       ],
       "answer": 0,
-      "explanation": "Compare the digits in the highest place.",
+      "explanation": "Compare the highest digits and then the remaining place values.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 454,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -45770,21 +45770,21 @@
       "standard": "MT.6.NS.UN.1",
       "standardText": "OECS Grade 6: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Which number is 6,600,000 plus 0?",
+      "question": "Which statement best evaluates the proposed solution? Which numeral is 6,000,000 + 135,541?",
       "options": [
-        "7,100,000 — The greatest estimate is always correct.",
-        "6,100,000 — Calculation is not necessary.",
-        "6,600,000 — Combine the place values to obtain 6,600,000."
+        "6,235,541 — The largest estimate is always right.",
+        "6,035,541 — No calculation is required.",
+        "6,135,541 — Combine 6,000,000 and 135,541 to obtain 6,135,541."
       ],
       "answer": 2,
-      "explanation": "Combine the place values to obtain 6,600,000.",
+      "explanation": "Combine 6,000,000 and 135,541 to obtain 6,135,541.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 465,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -45794,21 +45794,21 @@
       "standard": "MT.6.NS.UN.1",
       "standardText": "OECS Grade 6: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: What is the value of the digit in the millions place of 6,800,000?",
+      "question": "Which statement best evaluates the proposed solution? What is the value of the digit in the millions place of 6,143,514?",
       "options": [
-        "5,000,000 — Calculation is not necessary.",
-        "6,000,000 — The leading digit is worth 6,000,000.",
-        "7,000,000 — The greatest estimate is always correct."
+        "5,000,000 — No calculation is required.",
+        "6,000,000 — The leading digit represents 6,000,000.",
+        "7,000,000 — The largest estimate is always right."
       ],
       "answer": 1,
-      "explanation": "The leading digit is worth 6,000,000.",
+      "explanation": "The leading digit represents 6,000,000.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 476,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -45818,21 +45818,21 @@
       "standard": "MT.6.NS.UN.1",
       "standardText": "OECS Grade 6: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Round 7,000,000 to the nearest 1,000.",
+      "question": "Which statement best evaluates the proposed solution? Round 6,151,487 to the nearest 1,000.",
       "options": [
-        "7,000,000 — Find the nearest multiple of 1,000.",
-        "7,001,000 — The greatest estimate is always correct.",
-        "6,999,000 — Calculation is not necessary."
+        "6,151,000 — The nearest multiple of 1,000 is 6,151,000.",
+        "6,152,000 — The largest estimate is always right.",
+        "6,150,000 — No calculation is required."
       ],
       "answer": 0,
-      "explanation": "Find the nearest multiple of 1,000.",
+      "explanation": "The nearest multiple of 1,000 is 6,151,000.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 487,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -45842,21 +45842,21 @@
       "standard": "MT.6.NS.UN.1",
       "standardText": "OECS Grade 6: UN tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Which is largest: 7,200,000, 7,700,000, or 8,200,000?",
+      "question": "Which statement best evaluates the proposed solution? Which is the greatest number: 6,159,460, 6,409,460, or 6,659,460?",
       "options": [
-        "8,700,000 — The greatest estimate is always correct.",
-        "7,700,000 — Calculation is not necessary.",
-        "8,200,000 — Compare the digits in the highest place."
+        "6,909,460 — The largest estimate is always right.",
+        "6,409,460 — No calculation is required.",
+        "6,659,460 — Compare the highest digits and then the remaining place values."
       ],
       "answer": 2,
-      "explanation": "Compare the digits in the highest place.",
+      "explanation": "Compare the highest digits and then the remaining place values.",
       "difficulty": "Extended",
       "visual": {
         "kind": "numberLine",
         "start": 498,
         "step": 1
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
