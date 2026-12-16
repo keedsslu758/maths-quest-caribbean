@@ -169,6 +169,21 @@ function renderCpeaIllustration(spec,host){
     node("circle",{cx:280+col*49,cy:38+row*44,r:16,fill:i<shaded?"#376b7f":"white",stroke:"#27647b","stroke-width":2});
   }
   label(360,214,shaded+" shaded · "+(total-shaded)+" unshaded",15);
+
+ }else if(kind==="coordinateGrid"){
+  const ox=230,oy=193,step=32;
+  for(let i=0;i<=6;i++){
+    line(ox+i*step,oy,ox+i*step,oy-6*step);
+    line(ox,oy-i*step,ox+6*step,oy-i*step);
+    label(ox+i*step,210,i,12);
+    if(i>0)label(ox-14,oy-i*step+4,i,12);
+  }
+  label(ox+215,209,"x",16);label(ox-15,10,"y",16);
+  if(Array.isArray(spec.points)){
+   spec.points.forEach(([x,y])=>{
+     node("circle",{cx:ox+x*step,cy:oy-y*step,r:6,fill:"#d35b49",stroke:"#923e37","stroke-width":2});
+   });
+  }
  }else return;
  host.append(svg);host.hidden=false;
 }
