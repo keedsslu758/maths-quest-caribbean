@@ -110,6 +110,12 @@ The student learning workspace now provides **12 independently implemented mathe
 
 Source files: `discovery-lab.js`, `data/discovery-missions.json`. No third-party software, source files, graphics, branding, API, or embed are used. The legacy EC dollar model remains available in the prior application code but is not offered in the new 12-tool lab. Model interactions are independent of assessment responses: students use the model to think and then select an answer. **Discovery mission scores are session-only and are not yet integrated into teacher reports or saved to Supabase**.
 
+## OECS number-range calibration (December 2026)
+
+The Game Practice and Formal Practice assessment banks were revised following pilot feedback about numbers being too small for the selected grade. Grades **2–6** now have recalibrated numeracy, operations, measurement, money and data items, alongside more demanding Grades 5–6 geometry tasks. Kindergarten and Grade 1 retain their smaller foundation-level quantities. Both modes load the same two updated question banks; whole-strand practice draws from multiple appropriate sub-strands.
+
+For the exact distinctions between number-recognition, calculation and money ceilings in the uploaded OECS standards, see [OECS Game/Formal practice range map](docs/OECS-PRACTICE-RANGES.md). The 20-item and five-level Bloom distribution has been preserved for every grade/strand and accessible grade/sub-strand. This is a substantial pilot adjustment, not a substitute for a teacher's final content/standards audit.
+
 ## Learning content
 - **560 whole-strand questions plus 2,280 sub-strand questions = 2,840 items across 142 twenty-question sets.**
 - Select grade, strand, whole-strand or an age-appropriate sub-strand; choose game or formal practice.
