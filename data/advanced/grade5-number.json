@@ -1,0 +1,433 @@
+{
+  "grade": "5",
+  "strand": "number",
+  "source": "Original competition-style Grade 5 pilot questions",
+  "reviewStatus": "Teacher and curriculum officer review required",
+  "questions": [
+    {
+      "id": "ADV-5-number-1",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Remainder clues",
+      "question": "A number lies between 233 and 252. It leaves remainder 2 when divided by 8, 10 and 12. Find it.",
+      "options": [
+        "246",
+        "254",
+        "237",
+        "242"
+      ],
+      "answer": 3,
+      "explanation": "Subtracting 2 gives a multiple of 120, divisible by 8, 10 and 12.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-2",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Grouping reasoning",
+      "question": "23 pupils sit at full desks. 4 desks seat 2 pupils each; all remaining desks seat 3. How many three-seat desks are full?",
+      "options": [
+        "18",
+        "0",
+        "5",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "(23 − 8) ÷ 3 = 5.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-3",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Reverse operations",
+      "question": "A secret number is increased by 4, multiplied by 3, then reduced by 4. The result is 53. Find the original number.",
+      "options": [
+        "8",
+        "15",
+        "21",
+        "29"
+      ],
+      "answer": 1,
+      "explanation": "Undo the operations: (53 + 4) ÷ 3 − 4 = 15.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-4",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Alternating patterns",
+      "question": "Find the next number in 11, 13, 17, 19, __. The steps alternate.",
+      "options": [
+        "23",
+        "30",
+        "38",
+        "18"
+      ],
+      "answer": 0,
+      "explanation": "The steps alternate +2 and +4; next is 23.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-5",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Two-step quantity reasoning",
+      "question": "A community group gives away 5 full baskets of 7 mangoes each and keeps 3 extra mangoes. If it began with 38 mangoes, how many mangoes did it give away?",
+      "options": [
+        "43",
+        "51",
+        "29",
+        "35"
+      ],
+      "answer": 3,
+      "explanation": "5 × 7 = 35 mangoes; the 3 kept mangoes are not given away.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-6",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Remainder clues",
+      "question": "A number lies between 354 and 373. It leaves remainder 3 when divided by 8, 10 and 12. Find it.",
+      "options": [
+        "380",
+        "356",
+        "363",
+        "367"
+      ],
+      "answer": 2,
+      "explanation": "Subtracting 3 gives a multiple of 120, divisible by 8, 10 and 12.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-7",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Grouping reasoning",
+      "question": "28 pupils sit at full desks. 5 desks seat 2 pupils each; all remaining desks seat 3. How many three-seat desks are full?",
+      "options": [
+        "1",
+        "6",
+        "11",
+        "18"
+      ],
+      "answer": 1,
+      "explanation": "(28 − 10) ÷ 3 = 6.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-8",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Reverse operations",
+      "question": "A secret number is increased by 5, multiplied by 4, then reduced by 5. The result is 87. Find the original number.",
+      "options": [
+        "18",
+        "24",
+        "31",
+        "12"
+      ],
+      "answer": 0,
+      "explanation": "Undo the operations: (87 + 5) ÷ 4 − 5 = 18.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-9",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Alternating patterns",
+      "question": "Find the next number in 15, 18, 23, 26, __. The steps alternate.",
+      "options": [
+        "38",
+        "45",
+        "24",
+        "31"
+      ],
+      "answer": 3,
+      "explanation": "The steps alternate +3 and +5; next is 31.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-10",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Two-step quantity reasoning",
+      "question": "A community group gives away 6 full baskets of 8 mangoes each and keeps 4 extra mangoes. If it began with 52 mangoes, how many mangoes did it give away?",
+      "options": [
+        "63",
+        "43",
+        "48",
+        "56"
+      ],
+      "answer": 2,
+      "explanation": "6 × 8 = 48 mangoes; the 4 kept mangoes are not given away.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-11",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Remainder clues",
+      "question": "A number lies between 475 and 494. It leaves remainder 4 when divided by 8, 10 and 12. Find it.",
+      "options": [
+        "478",
+        "484",
+        "488",
+        "500"
+      ],
+      "answer": 1,
+      "explanation": "Subtracting 4 gives a multiple of 120, divisible by 8, 10 and 12.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-12",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Grouping reasoning",
+      "question": "33 pupils sit at full desks. 6 desks seat 2 pupils each; all remaining desks seat 3. How many three-seat desks are full?",
+      "options": [
+        "7",
+        "12",
+        "24",
+        "0"
+      ],
+      "answer": 0,
+      "explanation": "(33 − 12) ÷ 3 = 7.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-13",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Reverse operations",
+      "question": "A secret number is increased by 6, multiplied by 5, then reduced by 6. The result is 129. Find the original number.",
+      "options": [
+        "27",
+        "33",
+        "16",
+        "21"
+      ],
+      "answer": 3,
+      "explanation": "Undo the operations: (129 + 6) ÷ 5 − 6 = 21.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-14",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Alternating patterns",
+      "question": "Find the next number in 19, 23, 29, 33, __. The steps alternate.",
+      "options": [
+        "52",
+        "33",
+        "39",
+        "46"
+      ],
+      "answer": 2,
+      "explanation": "The steps alternate +4 and +6; next is 39.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-15",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Two-step quantity reasoning",
+      "question": "A community group gives away 7 full baskets of 9 mangoes each and keeps 5 extra mangoes. If it began with 68 mangoes, how many mangoes did it give away?",
+      "options": [
+        "56",
+        "63",
+        "71",
+        "77"
+      ],
+      "answer": 1,
+      "explanation": "7 × 9 = 63 mangoes; the 5 kept mangoes are not given away.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-16",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Remainder clues",
+      "question": "A number lies between 596 and 615. It leaves remainder 5 when divided by 8, 10 and 12. Find it.",
+      "options": [
+        "605",
+        "609",
+        "620",
+        "600"
+      ],
+      "answer": 0,
+      "explanation": "Subtracting 5 gives a multiple of 120, divisible by 8, 10 and 12.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-17",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Grouping reasoning",
+      "question": "38 pupils sit at full desks. 7 desks seat 2 pupils each; all remaining desks seat 3. How many three-seat desks are full?",
+      "options": [
+        "13",
+        "24",
+        "2",
+        "8"
+      ],
+      "answer": 3,
+      "explanation": "(38 − 14) ÷ 3 = 8.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-18",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Reverse operations",
+      "question": "A secret number is increased by 7, multiplied by 6, then reduced by 7. The result is 179. Find the original number.",
+      "options": [
+        "41",
+        "17",
+        "24",
+        "30"
+      ],
+      "answer": 2,
+      "explanation": "Undo the operations: (179 + 7) ÷ 6 − 7 = 24.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-19",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Alternating patterns",
+      "question": "Find the next number in 23, 28, 35, 40, __. The steps alternate.",
+      "options": [
+        "42",
+        "47",
+        "54",
+        "59"
+      ],
+      "answer": 1,
+      "explanation": "The steps alternate +5 and +7; next is 47.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-20",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Two-step quantity reasoning",
+      "question": "A community group gives away 8 full baskets of 10 mangoes each and keeps 6 extra mangoes. If it began with 86 mangoes, how many mangoes did it give away?",
+      "options": [
+        "80",
+        "88",
+        "93",
+        "74"
+      ],
+      "answer": 0,
+      "explanation": "8 × 10 = 80 mangoes; the 6 kept mangoes are not given away.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-21",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Remainder clues",
+      "question": "A number lies between 717 and 736. It leaves remainder 6 when divided by 8, 10 and 12. Find it.",
+      "options": [
+        "730",
+        "740",
+        "719",
+        "726"
+      ],
+      "answer": 3,
+      "explanation": "Subtracting 6 gives a multiple of 120, divisible by 8, 10 and 12.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-22",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Grouping reasoning",
+      "question": "43 pupils sit at full desks. 8 desks seat 2 pupils each; all remaining desks seat 3. How many three-seat desks are full?",
+      "options": [
+        "24",
+        "4",
+        "9",
+        "14"
+      ],
+      "answer": 2,
+      "explanation": "(43 − 16) ÷ 3 = 9.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-23",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Reverse operations",
+      "question": "A secret number is increased by 8, multiplied by 7, then reduced by 8. The result is 237. Find the original number.",
+      "options": [
+        "21",
+        "27",
+        "33",
+        "43"
+      ],
+      "answer": 1,
+      "explanation": "Undo the operations: (237 + 8) ÷ 7 − 8 = 27.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-24",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Alternating patterns",
+      "question": "Find the next number in 27, 33, 41, 47, __. The steps alternate.",
+      "options": [
+        "55",
+        "62",
+        "72",
+        "48"
+      ],
+      "answer": 0,
+      "explanation": "The steps alternate +6 and +8; next is 55.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-25",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Two-step quantity reasoning",
+      "question": "A community group gives away 9 full baskets of 11 mangoes each and keeps 7 extra mangoes. If it began with 106 mangoes, how many mangoes did it give away?",
+      "options": [
+        "107",
+        "111",
+        "94",
+        "99"
+      ],
+      "answer": 3,
+      "explanation": "9 × 11 = 99 mangoes; the 7 kept mangoes are not given away.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    }
+  ]
+}
