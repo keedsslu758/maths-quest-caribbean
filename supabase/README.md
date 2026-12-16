@@ -42,7 +42,7 @@ The QR codes provided by the owner have been recreated as resolution-independent
 **Payment status:** These are manual-payment links. No payment webhook/merchant API, automated receipt validation, subscription activation, renewal, or access enforcement is connected. A merchant administrator must confirm payment independently through a trusted PayPal account before access is granted. Do not activate from customer screenshots or unverified transaction IDs; never ask for passwords or card details. Future automatic activation requires authenticated, signature-verified, replay-safe payment confirmation and secure account linking.
 
 ## Paid CPEA Practice: schema and security
-- `mqc_private.cpea_questions` contains **352 sourced questions** across all four strands, including **56 illustration descriptors**; `anon` and `authenticated` have no direct SELECT access.
+- `mqc_private.cpea_questions` contains **352 sourced questions** across all four strands, including **67 illustration descriptors**; `anon` and `authenticated` have no direct SELECT access.
 - `public.mqc_cpea_entitled()` checks current paid status against trusted, administrator-managed `mqc_subscriptions` records. Active means `status='active'`, `starts_at <= now()`, `ends_at > now()`.
 - `public.mqc_cpea_questions()` only returns questions after the above check (and includes answers because this is practice, not a proctored examination).
 - `public.mqc_cpea_submit(p_strand,p_answers)` verifies source question IDs, four-choice answers and paid access; the server saves the authoritative count in `mqc_cpea_results`.
