@@ -88,14 +88,25 @@ const MQC_API = (() => {
       return { students, results: results.filter(x => students.some(s => s.id === x.student_id)), cpeaResults: cpeaResults.filter(x => students.some(s => s.id === x.student_id)) };
     }
     const results = await get("mqc_results?select=id,student_id,grade,strand,topic,mode,correct,total,bloom_scores,completed_at&order=completed_at.desc&limit=1000");
+    const cpeaResults = await get("mqc_cpea_results?select=id,student_id,class_id,strand,correct,total,completed_at&order=completed_at.desc&limit=1000");
     return { students: [], results, cpeaResults };
   }
   async function submit(grade, strand, sub, mode, answers) {
     return rpc("mqc_submit_round", { p_grade: grade, p_strand: strand,
       p_substrand: sub || "", p_mode: mode, p_answers: answers });
   }
-  async function cpeaEntitled(){return rpc("mqc_cpea_entitled",{});}
-  async function cpeaQuestions(){return rpc("mqc_cpea_questions",{});}
+  // Anonymous users can load pilot questions, while signed-in users retain
+  // authenticated requests and can save their scores to classroom reports.
+  async function cpeaEntitled(){
+    return request("/rest/v1/rpc/mqc_cpea_entitled",{
+      method:"POST",body:{},auth:!!session?.access_token
+    });
+  }
+  async function cpeaQuestions(){
+    return request("/rest/v1/rpc/mqc_cpea_questions",{
+      method:"POST",body:{},auth:!!session?.access_token
+    });
+  }
   async function cpeaSubmit(strand,answers){return rpc("mqc_cpea_submit",{p_strand:strand,p_answers:answers});}
   return { cpeaEntitled,cpeaQuestions,cpeaSubmit, register, signIn, signOut, user, profile, enroll, report, submit,
     verifyStudentCode, hasSession: () => !!session?.access_token };
