@@ -386,3 +386,30 @@ main{max-width:1120px}
 .cpea-practice>.section-banner{margin-bottom:1.5rem}
 .setup-panel>.section-banner{flex:0 0 100%;max-width:100%;grid-column:1/-1}
 @media(max-width:650px){.section-banner{border-radius:10px;margin-bottom:1rem}.site-header>.homepage-banner{border-radius:0 0 10px 10px}}
+
+/* Basic Math Skill — five-second mental math sprint. */
+.basic-math-skill{background:linear-gradient(145deg,#fffef6,#effcfb);border:2px solid #b7e4db;scroll-margin-top:16px}
+.basic-math-skill .eyebrow{color:#097c75}
+.basic-math-skill>p{line-height:1.6;max-width:890px}
+.basic-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:17px 0 12px}
+.basic-settings label{display:grid;gap:7px;color:#194957;font-weight:750;font-size:.91rem}
+.basic-settings select{border:1px solid #92c9bc;background:#fff;border-radius:10px;min-height:43px;width:100%;padding:10px;color:#173650;font:inherit}
+.basic-settings [hidden]{display:none!important}
+.basic-help{font-size:.82rem;color:#526e70}
+.basic-play,.basic-results{margin-top:17px;padding:22px;background:#fff;border:1px solid #beddd9;border-radius:16px;box-shadow:0 4px 14px #075d4710}
+.basic-play[hidden],.basic-results[hidden]{display:none!important}
+.basic-stats{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:#23606a}
+#basicTimer{font-size:1.4rem;color:#ba4d29;font-variant-numeric:tabular-nums}
+.basic-timer-track{height:12px;background:#f9e5d8;border-radius:12px;overflow:hidden;margin:13px 0 18px}
+#basicTimerFill{height:100%;width:100%;background:linear-gradient(90deg,#00a69c,#ffc347);transition:width .06s linear}
+.basic-topic{font-weight:800;letter-spacing:.04em;font-size:.83rem;color:#337782}
+.basic-prompt{font-size:clamp(1.5rem,4.4vw,2.65rem);line-height:1.35;letter-spacing:.02em;color:#0a4963;font-weight:900;margin:14px 0 18px;font-variant-numeric:tabular-nums}
+.basic-answer{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:10px 0}
+.basic-answer label{display:grid;gap:5px;font-weight:750;color:#28566c}
+.basic-answer input{width:165px;max-width:100%;padding:11px 13px;border:2px solid #69aebb;border-radius:10px;font-size:1.2rem;font-weight:800;color:#123e53}
+.basic-answer input:focus-visible,.basic-settings select:focus-visible{outline:3px solid #eac957;outline-offset:2px}
+.basic-feedback{min-height:30px;font-weight:750;line-height:1.4}
+.basic-good{color:#167450}.basic-try{color:#a44835}
+.basic-results h3{margin:0 0 10px;color:#176d68}.basic-results details{margin-top:13px}
+.basic-results li{margin:7px 0;line-height:1.5}
+@media(max-width:650px){.basic-settings{grid-template-columns:1fr}.basic-play,.basic-results{padding:15px}.basic-stats{font-size:.82rem}.basic-prompt{font-size:1.65rem}}
