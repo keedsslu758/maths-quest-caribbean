@@ -58,6 +58,19 @@
  async function finish(){
   if(state.submitting||!state.answers.length)return;
   state.submitting=true;$("cpeaNext").hidden=true;controls(false);
+  if(!MQC_API.hasSession()){
+   // Free guest pilot: feedback and results remain local to this browser session.
+   $("cpeaChoices").replaceChildren();$("cpeaFeedback").replaceChildren();
+   if(typeof renderCpeaIllustration==="function")renderCpeaIllustration(null,$("cpeaFigure"));
+   set("cpeaQuestionMeta","CPEA Practice · Pilot round complete");
+   set("cpeaPrompt","Practice round complete!");
+   set("cpeaSource","Sign in as a student to save future CPEA Practice scores for teacher reporting.");
+   set("cpeaAdaptation","");
+   set("cpeaScore",state.correct+" / "+state.items.length+" correct · "+Math.round(state.correct*100/state.items.length)+"%");
+   set("cpeaStatus","Free guest pilot round complete. The score was not saved; start another round to continue.");
+   state.submitting=false;controls(state.paid);
+   return;
+  }
   set("cpeaStatus","Verifying and saving your CPEA Practice score securely…");
   try{
    const result=await MQC_API.cpeaSubmit(state.strand,state.answers);
@@ -76,7 +89,7 @@
   }finally{state.submitting=false;controls(state.paid);}
  }
  function start(){
-  if(!state.paid){set("cpeaStatus","Active paid membership required.");return;}
+  if(!state.paid){set("cpeaStatus","CPEA Practice is unavailable until pilot or paid access is enabled.");return;}
   const list=matching();
   if(!list.length){$("cpeaQuiz").hidden=true;set("cpeaStatus","No questions match these filters. Choose another strand or year.");return;}
   const count=$("cpeaLength").value==="all"?list.length:Number($("cpeaLength").value)||20;
@@ -89,16 +102,15 @@
   state.questions=[];state.items=[];state.answers=[];state.paid=false;state.submitting=false;
   controls(false);$("cpeaQuiz").hidden=true;
   if($("cpeaFigure"))$("cpeaFigure").hidden=true;
-  set("cpeaStatus","Sign in with an active annual subscription to unlock CPEA Practice.");
+  set("cpeaStatus","Checking CPEA Practice availability…");
  }
  async function refresh(){
   if(state.loading)return;
   reset();
-  if(!MQC_API.hasSession())return;
-  state.loading=true;set("cpeaStatus","Checking your annual subscription…");
+  state.loading=true;set("cpeaStatus","Checking CPEA Practice access…");
   try{
    const entitled=await MQC_API.cpeaEntitled();
-   if(!entitled){set("cpeaStatus","CPEA Practice is for active paid subscriptions only. Use the plan payment buttons, then arrange verified subscription activation.");return;}
+   if(!entitled){set("cpeaStatus","The free pilot has ended. Sign in with a verified active annual subscription to continue.");return;}
    const questions=await MQC_API.cpeaQuestions();
    if(!Array.isArray(questions)||!questions.length)throw Error("No questions available.");
    if(!questions.every(q=>labels[q.strand]&&Array.isArray(q.options)&&(q.options.length===3||q.options.length===4)&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length))throw Error("Invalid question data.");
@@ -127,7 +139,7 @@
     if(state.paid)set("cpeaStatus",matching().length+" matching questions. Select Start new practice round.");
    });
   }
-  reset();if(MQC_API.hasSession())refresh();
+  reset();refresh();
  }
  document.addEventListener("DOMContentLoaded",init);
 })();
