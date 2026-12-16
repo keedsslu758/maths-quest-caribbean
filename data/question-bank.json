@@ -9588,16 +9588,16 @@
       "strandName": "Understanding Measurement",
       "topic": "Money Works",
       "standard": "MT.4.UM.MW.3",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 4 MW: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Apply",
-      "question": "The bill is EC$42. A customer pays EC$50. How much change is due?",
+      "question": "A bill costs EC$61.75. A customer pays EC$100.00. What is the change?",
       "options": [
-        "10",
-        "6",
-        "8"
+        "EC$38.35",
+        "EC$38.15",
+        "EC$38.25"
       ],
       "answer": 2,
-      "explanation": "Subtract the bill from the amount paid.",
+      "explanation": "Subtract the bill from EC$100.00.",
       "difficulty": "Applied",
       "calibrationVersion": "OECS-2026-12-reviewed",
       "visual": {
@@ -9666,16 +9666,16 @@
       "strandName": "Understanding Measurement",
       "topic": "Money Works",
       "standard": "MT.4.UM.MW.3",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 4 MW: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Analyse",
-      "question": "Analyse the situation and identify the accurate outcome: The bill is EC$43. A customer pays EC$50. How much change is due?",
+      "question": "Analyse the measurements and choose the correct result: A bill costs EC$65.75. A customer pays EC$100.00. What is the change?",
       "options": [
-        "5",
-        "7",
-        "9"
+        "EC$34.15",
+        "EC$34.25",
+        "EC$34.35"
       ],
       "answer": 1,
-      "explanation": "Subtract the bill from the amount paid.",
+      "explanation": "Subtract the bill from EC$100.00.",
       "difficulty": "Extended",
       "visual": {
         "kind": "money",
@@ -9736,16 +9736,16 @@
       "strandName": "Understanding Measurement",
       "topic": "Money Works",
       "standard": "MT.4.UM.MW.3",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 4 MW: money within EC$100 and half-unit conversions as applicable.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate these conclusions and select the justified one: The bill is EC$42. A customer pays EC$50. How much change is due?",
+      "question": "Evaluate the proposed calculations and choose the justified answer: A bill costs EC$60.75. A customer pays EC$100.00. What is the change?",
       "options": [
-        "8 — Subtract the bill from the amount paid.",
-        "10 — The larger estimate is necessarily correct.",
-        "6 — No calculation is needed."
+        "EC$39.25 — Subtract the bill from EC$100.00.",
+        "EC$39.35 — The largest estimate is always right.",
+        "EC$39.15 — Cents or fractional units can be ignored."
       ],
       "answer": 0,
-      "explanation": "Subtract the bill from the amount paid.",
+      "explanation": "Subtract the bill from EC$100.00.",
       "difficulty": "Extended",
       "visual": {
         "kind": "money",
