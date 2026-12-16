@@ -14,7 +14,7 @@
   <script src="cpea-diagrams.js?v=4" defer></script>
   <script src="cpea-practice.js?v=7" defer></script>
   <script src="basic-math-skill.js?v=2" defer></script>
-  <script src="advanced-challenge.js?v=2" defer></script>
+  <script src="advanced-challenge.js?v=3" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -188,8 +188,9 @@
     <label for="advStrand">Choose a content strand
       <select id="advStrand"><option value="number">Number Sense</option><option value="measurement">Understanding Measurement</option><option value="geometry">Geometric Thinking</option><option value="data">Data Handling</option></select>
     </label>
-    <button id="advStart" class="primary-button" type="button">Start advanced round</button>
+    <button id="advStart" class="primary-button" type="button" disabled>Start advanced round</button>
   </div>
+  <p id="advLoadNotice" class="advanced-note" role="status">Loading Advanced Challenge question bank…</p>
   <div id="advGame" hidden>
     <div class="advanced-progress"><strong id="advProgress"></strong><strong id="advScore">0 correct</strong></div>
     <p id="advTopic" class="muted"></p>
