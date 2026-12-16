@@ -1,0 +1,68 @@
+name: Install uploaded section banners
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "assets/math-quest-banner-assets.zip"
+      - ".github/workflows/install-section-banners.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: math-quest-banner-import
+  cancel-in-progress: false
+
+jobs:
+  install-banners:
+    if: github.repository == 'keedsslu758/maths-quest-caribbean'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Validate and install banner images
+        run: |
+          python3 - <<'PY'
+          import pathlib, zipfile
+          archive = pathlib.Path("assets/math-quest-banner-assets.zip")
+          if not archive.is_file():
+              print("The banner archive has already been extracted or was not found.")
+              raise SystemExit(0)
+          expected = {
+              "assets/banners/math-quest-caribbean.webp",
+              "assets/banners/cpea-practice.webp",
+              "assets/banners/math-adventure.webp",
+          }
+          with zipfile.ZipFile(archive) as z:
+              names = {i.filename for i in z.infolist() if not i.is_dir()}
+              if names != expected:
+                  raise SystemExit(f"Unexpected archive contents: {sorted(names)}")
+              for name in sorted(expected):
+                  info = z.getinfo(name)
+                  if info.file_size > 2_000_000:
+                      raise SystemExit(f"Oversized banner: {name}")
+                  data = z.read(name)
+                  if not (data.startswith(b"RIFF") and data[8:12] == b"WEBP"):
+                      raise SystemExit(f"Invalid WEBP image: {name}")
+                  target = pathlib.Path(name)
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(data)
+                  print(f"Installed {name} ({len(data)} bytes)")
+          archive.unlink()
+          PY
+      - name: Commit installed banners
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/banners/
+          git add -u -- assets/math-quest-banner-assets.zip
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Extract three uploaded Math Quest website banners"
+            git push
+          fi
