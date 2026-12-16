@@ -8684,16 +8684,16 @@
       "standard": "MT.3.NS.OS.1",
       "standardText": "OECS Grade 3: OS tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "Calculate 11 × 5.",
+      "question": "Calculate 25 × 2.",
       "options": [
+        "48",
         "50",
-        "55",
-        "60"
+        "52"
       ],
       "answer": 1,
-      "explanation": "Multiply 11 by 5.",
+      "explanation": "Multiply a two-digit number by 2, as required in Grade 3.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -8760,16 +8760,16 @@
       "standard": "MT.3.NS.OS.1",
       "standardText": "OECS Grade 3: OS tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "Calculate 14 × 6.",
+      "question": "Calculate 29 × 3.",
       "options": [
-        "84",
+        "87",
         "90",
-        "78"
+        "84"
       ],
       "answer": 0,
-      "explanation": "Multiply 14 by 6.",
+      "explanation": "Multiply a two-digit number by 3, as required in Grade 3.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9261,16 +9261,16 @@
       "standard": "MT.3.UM.LM.1",
       "standardText": "OECS Grade 3: LM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "Convert 13 metres to centimetres.",
+      "question": "A ribbon is 37 cm long and a second is 18 cm long. How much longer is the first?",
       "options": [
-        "1,300",
-        "1,400",
-        "1,200"
+        "19",
+        "21",
+        "17"
       ],
       "answer": 0,
-      "explanation": "Multiply metres by 100.",
+      "explanation": "Subtract the shorter length from the longer one.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9280,16 +9280,16 @@
       "standard": "MT.3.UM.LM.1",
       "standardText": "OECS Grade 3: LM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "A walk is 14 km, and a second walk is 8 km. How much longer is the first?",
+      "question": "A rectangular frame is 39 cm long and 19 cm wide. What is its perimeter in cm?",
       "options": [
-        "8",
-        "4",
-        "6"
+        "120",
+        "112",
+        "116"
       ],
       "answer": 2,
-      "explanation": "Subtract 8 from 14.",
+      "explanation": "Add all four sides, or calculate 2×(39+19).",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9299,16 +9299,16 @@
       "standard": "MT.3.UM.LM.1",
       "standardText": "OECS Grade 3: LM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "What is the perimeter of a 15 m by 9 m rectangular court?",
+      "question": "A metre stick is 100 cm long. A piece measuring 41 cm is cut off. How many centimetres remain?",
       "options": [
-        "44",
-        "48",
-        "52"
+        "56",
+        "59",
+        "62"
       ],
       "answer": 1,
-      "explanation": "Double the sum of length and width.",
+      "explanation": "100−41 cm remain.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9318,73 +9318,16 @@
       "standard": "MT.3.UM.LM.1",
       "standardText": "OECS Grade 3: LM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "A ribbon is 16 m and 10 cm long. Give its total length in centimetres.",
+      "question": "One ribbon measures 43 cm and another measures 21 cm. What is their combined length in cm?",
       "options": [
-        "1,610",
-        "1,710",
-        "1,510"
-      ],
-      "answer": 0,
-      "explanation": "Convert metres to centimetres and add 10.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "3",
-      "strand": "measurement",
-      "substrand": "LM",
-      "topic": "Linear Measurement",
-      "standard": "MT.3.UM.LM.1",
-      "standardText": "OECS Grade 3: LM tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Understand",
-      "question": "Convert 16 metres to centimetres.",
-      "options": [
-        "1,700",
-        "1,500",
-        "1,600"
-      ],
-      "answer": 2,
-      "explanation": "Multiply metres by 100.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "3",
-      "strand": "measurement",
-      "substrand": "LM",
-      "topic": "Linear Measurement",
-      "standard": "MT.3.UM.LM.1",
-      "standardText": "OECS Grade 3: LM tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Understand",
-      "question": "A walk is 17 km, and a second walk is 11 km. How much longer is the first?",
-      "options": [
-        "4",
-        "6",
-        "8"
-      ],
-      "answer": 1,
-      "explanation": "Subtract 11 from 17.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "3",
-      "strand": "measurement",
-      "substrand": "LM",
-      "topic": "Linear Measurement",
-      "standard": "MT.3.UM.LM.1",
-      "standardText": "OECS Grade 3: LM tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Understand",
-      "question": "What is the perimeter of a 18 m by 12 m rectangular court?",
-      "options": [
-        "60",
         "64",
-        "56"
+        "66",
+        "62"
       ],
       "answer": 0,
-      "explanation": "Double the sum of length and width.",
+      "explanation": "Add the two measurements.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9394,16 +9337,73 @@
       "standard": "MT.3.UM.LM.1",
       "standardText": "OECS Grade 3: LM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "A ribbon is 19 m and 13 cm long. Give its total length in centimetres.",
+      "question": "A ribbon is 45 cm long and a second is 22 cm long. How much longer is the first?",
       "options": [
-        "2,013",
-        "1,813",
-        "1,913"
+        "25",
+        "21",
+        "23"
       ],
       "answer": 2,
-      "explanation": "Convert metres to centimetres and add 13.",
+      "explanation": "Subtract the shorter length from the longer one.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "3",
+      "strand": "measurement",
+      "substrand": "LM",
+      "topic": "Linear Measurement",
+      "standard": "MT.3.UM.LM.1",
+      "standardText": "OECS Grade 3: LM tasks with grade-appropriate number size and operations.",
+      "bloomLevel": "Understand",
+      "question": "A rectangular frame is 47 cm long and 23 cm wide. What is its perimeter in cm?",
+      "options": [
+        "136",
+        "140",
+        "144"
+      ],
+      "answer": 1,
+      "explanation": "Add all four sides, or calculate 2×(47+23).",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "3",
+      "strand": "measurement",
+      "substrand": "LM",
+      "topic": "Linear Measurement",
+      "standard": "MT.3.UM.LM.1",
+      "standardText": "OECS Grade 3: LM tasks with grade-appropriate number size and operations.",
+      "bloomLevel": "Understand",
+      "question": "A metre stick is 100 cm long. A piece measuring 49 cm is cut off. How many centimetres remain?",
+      "options": [
+        "51",
+        "54",
+        "48"
+      ],
+      "answer": 0,
+      "explanation": "100−49 cm remain.",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "3",
+      "strand": "measurement",
+      "substrand": "LM",
+      "topic": "Linear Measurement",
+      "standard": "MT.3.UM.LM.1",
+      "standardText": "OECS Grade 3: LM tasks with grade-appropriate number size and operations.",
+      "bloomLevel": "Understand",
+      "question": "One ribbon measures 51 cm and another measures 25 cm. What is their combined length in cm?",
+      "options": [
+        "78",
+        "74",
+        "76"
+      ],
+      "answer": 2,
+      "explanation": "Add the two measurements.",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9413,20 +9413,20 @@
       "standard": "MT.3.UM.LM.1",
       "standardText": "OECS Grade 3: LM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Convert 19 metres to centimetres.",
+      "question": "A ribbon is 53 cm long and a second is 26 cm long. How much longer is the first?",
       "options": [
-        "1,800",
-        "1,900",
-        "2,000"
+        "25",
+        "27",
+        "29"
       ],
       "answer": 1,
-      "explanation": "Multiply metres by 100.",
+      "explanation": "Subtract the shorter length from the longer one.",
       "visual": {
         "kind": "ruler",
         "units": 18
       },
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9436,20 +9436,20 @@
       "standard": "MT.3.UM.LM.1",
       "standardText": "OECS Grade 3: LM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "A walk is 20 km, and a second walk is 14 km. How much longer is the first?",
+      "question": "A rectangular frame is 55 cm long and 27 cm wide. What is its perimeter in cm?",
       "options": [
-        "6",
-        "8",
-        "4"
+        "164",
+        "168",
+        "160"
       ],
       "answer": 0,
-      "explanation": "Subtract 14 from 20.",
+      "explanation": "Add all four sides, or calculate 2×(55+27).",
       "visual": {
         "kind": "ruler",
         "units": 20
       },
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9459,16 +9459,16 @@
       "standard": "MT.3.UM.MC.1",
       "standardText": "OECS Grade 3: MC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "Convert 13 litres into millilitres.",
+      "question": "A container holds 16 litres of water and a second holds 6 litres. How many more litres does the first hold?",
       "options": [
-        "13,000",
-        "14,000",
-        "12,000"
+        "10",
+        "12",
+        "8"
       ],
       "answer": 0,
-      "explanation": "One litre contains 1,000 mL.",
+      "explanation": "Compare the capacities in litres.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9478,16 +9478,16 @@
       "standard": "MT.3.UM.MC.1",
       "standardText": "OECS Grade 3: MC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "A tank has 42 litres. 8 litres are used. How many remain?",
+      "question": "Two jugs contain 17 litres and 6 litres. What is their total in litres?",
       "options": [
-        "39",
-        "29",
-        "34"
+        "25",
+        "21",
+        "23"
       ],
       "answer": 2,
-      "explanation": "Subtract the used quantity from the total.",
+      "explanation": "Add litres to litres.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9497,35 +9497,35 @@
       "standard": "MT.3.UM.MC.1",
       "standardText": "OECS Grade 3: MC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "15 containers hold 2 litres each. What is their total capacity?",
+      "question": "A tank contains 18 litres. After 6 litres are used, how much remains?",
       "options": [
-        "26",
-        "30",
-        "34"
-      ],
-      "answer": 1,
-      "explanation": "Multiply 15 by 2.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "3",
-      "strand": "measurement",
-      "substrand": "MC",
-      "topic": "Measuring Capacity",
-      "standard": "MT.3.UM.MC.1",
-      "standardText": "OECS Grade 3: MC tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Remember",
-      "question": "32 litres are packed in 2-litre bottles. How many bottles are filled?",
-      "options": [
-        "16",
-        "18",
+        "10",
+        "12",
         "14"
       ],
-      "answer": 0,
-      "explanation": "Divide total litres by two.",
+      "answer": 1,
+      "explanation": "Subtract the amount used.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "3",
+      "strand": "measurement",
+      "substrand": "MC",
+      "topic": "Measuring Capacity",
+      "standard": "MT.3.UM.MC.1",
+      "standardText": "OECS Grade 3: MC tasks with grade-appropriate number size and operations.",
+      "bloomLevel": "Remember",
+      "question": "Three bottles each contain 6 litres. What is the total capacity?",
+      "options": [
+        "18",
+        "21",
+        "15"
+      ],
+      "answer": 0,
+      "explanation": "Multiply the number of bottles by their litre capacity.",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9535,16 +9535,16 @@
       "standard": "MT.3.UM.MC.1",
       "standardText": "OECS Grade 3: MC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "Convert 16 litres into millilitres.",
+      "question": "A container holds 20 litres of water and a second holds 7 litres. How many more litres does the first hold?",
       "options": [
-        "17,000",
-        "15,000",
-        "16,000"
+        "15",
+        "11",
+        "13"
       ],
       "answer": 2,
-      "explanation": "One litre contains 1,000 mL.",
+      "explanation": "Compare the capacities in litres.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9554,16 +9554,16 @@
       "standard": "MT.3.UM.MC.1",
       "standardText": "OECS Grade 3: MC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "A tank has 51 litres. 11 litres are used. How many remain?",
+      "question": "Two jugs contain 21 litres and 7 litres. What is their total in litres?",
       "options": [
-        "35",
-        "40",
-        "45"
+        "26",
+        "28",
+        "30"
       ],
       "answer": 1,
-      "explanation": "Subtract the used quantity from the total.",
+      "explanation": "Add litres to litres.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9573,16 +9573,16 @@
       "standard": "MT.3.UM.MC.1",
       "standardText": "OECS Grade 3: MC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "18 containers hold 2 litres each. What is their total capacity?",
+      "question": "A tank contains 22 litres. After 7 litres are used, how much remains?",
       "options": [
-        "36",
-        "40",
-        "32"
+        "15",
+        "17",
+        "13"
       ],
       "answer": 0,
-      "explanation": "Multiply 18 by 2.",
+      "explanation": "Subtract the amount used.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9592,16 +9592,16 @@
       "standard": "MT.3.UM.MC.1",
       "standardText": "OECS Grade 3: MC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "38 litres are packed in 2-litre bottles. How many bottles are filled?",
+      "question": "Three bottles each contain 7 litres. What is the total capacity?",
       "options": [
-        "21",
-        "17",
-        "19"
+        "24",
+        "18",
+        "21"
       ],
       "answer": 2,
-      "explanation": "Divide total litres by two.",
+      "explanation": "Multiply the number of bottles by their litre capacity.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9611,14 +9611,14 @@
       "standard": "MT.3.UM.MC.1",
       "standardText": "OECS Grade 3: MC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Convert 19 litres into millilitres.",
+      "question": "A container holds 24 litres of water and a second holds 8 litres. How many more litres does the first hold?",
       "options": [
-        "18,000",
-        "19,000",
-        "20,000"
+        "14",
+        "16",
+        "18"
       ],
       "answer": 1,
-      "explanation": "One litre contains 1,000 mL.",
+      "explanation": "Compare the capacities in litres.",
       "visual": {
         "kind": "bars",
         "labels": [
@@ -9632,7 +9632,7 @@
         "title": "Capacity in litres"
       },
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9642,14 +9642,14 @@
       "standard": "MT.3.UM.MC.1",
       "standardText": "OECS Grade 3: MC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "A tank has 60 litres. 14 litres are used. How many remain?",
+      "question": "Two jugs contain 25 litres and 8 litres. What is their total in litres?",
       "options": [
-        "46",
-        "51",
-        "41"
+        "33",
+        "35",
+        "31"
       ],
       "answer": 0,
-      "explanation": "Subtract the used quantity from the total.",
+      "explanation": "Add litres to litres.",
       "visual": {
         "kind": "bars",
         "labels": [
@@ -9663,7 +9663,7 @@
         "title": "Capacity in litres"
       },
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9673,16 +9673,16 @@
       "standard": "MT.3.UM.MM.1",
       "standardText": "OECS Grade 3: MM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "Express 13 kg in grams.",
+      "question": "A parcel has mass 22 kg and another has mass 8 kg. How much heavier is the first?",
       "options": [
-        "13,000",
-        "14,000",
-        "12,000"
+        "14",
+        "16",
+        "12"
       ],
       "answer": 0,
-      "explanation": "1 kg = 1,000 grams.",
+      "explanation": "Subtract the lighter mass from the heavier mass.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9692,35 +9692,16 @@
       "standard": "MT.3.UM.MM.1",
       "standardText": "OECS Grade 3: MM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "Two sacks weigh 42 kg and 8 kg. What is their combined mass?",
+      "question": "Two containers have masses 24 kg and 9 kg. What is their combined mass?",
       "options": [
-        "55",
-        "45",
-        "50"
-      ],
-      "answer": 2,
-      "explanation": "Add the two masses.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "3",
-      "strand": "measurement",
-      "substrand": "MM",
-      "topic": "Measuring Mass",
-      "standard": "MT.3.UM.MM.1",
-      "standardText": "OECS Grade 3: MM tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Remember",
-      "question": "A shipment weighs 45 kg. 9 kg are removed. How much remains?",
-      "options": [
+        "35",
         "31",
-        "36",
-        "41"
+        "33"
       ],
-      "answer": 1,
-      "explanation": "Subtract the removed mass.",
+      "answer": 2,
+      "explanation": "Add the two masses in kg.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9730,54 +9711,16 @@
       "standard": "MT.3.UM.MM.1",
       "standardText": "OECS Grade 3: MM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "Four sacks each weigh 10 kg. Find their total mass.",
+      "question": "A sack weighs 26 kg. After removing 10 kg, what is its mass?",
       "options": [
-        "40",
-        "44",
-        "36"
-      ],
-      "answer": 0,
-      "explanation": "Four equal groups of 10 kg.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "3",
-      "strand": "measurement",
-      "substrand": "MM",
-      "topic": "Measuring Mass",
-      "standard": "MT.3.UM.MM.1",
-      "standardText": "OECS Grade 3: MM tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Understand",
-      "question": "Express 16 kg in grams.",
-      "options": [
-        "17,000",
-        "15,000",
-        "16,000"
-      ],
-      "answer": 2,
-      "explanation": "1 kg = 1,000 grams.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "3",
-      "strand": "measurement",
-      "substrand": "MM",
-      "topic": "Measuring Mass",
-      "standard": "MT.3.UM.MM.1",
-      "standardText": "OECS Grade 3: MM tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Understand",
-      "question": "Two sacks weigh 51 kg and 11 kg. What is their combined mass?",
-      "options": [
-        "57",
-        "62",
-        "67"
+        "14",
+        "16",
+        "18"
       ],
       "answer": 1,
-      "explanation": "Add the two masses.",
+      "explanation": "Subtract the removed kilograms.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9786,17 +9729,17 @@
       "topic": "Measuring Mass",
       "standard": "MT.3.UM.MM.1",
       "standardText": "OECS Grade 3: MM tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Understand",
-      "question": "A shipment weighs 54 kg. 12 kg are removed. How much remains?",
+      "bloomLevel": "Remember",
+      "question": "A farmer has three baskets each with a mass of 11 kg. What is their total mass?",
       "options": [
-        "42",
-        "47",
-        "37"
+        "33",
+        "36",
+        "30"
       ],
       "answer": 0,
-      "explanation": "Subtract the removed mass.",
+      "explanation": "Multiply mass per basket by three.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9806,16 +9749,73 @@
       "standard": "MT.3.UM.MM.1",
       "standardText": "OECS Grade 3: MM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "Four sacks each weigh 13 kg. Find their total mass.",
+      "question": "A parcel has mass 30 kg and another has mass 12 kg. How much heavier is the first?",
       "options": [
-        "56",
-        "48",
-        "52"
+        "20",
+        "16",
+        "18"
       ],
       "answer": 2,
-      "explanation": "Four equal groups of 13 kg.",
+      "explanation": "Subtract the lighter mass from the heavier mass.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "3",
+      "strand": "measurement",
+      "substrand": "MM",
+      "topic": "Measuring Mass",
+      "standard": "MT.3.UM.MM.1",
+      "standardText": "OECS Grade 3: MM tasks with grade-appropriate number size and operations.",
+      "bloomLevel": "Understand",
+      "question": "Two containers have masses 32 kg and 13 kg. What is their combined mass?",
+      "options": [
+        "43",
+        "45",
+        "47"
+      ],
+      "answer": 1,
+      "explanation": "Add the two masses in kg.",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "3",
+      "strand": "measurement",
+      "substrand": "MM",
+      "topic": "Measuring Mass",
+      "standard": "MT.3.UM.MM.1",
+      "standardText": "OECS Grade 3: MM tasks with grade-appropriate number size and operations.",
+      "bloomLevel": "Understand",
+      "question": "A sack weighs 34 kg. After removing 14 kg, what is its mass?",
+      "options": [
+        "20",
+        "22",
+        "18"
+      ],
+      "answer": 0,
+      "explanation": "Subtract the removed kilograms.",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "3",
+      "strand": "measurement",
+      "substrand": "MM",
+      "topic": "Measuring Mass",
+      "standard": "MT.3.UM.MM.1",
+      "standardText": "OECS Grade 3: MM tasks with grade-appropriate number size and operations.",
+      "bloomLevel": "Understand",
+      "question": "A farmer has three baskets each with a mass of 15 kg. What is their total mass?",
+      "options": [
+        "48",
+        "42",
+        "45"
+      ],
+      "answer": 2,
+      "explanation": "Multiply mass per basket by three.",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9825,14 +9825,14 @@
       "standard": "MT.3.UM.MM.1",
       "standardText": "OECS Grade 3: MM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Express 19 kg in grams.",
+      "question": "A parcel has mass 38 kg and another has mass 16 kg. How much heavier is the first?",
       "options": [
-        "18,000",
-        "19,000",
-        "20,000"
+        "20",
+        "22",
+        "24"
       ],
       "answer": 1,
-      "explanation": "1 kg = 1,000 grams.",
+      "explanation": "Subtract the lighter mass from the heavier mass.",
       "visual": {
         "kind": "bars",
         "labels": [
@@ -9846,7 +9846,7 @@
         "title": "Mass in kilograms"
       },
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9856,14 +9856,14 @@
       "standard": "MT.3.UM.MM.1",
       "standardText": "OECS Grade 3: MM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Two sacks weigh 60 kg and 14 kg. What is their combined mass?",
+      "question": "Two containers have masses 40 kg and 17 kg. What is their combined mass?",
       "options": [
-        "74",
-        "79",
-        "69"
+        "57",
+        "59",
+        "55"
       ],
       "answer": 0,
-      "explanation": "Add the two masses.",
+      "explanation": "Add the two masses in kg.",
       "visual": {
         "kind": "bars",
         "labels": [
@@ -9877,7 +9877,7 @@
         "title": "Mass in kilograms"
       },
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -9887,14 +9887,16 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Remember",
-      "question": "Which tool tells time?",
+      "question": "A lesson begins at 8:00 a.m. and lasts 30 minutes. At what hour and minute does it end?",
       "options": [
-        "clock",
-        "scale",
-        "ruler"
+        "8:30 a.m.",
+        "8:45 a.m.",
+        "8:15 a.m."
       ],
       "answer": 0,
-      "explanation": "The correct choice is clock."
+      "explanation": "Half an hour is 30 minutes.",
+      "calibrationVersion": "OECS-2026-12-reviewed",
+      "difficulty": "Grade-level"
     },
     {
       "grade": "3",
@@ -9904,14 +9906,16 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Remember",
-      "question": "Which comes first in a day?",
+      "question": "A meeting starts at 9:15 a.m. and lasts 30 minutes. At what time does it end?",
       "options": [
-        "evening",
-        "night",
-        "morning"
+        "10:00 a.m.",
+        "9:30 a.m.",
+        "9:45 a.m."
       ],
       "answer": 2,
-      "explanation": "The correct choice is morning."
+      "explanation": "Quarter past plus half an hour equals quarter to the next hour.",
+      "calibrationVersion": "OECS-2026-12-reviewed",
+      "difficulty": "Grade-level"
     },
     {
       "grade": "3",
@@ -9921,14 +9925,16 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Understand",
-      "question": "It is 5 o'clock. What hour will it be 6 hour(s) later?",
+      "question": "A class starts at 10:00 a.m. and ends at 10:45 a.m. How many minutes has passed?",
       "options": [
-        "13",
-        "11",
-        "12"
+        "30",
+        "45",
+        "60"
       ],
       "answer": 1,
-      "explanation": "The correct answer is 11."
+      "explanation": "Three quarter hours make 45 minutes.",
+      "calibrationVersion": "OECS-2026-12-reviewed",
+      "difficulty": "Grade-level"
     },
     {
       "grade": "3",
@@ -9938,14 +9944,16 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Understand",
-      "question": "It is 6 o'clock. What hour will it be 7 hour(s) later?",
+      "question": "An activity begins at 7:15 a.m. and ends at 7:45 a.m. How many minutes does it last?",
       "options": [
-        "1",
-        "2",
-        "3"
+        "30",
+        "45",
+        "15"
       ],
       "answer": 0,
-      "explanation": "The correct answer is 1."
+      "explanation": "The time from quarter past to quarter to is 30 minutes.",
+      "calibrationVersion": "OECS-2026-12-reviewed",
+      "difficulty": "Grade-level"
     },
     {
       "grade": "3",
@@ -9955,14 +9963,16 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Understand",
-      "question": "It is 7 o'clock. What hour will it be 6 hour(s) later?",
+      "question": "A lesson begins at 8:00 a.m. and lasts 30 minutes. At what hour and minute does it end?",
       "options": [
-        "2",
-        "3",
-        "1"
+        "8:45 a.m.",
+        "8:15 a.m.",
+        "8:30 a.m."
       ],
       "answer": 2,
-      "explanation": "The correct answer is 1."
+      "explanation": "Half an hour is 30 minutes.",
+      "calibrationVersion": "OECS-2026-12-reviewed",
+      "difficulty": "Grade-level"
     },
     {
       "grade": "3",
@@ -9972,14 +9982,16 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Apply",
-      "question": "It is 5 o'clock. What hour will it be 7 hour(s) later?",
+      "question": "A meeting starts at 9:15 a.m. and lasts 30 minutes. At what time does it end?",
       "options": [
-        "14",
-        "12",
-        "13"
+        "9:30 a.m.",
+        "9:45 a.m.",
+        "10:00 a.m."
       ],
       "answer": 1,
-      "explanation": "The correct answer is 12."
+      "explanation": "Quarter past plus half an hour equals quarter to the next hour.",
+      "calibrationVersion": "OECS-2026-12-reviewed",
+      "difficulty": "Grade-level"
     },
     {
       "grade": "3",
@@ -9989,14 +10001,16 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Apply",
-      "question": "It is 6 o'clock. What hour will it be 6 hour(s) later?",
+      "question": "A class starts at 10:00 a.m. and ends at 10:45 a.m. How many minutes has passed?",
       "options": [
-        "12",
-        "13",
-        "14"
+        "45",
+        "60",
+        "30"
       ],
       "answer": 0,
-      "explanation": "The correct answer is 12."
+      "explanation": "Three quarter hours make 45 minutes.",
+      "calibrationVersion": "OECS-2026-12-reviewed",
+      "difficulty": "Grade-level"
     },
     {
       "grade": "3",
@@ -10006,14 +10020,16 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Apply",
-      "question": "It is 7 o'clock. What hour will it be 7 hour(s) later?",
+      "question": "An activity begins at 7:15 a.m. and ends at 7:45 a.m. How many minutes does it last?",
       "options": [
-        "3",
-        "4",
-        "2"
+        "45",
+        "15",
+        "30"
       ],
       "answer": 2,
-      "explanation": "The correct answer is 2."
+      "explanation": "The time from quarter past to quarter to is 30 minutes.",
+      "calibrationVersion": "OECS-2026-12-reviewed",
+      "difficulty": "Grade-level"
     },
     {
       "grade": "3",
@@ -10023,19 +10039,21 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Analyse",
-      "question": "A learner wrote 191. Analyse their answer to this problem: A ferry travels for 3 hours and 10 minutes. How many minutes is that? What correction is justified?",
+      "question": "A lesson begins at 8:00 a.m. and lasts 30 minutes. At what hour and minute does it end?",
       "options": [
-        "Use 192; a larger number is always more accurate.",
-        "Keep 191; the first attempt never needs checking.",
-        "Use 190; Convert hours to minutes (60 each) and add 10."
+        "8:15 a.m.",
+        "8:30 a.m.",
+        "8:45 a.m."
       ],
-      "answer": 2,
-      "explanation": "The justified correction is 190. Convert hours to minutes (60 each) and add 10.",
+      "answer": 1,
+      "explanation": "Half an hour is 30 minutes.",
       "visual": {
         "kind": "clock",
         "hour": 3,
         "minute": 10
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed",
+      "difficulty": "Applied"
     },
     {
       "grade": "3",
@@ -10045,19 +10063,21 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Analyse",
-      "question": "A learner wrote 121. Analyse their answer to this problem: A ferry travels for 2 hours and 0 minutes. How many minutes is that? What correction is justified?",
+      "question": "A meeting starts at 9:15 a.m. and lasts 30 minutes. At what time does it end?",
       "options": [
-        "Use 120; Convert hours to minutes (60 each) and add 0.",
-        "Keep 121; the first attempt never needs checking.",
-        "Use 122; a larger number is always more accurate."
+        "9:45 a.m.",
+        "10:00 a.m.",
+        "9:30 a.m."
       ],
       "answer": 0,
-      "explanation": "The justified correction is 120. Convert hours to minutes (60 each) and add 0.",
+      "explanation": "Quarter past plus half an hour equals quarter to the next hour.",
       "visual": {
         "kind": "clock",
         "hour": 2,
         "minute": 0
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed",
+      "difficulty": "Applied"
     },
     {
       "grade": "3",
@@ -10067,16 +10087,16 @@
       "standard": "MT.3.UM.MW.1",
       "standardText": "OECS Grade 3: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "A family pays EC$15 for groceries and EC$8 for supplies. What is the total?",
+      "question": "Groceries cost EC$14 and a drink costs EC$8. What is the total bill?",
       "options": [
-        "23",
-        "28",
-        "18"
+        "22",
+        "24",
+        "20"
       ],
       "answer": 0,
       "explanation": "Add the two costs.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -10086,16 +10106,16 @@
       "standard": "MT.3.UM.MW.1",
       "standardText": "OECS Grade 3: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "An order costs EC$25. A customer pays EC$30. What is the change?",
+      "question": "The bill is EC$24. A customer pays EC$30. How much change is due?",
       "options": [
-        "10",
-        "0",
-        "5"
+        "8",
+        "4",
+        "6"
       ],
       "answer": 2,
-      "explanation": "Payment minus total cost.",
+      "explanation": "Subtract the bill from the amount paid.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -10105,16 +10125,16 @@
       "standard": "MT.3.UM.MW.1",
       "standardText": "OECS Grade 3: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "Two passes cost EC$17 each. How much for both?",
+      "question": "Two exercise books each cost EC$16. How much for two?",
       "options": [
-        "29",
-        "34",
-        "39"
+        "30",
+        "32",
+        "34"
       ],
       "answer": 1,
-      "explanation": "Multiply price by 2.",
+      "explanation": "Double the price.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -10124,16 +10144,16 @@
       "standard": "MT.3.UM.MW.1",
       "standardText": "OECS Grade 3: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "Three books cost EC$11 each. What is the total price?",
+      "question": "Three markers each cost EC$11. How much for all three?",
       "options": [
         "33",
-        "38",
-        "28"
+        "36",
+        "30"
       ],
       "answer": 0,
-      "explanation": "Multiply price by 3.",
+      "explanation": "Multiply the unit price by three.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -10143,16 +10163,16 @@
       "standard": "MT.3.UM.MW.1",
       "standardText": "OECS Grade 3: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "A family pays EC$18 for groceries and EC$11 for supplies. What is the total?",
+      "question": "Groceries cost EC$18 and a drink costs EC$7. What is the total bill?",
       "options": [
-        "34",
-        "24",
-        "29"
+        "27",
+        "23",
+        "25"
       ],
       "answer": 2,
       "explanation": "Add the two costs.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -10162,16 +10182,16 @@
       "standard": "MT.3.UM.MW.1",
       "standardText": "OECS Grade 3: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "An order costs EC$31. A customer pays EC$36. What is the change?",
+      "question": "The bill is EC$27. A customer pays EC$35. How much change is due?",
       "options": [
-        "0",
-        "5",
+        "6",
+        "8",
         "10"
       ],
       "answer": 1,
-      "explanation": "Payment minus total cost.",
+      "explanation": "Subtract the bill from the amount paid.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -10181,16 +10201,16 @@
       "standard": "MT.3.UM.MW.1",
       "standardText": "OECS Grade 3: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "Two passes cost EC$20 each. How much for both?",
+      "question": "Two exercise books each cost EC$13. How much for two?",
       "options": [
-        "40",
-        "45",
-        "35"
+        "26",
+        "28",
+        "24"
       ],
       "answer": 0,
-      "explanation": "Multiply price by 2.",
+      "explanation": "Double the price.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -10200,16 +10220,16 @@
       "standard": "MT.3.UM.MW.1",
       "standardText": "OECS Grade 3: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "Three books cost EC$14 each. What is the total price?",
+      "question": "Three markers each cost EC$10. How much for all three?",
       "options": [
-        "47",
-        "37",
-        "42"
+        "33",
+        "27",
+        "30"
       ],
       "answer": 2,
-      "explanation": "Multiply price by 3.",
+      "explanation": "Multiply the unit price by three.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -10219,11 +10239,11 @@
       "standard": "MT.3.UM.MW.1",
       "standardText": "OECS Grade 3: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "A family pays EC$21 for groceries and EC$14 for supplies. What is the total?",
+      "question": "Groceries cost EC$15 and a drink costs EC$11. What is the total bill?",
       "options": [
-        "30",
-        "35",
-        "40"
+        "24",
+        "26",
+        "28"
       ],
       "answer": 1,
       "explanation": "Add the two costs.",
@@ -10232,7 +10252,7 @@
         "amount": 23
       },
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -10242,20 +10262,20 @@
       "standard": "MT.3.UM.MW.1",
       "standardText": "OECS Grade 3: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "An order costs EC$37. A customer pays EC$42. What is the change?",
+      "question": "The bill is EC$23. A customer pays EC$30. How much change is due?",
       "options": [
-        "5",
-        "10",
-        "0"
+        "7",
+        "9",
+        "5"
       ],
       "answer": 0,
-      "explanation": "Payment minus total cost.",
+      "explanation": "Subtract the bill from the amount paid.",
       "visual": {
         "kind": "money",
         "amount": 25
       },
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -11201,16 +11221,16 @@
       "standard": "MT.3.DH.DC.1",
       "standardText": "OECS Grade 3: DC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "The values 34, 26, 18 represent three days. Find their mean.",
+      "question": "A tally has 30 votes for cricket, 22 for football and 16 for netball. What is the highest tally?",
       "options": [
-        "24",
-        "26",
-        "28"
+        "28",
+        "30",
+        "32"
       ],
       "answer": 1,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 30 is the greatest.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -11277,16 +11297,16 @@
       "standard": "MT.3.DH.DC.1",
       "standardText": "OECS Grade 3: DC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "The values 40, 32, 24 represent three days. Find their mean.",
+      "question": "A tally has 38 votes for cricket, 30 for football and 24 for netball. What is the highest tally?",
       "options": [
-        "32",
-        "34",
-        "30"
+        "38",
+        "40",
+        "36"
       ],
       "answer": 0,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 38 is the greatest.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -11419,16 +11439,16 @@
       "standard": "MT.3.DH.DR.1",
       "standardText": "OECS Grade 3: DR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "The values 34, 26, 18 represent three days. Find their mean.",
+      "question": "A tally has 30 votes for cricket, 22 for football and 16 for netball. What is the highest tally?",
       "options": [
-        "24",
-        "26",
-        "28"
+        "28",
+        "30",
+        "32"
       ],
       "answer": 1,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 30 is the greatest.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -11495,16 +11515,16 @@
       "standard": "MT.3.DH.DR.1",
       "standardText": "OECS Grade 3: DR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "The values 40, 32, 24 represent three days. Find their mean.",
+      "question": "A tally has 38 votes for cricket, 30 for football and 24 for netball. What is the highest tally?",
       "options": [
-        "32",
-        "34",
-        "30"
+        "38",
+        "40",
+        "36"
       ],
       "answer": 0,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 38 is the greatest.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -11637,16 +11657,16 @@
       "standard": "MT.3.DH.DI.1",
       "standardText": "OECS Grade 3: DI tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "The values 34, 26, 18 represent three days. Find their mean.",
+      "question": "A tally has 30 votes for cricket, 22 for football and 16 for netball. What is the highest tally?",
       "options": [
-        "24",
-        "26",
-        "28"
+        "28",
+        "30",
+        "32"
       ],
       "answer": 1,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 30 is the greatest.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -11713,16 +11733,16 @@
       "standard": "MT.3.DH.DI.1",
       "standardText": "OECS Grade 3: DI tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "The values 40, 32, 24 represent three days. Find their mean.",
+      "question": "A tally has 38 votes for cricket, 30 for football and 24 for netball. What is the highest tally?",
       "options": [
-        "32",
-        "34",
-        "30"
+        "38",
+        "40",
+        "36"
       ],
       "answer": 0,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 38 is the greatest.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -12045,16 +12065,16 @@
       "standard": "MT.4.NS.OS.1",
       "standardText": "OECS Grade 4: OS tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "Calculate 11 × 5.",
+      "question": "Calculate 17 × 3.",
       "options": [
-        "55",
-        "60",
-        "50"
+        "51",
+        "54",
+        "48"
       ],
       "answer": 0,
-      "explanation": "Multiply 11 by 5.",
+      "explanation": "Multiply a two-digit number by a one-digit number.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -12064,16 +12084,16 @@
       "standard": "MT.4.NS.OS.1",
       "standardText": "OECS Grade 4: OS tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "Find 72 ÷ 6.",
+      "question": "Find 54 ÷ 3.",
       "options": [
-        "14",
-        "10",
-        "12"
+        "20",
+        "16",
+        "18"
       ],
       "answer": 2,
-      "explanation": "Use inverse multiplication 12 × 6.",
+      "explanation": "Use inverse multiplication 18 × 3.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -12121,16 +12141,16 @@
       "standard": "MT.4.NS.OS.1",
       "standardText": "OECS Grade 4: OS tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "Calculate 14 × 6.",
+      "question": "Calculate 21 × 4.",
       "options": [
-        "90",
-        "78",
+        "88",
+        "80",
         "84"
       ],
       "answer": 2,
-      "explanation": "Multiply 14 by 6.",
+      "explanation": "Multiply a two-digit number by a one-digit number.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -12140,16 +12160,16 @@
       "standard": "MT.4.NS.OS.1",
       "standardText": "OECS Grade 4: OS tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "Find 105 ÷ 7.",
+      "question": "Find 88 ÷ 4.",
       "options": [
-        "13",
-        "15",
-        "17"
+        "20",
+        "22",
+        "24"
       ],
       "answer": 1,
-      "explanation": "Use inverse multiplication 15 × 7.",
+      "explanation": "Use inverse multiplication 22 × 4.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -13628,16 +13648,16 @@
       "standard": "MT.4.UM.MW.1",
       "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "A family pays EC$29 for groceries and EC$16 for supplies. What is the total?",
+      "question": "Groceries cost EC$27 and a drink costs EC$13. What is the total bill?",
       "options": [
-        "50",
-        "40",
-        "45"
+        "42",
+        "38",
+        "40"
       ],
       "answer": 2,
       "explanation": "Add the two costs.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -13647,16 +13667,16 @@
       "standard": "MT.4.UM.MW.1",
       "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "An order costs EC$47. A customer pays EC$57. What is the change?",
+      "question": "The bill is EC$42. A customer pays EC$50. How much change is due?",
       "options": [
-        "5",
-        "10",
-        "15"
+        "6",
+        "8",
+        "10"
       ],
       "answer": 1,
-      "explanation": "Payment minus total cost.",
+      "explanation": "Subtract the bill from the amount paid.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -13666,54 +13686,54 @@
       "standard": "MT.4.UM.MW.1",
       "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "Two passes cost EC$31 each. How much for both?",
+      "question": "Two exercise books each cost EC$29. How much for two?",
       "options": [
-        "62",
-        "67",
-        "57"
-      ],
-      "answer": 0,
-      "explanation": "Multiply price by 2.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "4",
-      "strand": "measurement",
-      "substrand": "MW",
-      "topic": "Money Works",
-      "standard": "MT.4.UM.MW.1",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Remember",
-      "question": "Three books cost EC$19 each. What is the total price?",
-      "options": [
-        "62",
-        "52",
-        "57"
-      ],
-      "answer": 2,
-      "explanation": "Multiply price by 3.",
-      "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "4",
-      "strand": "measurement",
-      "substrand": "MW",
-      "topic": "Money Works",
-      "standard": "MT.4.UM.MW.1",
-      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Understand",
-      "question": "A family pays EC$32 for groceries and EC$19 for supplies. What is the total?",
-      "options": [
-        "46",
-        "51",
+        "58",
+        "60",
         "56"
       ],
+      "answer": 0,
+      "explanation": "Double the price.",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "4",
+      "strand": "measurement",
+      "substrand": "MW",
+      "topic": "Money Works",
+      "standard": "MT.4.UM.MW.1",
+      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "bloomLevel": "Remember",
+      "question": "Three markers each cost EC$16. How much for all three?",
+      "options": [
+        "51",
+        "45",
+        "48"
+      ],
+      "answer": 2,
+      "explanation": "Multiply the unit price by three.",
+      "difficulty": "Grade-level",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "4",
+      "strand": "measurement",
+      "substrand": "MW",
+      "topic": "Money Works",
+      "standard": "MT.4.UM.MW.1",
+      "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
+      "bloomLevel": "Understand",
+      "question": "Groceries cost EC$31 and a drink costs EC$17. What is the total bill?",
+      "options": [
+        "46",
+        "48",
+        "50"
+      ],
       "answer": 1,
       "explanation": "Add the two costs.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -13723,16 +13743,16 @@
       "standard": "MT.4.UM.MW.1",
       "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "An order costs EC$53. A customer pays EC$63. What is the change?",
+      "question": "The bill is EC$50. A customer pays EC$55. How much change is due?",
       "options": [
-        "10",
-        "15",
-        "5"
+        "5",
+        "7",
+        "3"
       ],
       "answer": 0,
-      "explanation": "Payment minus total cost.",
+      "explanation": "Subtract the bill from the amount paid.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -13742,16 +13762,16 @@
       "standard": "MT.4.UM.MW.1",
       "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "Two passes cost EC$34 each. How much for both?",
+      "question": "Two exercise books each cost EC$33. How much for two?",
       "options": [
-        "73",
-        "63",
-        "68"
+        "68",
+        "64",
+        "66"
       ],
       "answer": 2,
-      "explanation": "Multiply price by 2.",
+      "explanation": "Double the price.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -13761,16 +13781,16 @@
       "standard": "MT.4.UM.MW.1",
       "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "Three books cost EC$22 each. What is the total price?",
+      "question": "Three markers each cost EC$13. How much for all three?",
       "options": [
-        "61",
-        "66",
-        "71"
+        "36",
+        "39",
+        "42"
       ],
       "answer": 1,
-      "explanation": "Multiply price by 3.",
+      "explanation": "Multiply the unit price by three.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -13780,11 +13800,11 @@
       "standard": "MT.4.UM.MW.1",
       "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "A family pays EC$35 for groceries and EC$22 for supplies. What is the total?",
+      "question": "Groceries cost EC$26 and a drink costs EC$14. What is the total bill?",
       "options": [
-        "57",
-        "62",
-        "52"
+        "40",
+        "42",
+        "38"
       ],
       "answer": 0,
       "explanation": "Add the two costs.",
@@ -13793,7 +13813,7 @@
         "amount": 22
       },
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -13803,20 +13823,20 @@
       "standard": "MT.4.UM.MW.1",
       "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "An order costs EC$59. A customer pays EC$69. What is the change?",
+      "question": "The bill is EC$42. A customer pays EC$50. How much change is due?",
       "options": [
-        "15",
-        "5",
-        "10"
+        "10",
+        "6",
+        "8"
       ],
       "answer": 2,
-      "explanation": "Payment minus total cost.",
+      "explanation": "Subtract the bill from the amount paid.",
       "visual": {
         "kind": "money",
         "amount": 24
       },
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -14762,16 +14782,16 @@
       "standard": "MT.4.DH.DC.1",
       "standardText": "OECS Grade 4: DC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "The values 85, 65, 45 represent three days. Find their mean.",
+      "question": "A tally has 75 votes for cricket, 55 for football and 40 for netball. What is the highest tally?",
       "options": [
-        "65",
-        "70",
-        "60"
+        "75",
+        "80",
+        "70"
       ],
       "answer": 0,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 75 is the greatest.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -14838,16 +14858,16 @@
       "standard": "MT.4.DH.DC.1",
       "standardText": "OECS Grade 4: DC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "The values 100, 80, 60 represent three days. Find their mean.",
+      "question": "A tally has 95 votes for cricket, 75 for football and 60 for netball. What is the highest tally?",
       "options": [
-        "85",
-        "75",
-        "80"
+        "100",
+        "90",
+        "95"
       ],
       "answer": 2,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 95 is the greatest.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -14980,16 +15000,16 @@
       "standard": "MT.4.DH.DR.1",
       "standardText": "OECS Grade 4: DR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "The values 85, 65, 45 represent three days. Find their mean.",
+      "question": "A tally has 75 votes for cricket, 55 for football and 40 for netball. What is the highest tally?",
       "options": [
-        "65",
-        "70",
-        "60"
+        "75",
+        "80",
+        "70"
       ],
       "answer": 0,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 75 is the greatest.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -15056,16 +15076,16 @@
       "standard": "MT.4.DH.DR.1",
       "standardText": "OECS Grade 4: DR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "The values 100, 80, 60 represent three days. Find their mean.",
+      "question": "A tally has 95 votes for cricket, 75 for football and 60 for netball. What is the highest tally?",
       "options": [
-        "85",
-        "75",
-        "80"
+        "100",
+        "90",
+        "95"
       ],
       "answer": 2,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 95 is the greatest.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -15198,16 +15218,16 @@
       "standard": "MT.4.DH.DI.1",
       "standardText": "OECS Grade 4: DI tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "The values 85, 65, 45 represent three days. Find their mean.",
+      "question": "A tally has 75 votes for cricket, 55 for football and 40 for netball. What is the highest tally?",
       "options": [
-        "65",
-        "70",
-        "60"
+        "75",
+        "80",
+        "70"
       ],
       "answer": 0,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 75 is the greatest.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -15274,16 +15294,16 @@
       "standard": "MT.4.DH.DI.1",
       "standardText": "OECS Grade 4: DI tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "The values 100, 80, 60 represent three days. Find their mean.",
+      "question": "A tally has 95 votes for cricket, 75 for football and 60 for netball. What is the highest tally?",
       "options": [
-        "85",
-        "75",
-        "80"
+        "100",
+        "90",
+        "95"
       ],
       "answer": 2,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 95 is the greatest.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -15625,16 +15645,16 @@
       "standard": "MT.5.NS.OS.1",
       "standardText": "OECS Grade 5: OS tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "Find 405 ÷ 15.",
+      "question": "Find 188 ÷ 4.",
       "options": [
-        "25",
-        "27",
-        "29"
+        "44",
+        "47",
+        "50"
       ],
       "answer": 1,
-      "explanation": "Use inverse multiplication 27 × 15.",
+      "explanation": "Use 47 × 4 to verify three-digit divided by a one-digit divisor.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -15701,16 +15721,16 @@
       "standard": "MT.5.NS.OS.1",
       "standardText": "OECS Grade 5: OS tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "Find 480 ÷ 16.",
+      "question": "Find 255 ÷ 5.",
       "options": [
-        "30",
-        "32",
-        "28"
+        "51",
+        "54",
+        "48"
       ],
       "answer": 0,
-      "explanation": "Use inverse multiplication 30 × 16.",
+      "explanation": "Use 51 × 5 to verify three-digit divided by a one-digit divisor.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -18323,16 +18343,16 @@
       "standard": "MT.5.DH.DC.1",
       "standardText": "OECS Grade 5: DC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "The values 204, 156, 108 represent three days. Find their mean.",
+      "question": "Find the median of 96, 180, 132.",
       "options": [
-        "168",
         "144",
-        "156"
+        "120",
+        "132"
       ],
       "answer": 2,
-      "explanation": "Add values then divide by three.",
+      "explanation": "Order from smallest to largest and select the middle value.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -18399,16 +18419,16 @@
       "standard": "MT.5.DH.DC.1",
       "standardText": "OECS Grade 5: DC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "The values 240, 192, 144 represent three days. Find their mean.",
+      "question": "Find the median of 144, 228, 180.",
       "options": [
+        "168",
         "180",
-        "192",
-        "204"
+        "192"
       ],
       "answer": 1,
-      "explanation": "Add values then divide by three.",
+      "explanation": "Order from smallest to largest and select the middle value.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -18541,16 +18561,16 @@
       "standard": "MT.5.DH.DR.1",
       "standardText": "OECS Grade 5: DR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "The values 204, 156, 108 represent three days. Find their mean.",
+      "question": "Find the median of 96, 180, 132.",
       "options": [
-        "168",
         "144",
-        "156"
+        "120",
+        "132"
       ],
       "answer": 2,
-      "explanation": "Add values then divide by three.",
+      "explanation": "Order from smallest to largest and select the middle value.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -18617,16 +18637,16 @@
       "standard": "MT.5.DH.DR.1",
       "standardText": "OECS Grade 5: DR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "The values 240, 192, 144 represent three days. Find their mean.",
+      "question": "Find the median of 144, 228, 180.",
       "options": [
+        "168",
         "180",
-        "192",
-        "204"
+        "192"
       ],
       "answer": 1,
-      "explanation": "Add values then divide by three.",
+      "explanation": "Order from smallest to largest and select the middle value.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -18759,16 +18779,16 @@
       "standard": "MT.5.DH.DI.1",
       "standardText": "OECS Grade 5: DI tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Remember",
-      "question": "The values 204, 156, 108 represent three days. Find their mean.",
+      "question": "Find the median of 96, 180, 132.",
       "options": [
-        "168",
         "144",
-        "156"
+        "120",
+        "132"
       ],
       "answer": 2,
-      "explanation": "Add values then divide by three.",
+      "explanation": "Order from smallest to largest and select the middle value.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -18835,16 +18855,16 @@
       "standard": "MT.5.DH.DI.1",
       "standardText": "OECS Grade 5: DI tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Understand",
-      "question": "The values 240, 192, 144 represent three days. Find their mean.",
+      "question": "Find the median of 144, 228, 180.",
       "options": [
+        "168",
         "180",
-        "192",
-        "204"
+        "192"
       ],
       "answer": 1,
-      "explanation": "Add values then divide by three.",
+      "explanation": "Order from smallest to largest and select the middle value.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -33030,16 +33050,16 @@
       "standard": "MT.3.NS.OS.1",
       "standardText": "OECS Grade 3: OS tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Calculate 17 × 7.",
+      "question": "Calculate 33 × 4.",
       "options": [
-        "126",
-        "112",
-        "119"
+        "136",
+        "128",
+        "132"
       ],
       "answer": 2,
-      "explanation": "Multiply 17 by 7.",
+      "explanation": "Multiply a two-digit number by 4, as required in Grade 3.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33116,21 +33136,21 @@
       "standard": "MT.3.NS.OS.1",
       "standardText": "OECS Grade 3: OS tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Calculate 20 × 8.",
+      "question": "Analyse the situation and identify the accurate outcome: Calculate 37 × 5.",
       "options": [
-        "152",
-        "160",
-        "168"
+        "180",
+        "185",
+        "190"
       ],
       "answer": 1,
-      "explanation": "Multiply 20 by 8.",
+      "explanation": "Multiply a two-digit number by 5, as required in Grade 3.",
       "difficulty": "Extended",
       "visual": {
         "kind": "dots",
         "count": 16,
         "title": "Mango counters (sample)"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33212,21 +33232,21 @@
       "standard": "MT.3.NS.OS.1",
       "standardText": "OECS Grade 3: OS tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Calculate 23 × 9.",
+      "question": "Evaluate these conclusions and select the justified one: Calculate 41 × 6.",
       "options": [
-        "207 — Multiply 23 by 9.",
-        "216 — The greatest estimate is always correct.",
-        "198 — Calculation is not necessary."
+        "246 — Multiply a two-digit number by 6, as required in Grade 3.",
+        "252 — The larger estimate is necessarily correct.",
+        "240 — No calculation is needed."
       ],
       "answer": 0,
-      "explanation": "Multiply 23 by 9.",
+      "explanation": "Multiply a two-digit number by 6, as required in Grade 3.",
       "difficulty": "Extended",
       "visual": {
         "kind": "dots",
         "count": 16,
         "title": "Mango counters (sample)"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33720,16 +33740,16 @@
       "standard": "MT.3.UM.LM.1",
       "standardText": "OECS Grade 3: LM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "What is the perimeter of a 21 m by 15 m rectangular court?",
+      "question": "A metre stick is 100 cm long. A piece measuring 57 cm is cut off. How many centimetres remain?",
       "options": [
-        "76",
-        "68",
-        "72"
+        "46",
+        "40",
+        "43"
       ],
       "answer": 2,
-      "explanation": "Double the sum of length and width.",
+      "explanation": "100−57 cm remain.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33739,16 +33759,16 @@
       "standard": "MT.3.UM.LM.1",
       "standardText": "OECS Grade 3: LM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "A ribbon is 22 m and 16 cm long. Give its total length in centimetres.",
+      "question": "One ribbon measures 59 cm and another measures 29 cm. What is their combined length in cm?",
       "options": [
-        "2,116",
-        "2,216",
-        "2,316"
+        "86",
+        "88",
+        "90"
       ],
       "answer": 1,
-      "explanation": "Convert metres to centimetres and add 16.",
+      "explanation": "Add the two measurements.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33758,20 +33778,20 @@
       "standard": "MT.3.UM.LM.1",
       "standardText": "OECS Grade 3: LM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Convert 22 metres to centimetres.",
+      "question": "Analyse the situation and identify the accurate outcome: A ribbon is 61 cm long and a second is 30 cm long. How much longer is the first?",
       "options": [
-        "2,200",
-        "2,300",
-        "2,100"
+        "31",
+        "33",
+        "29"
       ],
       "answer": 0,
-      "explanation": "Multiply metres by 100.",
+      "explanation": "Subtract the shorter length from the longer one.",
       "difficulty": "Extended",
       "visual": {
         "kind": "ruler",
         "units": 19
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33781,20 +33801,20 @@
       "standard": "MT.3.UM.LM.1",
       "standardText": "OECS Grade 3: LM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: A walk is 23 km, and a second walk is 17 km. How much longer is the first?",
+      "question": "Analyse the situation and identify the accurate outcome: A rectangular frame is 63 cm long and 31 cm wide. What is its perimeter in cm?",
       "options": [
-        "8",
-        "4",
-        "6"
+        "192",
+        "184",
+        "188"
       ],
       "answer": 2,
-      "explanation": "Subtract 17 from 23.",
+      "explanation": "Add all four sides, or calculate 2×(63+31).",
       "difficulty": "Extended",
       "visual": {
         "kind": "ruler",
         "units": 17
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33804,20 +33824,20 @@
       "standard": "MT.3.UM.LM.1",
       "standardText": "OECS Grade 3: LM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: What is the perimeter of a 24 m by 18 m rectangular court?",
+      "question": "Analyse the situation and identify the accurate outcome: A metre stick is 100 cm long. A piece measuring 65 cm is cut off. How many centimetres remain?",
       "options": [
-        "80",
-        "84",
-        "88"
+        "32",
+        "35",
+        "38"
       ],
       "answer": 1,
-      "explanation": "Double the sum of length and width.",
+      "explanation": "100−65 cm remain.",
       "difficulty": "Extended",
       "visual": {
         "kind": "ruler",
         "units": 19
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33827,20 +33847,20 @@
       "standard": "MT.3.UM.LM.1",
       "standardText": "OECS Grade 3: LM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: A ribbon is 25 m and 19 cm long. Give its total length in centimetres.",
+      "question": "Analyse the situation and identify the accurate outcome: One ribbon measures 67 cm and another measures 33 cm. What is their combined length in cm?",
       "options": [
-        "2,519",
-        "2,619",
-        "2,419"
+        "100",
+        "102",
+        "98"
       ],
       "answer": 0,
-      "explanation": "Convert metres to centimetres and add 19.",
+      "explanation": "Add the two measurements.",
       "difficulty": "Extended",
       "visual": {
         "kind": "ruler",
         "units": 16
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33850,20 +33870,20 @@
       "standard": "MT.3.UM.LM.1",
       "standardText": "OECS Grade 3: LM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Convert 25 metres to centimetres.",
+      "question": "Evaluate these conclusions and select the justified one: A ribbon is 69 cm long and a second is 34 cm long. How much longer is the first?",
       "options": [
-        "2,600 — The greatest estimate is always correct.",
-        "2,400 — Calculation is not necessary.",
-        "2,500 — Multiply metres by 100."
+        "37 — The larger estimate is necessarily correct.",
+        "33 — No calculation is needed.",
+        "35 — Subtract the shorter length from the longer one."
       ],
       "answer": 2,
-      "explanation": "Multiply metres by 100.",
+      "explanation": "Subtract the shorter length from the longer one.",
       "difficulty": "Extended",
       "visual": {
         "kind": "ruler",
         "units": 18
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33873,20 +33893,20 @@
       "standard": "MT.3.UM.LM.1",
       "standardText": "OECS Grade 3: LM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: A walk is 26 km, and a second walk is 20 km. How much longer is the first?",
+      "question": "Evaluate these conclusions and select the justified one: A rectangular frame is 71 cm long and 35 cm wide. What is its perimeter in cm?",
       "options": [
-        "4 — Calculation is not necessary.",
-        "6 — Subtract 20 from 26.",
-        "8 — The greatest estimate is always correct."
+        "208 — No calculation is needed.",
+        "212 — Add all four sides, or calculate 2×(71+35).",
+        "216 — The larger estimate is necessarily correct."
       ],
       "answer": 1,
-      "explanation": "Subtract 20 from 26.",
+      "explanation": "Add all four sides, or calculate 2×(71+35).",
       "difficulty": "Extended",
       "visual": {
         "kind": "ruler",
         "units": 16
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33896,20 +33916,20 @@
       "standard": "MT.3.UM.LM.1",
       "standardText": "OECS Grade 3: LM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: What is the perimeter of a 27 m by 21 m rectangular court?",
+      "question": "Evaluate these conclusions and select the justified one: A metre stick is 100 cm long. A piece measuring 73 cm is cut off. How many centimetres remain?",
       "options": [
-        "96 — Double the sum of length and width.",
-        "100 — The greatest estimate is always correct.",
-        "92 — Calculation is not necessary."
+        "27 — 100−73 cm remain.",
+        "30 — The larger estimate is necessarily correct.",
+        "24 — No calculation is needed."
       ],
       "answer": 0,
-      "explanation": "Double the sum of length and width.",
+      "explanation": "100−73 cm remain.",
       "difficulty": "Extended",
       "visual": {
         "kind": "ruler",
         "units": 18
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33919,20 +33939,20 @@
       "standard": "MT.3.UM.LM.1",
       "standardText": "OECS Grade 3: LM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: A ribbon is 28 m and 22 cm long. Give its total length in centimetres.",
+      "question": "Evaluate these conclusions and select the justified one: One ribbon measures 75 cm and another measures 37 cm. What is their combined length in cm?",
       "options": [
-        "2,922 — The greatest estimate is always correct.",
-        "2,722 — Calculation is not necessary.",
-        "2,822 — Convert metres to centimetres and add 22."
+        "114 — The larger estimate is necessarily correct.",
+        "110 — No calculation is needed.",
+        "112 — Add the two measurements."
       ],
       "answer": 2,
-      "explanation": "Convert metres to centimetres and add 22.",
+      "explanation": "Add the two measurements.",
       "difficulty": "Extended",
       "visual": {
         "kind": "ruler",
         "units": 20
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33942,35 +33962,35 @@
       "standard": "MT.3.UM.MC.1",
       "standardText": "OECS Grade 3: MC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "21 containers hold 2 litres each. What is their total capacity?",
-      "options": [
-        "46",
-        "38",
-        "42"
-      ],
-      "answer": 2,
-      "explanation": "Multiply 21 by 2.",
-      "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "3",
-      "strand": "measurement",
-      "substrand": "MC",
-      "topic": "Measuring Capacity",
-      "standard": "MT.3.UM.MC.1",
-      "standardText": "OECS Grade 3: MC tasks with grade-appropriate number size and operations.",
-      "bloomLevel": "Apply",
-      "question": "44 litres are packed in 2-litre bottles. How many bottles are filled?",
+      "question": "A tank contains 26 litres. After 8 litres are used, how much remains?",
       "options": [
         "20",
-        "22",
-        "24"
+        "16",
+        "18"
+      ],
+      "answer": 2,
+      "explanation": "Subtract the amount used.",
+      "difficulty": "Applied",
+      "calibrationVersion": "OECS-2026-12-reviewed"
+    },
+    {
+      "grade": "3",
+      "strand": "measurement",
+      "substrand": "MC",
+      "topic": "Measuring Capacity",
+      "standard": "MT.3.UM.MC.1",
+      "standardText": "OECS Grade 3: MC tasks with grade-appropriate number size and operations.",
+      "bloomLevel": "Apply",
+      "question": "Three bottles each contain 8 litres. What is the total capacity?",
+      "options": [
+        "21",
+        "24",
+        "27"
       ],
       "answer": 1,
-      "explanation": "Divide total litres by two.",
+      "explanation": "Multiply the number of bottles by their litre capacity.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -33980,14 +34000,14 @@
       "standard": "MT.3.UM.MC.1",
       "standardText": "OECS Grade 3: MC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Convert 22 litres into millilitres.",
+      "question": "Analyse the situation and identify the accurate outcome: A container holds 28 litres of water and a second holds 9 litres. How many more litres does the first hold?",
       "options": [
-        "22,000",
-        "23,000",
-        "21,000"
+        "19",
+        "21",
+        "17"
       ],
       "answer": 0,
-      "explanation": "One litre contains 1,000 mL.",
+      "explanation": "Compare the capacities in litres.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -34001,7 +34021,7 @@
         ],
         "title": "Capacity in litres"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34011,14 +34031,14 @@
       "standard": "MT.3.UM.MC.1",
       "standardText": "OECS Grade 3: MC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: A tank has 69 litres. 17 litres are used. How many remain?",
+      "question": "Analyse the situation and identify the accurate outcome: Two jugs contain 29 litres and 9 litres. What is their total in litres?",
       "options": [
-        "57",
-        "47",
-        "52"
+        "40",
+        "36",
+        "38"
       ],
       "answer": 2,
-      "explanation": "Subtract the used quantity from the total.",
+      "explanation": "Add litres to litres.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -34032,7 +34052,7 @@
         ],
         "title": "Capacity in litres"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34042,14 +34062,14 @@
       "standard": "MT.3.UM.MC.1",
       "standardText": "OECS Grade 3: MC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: 24 containers hold 2 litres each. What is their total capacity?",
+      "question": "Analyse the situation and identify the accurate outcome: A tank contains 30 litres. After 9 litres are used, how much remains?",
       "options": [
-        "44",
-        "48",
-        "52"
+        "19",
+        "21",
+        "23"
       ],
       "answer": 1,
-      "explanation": "Multiply 24 by 2.",
+      "explanation": "Subtract the amount used.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -34063,7 +34083,7 @@
         ],
         "title": "Capacity in litres"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34073,14 +34093,14 @@
       "standard": "MT.3.UM.MC.1",
       "standardText": "OECS Grade 3: MC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: 50 litres are packed in 2-litre bottles. How many bottles are filled?",
+      "question": "Analyse the situation and identify the accurate outcome: Three bottles each contain 9 litres. What is the total capacity?",
       "options": [
-        "25",
         "27",
-        "23"
+        "30",
+        "24"
       ],
       "answer": 0,
-      "explanation": "Divide total litres by two.",
+      "explanation": "Multiply the number of bottles by their litre capacity.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -34094,7 +34114,7 @@
         ],
         "title": "Capacity in litres"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34104,14 +34124,14 @@
       "standard": "MT.3.UM.MC.1",
       "standardText": "OECS Grade 3: MC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Convert 25 litres into millilitres.",
+      "question": "Evaluate these conclusions and select the justified one: A container holds 32 litres of water and a second holds 10 litres. How many more litres does the first hold?",
       "options": [
-        "26,000 — The greatest estimate is always correct.",
-        "24,000 — Calculation is not necessary.",
-        "25,000 — One litre contains 1,000 mL."
+        "24 — The larger estimate is necessarily correct.",
+        "20 — No calculation is needed.",
+        "22 — Compare the capacities in litres."
       ],
       "answer": 2,
-      "explanation": "One litre contains 1,000 mL.",
+      "explanation": "Compare the capacities in litres.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -34125,7 +34145,7 @@
         ],
         "title": "Capacity in litres"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34135,14 +34155,14 @@
       "standard": "MT.3.UM.MC.1",
       "standardText": "OECS Grade 3: MC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: A tank has 78 litres. 20 litres are used. How many remain?",
+      "question": "Evaluate these conclusions and select the justified one: Two jugs contain 33 litres and 10 litres. What is their total in litres?",
       "options": [
-        "53 — Calculation is not necessary.",
-        "58 — Subtract the used quantity from the total.",
-        "63 — The greatest estimate is always correct."
+        "41 — No calculation is needed.",
+        "43 — Add litres to litres.",
+        "45 — The larger estimate is necessarily correct."
       ],
       "answer": 1,
-      "explanation": "Subtract the used quantity from the total.",
+      "explanation": "Add litres to litres.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -34156,7 +34176,7 @@
         ],
         "title": "Capacity in litres"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34166,14 +34186,14 @@
       "standard": "MT.3.UM.MC.1",
       "standardText": "OECS Grade 3: MC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: 27 containers hold 2 litres each. What is their total capacity?",
+      "question": "Evaluate these conclusions and select the justified one: A tank contains 34 litres. After 10 litres are used, how much remains?",
       "options": [
-        "54 — Multiply 27 by 2.",
-        "58 — The greatest estimate is always correct.",
-        "50 — Calculation is not necessary."
+        "24 — Subtract the amount used.",
+        "26 — The larger estimate is necessarily correct.",
+        "22 — No calculation is needed."
       ],
       "answer": 0,
-      "explanation": "Multiply 27 by 2.",
+      "explanation": "Subtract the amount used.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -34187,7 +34207,7 @@
         ],
         "title": "Capacity in litres"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34197,14 +34217,14 @@
       "standard": "MT.3.UM.MC.1",
       "standardText": "OECS Grade 3: MC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: 56 litres are packed in 2-litre bottles. How many bottles are filled?",
+      "question": "Evaluate these conclusions and select the justified one: Three bottles each contain 10 litres. What is the total capacity?",
       "options": [
-        "30 — The greatest estimate is always correct.",
-        "26 — Calculation is not necessary.",
-        "28 — Divide total litres by two."
+        "33 — The larger estimate is necessarily correct.",
+        "27 — No calculation is needed.",
+        "30 — Multiply the number of bottles by their litre capacity."
       ],
       "answer": 2,
-      "explanation": "Divide total litres by two.",
+      "explanation": "Multiply the number of bottles by their litre capacity.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -34218,7 +34238,7 @@
         ],
         "title": "Capacity in litres"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34228,16 +34248,16 @@
       "standard": "MT.3.UM.MM.1",
       "standardText": "OECS Grade 3: MM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "A shipment weighs 63 kg. 15 kg are removed. How much remains?",
+      "question": "A sack weighs 42 kg. After removing 18 kg, what is its mass?",
       "options": [
-        "53",
-        "43",
-        "48"
+        "26",
+        "22",
+        "24"
       ],
       "answer": 2,
-      "explanation": "Subtract the removed mass.",
+      "explanation": "Subtract the removed kilograms.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34247,16 +34267,16 @@
       "standard": "MT.3.UM.MM.1",
       "standardText": "OECS Grade 3: MM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Four sacks each weigh 16 kg. Find their total mass.",
+      "question": "A farmer has three baskets each with a mass of 19 kg. What is their total mass?",
       "options": [
-        "60",
-        "64",
-        "68"
+        "54",
+        "57",
+        "60"
       ],
       "answer": 1,
-      "explanation": "Four equal groups of 16 kg.",
+      "explanation": "Multiply mass per basket by three.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34266,14 +34286,14 @@
       "standard": "MT.3.UM.MM.1",
       "standardText": "OECS Grade 3: MM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Express 22 kg in grams.",
+      "question": "Analyse the situation and identify the accurate outcome: A parcel has mass 46 kg and another has mass 20 kg. How much heavier is the first?",
       "options": [
-        "22,000",
-        "23,000",
-        "21,000"
+        "26",
+        "28",
+        "24"
       ],
       "answer": 0,
-      "explanation": "1 kg = 1,000 grams.",
+      "explanation": "Subtract the lighter mass from the heavier mass.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -34287,7 +34307,7 @@
         ],
         "title": "Mass in kilograms"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34297,14 +34317,14 @@
       "standard": "MT.3.UM.MM.1",
       "standardText": "OECS Grade 3: MM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Two sacks weigh 69 kg and 17 kg. What is their combined mass?",
+      "question": "Analyse the situation and identify the accurate outcome: Two containers have masses 48 kg and 21 kg. What is their combined mass?",
       "options": [
-        "91",
-        "81",
-        "86"
+        "71",
+        "67",
+        "69"
       ],
       "answer": 2,
-      "explanation": "Add the two masses.",
+      "explanation": "Add the two masses in kg.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -34318,7 +34338,7 @@
         ],
         "title": "Mass in kilograms"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34328,14 +34348,14 @@
       "standard": "MT.3.UM.MM.1",
       "standardText": "OECS Grade 3: MM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: A shipment weighs 72 kg. 18 kg are removed. How much remains?",
+      "question": "Analyse the situation and identify the accurate outcome: A sack weighs 50 kg. After removing 22 kg, what is its mass?",
       "options": [
-        "49",
-        "54",
-        "59"
+        "26",
+        "28",
+        "30"
       ],
       "answer": 1,
-      "explanation": "Subtract the removed mass.",
+      "explanation": "Subtract the removed kilograms.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -34349,7 +34369,7 @@
         ],
         "title": "Mass in kilograms"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34359,14 +34379,14 @@
       "standard": "MT.3.UM.MM.1",
       "standardText": "OECS Grade 3: MM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Four sacks each weigh 19 kg. Find their total mass.",
+      "question": "Analyse the situation and identify the accurate outcome: A farmer has three baskets each with a mass of 23 kg. What is their total mass?",
       "options": [
-        "76",
-        "80",
-        "72"
+        "69",
+        "72",
+        "66"
       ],
       "answer": 0,
-      "explanation": "Four equal groups of 19 kg.",
+      "explanation": "Multiply mass per basket by three.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -34380,7 +34400,7 @@
         ],
         "title": "Mass in kilograms"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34390,14 +34410,14 @@
       "standard": "MT.3.UM.MM.1",
       "standardText": "OECS Grade 3: MM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Express 25 kg in grams.",
+      "question": "Evaluate these conclusions and select the justified one: A parcel has mass 54 kg and another has mass 24 kg. How much heavier is the first?",
       "options": [
-        "26,000 — The greatest estimate is always correct.",
-        "24,000 — Calculation is not necessary.",
-        "25,000 — 1 kg = 1,000 grams."
+        "32 — The larger estimate is necessarily correct.",
+        "28 — No calculation is needed.",
+        "30 — Subtract the lighter mass from the heavier mass."
       ],
       "answer": 2,
-      "explanation": "1 kg = 1,000 grams.",
+      "explanation": "Subtract the lighter mass from the heavier mass.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -34411,7 +34431,7 @@
         ],
         "title": "Mass in kilograms"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34421,14 +34441,14 @@
       "standard": "MT.3.UM.MM.1",
       "standardText": "OECS Grade 3: MM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Two sacks weigh 78 kg and 20 kg. What is their combined mass?",
+      "question": "Evaluate these conclusions and select the justified one: Two containers have masses 56 kg and 25 kg. What is their combined mass?",
       "options": [
-        "93 — Calculation is not necessary.",
-        "98 — Add the two masses.",
-        "103 — The greatest estimate is always correct."
+        "79 — No calculation is needed.",
+        "81 — Add the two masses in kg.",
+        "83 — The larger estimate is necessarily correct."
       ],
       "answer": 1,
-      "explanation": "Add the two masses.",
+      "explanation": "Add the two masses in kg.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -34442,7 +34462,7 @@
         ],
         "title": "Mass in kilograms"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34452,14 +34472,14 @@
       "standard": "MT.3.UM.MM.1",
       "standardText": "OECS Grade 3: MM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: A shipment weighs 81 kg. 21 kg are removed. How much remains?",
+      "question": "Evaluate these conclusions and select the justified one: A sack weighs 58 kg. After removing 26 kg, what is its mass?",
       "options": [
-        "60 — Subtract the removed mass.",
-        "65 — The greatest estimate is always correct.",
-        "55 — Calculation is not necessary."
+        "32 — Subtract the removed kilograms.",
+        "34 — The larger estimate is necessarily correct.",
+        "30 — No calculation is needed."
       ],
       "answer": 0,
-      "explanation": "Subtract the removed mass.",
+      "explanation": "Subtract the removed kilograms.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -34473,7 +34493,7 @@
         ],
         "title": "Mass in kilograms"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34483,14 +34503,14 @@
       "standard": "MT.3.UM.MM.1",
       "standardText": "OECS Grade 3: MM tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Four sacks each weigh 22 kg. Find their total mass.",
+      "question": "Evaluate these conclusions and select the justified one: A farmer has three baskets each with a mass of 27 kg. What is their total mass?",
       "options": [
-        "92 — The greatest estimate is always correct.",
-        "84 — Calculation is not necessary.",
-        "88 — Four equal groups of 22 kg."
+        "84 — The larger estimate is necessarily correct.",
+        "78 — No calculation is needed.",
+        "81 — Multiply mass per basket by three."
       ],
       "answer": 2,
-      "explanation": "Four equal groups of 22 kg.",
+      "explanation": "Multiply mass per basket by three.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -34504,7 +34524,7 @@
         ],
         "title": "Mass in kilograms"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34514,15 +34534,16 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Remember",
-      "question": "How many minutes make one hour?",
+      "question": "A class starts at 10:00 a.m. and ends at 10:45 a.m. How many minutes has passed?",
       "options": [
-        "100",
+        "60",
         "30",
-        "60"
+        "45"
       ],
       "answer": 2,
-      "explanation": "There are 60 minutes in an hour.",
-      "difficulty": "Developing"
+      "explanation": "Three quarter hours make 45 minutes.",
+      "difficulty": "Applied",
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34532,15 +34553,16 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Remember",
-      "question": "Which clock hand usually shows the hours?",
+      "question": "An activity begins at 7:15 a.m. and ends at 7:45 a.m. How many minutes does it last?",
       "options": [
-        "The shorter hand",
-        "The longer minute hand",
-        "A ruler"
+        "15",
+        "30",
+        "45"
       ],
-      "answer": 0,
-      "explanation": "The short hand points to the hour.",
-      "difficulty": "Developing"
+      "answer": 1,
+      "explanation": "The time from quarter past to quarter to is 30 minutes.",
+      "difficulty": "Applied",
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34550,20 +34572,21 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Understand",
-      "question": "Use the information to explain the result: A ferry travels for 3 hours and 10 minutes. How many minutes is that?",
+      "question": "Analyse the situation and identify the accurate outcome: A lesson begins at 8:00 a.m. and lasts 30 minutes. At what hour and minute does it end?",
       "options": [
-        "191",
-        "190",
-        "192"
+        "8:30 a.m.",
+        "8:45 a.m.",
+        "8:15 a.m."
       ],
-      "answer": 1,
-      "explanation": "Convert hours to minutes (60 each) and add 10.",
-      "difficulty": "Developing",
+      "answer": 0,
+      "explanation": "Half an hour is 30 minutes.",
+      "difficulty": "Extended",
       "visual": {
         "kind": "clock",
         "hour": 3,
         "minute": 10
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34573,20 +34596,21 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Apply",
-      "question": "Solve this Caribbean maths challenge: A ferry travels for 4 hours and 20 minutes. How many minutes is that?",
+      "question": "Analyse the situation and identify the accurate outcome: A meeting starts at 9:15 a.m. and lasts 30 minutes. At what time does it end?",
       "options": [
-        "262",
-        "261",
-        "260"
+        "10:00 a.m.",
+        "9:30 a.m.",
+        "9:45 a.m."
       ],
       "answer": 2,
-      "explanation": "Convert hours to minutes (60 each) and add 20.",
-      "difficulty": "Developing",
+      "explanation": "Quarter past plus half an hour equals quarter to the next hour.",
+      "difficulty": "Extended",
       "visual": {
         "kind": "clock",
         "hour": 4,
         "minute": 20
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34596,20 +34620,21 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Analyse",
-      "question": "A learner wrote 91. Analyse their answer to this problem: A ferry travels for 1 hour and 30 minutes. How many minutes is that? What correction is justified?",
+      "question": "Analyse the situation and identify the accurate outcome: A class starts at 10:00 a.m. and ends at 10:45 a.m. How many minutes has passed?",
       "options": [
-        "Use 90; Convert hours to minutes (60 each) and add 30.",
-        "Keep 91; the first attempt never needs checking.",
-        "Use 92; a larger number is always more accurate."
+        "30",
+        "45",
+        "60"
       ],
-      "answer": 0,
-      "explanation": "The justified correction is 90. Convert hours to minutes (60 each) and add 30.",
-      "difficulty": "Developing",
+      "answer": 1,
+      "explanation": "Three quarter hours make 45 minutes.",
+      "difficulty": "Extended",
       "visual": {
         "kind": "clock",
         "hour": 1,
         "minute": 30
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34619,20 +34644,21 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Analyse",
-      "question": "A learner wrote 261. Analyse their answer to this problem: A ferry travels for 4 hours and 20 minutes. How many minutes is that? What correction is justified?",
+      "question": "Analyse the situation and identify the accurate outcome: An activity begins at 7:15 a.m. and ends at 7:45 a.m. How many minutes does it last?",
       "options": [
-        "Use 260; Convert hours to minutes (60 each) and add 20.",
-        "Keep 261; the first attempt never needs checking.",
-        "Use 262; a larger number is always more accurate."
+        "30",
+        "45",
+        "15"
       ],
       "answer": 0,
-      "explanation": "The justified correction is 260. Convert hours to minutes (60 each) and add 20.",
-      "difficulty": "Developing",
+      "explanation": "The time from quarter past to quarter to is 30 minutes.",
+      "difficulty": "Extended",
       "visual": {
         "kind": "clock",
         "hour": 4,
         "minute": 20
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34642,20 +34668,21 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: A ferry travels for 3 hours and 10 minutes. How many minutes is that? Which conclusion is supported by the evidence?",
+      "question": "Evaluate these conclusions and select the justified one: A lesson begins at 8:00 a.m. and lasts 30 minutes. At what hour and minute does it end?",
       "options": [
-        "The result is 192; the biggest estimate must be right.",
-        "The result is 191; an unchecked guess is sufficient.",
-        "The result is 190; Convert hours to minutes (60 each) and add 10."
+        "8:45 a.m. — The larger estimate is necessarily correct.",
+        "8:15 a.m. — No calculation is needed.",
+        "8:30 a.m. — Half an hour is 30 minutes."
       ],
       "answer": 2,
-      "explanation": "A defensible solution checks the facts: Convert hours to minutes (60 each) and add 10.",
-      "difficulty": "Developing",
+      "explanation": "Half an hour is 30 minutes.",
+      "difficulty": "Extended",
       "visual": {
         "kind": "clock",
         "hour": 3,
         "minute": 10
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34665,20 +34692,21 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: A ferry travels for 4 hours and 20 minutes. How many minutes is that? Which conclusion is supported by the evidence?",
+      "question": "Evaluate these conclusions and select the justified one: A meeting starts at 9:15 a.m. and lasts 30 minutes. At what time does it end?",
       "options": [
-        "The result is 260; Convert hours to minutes (60 each) and add 20.",
-        "The result is 261; an unchecked guess is sufficient.",
-        "The result is 262; the biggest estimate must be right."
+        "9:30 a.m. — No calculation is needed.",
+        "9:45 a.m. — Quarter past plus half an hour equals quarter to the next hour.",
+        "10:00 a.m. — The larger estimate is necessarily correct."
       ],
-      "answer": 0,
-      "explanation": "A defensible solution checks the facts: Convert hours to minutes (60 each) and add 20.",
-      "difficulty": "Developing",
+      "answer": 1,
+      "explanation": "Quarter past plus half an hour equals quarter to the next hour.",
+      "difficulty": "Extended",
       "visual": {
         "kind": "clock",
         "hour": 4,
         "minute": 20
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34688,20 +34716,21 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: A ferry travels for 1 hour and 30 minutes. How many minutes is that? Which conclusion is supported by the evidence?",
+      "question": "Evaluate these conclusions and select the justified one: A class starts at 10:00 a.m. and ends at 10:45 a.m. How many minutes has passed?",
       "options": [
-        "The result is 91; an unchecked guess is sufficient.",
-        "The result is 90; Convert hours to minutes (60 each) and add 30.",
-        "The result is 92; the biggest estimate must be right."
+        "45 — Three quarter hours make 45 minutes.",
+        "60 — The larger estimate is necessarily correct.",
+        "30 — No calculation is needed."
       ],
-      "answer": 1,
-      "explanation": "A defensible solution checks the facts: Convert hours to minutes (60 each) and add 30.",
-      "difficulty": "Developing",
+      "answer": 0,
+      "explanation": "Three quarter hours make 45 minutes.",
+      "difficulty": "Extended",
       "visual": {
         "kind": "clock",
         "hour": 1,
         "minute": 30
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34711,20 +34740,21 @@
       "standard": "OECS UT",
       "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: A ferry travels for 2 hours and 0 minutes. How many minutes is that? Which conclusion is supported by the evidence?",
+      "question": "Evaluate these conclusions and select the justified one: An activity begins at 7:15 a.m. and ends at 7:45 a.m. How many minutes does it last?",
       "options": [
-        "The result is 122; the biggest estimate must be right.",
-        "The result is 121; an unchecked guess is sufficient.",
-        "The result is 120; Convert hours to minutes (60 each) and add 0."
+        "45 — The larger estimate is necessarily correct.",
+        "15 — No calculation is needed.",
+        "30 — The time from quarter past to quarter to is 30 minutes."
       ],
       "answer": 2,
-      "explanation": "A defensible solution checks the facts: Convert hours to minutes (60 each) and add 0.",
-      "difficulty": "Developing",
+      "explanation": "The time from quarter past to quarter to is 30 minutes.",
+      "difficulty": "Extended",
       "visual": {
         "kind": "clock",
         "hour": 2,
         "minute": 0
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34734,16 +34764,16 @@
       "standard": "MT.3.UM.MW.1",
       "standardText": "OECS Grade 3: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Two passes cost EC$23 each. How much for both?",
+      "question": "Two exercise books each cost EC$17. How much for two?",
       "options": [
-        "51",
-        "41",
-        "46"
+        "36",
+        "32",
+        "34"
       ],
       "answer": 2,
-      "explanation": "Multiply price by 2.",
+      "explanation": "Double the price.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34753,16 +34783,16 @@
       "standard": "MT.3.UM.MW.1",
       "standardText": "OECS Grade 3: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Three books cost EC$17 each. What is the total price?",
+      "question": "Three markers each cost EC$9. How much for all three?",
       "options": [
-        "46",
-        "51",
-        "56"
+        "24",
+        "27",
+        "30"
       ],
       "answer": 1,
-      "explanation": "Multiply price by 3.",
+      "explanation": "Multiply the unit price by three.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34772,11 +34802,11 @@
       "standard": "MT.3.UM.MW.1",
       "standardText": "OECS Grade 3: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: A family pays EC$24 for groceries and EC$17 for supplies. What is the total?",
+      "question": "Analyse the situation and identify the accurate outcome: Groceries cost EC$19 and a drink costs EC$10. What is the total bill?",
       "options": [
-        "41",
-        "46",
-        "36"
+        "29",
+        "31",
+        "27"
       ],
       "answer": 0,
       "explanation": "Add the two costs.",
@@ -34785,7 +34815,7 @@
         "kind": "money",
         "amount": 24
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34795,20 +34825,20 @@
       "standard": "MT.3.UM.MW.1",
       "standardText": "OECS Grade 3: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: An order costs EC$43. A customer pays EC$48. What is the change?",
+      "question": "Analyse the situation and identify the accurate outcome: The bill is EC$24. A customer pays EC$30. How much change is due?",
       "options": [
-        "10",
-        "0",
-        "5"
+        "8",
+        "4",
+        "6"
       ],
       "answer": 2,
-      "explanation": "Payment minus total cost.",
+      "explanation": "Subtract the bill from the amount paid.",
       "difficulty": "Extended",
       "visual": {
         "kind": "money",
         "amount": 22
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34818,20 +34848,20 @@
       "standard": "MT.3.UM.MW.1",
       "standardText": "OECS Grade 3: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Two passes cost EC$26 each. How much for both?",
+      "question": "Analyse the situation and identify the accurate outcome: Two exercise books each cost EC$14. How much for two?",
       "options": [
-        "47",
-        "52",
-        "57"
+        "26",
+        "28",
+        "30"
       ],
       "answer": 1,
-      "explanation": "Multiply price by 2.",
+      "explanation": "Double the price.",
       "difficulty": "Extended",
       "visual": {
         "kind": "money",
         "amount": 24
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34841,20 +34871,20 @@
       "standard": "MT.3.UM.MW.1",
       "standardText": "OECS Grade 3: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Three books cost EC$20 each. What is the total price?",
+      "question": "Analyse the situation and identify the accurate outcome: Three markers each cost EC$8. How much for all three?",
       "options": [
-        "60",
-        "65",
-        "55"
+        "24",
+        "27",
+        "21"
       ],
       "answer": 0,
-      "explanation": "Multiply price by 3.",
+      "explanation": "Multiply the unit price by three.",
       "difficulty": "Extended",
       "visual": {
         "kind": "money",
         "amount": 21
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34864,11 +34894,11 @@
       "standard": "MT.3.UM.MW.1",
       "standardText": "OECS Grade 3: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: A family pays EC$27 for groceries and EC$20 for supplies. What is the total?",
+      "question": "Evaluate these conclusions and select the justified one: Groceries cost EC$16 and a drink costs EC$9. What is the total bill?",
       "options": [
-        "52 — The greatest estimate is always correct.",
-        "42 — Calculation is not necessary.",
-        "47 — Add the two costs."
+        "27 — The larger estimate is necessarily correct.",
+        "23 — No calculation is needed.",
+        "25 — Add the two costs."
       ],
       "answer": 2,
       "explanation": "Add the two costs.",
@@ -34877,7 +34907,7 @@
         "kind": "money",
         "amount": 23
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34887,20 +34917,20 @@
       "standard": "MT.3.UM.MW.1",
       "standardText": "OECS Grade 3: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: An order costs EC$49. A customer pays EC$54. What is the change?",
+      "question": "Evaluate these conclusions and select the justified one: The bill is EC$27. A customer pays EC$35. How much change is due?",
       "options": [
-        "0 — Calculation is not necessary.",
-        "5 — Payment minus total cost.",
-        "10 — The greatest estimate is always correct."
+        "6 — No calculation is needed.",
+        "8 — Subtract the bill from the amount paid.",
+        "10 — The larger estimate is necessarily correct."
       ],
       "answer": 1,
-      "explanation": "Payment minus total cost.",
+      "explanation": "Subtract the bill from the amount paid.",
       "difficulty": "Extended",
       "visual": {
         "kind": "money",
         "amount": 21
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34910,20 +34940,20 @@
       "standard": "MT.3.UM.MW.1",
       "standardText": "OECS Grade 3: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Two passes cost EC$29 each. How much for both?",
+      "question": "Evaluate these conclusions and select the justified one: Two exercise books each cost EC$18. How much for two?",
       "options": [
-        "58 — Multiply price by 2.",
-        "63 — The greatest estimate is always correct.",
-        "53 — Calculation is not necessary."
+        "36 — Double the price.",
+        "38 — The larger estimate is necessarily correct.",
+        "34 — No calculation is needed."
       ],
       "answer": 0,
-      "explanation": "Multiply price by 2.",
+      "explanation": "Double the price.",
       "difficulty": "Extended",
       "visual": {
         "kind": "money",
         "amount": 23
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -34933,20 +34963,20 @@
       "standard": "MT.3.UM.MW.1",
       "standardText": "OECS Grade 3: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Three books cost EC$23 each. What is the total price?",
+      "question": "Evaluate these conclusions and select the justified one: Three markers each cost EC$7. How much for all three?",
       "options": [
-        "74 — The greatest estimate is always correct.",
-        "64 — Calculation is not necessary.",
-        "69 — Multiply price by 3."
+        "24 — The larger estimate is necessarily correct.",
+        "18 — No calculation is needed.",
+        "21 — Multiply the unit price by three."
       ],
       "answer": 2,
-      "explanation": "Multiply price by 3.",
+      "explanation": "Multiply the unit price by three.",
       "difficulty": "Extended",
       "visual": {
         "kind": "money",
         "amount": 25
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -36016,16 +36046,16 @@
       "standard": "MT.3.DH.DC.1",
       "standardText": "OECS Grade 3: DC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "The values 46, 38, 30 represent three days. Find their mean.",
+      "question": "A tally has 46 votes for cricket, 38 for football and 32 for netball. What is the highest tally?",
       "options": [
-        "40",
-        "36",
-        "38"
+        "48",
+        "44",
+        "46"
       ],
       "answer": 2,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 46 is the greatest.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -36120,14 +36150,14 @@
       "standard": "MT.3.DH.DC.1",
       "standardText": "OECS Grade 3: DC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: The values 52, 44, 36 represent three days. Find their mean.",
+      "question": "Analyse the situation and identify the accurate outcome: A tally has 54 votes for cricket, 46 for football and 40 for netball. What is the highest tally?",
       "options": [
-        "42",
-        "44",
-        "46"
+        "52",
+        "54",
+        "56"
       ],
       "answer": 1,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 54 is the greatest.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -36143,7 +36173,7 @@
         ],
         "title": "Class fruit survey"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -36252,14 +36282,14 @@
       "standard": "MT.3.DH.DC.1",
       "standardText": "OECS Grade 3: DC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: The values 58, 50, 42 represent three days. Find their mean.",
+      "question": "Evaluate these conclusions and select the justified one: A tally has 62 votes for cricket, 54 for football and 48 for netball. What is the highest tally?",
       "options": [
-        "50 — Add values then divide by three.",
-        "52 — The greatest estimate is always correct.",
-        "48 — Calculation is not necessary."
+        "62 — The cricket tally 62 is the greatest.",
+        "64 — The larger estimate is necessarily correct.",
+        "60 — No calculation is needed."
       ],
       "answer": 0,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 62 is the greatest.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -36275,7 +36305,7 @@
         ],
         "title": "Class fruit survey"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -36318,16 +36348,16 @@
       "standard": "MT.3.DH.DR.1",
       "standardText": "OECS Grade 3: DR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "The values 46, 38, 30 represent three days. Find their mean.",
+      "question": "A tally has 46 votes for cricket, 38 for football and 32 for netball. What is the highest tally?",
       "options": [
-        "40",
-        "36",
-        "38"
+        "48",
+        "44",
+        "46"
       ],
       "answer": 2,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 46 is the greatest.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -36422,14 +36452,14 @@
       "standard": "MT.3.DH.DR.1",
       "standardText": "OECS Grade 3: DR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: The values 52, 44, 36 represent three days. Find their mean.",
+      "question": "Analyse the situation and identify the accurate outcome: A tally has 54 votes for cricket, 46 for football and 40 for netball. What is the highest tally?",
       "options": [
-        "42",
-        "44",
-        "46"
+        "52",
+        "54",
+        "56"
       ],
       "answer": 1,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 54 is the greatest.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -36445,7 +36475,7 @@
         ],
         "title": "Class fruit survey"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -36554,14 +36584,14 @@
       "standard": "MT.3.DH.DR.1",
       "standardText": "OECS Grade 3: DR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: The values 58, 50, 42 represent three days. Find their mean.",
+      "question": "Evaluate these conclusions and select the justified one: A tally has 62 votes for cricket, 54 for football and 48 for netball. What is the highest tally?",
       "options": [
-        "50 — Add values then divide by three.",
-        "52 — The greatest estimate is always correct.",
-        "48 — Calculation is not necessary."
+        "62 — The cricket tally 62 is the greatest.",
+        "64 — The larger estimate is necessarily correct.",
+        "60 — No calculation is needed."
       ],
       "answer": 0,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 62 is the greatest.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -36577,7 +36607,7 @@
         ],
         "title": "Class fruit survey"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -36620,16 +36650,16 @@
       "standard": "MT.3.DH.DI.1",
       "standardText": "OECS Grade 3: DI tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "The values 46, 38, 30 represent three days. Find their mean.",
+      "question": "A tally has 46 votes for cricket, 38 for football and 32 for netball. What is the highest tally?",
       "options": [
-        "40",
-        "36",
-        "38"
+        "48",
+        "44",
+        "46"
       ],
       "answer": 2,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 46 is the greatest.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -36724,14 +36754,14 @@
       "standard": "MT.3.DH.DI.1",
       "standardText": "OECS Grade 3: DI tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: The values 52, 44, 36 represent three days. Find their mean.",
+      "question": "Analyse the situation and identify the accurate outcome: A tally has 54 votes for cricket, 46 for football and 40 for netball. What is the highest tally?",
       "options": [
-        "42",
-        "44",
-        "46"
+        "52",
+        "54",
+        "56"
       ],
       "answer": 1,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 54 is the greatest.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -36747,7 +36777,7 @@
         ],
         "title": "Class fruit survey"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -36856,14 +36886,14 @@
       "standard": "MT.3.DH.DI.1",
       "standardText": "OECS Grade 3: DI tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: The values 58, 50, 42 represent three days. Find their mean.",
+      "question": "Evaluate these conclusions and select the justified one: A tally has 62 votes for cricket, 54 for football and 48 for netball. What is the highest tally?",
       "options": [
-        "50 — Add values then divide by three.",
-        "52 — The greatest estimate is always correct.",
-        "48 — Calculation is not necessary."
+        "62 — The cricket tally 62 is the greatest.",
+        "64 — The larger estimate is necessarily correct.",
+        "60 — No calculation is needed."
       ],
       "answer": 0,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 62 is the greatest.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -36879,7 +36909,7 @@
         ],
         "title": "Class fruit survey"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "3",
@@ -37152,16 +37182,16 @@
       "standard": "MT.4.NS.OS.1",
       "standardText": "OECS Grade 4: OS tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Calculate 17 × 7.",
+      "question": "Calculate 25 × 5.",
       "options": [
-        "112",
-        "119",
-        "126"
+        "120",
+        "125",
+        "130"
       ],
       "answer": 1,
-      "explanation": "Multiply 17 by 7.",
+      "explanation": "Multiply a two-digit number by a one-digit number.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -37171,16 +37201,16 @@
       "standard": "MT.4.NS.OS.1",
       "standardText": "OECS Grade 4: OS tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Find 144 ÷ 8.",
+      "question": "Find 130 ÷ 5.",
       "options": [
-        "18",
-        "20",
-        "16"
+        "26",
+        "28",
+        "24"
       ],
       "answer": 0,
-      "explanation": "Use inverse multiplication 18 × 8.",
+      "explanation": "Use inverse multiplication 26 × 5.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -37238,21 +37268,21 @@
       "standard": "MT.4.NS.OS.1",
       "standardText": "OECS Grade 4: OS tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Calculate 20 × 8.",
+      "question": "Analyse the situation and identify the accurate outcome: Calculate 29 × 6.",
       "options": [
-        "160",
-        "168",
-        "152"
+        "174",
+        "180",
+        "168"
       ],
       "answer": 0,
-      "explanation": "Multiply 20 by 8.",
+      "explanation": "Multiply a two-digit number by a one-digit number.",
       "difficulty": "Extended",
       "visual": {
         "kind": "dots",
         "count": 16,
         "title": "Mango counters (sample)"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -37262,21 +37292,21 @@
       "standard": "MT.4.NS.OS.1",
       "standardText": "OECS Grade 4: OS tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Find 189 ÷ 9.",
+      "question": "Analyse the situation and identify the accurate outcome: Find 180 ÷ 6.",
       "options": [
-        "23",
-        "19",
-        "21"
+        "32",
+        "28",
+        "30"
       ],
       "answer": 2,
-      "explanation": "Use inverse multiplication 21 × 9.",
+      "explanation": "Use inverse multiplication 30 × 6.",
       "difficulty": "Extended",
       "visual": {
         "kind": "dots",
         "count": 16,
         "title": "Mango counters (sample)"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -37334,21 +37364,21 @@
       "standard": "MT.4.NS.OS.1",
       "standardText": "OECS Grade 4: OS tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Calculate 23 × 9.",
+      "question": "Evaluate these conclusions and select the justified one: Calculate 33 × 7.",
       "options": [
-        "216 — The greatest estimate is always correct.",
-        "198 — Calculation is not necessary.",
-        "207 — Multiply 23 by 9."
+        "238 — The larger estimate is necessarily correct.",
+        "224 — No calculation is needed.",
+        "231 — Multiply a two-digit number by a one-digit number."
       ],
       "answer": 2,
-      "explanation": "Multiply 23 by 9.",
+      "explanation": "Multiply a two-digit number by a one-digit number.",
       "difficulty": "Extended",
       "visual": {
         "kind": "dots",
         "count": 16,
         "title": "Mango counters (sample)"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -37358,21 +37388,21 @@
       "standard": "MT.4.NS.OS.1",
       "standardText": "OECS Grade 4: OS tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Find 240 ÷ 10.",
+      "question": "Evaluate these conclusions and select the justified one: Find 238 ÷ 7.",
       "options": [
-        "22 — Calculation is not necessary.",
-        "24 — Use inverse multiplication 24 × 10.",
-        "26 — The greatest estimate is always correct."
+        "32 — No calculation is needed.",
+        "34 — Use inverse multiplication 34 × 7.",
+        "36 — The larger estimate is necessarily correct."
       ],
       "answer": 1,
-      "explanation": "Use inverse multiplication 24 × 10.",
+      "explanation": "Use inverse multiplication 34 × 7.",
       "difficulty": "Extended",
       "visual": {
         "kind": "dots",
         "count": 16,
         "title": "Mango counters (sample)"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -39091,16 +39121,16 @@
       "standard": "MT.4.UM.MW.1",
       "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Two passes cost EC$37 each. How much for both?",
+      "question": "Two exercise books each cost EC$28. How much for two?",
       "options": [
-        "69",
-        "74",
-        "79"
+        "54",
+        "56",
+        "58"
       ],
       "answer": 1,
-      "explanation": "Multiply price by 2.",
+      "explanation": "Double the price.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -39110,16 +39140,16 @@
       "standard": "MT.4.UM.MW.1",
       "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Three books cost EC$25 each. What is the total price?",
+      "question": "Three markers each cost EC$17. How much for all three?",
       "options": [
-        "75",
-        "80",
-        "70"
+        "51",
+        "54",
+        "48"
       ],
       "answer": 0,
-      "explanation": "Multiply price by 3.",
+      "explanation": "Multiply the unit price by three.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -39129,11 +39159,11 @@
       "standard": "MT.4.UM.MW.1",
       "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: A family pays EC$38 for groceries and EC$25 for supplies. What is the total?",
+      "question": "Analyse the situation and identify the accurate outcome: Groceries cost EC$30 and a drink costs EC$18. What is the total bill?",
       "options": [
-        "68",
-        "58",
-        "63"
+        "50",
+        "46",
+        "48"
       ],
       "answer": 2,
       "explanation": "Add the two costs.",
@@ -39142,7 +39172,7 @@
         "kind": "money",
         "amount": 23
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -39152,20 +39182,20 @@
       "standard": "MT.4.UM.MW.1",
       "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: An order costs EC$65. A customer pays EC$75. What is the change?",
+      "question": "Analyse the situation and identify the accurate outcome: The bill is EC$43. A customer pays EC$50. How much change is due?",
       "options": [
         "5",
-        "10",
-        "15"
+        "7",
+        "9"
       ],
       "answer": 1,
-      "explanation": "Payment minus total cost.",
+      "explanation": "Subtract the bill from the amount paid.",
       "difficulty": "Extended",
       "visual": {
         "kind": "money",
         "amount": 21
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -39175,20 +39205,20 @@
       "standard": "MT.4.UM.MW.1",
       "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Two passes cost EC$40 each. How much for both?",
+      "question": "Analyse the situation and identify the accurate outcome: Two exercise books each cost EC$32. How much for two?",
       "options": [
-        "80",
-        "85",
-        "75"
+        "64",
+        "66",
+        "62"
       ],
       "answer": 0,
-      "explanation": "Multiply price by 2.",
+      "explanation": "Double the price.",
       "difficulty": "Extended",
       "visual": {
         "kind": "money",
         "amount": 23
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -39198,20 +39228,20 @@
       "standard": "MT.4.UM.MW.1",
       "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Three books cost EC$28 each. What is the total price?",
+      "question": "Analyse the situation and identify the accurate outcome: Three markers each cost EC$14. How much for all three?",
       "options": [
-        "89",
-        "79",
-        "84"
+        "45",
+        "39",
+        "42"
       ],
       "answer": 2,
-      "explanation": "Multiply price by 3.",
+      "explanation": "Multiply the unit price by three.",
       "difficulty": "Extended",
       "visual": {
         "kind": "money",
         "amount": 20
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -39221,11 +39251,11 @@
       "standard": "MT.4.UM.MW.1",
       "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: A family pays EC$41 for groceries and EC$28 for supplies. What is the total?",
+      "question": "Evaluate these conclusions and select the justified one: Groceries cost EC$34 and a drink costs EC$15. What is the total bill?",
       "options": [
-        "64 — Calculation is not necessary.",
-        "69 — Add the two costs.",
-        "74 — The greatest estimate is always correct."
+        "47 — No calculation is needed.",
+        "49 — Add the two costs.",
+        "51 — The larger estimate is necessarily correct."
       ],
       "answer": 1,
       "explanation": "Add the two costs.",
@@ -39234,7 +39264,7 @@
         "kind": "money",
         "amount": 22
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -39244,20 +39274,20 @@
       "standard": "MT.4.UM.MW.1",
       "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: An order costs EC$71. A customer pays EC$81. What is the change?",
+      "question": "Evaluate these conclusions and select the justified one: The bill is EC$42. A customer pays EC$50. How much change is due?",
       "options": [
-        "10 — Payment minus total cost.",
-        "15 — The greatest estimate is always correct.",
-        "5 — Calculation is not necessary."
+        "8 — Subtract the bill from the amount paid.",
+        "10 — The larger estimate is necessarily correct.",
+        "6 — No calculation is needed."
       ],
       "answer": 0,
-      "explanation": "Payment minus total cost.",
+      "explanation": "Subtract the bill from the amount paid.",
       "difficulty": "Extended",
       "visual": {
         "kind": "money",
         "amount": 20
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -39267,20 +39297,20 @@
       "standard": "MT.4.UM.MW.1",
       "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Two passes cost EC$43 each. How much for both?",
+      "question": "Evaluate these conclusions and select the justified one: Two exercise books each cost EC$27. How much for two?",
       "options": [
-        "91 — The greatest estimate is always correct.",
-        "81 — Calculation is not necessary.",
-        "86 — Multiply price by 2."
+        "56 — The larger estimate is necessarily correct.",
+        "52 — No calculation is needed.",
+        "54 — Double the price."
       ],
       "answer": 2,
-      "explanation": "Multiply price by 2.",
+      "explanation": "Double the price.",
       "difficulty": "Extended",
       "visual": {
         "kind": "money",
         "amount": 22
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -39290,20 +39320,20 @@
       "standard": "MT.4.UM.MW.1",
       "standardText": "OECS Grade 4: MW tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Three books cost EC$31 each. What is the total price?",
+      "question": "Evaluate these conclusions and select the justified one: Three markers each cost EC$18. How much for all three?",
       "options": [
-        "88 — Calculation is not necessary.",
-        "93 — Multiply price by 3.",
-        "98 — The greatest estimate is always correct."
+        "51 — No calculation is needed.",
+        "54 — Multiply the unit price by three.",
+        "57 — The larger estimate is necessarily correct."
       ],
       "answer": 1,
-      "explanation": "Multiply price by 3.",
+      "explanation": "Multiply the unit price by three.",
       "difficulty": "Extended",
       "visual": {
         "kind": "money",
         "amount": 24
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -40373,16 +40403,16 @@
       "standard": "MT.4.DH.DC.1",
       "standardText": "OECS Grade 4: DC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "The values 115, 95, 75 represent three days. Find their mean.",
+      "question": "A tally has 115 votes for cricket, 95 for football and 80 for netball. What is the highest tally?",
       "options": [
-        "90",
-        "95",
-        "100"
+        "110",
+        "115",
+        "120"
       ],
       "answer": 1,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 115 is the greatest.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -40477,14 +40507,14 @@
       "standard": "MT.4.DH.DC.1",
       "standardText": "OECS Grade 4: DC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: The values 130, 110, 90 represent three days. Find their mean.",
+      "question": "Analyse the situation and identify the accurate outcome: A tally has 135 votes for cricket, 115 for football and 100 for netball. What is the highest tally?",
       "options": [
-        "110",
-        "115",
-        "105"
+        "135",
+        "140",
+        "130"
       ],
       "answer": 0,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 135 is the greatest.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -40500,7 +40530,7 @@
         ],
         "title": "Class fruit survey"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -40609,14 +40639,14 @@
       "standard": "MT.4.DH.DC.1",
       "standardText": "OECS Grade 4: DC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: The values 145, 125, 105 represent three days. Find their mean.",
+      "question": "Evaluate these conclusions and select the justified one: A tally has 155 votes for cricket, 135 for football and 120 for netball. What is the highest tally?",
       "options": [
-        "130 — The greatest estimate is always correct.",
-        "120 — Calculation is not necessary.",
-        "125 — Add values then divide by three."
+        "160 — The larger estimate is necessarily correct.",
+        "150 — No calculation is needed.",
+        "155 — The cricket tally 155 is the greatest."
       ],
       "answer": 2,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 155 is the greatest.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -40632,7 +40662,7 @@
         ],
         "title": "Class fruit survey"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -40675,16 +40705,16 @@
       "standard": "MT.4.DH.DR.1",
       "standardText": "OECS Grade 4: DR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "The values 115, 95, 75 represent three days. Find their mean.",
+      "question": "A tally has 115 votes for cricket, 95 for football and 80 for netball. What is the highest tally?",
       "options": [
-        "90",
-        "95",
-        "100"
+        "110",
+        "115",
+        "120"
       ],
       "answer": 1,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 115 is the greatest.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -40779,14 +40809,14 @@
       "standard": "MT.4.DH.DR.1",
       "standardText": "OECS Grade 4: DR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: The values 130, 110, 90 represent three days. Find their mean.",
+      "question": "Analyse the situation and identify the accurate outcome: A tally has 135 votes for cricket, 115 for football and 100 for netball. What is the highest tally?",
       "options": [
-        "110",
-        "115",
-        "105"
+        "135",
+        "140",
+        "130"
       ],
       "answer": 0,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 135 is the greatest.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -40802,7 +40832,7 @@
         ],
         "title": "Class fruit survey"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -40911,14 +40941,14 @@
       "standard": "MT.4.DH.DR.1",
       "standardText": "OECS Grade 4: DR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: The values 145, 125, 105 represent three days. Find their mean.",
+      "question": "Evaluate these conclusions and select the justified one: A tally has 155 votes for cricket, 135 for football and 120 for netball. What is the highest tally?",
       "options": [
-        "130 — The greatest estimate is always correct.",
-        "120 — Calculation is not necessary.",
-        "125 — Add values then divide by three."
+        "160 — The larger estimate is necessarily correct.",
+        "150 — No calculation is needed.",
+        "155 — The cricket tally 155 is the greatest."
       ],
       "answer": 2,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 155 is the greatest.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -40934,7 +40964,7 @@
         ],
         "title": "Class fruit survey"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -40977,16 +41007,16 @@
       "standard": "MT.4.DH.DI.1",
       "standardText": "OECS Grade 4: DI tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "The values 115, 95, 75 represent three days. Find their mean.",
+      "question": "A tally has 115 votes for cricket, 95 for football and 80 for netball. What is the highest tally?",
       "options": [
-        "90",
-        "95",
-        "100"
+        "110",
+        "115",
+        "120"
       ],
       "answer": 1,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 115 is the greatest.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -41081,14 +41111,14 @@
       "standard": "MT.4.DH.DI.1",
       "standardText": "OECS Grade 4: DI tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: The values 130, 110, 90 represent three days. Find their mean.",
+      "question": "Analyse the situation and identify the accurate outcome: A tally has 135 votes for cricket, 115 for football and 100 for netball. What is the highest tally?",
       "options": [
-        "110",
-        "115",
-        "105"
+        "135",
+        "140",
+        "130"
       ],
       "answer": 0,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 135 is the greatest.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -41104,7 +41134,7 @@
         ],
         "title": "Class fruit survey"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -41213,14 +41243,14 @@
       "standard": "MT.4.DH.DI.1",
       "standardText": "OECS Grade 4: DI tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: The values 145, 125, 105 represent three days. Find their mean.",
+      "question": "Evaluate these conclusions and select the justified one: A tally has 155 votes for cricket, 135 for football and 120 for netball. What is the highest tally?",
       "options": [
-        "130 — The greatest estimate is always correct.",
-        "120 — Calculation is not necessary.",
-        "125 — Add values then divide by three."
+        "160 — The larger estimate is necessarily correct.",
+        "150 — No calculation is needed.",
+        "155 — The cricket tally 155 is the greatest."
       ],
       "answer": 2,
-      "explanation": "Add values then divide by three.",
+      "explanation": "The cricket tally 155 is the greatest.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -41236,7 +41266,7 @@
         ],
         "title": "Class fruit survey"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "4",
@@ -41528,16 +41558,16 @@
       "standard": "MT.5.NS.OS.1",
       "standardText": "OECS Grade 5: OS tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "Find 561 ÷ 17.",
+      "question": "Find 330 ÷ 6.",
       "options": [
-        "35",
-        "31",
-        "33"
+        "58",
+        "52",
+        "55"
       ],
       "answer": 2,
-      "explanation": "Use inverse multiplication 33 × 17.",
+      "explanation": "Use 55 × 6 to verify three-digit divided by a one-digit divisor.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -41619,21 +41649,21 @@
       "standard": "MT.5.NS.OS.1",
       "standardText": "OECS Grade 5: OS tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: Find 648 ÷ 18.",
+      "question": "Analyse the situation and identify the accurate outcome: Find 413 ÷ 7.",
       "options": [
-        "34",
-        "36",
-        "38"
+        "56",
+        "59",
+        "62"
       ],
       "answer": 1,
-      "explanation": "Use inverse multiplication 36 × 18.",
+      "explanation": "Use 59 × 7 to verify three-digit divided by a one-digit divisor.",
       "difficulty": "Extended",
       "visual": {
         "kind": "dots",
         "count": 16,
         "title": "Mango counters (sample)"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -41715,21 +41745,21 @@
       "standard": "MT.5.NS.OS.1",
       "standardText": "OECS Grade 5: OS tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: Find 741 ÷ 19.",
+      "question": "Evaluate these conclusions and select the justified one: Find 504 ÷ 8.",
       "options": [
-        "39 — Use inverse multiplication 39 × 19.",
-        "41 — The greatest estimate is always correct.",
-        "37 — Calculation is not necessary."
+        "63 — Use 63 × 8 to verify three-digit divided by a one-digit divisor.",
+        "66 — The larger estimate is necessarily correct.",
+        "60 — No calculation is needed."
       ],
       "answer": 0,
-      "explanation": "Use inverse multiplication 39 × 19.",
+      "explanation": "Use 63 × 8 to verify three-digit divided by a one-digit divisor.",
       "difficulty": "Extended",
       "visual": {
         "kind": "dots",
         "count": 16,
         "title": "Mango counters (sample)"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -44730,16 +44760,16 @@
       "standard": "MT.5.DH.DC.1",
       "standardText": "OECS Grade 5: DC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "The values 276, 228, 180 represent three days. Find their mean.",
+      "question": "Find the median of 192, 276, 228.",
       "options": [
         "228",
         "240",
         "216"
       ],
       "answer": 0,
-      "explanation": "Add values then divide by three.",
+      "explanation": "Order from smallest to largest and select the middle value.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -44834,14 +44864,14 @@
       "standard": "MT.5.DH.DC.1",
       "standardText": "OECS Grade 5: DC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: The values 312, 264, 216 represent three days. Find their mean.",
+      "question": "Analyse the situation and identify the accurate outcome: Find the median of 240, 324, 276.",
       "options": [
-        "276",
-        "252",
-        "264"
+        "288",
+        "264",
+        "276"
       ],
       "answer": 2,
-      "explanation": "Add values then divide by three.",
+      "explanation": "Order from smallest to largest and select the middle value.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -44857,7 +44887,7 @@
         ],
         "title": "Class fruit survey"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -44966,14 +44996,14 @@
       "standard": "MT.5.DH.DC.1",
       "standardText": "OECS Grade 5: DC tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: The values 348, 300, 252 represent three days. Find their mean.",
+      "question": "Evaluate these conclusions and select the justified one: Find the median of 288, 372, 324.",
       "options": [
-        "288 — Calculation is not necessary.",
-        "300 — Add values then divide by three.",
-        "312 — The greatest estimate is always correct."
+        "312 — No calculation is needed.",
+        "324 — Order from smallest to largest and select the middle value.",
+        "336 — The larger estimate is necessarily correct."
       ],
       "answer": 1,
-      "explanation": "Add values then divide by three.",
+      "explanation": "Order from smallest to largest and select the middle value.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -44989,7 +45019,7 @@
         ],
         "title": "Class fruit survey"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -45032,16 +45062,16 @@
       "standard": "MT.5.DH.DR.1",
       "standardText": "OECS Grade 5: DR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "The values 276, 228, 180 represent three days. Find their mean.",
+      "question": "Find the median of 192, 276, 228.",
       "options": [
         "228",
         "240",
         "216"
       ],
       "answer": 0,
-      "explanation": "Add values then divide by three.",
+      "explanation": "Order from smallest to largest and select the middle value.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -45136,14 +45166,14 @@
       "standard": "MT.5.DH.DR.1",
       "standardText": "OECS Grade 5: DR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: The values 312, 264, 216 represent three days. Find their mean.",
+      "question": "Analyse the situation and identify the accurate outcome: Find the median of 240, 324, 276.",
       "options": [
-        "276",
-        "252",
-        "264"
+        "288",
+        "264",
+        "276"
       ],
       "answer": 2,
-      "explanation": "Add values then divide by three.",
+      "explanation": "Order from smallest to largest and select the middle value.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -45159,7 +45189,7 @@
         ],
         "title": "Class fruit survey"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -45268,14 +45298,14 @@
       "standard": "MT.5.DH.DR.1",
       "standardText": "OECS Grade 5: DR tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: The values 348, 300, 252 represent three days. Find their mean.",
+      "question": "Evaluate these conclusions and select the justified one: Find the median of 288, 372, 324.",
       "options": [
-        "288 — Calculation is not necessary.",
-        "300 — Add values then divide by three.",
-        "312 — The greatest estimate is always correct."
+        "312 — No calculation is needed.",
+        "324 — Order from smallest to largest and select the middle value.",
+        "336 — The larger estimate is necessarily correct."
       ],
       "answer": 1,
-      "explanation": "Add values then divide by three.",
+      "explanation": "Order from smallest to largest and select the middle value.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -45291,7 +45321,7 @@
         ],
         "title": "Class fruit survey"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -45334,16 +45364,16 @@
       "standard": "MT.5.DH.DI.1",
       "standardText": "OECS Grade 5: DI tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Apply",
-      "question": "The values 276, 228, 180 represent three days. Find their mean.",
+      "question": "Find the median of 192, 276, 228.",
       "options": [
         "228",
         "240",
         "216"
       ],
       "answer": 0,
-      "explanation": "Add values then divide by three.",
+      "explanation": "Order from smallest to largest and select the middle value.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -45438,14 +45468,14 @@
       "standard": "MT.5.DH.DI.1",
       "standardText": "OECS Grade 5: DI tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: The values 312, 264, 216 represent three days. Find their mean.",
+      "question": "Analyse the situation and identify the accurate outcome: Find the median of 240, 324, 276.",
       "options": [
-        "276",
-        "252",
-        "264"
+        "288",
+        "264",
+        "276"
       ],
       "answer": 2,
-      "explanation": "Add values then divide by three.",
+      "explanation": "Order from smallest to largest and select the middle value.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -45461,7 +45491,7 @@
         ],
         "title": "Class fruit survey"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -45570,14 +45600,14 @@
       "standard": "MT.5.DH.DI.1",
       "standardText": "OECS Grade 5: DI tasks with grade-appropriate number size and operations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: The values 348, 300, 252 represent three days. Find their mean.",
+      "question": "Evaluate these conclusions and select the justified one: Find the median of 288, 372, 324.",
       "options": [
-        "288 — Calculation is not necessary.",
-        "300 — Add values then divide by three.",
-        "312 — The greatest estimate is always correct."
+        "312 — No calculation is needed.",
+        "324 — Order from smallest to largest and select the middle value.",
+        "336 — The larger estimate is necessarily correct."
       ],
       "answer": 1,
-      "explanation": "Add values then divide by three.",
+      "explanation": "Order from smallest to largest and select the middle value.",
       "difficulty": "Extended",
       "visual": {
         "kind": "bars",
@@ -45593,7 +45623,7 @@
         ],
         "title": "Class fruit survey"
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
