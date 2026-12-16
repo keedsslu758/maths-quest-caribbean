@@ -1,0 +1,348 @@
+{
+  "grade": "5",
+  "strand": "measurement",
+  "source": "Original competition-style Grade 5 pilot questions",
+  "reviewStatus": "Teacher and curriculum officer review required",
+  "questions": [
+    {
+      "id": "ADV-5-measurement-1",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Time cycles",
+      "question": "Two buses leave a terminal together and return every 12 and 18 minutes respectively. After how many minutes do they next leave together?",
+      "options": [
+        "40",
+        "48",
+        "31",
+        "36"
+      ],
+      "answer": 3,
+      "explanation": "The least common multiple of 12 and 18 is 36.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-2",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Composite area",
+      "question": "A 12 m by 8 m garden has a path 1 m wide built outside all four sides. What is the area of the path in square metres?",
+      "options": [
+        "57",
+        "38",
+        "44",
+        "49"
+      ],
+      "answer": 2,
+      "explanation": "Outer area 140 minus 96 = 44.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-3",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Capacity conversion",
+      "question": "A 5-litre container is full. 1000 mL is poured out. How many complete 500-mL bottles can be filled from the rest?",
+      "options": [
+        "1",
+        "8",
+        "14",
+        "22"
+      ],
+      "answer": 1,
+      "explanation": "(5000 − 1000) ÷ 500 = 8.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-4",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Money reasoning",
+      "question": "At a school book fair, 3 books cost EC$12 each. A buyer pays EC$150. What change in EC dollars is owed?",
+      "options": [
+        "114",
+        "121",
+        "129",
+        "109"
+      ],
+      "answer": 0,
+      "explanation": "150 − 3 × 12 = 114.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-5",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Mass reasoning",
+      "question": "4 cartons weigh 6 kg each with packaging. Removing 2 kg of total packaging leaves how many kilograms?",
+      "options": [
+        "30",
+        "38",
+        "16",
+        "22"
+      ],
+      "answer": 3,
+      "explanation": "4 × 6 − 2 = 22.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-6",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Time cycles",
+      "question": "Two buses leave a terminal together and return every 18 and 24 minutes respectively. After how many minutes do they next leave together?",
+      "options": [
+        "89",
+        "65",
+        "72",
+        "76"
+      ],
+      "answer": 2,
+      "explanation": "The least common multiple of 18 and 24 is 72.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-7",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Composite area",
+      "question": "A 14 m by 9 m garden has a path 2 m wide built outside all four sides. What is the area of the path in square metres?",
+      "options": [
+        "103",
+        "108",
+        "113",
+        "120"
+      ],
+      "answer": 1,
+      "explanation": "Outer area 234 minus 126 = 108.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-8",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Capacity conversion",
+      "question": "A 7-litre container is full. 1500 mL is poured out. How many complete 500-mL bottles can be filled from the rest?",
+      "options": [
+        "11",
+        "17",
+        "24",
+        "5"
+      ],
+      "answer": 0,
+      "explanation": "(7000 − 1500) ÷ 500 = 11.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-9",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Money reasoning",
+      "question": "At a school book fair, 4 books cost EC$16 each. A buyer pays EC$150. What change in EC dollars is owed?",
+      "options": [
+        "93",
+        "100",
+        "79",
+        "86"
+      ],
+      "answer": 3,
+      "explanation": "150 − 4 × 16 = 86.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-10",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Mass reasoning",
+      "question": "5 cartons weigh 7 kg each with packaging. Removing 3 kg of total packaging leaves how many kilograms?",
+      "options": [
+        "47",
+        "27",
+        "32",
+        "40"
+      ],
+      "answer": 2,
+      "explanation": "5 × 7 − 3 = 32.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-11",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Time cycles",
+      "question": "Two buses leave a terminal together and return every 24 and 30 minutes respectively. After how many minutes do they next leave together?",
+      "options": [
+        "114",
+        "120",
+        "124",
+        "136"
+      ],
+      "answer": 1,
+      "explanation": "The least common multiple of 24 and 30 is 120.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-12",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Composite area",
+      "question": "A 16 m by 10 m garden has a path 1 m wide built outside all four sides. What is the area of the path in square metres?",
+      "options": [
+        "56",
+        "61",
+        "73",
+        "49"
+      ],
+      "answer": 0,
+      "explanation": "Outer area 216 minus 160 = 56.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-13",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Capacity conversion",
+      "question": "A 9-litre container is full. 2000 mL is poured out. How many complete 500-mL bottles can be filled from the rest?",
+      "options": [
+        "20",
+        "26",
+        "9",
+        "14"
+      ],
+      "answer": 3,
+      "explanation": "(9000 − 2000) ÷ 500 = 14.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-14",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Money reasoning",
+      "question": "At a school book fair, 5 books cost EC$20 each. A buyer pays EC$150. What change in EC dollars is owed?",
+      "options": [
+        "63",
+        "44",
+        "50",
+        "57"
+      ],
+      "answer": 2,
+      "explanation": "150 − 5 × 20 = 50.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-15",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Mass reasoning",
+      "question": "6 cartons weigh 8 kg each with packaging. Removing 4 kg of total packaging leaves how many kilograms?",
+      "options": [
+        "37",
+        "44",
+        "52",
+        "58"
+      ],
+      "answer": 1,
+      "explanation": "6 × 8 − 4 = 44.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-16",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Time cycles",
+      "question": "Two buses leave a terminal together and return every 30 and 36 minutes respectively. After how many minutes do they next leave together?",
+      "options": [
+        "180",
+        "184",
+        "195",
+        "175"
+      ],
+      "answer": 0,
+      "explanation": "The least common multiple of 30 and 36 is 180.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-17",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Composite area",
+      "question": "A 18 m by 11 m garden has a path 2 m wide built outside all four sides. What is the area of the path in square metres?",
+      "options": [
+        "137",
+        "148",
+        "126",
+        "132"
+      ],
+      "answer": 3,
+      "explanation": "Outer area 330 minus 198 = 132.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-18",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Capacity conversion",
+      "question": "A 11-litre container is full. 2500 mL is poured out. How many complete 500-mL bottles can be filled from the rest?",
+      "options": [
+        "34",
+        "10",
+        "17",
+        "23"
+      ],
+      "answer": 2,
+      "explanation": "(11000 − 2500) ÷ 500 = 17.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-19",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Money reasoning",
+      "question": "At a school book fair, 6 books cost EC$24 each. A buyer pays EC$150. What change in EC dollars is owed?",
+      "options": [
+        "1",
+        "6",
+        "13",
+        "18"
+      ],
+      "answer": 1,
+      "explanation": "150 − 6 × 24 = 6.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-20",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Mass reasoning",
+      "question": "7 cartons weigh 9 kg each with packaging. Removing 5 kg of total packaging leaves how many kilograms?",
+      "options": [
+        "58",
+        "66",
+        "71",
+        "52"
+      ],
+      "answer": 0,
+      "explanation": "7 × 9 − 5 = 58.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    }
+  ]
+}
