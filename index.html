@@ -6,10 +6,11 @@
   <meta name="theme-color" content="#123d63">
   <meta name="description" content="Maths Quest Caribbean: primary mathematics practice for Kindergarten to Grade 6.">
   <title>Maths Quest Caribbean</title>
-  <link rel="stylesheet" href="styles.css?v=7.5">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script src="online.js?v=10" defer></script>
   <script src="question-visuals.js?v=6" defer></script>
   <script src="app.js?v=10" defer></script>
+  <script src="discovery-lab.js?v=1" defer></script>
   <script src="cpea-diagrams.js?v=4" defer></script>
   <script src="cpea-practice.js?v=7" defer></script>
 </head>
@@ -160,7 +161,32 @@
         </div>
         <p id="journey" class="journey-announcement" role="status" aria-live="polite">Your island adventure begins here!</p>
       </section>
-      <section class="panel visual-lab"><h2>🔎 Maths discovery lab</h2><label for="toolChoice">Explore a visual model</label><select id="toolChoice"><option value="clock">Clock</option><option value="fraction">Fraction strip</option><option value="money">EC dollar model</option><option value="count">Counters</option></select><div id="visualTool"></div></section><aside class="process-note"><strong>Maths is more than getting an answer!</strong><span>Problem Solving • Reasoning • Communicating • Connecting • Representing</span></aside>
+      <section id="discoveryLab2" class="panel visual-lab discovery-lab" aria-labelledby="discoveryHeading">
+  <p class="eyebrow">DISCOVER · BUILD · REASON</p>
+  <h2 id="discoveryHeading">🔎 Maths Discovery Lab 2.0</h2>
+  <p>Choose one of 12 original interactive mathematics tools. Explore the model, then complete a 10-question mission: two questions at each of Remember, Understand, Apply, Analyse and Evaluate.</p>
+  <div class="discovery-toolbar">
+    <label for="discoveryTool">Choose a mathematics tool
+      <select id="discoveryTool" aria-label="Discovery tool"></select>
+    </label>
+    <button id="discoveryReset" type="button" class="secondary-button">Reset model</button>
+  </div>
+  <div id="discoveryControls" class="discovery-controls" aria-label="Manipulative controls"></div>
+  <div id="discoveryStage" class="discovery-stage" aria-live="off"></div>
+  <div class="discovery-mission">
+    <div class="discovery-mission-heading"><h3>Ten-question discovery mission</h3><strong id="discoveryScore">0 / 0 correct</strong></div>
+    <p id="discoveryTaxonomy" class="discovery-taxonomy">Remember · Question 1 of 10</p>
+    <p id="discoveryQuestion" class="discovery-question">Loading mission…</p>
+    <div id="discoveryAnswers" class="discovery-answers" role="group" aria-label="Choose your answer"></div>
+    <div id="discoveryFeedback" class="discovery-feedback" role="status" aria-live="polite"></div>
+    <div class="discovery-action-row">
+      <button id="discoveryNext" type="button" class="primary-button" hidden>Next question</button>
+      <button id="discoveryRestart" type="button" class="secondary-button">Restart mission</button>
+    </div>
+    <p class="discovery-footnote">Independently created for Maths Quest Caribbean. Pilot mission scores remain in the current browser session. The EC dollar money model is retained separately.</p>
+  </div>
+  <div hidden aria-hidden="true"><label for="toolChoice">Legacy models</label><select id="toolChoice"><option value="clock">Clock</option><option value="fraction">Fraction strip</option><option value="money">EC dollar model</option><option value="count">Counters</option></select><div id="visualTool"></div></div>
+</section><aside class="process-note"><strong>Maths is more than getting an answer!</strong><span>Problem Solving • Reasoning • Communicating • Connecting • Representing</span></aside>
     </div>
 
     <section id="teacherView" class="panel teacher-panel hidden">
