@@ -1539,19 +1539,19 @@
       "strand": "number",
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Remember",
-      "question": "A set of 8 objects is divided into halves. How many in each half?",
+      "question": "A whole of 17 objects is separated into 7 and another part. How many are in the other part?",
       "options": [
-        "4",
-        "6",
-        "2"
+        "7",
+        "11",
+        "10"
       ],
-      "answer": 0,
-      "explanation": "Two equal parts share the total equally.",
+      "answer": 2,
+      "explanation": "The two parts must sum to the whole.",
       "difficulty": "Developing",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "2",
@@ -1561,13 +1561,13 @@
       "standard": "MT.2.NS.NP.1",
       "standardText": "OECS Grade 2 NP: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Remember",
-      "question": "A pattern starts at 27 and increases by 20. What is its third term?",
+      "question": "A pattern starts at 19 and increases by 20. What is its third term?",
       "options": [
-        "87",
-        "47",
-        "67"
+        "39",
+        "59",
+        "79"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Add two equal jumps.",
       "difficulty": "Developing",
       "calibrationVersion": "OECS-2026-12"
@@ -1580,14 +1580,14 @@
       "standard": "MT.2.NS.OS.3",
       "standardText": "OECS Grade 2 OS: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Understand",
-      "question": "A class has 60 pencils and shares 7 with another class. How many remain?",
+      "question": "Calculate 66 − 9.",
       "options": [
-        "51",
-        "53",
-        "55"
+        "59",
+        "55",
+        "57"
       ],
-      "answer": 1,
-      "explanation": "Subtract the pencils shared.",
+      "answer": 2,
+      "explanation": "Subtract a one-digit number from a two-digit number.",
       "difficulty": "Developing",
       "calibrationVersion": "OECS-2026-12"
     },
@@ -1596,19 +1596,19 @@
       "strand": "number",
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Understand",
-      "question": "4 bags contain 5 oranges each. How many altogether?",
+      "question": "A whole of 16 objects is separated into 6 and another part. How many are in the other part?",
       "options": [
-        "20",
-        "22",
-        "18"
+        "11",
+        "10",
+        "6"
       ],
-      "answer": 0,
-      "explanation": "Repeated addition models equal groups.",
+      "answer": 1,
+      "explanation": "The two parts must sum to the whole.",
       "difficulty": "Developing",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "2",
@@ -1618,19 +1618,19 @@
       "standard": "MT.2.NS.NP.1",
       "standardText": "OECS Grade 2 NP: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Understand",
-      "question": "Analyse the model or calculation: What comes next: 28, 30, 32, ___?",
+      "question": "A pattern starts at 23 and increases by 20. What is its third term?",
       "options": [
-        "32",
-        "34",
-        "36"
+        "63",
+        "83",
+        "43"
       ],
-      "answer": 1,
-      "explanation": "Add 2 each time.",
+      "answer": 0,
+      "explanation": "Add two equal jumps.",
       "difficulty": "Developing",
       "visual": {
         "kind": "numberLine",
-        "start": 11,
-        "step": 3
+        "start": 12,
+        "step": 5
       },
       "calibrationVersion": "OECS-2026-12"
     },
@@ -1642,14 +1642,14 @@
       "standard": "MT.2.NS.UN.1",
       "standardText": "OECS Grade 2 UN: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Understand",
-      "question": "What number comes immediately before 61?",
+      "question": "Which numeral is 7 tens and 5 ones?",
       "options": [
-        "62",
-        "58",
-        "60"
+        "75",
+        "85",
+        "65"
       ],
-      "answer": 2,
-      "explanation": "Count back one.",
+      "answer": 0,
+      "explanation": "Tens and ones combine to make 75.",
       "difficulty": "Developing",
       "calibrationVersion": "OECS-2026-12"
     },
@@ -1658,19 +1658,19 @@
       "strand": "number",
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Apply",
-      "question": "How many equal rows of 4 can be formed using 16 counters?",
+      "question": "A whole of 15 objects is separated into 5 and another part. How many are in the other part?",
       "options": [
-        "4",
-        "6",
-        "2"
+        "10",
+        "5",
+        "11"
       ],
       "answer": 0,
-      "explanation": "Divide total counters by counters per row.",
+      "explanation": "The two parts must sum to the whole.",
       "difficulty": "Developing",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "2",
@@ -1680,14 +1680,14 @@
       "standard": "MT.2.NS.NP.1",
       "standardText": "OECS Grade 2 NP: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Apply",
-      "question": "Analyse the model or calculation: What number precedes 34 when skip-counting by 5?",
+      "question": "A pattern starts at 27 and increases by 20. What is its third term?",
       "options": [
-        "29",
-        "34",
-        "24"
+        "87",
+        "47",
+        "67"
       ],
-      "answer": 0,
-      "explanation": "Subtract 5.",
+      "answer": 2,
+      "explanation": "Add two equal jumps.",
       "difficulty": "Developing",
       "visual": {
         "kind": "numberLine",
@@ -1719,11 +1719,11 @@
       "grade": "2",
       "strand": "measurement",
       "strandName": "Understanding Measurement",
-      "topic": "Measuring Capacity",
-      "standard": "MT.2.M.MC.1",
-      "standardText": "OECS Grade 2 MC: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "topic": "Linear Measurement",
+      "standard": "MT.2.M.LM.1",
+      "standardText": "OECS Grade 2 LM: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Remember",
-      "question": "Two objects measure 27 L and 10 L. What is their combined measure?",
+      "question": "Two objects measure 27 cm and 10 cm. What is their combined measure?",
       "options": [
         "37",
         "39",
@@ -1738,17 +1738,17 @@
       "grade": "2",
       "strand": "measurement",
       "strandName": "Understanding Measurement",
-      "topic": "Measuring Mass",
-      "standard": "MT.2.M.MM.1",
-      "standardText": "OECS Grade 2 MM: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "topic": "Measuring Capacity",
+      "standard": "MT.2.M.MC.1",
+      "standardText": "OECS Grade 2 MC: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Remember",
-      "question": "A container has 36 kg and loses 12 kg. How much is left?",
+      "question": "A container has 28 L and loses 11 L. How much is left?",
       "options": [
-        "24",
-        "26",
-        "22"
+        "19",
+        "15",
+        "17"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Subtract the amount removed.",
       "difficulty": "Developing",
       "calibrationVersion": "OECS-2026-12"
@@ -1757,30 +1757,11 @@
       "grade": "2",
       "strand": "measurement",
       "strandName": "Understanding Measurement",
-      "topic": "Understanding Time",
-      "standard": "MT.2.M.UT.1",
-      "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "topic": "Measuring Mass",
+      "standard": "MT.2.M.MM.1",
+      "standardText": "OECS Grade 2 MM: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Remember",
-      "question": "A lesson runs from 7:00 to 8:00. How many minutes long is it?",
-      "options": [
-        "65",
-        "55",
-        "60"
-      ],
-      "answer": 2,
-      "explanation": "One hour is 60 minutes.",
-      "difficulty": "Developing",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "2",
-      "strand": "measurement",
-      "strandName": "Understanding Measurement",
-      "topic": "Measuring Capacity",
-      "standard": "MT.2.M.MC.1",
-      "standardText": "OECS Grade 2 MC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
-      "question": "Which measurement is greater: 25, 27 or 29 L?",
+      "question": "Which measurement is greater: 25, 27 or 29 kg?",
       "options": [
         "27",
         "29",
@@ -1795,18 +1776,18 @@
       "grade": "2",
       "strand": "measurement",
       "strandName": "Understanding Measurement",
-      "topic": "Measuring Mass",
-      "standard": "MT.2.M.MM.1",
-      "standardText": "OECS Grade 2 MM: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "topic": "Linear Measurement",
+      "standard": "MT.2.M.LM.1",
+      "standardText": "OECS Grade 2 LM: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Understand",
-      "question": "A first object measures 30 kg and another measures 13 kg. What is the difference?",
+      "question": "Two objects measure 31 cm and 14 cm. What is their combined measure?",
       "options": [
-        "17",
-        "19",
-        "15"
+        "47",
+        "43",
+        "45"
       ],
-      "answer": 0,
-      "explanation": "Subtract smaller from larger.",
+      "answer": 2,
+      "explanation": "Add the measurements in the same units.",
       "difficulty": "Developing",
       "calibrationVersion": "OECS-2026-12"
     },
@@ -1814,18 +1795,37 @@
       "grade": "2",
       "strand": "measurement",
       "strandName": "Understanding Measurement",
-      "topic": "Understanding Time",
-      "standard": "MT.2.M.UT.1",
-      "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "topic": "Measuring Capacity",
+      "standard": "MT.2.M.MC.1",
+      "standardText": "OECS Grade 2 MC: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Understand",
-      "question": "Analyse the model or calculation: Half an hour after 8:00 a.m. is what minute number past the hour?",
+      "question": "A container has 32 L and loses 8 L. How much is left?",
       "options": [
-        "25",
-        "30",
-        "35"
+        "22",
+        "24",
+        "26"
       ],
       "answer": 1,
-      "explanation": "Half an hour is 30 minutes.",
+      "explanation": "Subtract the amount removed.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "measurement",
+      "strandName": "Understanding Measurement",
+      "topic": "Measuring Mass",
+      "standard": "MT.2.M.MM.1",
+      "standardText": "OECS Grade 2 MM: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Understand",
+      "question": "Which measurement is greater: 29, 31 or 33 kg?",
+      "options": [
+        "33",
+        "35",
+        "31"
+      ],
+      "answer": 0,
+      "explanation": "Compare the values given in the same unit.",
       "difficulty": "Developing",
       "visual": {
         "kind": "clock",
@@ -1838,18 +1838,37 @@
       "grade": "2",
       "strand": "measurement",
       "strandName": "Understanding Measurement",
-      "topic": "Money Works",
-      "standard": "MT.2.M.MW.1",
-      "standardText": "OECS Grade 2 MW: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "topic": "Understanding Time",
+      "standard": "MT.2.M.UT.1",
+      "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Understand",
-      "question": "Two pencils cost EC$7 each. How much for two?",
+      "question": "Half an hour after 8:00 a.m. is what minute number past the hour?",
       "options": [
-        "16",
-        "12",
-        "14"
+        "30",
+        "35",
+        "25"
       ],
-      "answer": 2,
-      "explanation": "Double the price; the total is at most EC$20.",
+      "answer": 0,
+      "explanation": "Half an hour is 30 minutes.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "measurement",
+      "strandName": "Understanding Measurement",
+      "topic": "Measuring Capacity",
+      "standard": "MT.2.M.MC.1",
+      "standardText": "OECS Grade 2 MC: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Apply",
+      "question": "A container has 36 L and loses 12 L. How much is left?",
+      "options": [
+        "24",
+        "26",
+        "22"
+      ],
+      "answer": 0,
+      "explanation": "Subtract the amount removed.",
       "difficulty": "Developing",
       "calibrationVersion": "OECS-2026-12"
     },
@@ -1861,33 +1880,14 @@
       "standard": "MT.2.M.MM.1",
       "standardText": "OECS Grade 2 MM: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Apply",
-      "question": "Which measurement is greater: 29, 31 or 33 kg?",
+      "question": "Which measurement is greater: 33, 35 or 37 kg?",
       "options": [
-        "33",
+        "39",
         "35",
-        "31"
+        "37"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Compare the values given in the same unit.",
-      "difficulty": "Developing",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "2",
-      "strand": "measurement",
-      "strandName": "Understanding Measurement",
-      "topic": "Understanding Time",
-      "standard": "MT.2.M.UT.1",
-      "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Apply",
-      "question": "Analyse the model or calculation: A clock reads 9:30 a.m. How many minutes remain until 10:00 a.m.?",
-      "options": [
-        "30",
-        "35",
-        "25"
-      ],
-      "answer": 0,
-      "explanation": "The second half of the hour is 30 minutes.",
       "difficulty": "Developing",
       "visual": {
         "kind": "clock",
@@ -1900,144 +1900,148 @@
       "grade": "2",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
-      "topic": "Plane shapes",
-      "standard": "MT.2.CS.GT.2",
-      "standardText": "Classify, compare, and describe plane shapes such as triangles, rectangles, squares, and circles.",
+      "topic": "Plane Shapes",
+      "standard": "OECS PS",
+      "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Remember",
-      "question": "Which shape has three sides?",
+      "question": "How many sides has a triangle?",
       "options": [
-        "Triangle",
-        "Square",
-        "Circle"
+        "5",
+        "3",
+        "4"
       ],
-      "answer": 0,
-      "explanation": "A triangle has three sides.",
+      "answer": 1,
+      "explanation": "The correct choice is 3.",
       "difficulty": "Developing"
     },
     {
       "grade": "2",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
-      "topic": "Solid shapes",
-      "standard": "MT.2.CS.GT.2",
-      "standardText": "Classify, compare, and describe plane shapes such as triangles, rectangles, squares, and circles.",
+      "topic": "Plane Shapes",
+      "standard": "OECS PS",
+      "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Remember",
-      "question": "Which solid shape is most like a football?",
-      "options": [
-        "Cube",
-        "Sphere",
-        "Cylinder"
-      ],
-      "answer": 1,
-      "explanation": "A football is approximately spherical.",
-      "difficulty": "Developing"
-    },
-    {
-      "grade": "2",
-      "strand": "geometry",
-      "strandName": "Geometric Thinking",
-      "topic": "Shape properties",
-      "standard": "MT.2.CS.GT.2",
-      "standardText": "Classify, compare, and describe plane shapes such as triangles, rectangles, squares, and circles.",
-      "bloomLevel": "Understand",
-      "question": "Which shape has four equal sides and four right angles?",
-      "options": [
-        "Rectangle",
-        "Square",
-        "Triangle"
-      ],
-      "answer": 1,
-      "explanation": "A square has four equal sides and four right angles.",
-      "difficulty": "Developing"
-    },
-    {
-      "grade": "2",
-      "strand": "geometry",
-      "strandName": "Geometric Thinking",
-      "topic": "Shape recognition",
-      "standard": "MT.2.CS.GT.2",
-      "standardText": "Classify, compare, and describe plane shapes such as triangles, rectangles, squares, and circles.",
-      "bloomLevel": "Understand",
-      "question": "Which shape has four straight sides?",
-      "options": [
-        "Triangle",
-        "Rectangle",
-        "Circle"
-      ],
-      "answer": 1,
-      "explanation": "A rectangle has four straight sides.",
-      "difficulty": "Developing"
-    },
-    {
-      "grade": "2",
-      "strand": "geometry",
-      "strandName": "Geometric Thinking",
-      "topic": "Symmetry",
-      "standard": "MT.2.CS.GT.2",
-      "standardText": "Classify, compare, and describe plane shapes such as triangles, rectangles, squares, and circles.",
-      "bloomLevel": "Understand",
-      "question": "A square has how many lines of symmetry?",
-      "options": [
-        "2",
-        "4",
-        "6"
-      ],
-      "answer": 1,
-      "explanation": "A square has four lines of symmetry.",
-      "difficulty": "Developing"
-    },
-    {
-      "grade": "2",
-      "strand": "geometry",
-      "strandName": "Geometric Thinking",
-      "topic": "Position and direction",
-      "standard": "MT.2.CS.GT.2",
-      "standardText": "Classify, compare, and describe plane shapes such as triangles, rectangles, squares, and circles.",
-      "bloomLevel": "Apply",
-      "question": "You face north and make a quarter turn to your right. Which direction are you facing?",
-      "options": [
-        "West",
-        "East",
-        "South"
-      ],
-      "answer": 1,
-      "explanation": "A quarter turn to the right from north points east.",
-      "difficulty": "Developing"
-    },
-    {
-      "grade": "2",
-      "strand": "geometry",
-      "strandName": "Geometric Thinking",
-      "topic": "Shape attributes",
-      "standard": "MT.2.CS.GT.2",
-      "standardText": "Classify, compare, and describe plane shapes such as triangles, rectangles, squares, and circles.",
-      "bloomLevel": "Apply",
       "question": "Which shape has no straight sides?",
       "options": [
-        "Square",
-        "Triangle",
-        "Circle"
+        "circle",
+        "square",
+        "triangle"
       ],
-      "answer": 2,
-      "explanation": "A circle has a curved boundary and no straight sides.",
+      "answer": 0,
+      "explanation": "The correct choice is circle.",
       "difficulty": "Developing"
     },
     {
       "grade": "2",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
-      "topic": "Shape properties",
-      "standard": "MT.2.CS.GT.2",
-      "standardText": "Classify, compare, and describe plane shapes such as triangles, rectangles, squares, and circles.",
-      "bloomLevel": "Apply",
-      "question": "Solve this Caribbean maths challenge: A display has 5 separate cubes. How many flat square faces do they have altogether?",
+      "topic": "Plane Shapes",
+      "standard": "OECS PS",
+      "standardText": "Draft topic practice; teacher review recommended",
+      "bloomLevel": "Remember",
+      "question": "Which shape has five straight sides?",
       "options": [
-        "32",
-        "31",
-        "30"
+        "Square",
+        "Triangle",
+        "Pentagon"
       ],
       "answer": 2,
+      "explanation": "A pentagon has five sides.",
+      "difficulty": "Developing"
+    },
+    {
+      "grade": "2",
+      "strand": "geometry",
+      "strandName": "Geometric Thinking",
+      "topic": "Solid Shapes",
+      "standard": "OECS SS",
+      "standardText": "Draft topic practice; teacher review recommended",
+      "bloomLevel": "Remember",
+      "question": "What is a vertex?",
+      "options": [
+        "A corner where edges meet",
+        "The centre of a circle only",
+        "An amount of liquid"
+      ],
+      "answer": 0,
+      "explanation": "A vertex is a corner.",
+      "difficulty": "Developing"
+    },
+    {
+      "grade": "2",
+      "strand": "geometry",
+      "strandName": "Geometric Thinking",
+      "topic": "Plane Shapes",
+      "standard": "OECS PS",
+      "standardText": "Draft topic practice; teacher review recommended",
+      "bloomLevel": "Understand",
+      "question": "How many straight sides do one square have altogether?",
+      "options": [
+        "6",
+        "4",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "The correct answer is 4.",
+      "difficulty": "Developing"
+    },
+    {
+      "grade": "2",
+      "strand": "geometry",
+      "strandName": "Geometric Thinking",
+      "topic": "Plane Shapes",
+      "standard": "OECS PS",
+      "standardText": "Draft topic practice; teacher review recommended",
+      "bloomLevel": "Understand",
+      "question": "How many straight sides do one rectangle have altogether?",
+      "options": [
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 0,
+      "explanation": "The correct answer is 4.",
+      "difficulty": "Developing"
+    },
+    {
+      "grade": "2",
+      "strand": "geometry",
+      "strandName": "Geometric Thinking",
+      "topic": "Solid Shapes",
+      "standard": "OECS SS",
+      "standardText": "Draft topic practice; teacher review recommended",
+      "bloomLevel": "Understand",
+      "question": "Use the information to explain the result: A display has 4 separate cubes. How many flat square faces do they have altogether?",
+      "options": [
+        "25",
+        "24",
+        "26"
+      ],
+      "answer": 1,
       "explanation": "Each separate cube has six faces.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "cubes",
+        "count": 4
+      }
+    },
+    {
+      "grade": "2",
+      "strand": "geometry",
+      "strandName": "Geometric Thinking",
+      "topic": "Directional Sense",
+      "standard": "OECS DS",
+      "standardText": "Draft topic practice; teacher review recommended",
+      "bloomLevel": "Understand",
+      "question": "A bird is above a tree. Where is the tree relative to the bird?",
+      "options": [
+        "above",
+        "inside",
+        "below"
+      ],
+      "answer": 2,
+      "explanation": "The correct answer is below.",
       "difficulty": "Developing",
       "visual": {
         "kind": "cubes",
@@ -2048,37 +2052,41 @@
       "grade": "2",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
-      "topic": "Geometric reasoning",
-      "standard": "MT.2.CS.GT.2",
-      "standardText": "Classify, compare, and describe plane shapes such as triangles, rectangles, squares, and circles.",
-      "bloomLevel": "Analyse",
-      "question": "A square and a triangle are different shapes. Which statement is true?",
+      "topic": "Plane Shapes",
+      "standard": "OECS PS",
+      "standardText": "Draft topic practice; teacher review recommended",
+      "bloomLevel": "Apply",
+      "question": "How many straight sides do two rectangles have altogether?",
       "options": [
-        "Both have three sides",
-        "A square has four sides",
-        "A triangle has four sides"
+        "8",
+        "9",
+        "10"
       ],
-      "answer": 1,
-      "explanation": "A square has four sides, while a triangle has three.",
+      "answer": 0,
+      "explanation": "The correct answer is 8.",
       "difficulty": "Developing"
     },
     {
       "grade": "2",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
-      "topic": "Position and direction",
-      "standard": "MT.2.CS.GT.2",
-      "standardText": "Classify, compare, and describe plane shapes such as triangles, rectangles, squares, and circles.",
-      "bloomLevel": "Analyse",
-      "question": "A book is on top of a desk. Where is the book?",
+      "topic": "Solid Shapes",
+      "standard": "OECS SS",
+      "standardText": "Draft topic practice; teacher review recommended",
+      "bloomLevel": "Apply",
+      "question": "Solve this Caribbean maths challenge: A display has 3 separate cubes. How many flat square faces do they have altogether?",
       "options": [
-        "Below the desk",
-        "On the desk",
-        "Inside the desk"
+        "18",
+        "19",
+        "20"
       ],
-      "answer": 1,
-      "explanation": "The book is on top of the desk.",
-      "difficulty": "Developing"
+      "answer": 0,
+      "explanation": "Each separate cube has six faces.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "cubes",
+        "count": 3
+      }
     },
     {
       "grade": "2",
@@ -2126,13 +2134,13 @@
       "standard": "MT.2.DH.DI.1",
       "standardText": "OECS Grade 2 DI: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Remember",
-      "question": "Which is the greatest tally: 21, 18, or 14?",
+      "question": "Which is the greatest tally: 13, 10, or 6?",
       "options": [
-        "21",
-        "23",
-        "19"
+        "15",
+        "11",
+        "13"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Compare the represented counts.",
       "difficulty": "Developing",
       "calibrationVersion": "OECS-2026-12"
@@ -2145,25 +2153,6 @@
       "standard": "MT.2.DH.DC.1",
       "standardText": "OECS Grade 2 DC: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Remember",
-      "question": "A graph has 22 mango and 19 banana votes. How many total votes are shown?",
-      "options": [
-        "43",
-        "39",
-        "41"
-      ],
-      "answer": 2,
-      "explanation": "Add the two categories.",
-      "difficulty": "Developing",
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "2",
-      "strand": "data",
-      "strandName": "Data Handling",
-      "topic": "Data Representation",
-      "standard": "MT.2.DH.DR.1",
-      "standardText": "OECS Grade 2 DR: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Understand",
       "question": "A graph has 14 mango and 11 banana votes. How many total votes are shown?",
       "options": [
         "23",
@@ -2179,18 +2168,37 @@
       "grade": "2",
       "strand": "data",
       "strandName": "Data Handling",
+      "topic": "Data Representation",
+      "standard": "MT.2.DH.DR.1",
+      "standardText": "OECS Grade 2 DR: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Understand",
+      "question": "A bar chart has 16 cricket votes and 9 netball votes. How many more chose cricket?",
+      "options": [
+        "9",
+        "5",
+        "7"
+      ],
+      "answer": 2,
+      "explanation": "Compare the tallies by subtraction.",
+      "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "data",
+      "strandName": "Data Handling",
       "topic": "Data Interpretation",
       "standard": "MT.2.DH.DI.1",
       "standardText": "OECS Grade 2 DI: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Understand",
-      "question": "A pictograph shows 15 mango, 12 banana and 8 orange choices. How many responses?",
+      "question": "Which is the greatest tally: 17, 14, or 10?",
       "options": [
-        "35",
-        "37",
-        "33"
+        "15",
+        "17",
+        "19"
       ],
-      "answer": 0,
-      "explanation": "Add the three counts.",
+      "answer": 1,
+      "explanation": "Compare the represented counts.",
       "difficulty": "Developing",
       "calibrationVersion": "OECS-2026-12"
     },
@@ -2202,14 +2210,14 @@
       "standard": "MT.2.DH.DC.1",
       "standardText": "OECS Grade 2 DC: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Understand",
-      "question": "Analyse the model or calculation: A pictograph shows 23 mango, 20 banana and 16 orange choices. How many responses?",
+      "question": "A graph has 18 mango and 15 banana votes. How many total votes are shown?",
       "options": [
-        "57",
-        "59",
-        "61"
+        "33",
+        "35",
+        "31"
       ],
-      "answer": 1,
-      "explanation": "Add the three counts.",
+      "answer": 0,
+      "explanation": "Add the two categories.",
       "difficulty": "Developing",
       "visual": {
         "kind": "bars",
@@ -2235,14 +2243,14 @@
       "standard": "MT.2.DH.DR.1",
       "standardText": "OECS Grade 2 DR: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Understand",
-      "question": "Which is the greatest tally: 13, 10, or 6?",
+      "question": "A pictograph shows 15 mango, 12 banana and 8 orange choices. How many responses?",
       "options": [
-        "15",
-        "11",
-        "13"
+        "35",
+        "37",
+        "33"
       ],
-      "answer": 2,
-      "explanation": "Compare the represented counts.",
+      "answer": 0,
+      "explanation": "Add the three counts.",
       "difficulty": "Developing",
       "calibrationVersion": "OECS-2026-12"
     },
@@ -2254,14 +2262,14 @@
       "standard": "MT.2.DH.DI.1",
       "standardText": "OECS Grade 2 DI: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Apply",
-      "question": "A graph has 18 mango and 15 banana votes. How many total votes are shown?",
+      "question": "Which is the greatest tally: 21, 18, or 14?",
       "options": [
-        "33",
-        "35",
-        "31"
+        "21",
+        "23",
+        "19"
       ],
       "answer": 0,
-      "explanation": "Add the two categories.",
+      "explanation": "Compare the represented counts.",
       "difficulty": "Developing",
       "calibrationVersion": "OECS-2026-12"
     },
@@ -2273,14 +2281,14 @@
       "standard": "MT.2.DH.DC.1",
       "standardText": "OECS Grade 2 DC: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Apply",
-      "question": "Analyse the model or calculation: A bar chart has 24 cricket votes and 17 netball votes. How many more chose cricket?",
+      "question": "A graph has 22 mango and 19 banana votes. How many total votes are shown?",
       "options": [
-        "7",
-        "9",
-        "5"
+        "43",
+        "39",
+        "41"
       ],
-      "answer": 0,
-      "explanation": "Compare the tallies by subtraction.",
+      "answer": 2,
+      "explanation": "Add the two categories.",
       "difficulty": "Developing",
       "visual": {
         "kind": "bars",
@@ -2341,17 +2349,17 @@
       "strand": "number",
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.6",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Remember",
-      "question": "What is half of 150?",
+      "question": "Which is greater: 2/8 or 3/8?",
       "options": [
-        "70",
-        "75",
-        "80"
+        "They are equal",
+        "3/8",
+        "2/8"
       ],
       "answer": 1,
-      "explanation": "Half means divide into two equal parts.",
+      "explanation": "With equal denominators compare the numerators.",
       "difficulty": "Grade-level",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -2398,17 +2406,17 @@
       "strand": "number",
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.6",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Understand",
-      "question": "What is half of 190?",
+      "question": "Which is greater: 2/8 or 3/8?",
       "options": [
-        "95",
-        "100",
-        "90"
+        "3/8",
+        "2/8",
+        "They are equal"
       ],
       "answer": 0,
-      "explanation": "Half means divide into two equal parts.",
+      "explanation": "With equal denominators compare the numerators.",
       "difficulty": "Grade-level",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -2460,17 +2468,17 @@
       "strand": "number",
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.6",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Apply",
-      "question": "What is half of 230?",
+      "question": "Which is greater: 2/8 or 3/8?",
       "options": [
-        "120",
-        "110",
-        "115"
+        "2/8",
+        "They are equal",
+        "3/8"
       ],
       "answer": 2,
-      "explanation": "Half means divide into two equal parts.",
+      "explanation": "With equal denominators compare the numerators.",
       "difficulty": "Applied",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -3108,17 +3116,17 @@
       "strand": "number",
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.NS.PR.4",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Remember",
-      "question": "What is half of 150?",
+      "question": "Each book costs EC$5. What is the cost of 25 books?",
       "options": [
-        "75",
-        "80",
-        "70"
+        "125",
+        "30",
+        "130"
       ],
       "answer": 0,
-      "explanation": "Half means divide into two equal parts.",
+      "explanation": "Use the unit rate 5 × 25.",
       "difficulty": "Grade-level",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -3165,17 +3173,17 @@
       "strand": "number",
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.NS.PR.4",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Understand",
-      "question": "What is half of 190?",
+      "question": "Each book costs EC$5. What is the cost of 29 books?",
       "options": [
-        "100",
-        "90",
-        "95"
+        "34",
+        "150",
+        "145"
       ],
       "answer": 2,
-      "explanation": "Half means divide into two equal parts.",
+      "explanation": "Use the unit rate 5 × 29.",
       "difficulty": "Grade-level",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -3227,17 +3235,17 @@
       "strand": "number",
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.NS.PR.4",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Apply",
-      "question": "What is half of 230?",
+      "question": "Each book costs EC$5. What is the cost of 33 books?",
       "options": [
-        "110",
-        "115",
-        "120"
+        "170",
+        "165",
+        "38"
       ],
       "answer": 1,
-      "explanation": "Half means divide into two equal parts.",
+      "explanation": "Use the unit rate 5 × 33.",
       "difficulty": "Applied",
       "calibrationVersion": "OECS-2026-12-reviewed"
     },
@@ -3875,19 +3883,19 @@
       "strand": "number",
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
-      "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.5.NS.PR.3",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Remember",
-      "question": "What is 25% of 184?",
+      "question": "21 items are packed in one box. How many items in 7 boxes?",
       "options": [
-        "50",
-        "42",
-        "46"
+        "126",
+        "168",
+        "147"
       ],
       "answer": 2,
-      "explanation": "25% equals one quarter.",
+      "explanation": "Multiply the unit rate by seven.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -3932,19 +3940,19 @@
       "strand": "number",
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
-      "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.5.NS.PR.3",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Understand",
-      "question": "What is 25% of 208?",
+      "question": "25 items are packed in one box. How many items in 7 boxes?",
       "options": [
-        "48",
-        "52",
-        "56"
+        "200",
+        "175",
+        "150"
       ],
       "answer": 1,
-      "explanation": "25% equals one quarter.",
+      "explanation": "Multiply the unit rate by seven.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -3994,19 +4002,19 @@
       "strand": "number",
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
-      "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.5.NS.PR.3",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Apply",
-      "question": "What is 25% of 232?",
+      "question": "29 items are packed in one box. How many items in 7 boxes?",
       "options": [
-        "58",
-        "62",
-        "54"
+        "203",
+        "174",
+        "232"
       ],
       "answer": 0,
-      "explanation": "25% equals one quarter.",
+      "explanation": "Multiply the unit rate by seven.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -4240,174 +4248,183 @@
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Understanding Angles",
-      "standard": "OECS UA",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.5.GT.UA.3",
+      "standardText": "OECS Grade 5 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Remember",
-      "question": "A right angle measures how much?",
+      "question": "A right angle contains an angle of 40°. What is the remaining angle?",
       "options": [
-        "90°",
-        "45°",
-        "180°"
+        "50",
+        "130",
+        "90"
       ],
       "answer": 0,
-      "explanation": "The correct choice is 90°.",
-      "difficulty": "Extending"
+      "explanation": "Subtract the first angle from 90°.",
+      "difficulty": "Extending",
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Plane Shapes",
-      "standard": "OECS PS",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.5.GT.PS.3",
+      "standardText": "OECS Grade 5 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Remember",
-      "question": "Which shape has five straight sides?",
+      "question": "Which quadrilateral has two distinct pairs of adjacent sides equal?",
       "options": [
-        "Square",
-        "Triangle",
-        "Pentagon"
+        "Rectangle",
+        "Trapezium",
+        "Kite"
       ],
       "answer": 2,
-      "explanation": "A pentagon has five sides.",
-      "difficulty": "Intermediate"
+      "explanation": "A kite has two pairs of adjacent equal sides.",
+      "difficulty": "Intermediate",
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Solid Shapes",
-      "standard": "OECS SS",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.5.GT.SS.2",
+      "standardText": "OECS Grade 5 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Remember",
-      "question": "What is a vertex?",
+      "question": "Which description gives the correct faces for a cube net?",
       "options": [
-        "A corner where edges meet",
-        "The centre of a circle only",
-        "An amount of liquid"
+        "Two circles and one rectangle",
+        "Six equal squares in a valid connected arrangement",
+        "Five squares"
       ],
-      "answer": 0,
-      "explanation": "A vertex is a corner.",
-      "difficulty": "Intermediate"
+      "answer": 1,
+      "explanation": "A cube has six congruent square faces.",
+      "difficulty": "Intermediate",
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Understanding Angles",
-      "standard": "OECS UA",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.5.GT.UA.3",
+      "standardText": "OECS Grade 5 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Understand",
-      "question": "Classify an angle of 120°.",
+      "question": "A right angle contains an angle of 60°. What is the remaining angle?",
       "options": [
-        "right",
-        "obtuse",
-        "acute"
+        "150",
+        "90",
+        "30"
       ],
-      "answer": 1,
-      "explanation": "The correct answer is obtuse.",
-      "difficulty": "Extending"
+      "answer": 2,
+      "explanation": "Subtract the first angle from 90°.",
+      "difficulty": "Extending",
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Plane Shapes",
-      "standard": "OECS PS",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.5.GT.PS.3",
+      "standardText": "OECS Grade 5 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Understand",
-      "question": "How many straight sides do one rectangle have altogether?",
+      "question": "Which quadrilateral has two distinct pairs of adjacent sides equal?",
       "options": [
-        "4",
-        "5",
-        "6"
+        "Trapezium",
+        "Kite",
+        "Rectangle"
       ],
-      "answer": 0,
-      "explanation": "The correct answer is 4.",
-      "difficulty": "Extending"
+      "answer": 1,
+      "explanation": "A kite has two pairs of adjacent equal sides.",
+      "difficulty": "Extending",
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Solid Shapes",
-      "standard": "OECS SS",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.5.GT.SS.2",
+      "standardText": "OECS Grade 5 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Understand",
-      "question": "Use the information to explain the result: A display has 4 separate cubes. How many flat square faces do they have altogether?",
+      "question": "Which description gives the correct faces for a cube net?",
       "options": [
-        "25",
-        "24",
-        "26"
+        "Six equal squares in a valid connected arrangement",
+        "Five squares",
+        "Two circles and one rectangle"
       ],
-      "answer": 1,
-      "explanation": "Each separate cube has six faces.",
+      "answer": 0,
+      "explanation": "A cube has six congruent square faces.",
       "difficulty": "Intermediate",
       "visual": {
         "kind": "cubes",
-        "count": 4
-      }
+        "count": 5
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Directional Sense",
-      "standard": "OECS DS",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.5.GT.DS.2",
+      "standardText": "OECS Grade 5 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Understand",
-      "question": "A bird is above a tree. Where is the tree relative to the bird?",
+      "question": "Point P is (7, 2). Move it 4 units right. What is the new position?",
       "options": [
-        "above",
-        "inside",
-        "below"
+        "(11, 2)",
+        "(7, 6)",
+        "(3, 2)"
       ],
-      "answer": 2,
-      "explanation": "The correct answer is below.",
+      "answer": 0,
+      "explanation": "Rightward movement changes the x-coordinate only.",
       "difficulty": "Extending",
       "visual": {
         "kind": "angle",
         "degrees": 75
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Plane Shapes",
-      "standard": "OECS PS",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.5.GT.PS.3",
+      "standardText": "OECS Grade 5 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Apply",
-      "question": "How many straight sides do two squares have altogether?",
+      "question": "Which quadrilateral has two distinct pairs of adjacent sides equal?",
       "options": [
-        "8",
-        "9",
-        "10"
+        "Kite",
+        "Rectangle",
+        "Trapezium"
       ],
       "answer": 0,
-      "explanation": "The correct answer is 8.",
-      "difficulty": "Extending"
+      "explanation": "A kite has two pairs of adjacent equal sides.",
+      "difficulty": "Intermediate",
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Solid Shapes",
-      "standard": "OECS SS",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.5.GT.SS.2",
+      "standardText": "OECS Grade 5 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Apply",
-      "question": "Solve this Caribbean maths challenge: A display has 3 separate cubes. How many flat square faces do they have altogether?",
+      "question": "Which description gives the correct faces for a cube net?",
       "options": [
-        "18",
-        "19",
-        "20"
+        "Five squares",
+        "Two circles and one rectangle",
+        "Six equal squares in a valid connected arrangement"
       ],
-      "answer": 0,
-      "explanation": "Each separate cube has six faces.",
+      "answer": 2,
+      "explanation": "A cube has six congruent square faces.",
       "difficulty": "Intermediate",
       "visual": {
         "kind": "cubes",
         "count": 3
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -4643,18 +4660,18 @@
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
       "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Remember",
-      "question": "What is 25% of 184?",
+      "question": "Which percentage is equal to 0.75?",
       "options": [
-        "42",
-        "46",
-        "50"
+        "0.75%",
+        "75%",
+        "7.5%"
       ],
       "answer": 1,
-      "explanation": "25% equals one quarter.",
+      "explanation": "0.75 × 100 = 75%.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -4700,18 +4717,18 @@
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
       "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Understand",
-      "question": "What is 25% of 208?",
+      "question": "Which percentage is equal to 0.75?",
       "options": [
-        "52",
-        "56",
-        "48"
+        "75%",
+        "7.5%",
+        "0.75%"
       ],
       "answer": 0,
-      "explanation": "25% equals one quarter.",
+      "explanation": "0.75 × 100 = 75%.",
       "difficulty": "Grade-level",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -4762,18 +4779,18 @@
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
       "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Apply",
-      "question": "What is 25% of 232?",
+      "question": "Which percentage is equal to 0.75?",
       "options": [
-        "62",
-        "54",
-        "58"
+        "7.5%",
+        "0.75%",
+        "75%"
       ],
       "answer": 2,
-      "explanation": "25% equals one quarter.",
+      "explanation": "0.75 × 100 = 75%.",
       "difficulty": "Applied",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -5007,174 +5024,183 @@
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Understanding Angles",
-      "standard": "OECS UA",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.6.GT.UA.3",
+      "standardText": "OECS Grade 6 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Remember",
-      "question": "A right angle measures how much?",
+      "question": "A right angle contains an angle of 40°. What is the remaining angle?",
       "options": [
-        "45°",
-        "180°",
-        "90°"
+        "130",
+        "90",
+        "50"
       ],
       "answer": 2,
-      "explanation": "The correct choice is 90°.",
-      "difficulty": "Extending"
+      "explanation": "Subtract the first angle from 90°.",
+      "difficulty": "Extending",
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Plane Shapes",
-      "standard": "OECS PS",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.6.GT.PS.3",
+      "standardText": "OECS Grade 6 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Remember",
-      "question": "Which shape has five straight sides?",
+      "question": "Which quadrilateral has two distinct pairs of adjacent sides equal?",
       "options": [
-        "Square",
-        "Triangle",
-        "Pentagon"
+        "Trapezium",
+        "Kite",
+        "Rectangle"
       ],
-      "answer": 2,
-      "explanation": "A pentagon has five sides.",
-      "difficulty": "Intermediate"
+      "answer": 1,
+      "explanation": "A kite has two pairs of adjacent equal sides.",
+      "difficulty": "Intermediate",
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Solid Shapes",
-      "standard": "OECS SS",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.6.GT.SS.3",
+      "standardText": "OECS Grade 6 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Remember",
-      "question": "What is a vertex?",
+      "question": "A cuboid is cut parallel to a rectangular face. What shape is its cross-section?",
       "options": [
-        "A corner where edges meet",
-        "The centre of a circle only",
-        "An amount of liquid"
+        "Rectangle",
+        "Triangle",
+        "Circle"
       ],
       "answer": 0,
-      "explanation": "A vertex is a corner.",
-      "difficulty": "Intermediate"
+      "explanation": "A cut parallel to a rectangular face is rectangular.",
+      "difficulty": "Intermediate",
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Understanding Angles",
-      "standard": "OECS UA",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.6.GT.UA.3",
+      "standardText": "OECS Grade 6 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Understand",
-      "question": "Classify an angle of 120°.",
+      "question": "A right angle contains an angle of 60°. What is the remaining angle?",
       "options": [
-        "obtuse",
-        "acute",
-        "right"
+        "90",
+        "30",
+        "150"
       ],
-      "answer": 0,
-      "explanation": "The correct answer is obtuse.",
-      "difficulty": "Extending"
+      "answer": 1,
+      "explanation": "Subtract the first angle from 90°.",
+      "difficulty": "Extending",
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Plane Shapes",
-      "standard": "OECS PS",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.6.GT.PS.3",
+      "standardText": "OECS Grade 6 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Understand",
-      "question": "How many straight sides do one rectangle have altogether?",
+      "question": "Which quadrilateral has two distinct pairs of adjacent sides equal?",
       "options": [
-        "5",
-        "6",
-        "4"
+        "Kite",
+        "Rectangle",
+        "Trapezium"
       ],
-      "answer": 2,
-      "explanation": "The correct answer is 4.",
-      "difficulty": "Extending"
+      "answer": 0,
+      "explanation": "A kite has two pairs of adjacent equal sides.",
+      "difficulty": "Extending",
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Solid Shapes",
-      "standard": "OECS SS",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.6.GT.SS.3",
+      "standardText": "OECS Grade 6 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Understand",
-      "question": "Use the information to explain the result: A display has 4 separate cubes. How many flat square faces do they have altogether?",
+      "question": "A cuboid is cut parallel to a rectangular face. What shape is its cross-section?",
       "options": [
-        "25",
-        "24",
-        "26"
+        "Triangle",
+        "Circle",
+        "Rectangle"
       ],
-      "answer": 1,
-      "explanation": "Each separate cube has six faces.",
+      "answer": 2,
+      "explanation": "A cut parallel to a rectangular face is rectangular.",
       "difficulty": "Intermediate",
       "visual": {
         "kind": "cubes",
-        "count": 4
-      }
+        "count": 5
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Directional Sense",
-      "standard": "OECS DS",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.6.GT.DS.2",
+      "standardText": "OECS Grade 6 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Understand",
-      "question": "A bird is above a tree. Where is the tree relative to the bird?",
+      "question": "Point P is (7, 2). Move it 4 units right. What is the new position?",
       "options": [
-        "inside",
-        "below",
-        "above"
+        "(7, 6)",
+        "(3, 2)",
+        "(11, 2)"
       ],
-      "answer": 1,
-      "explanation": "The correct answer is below.",
+      "answer": 2,
+      "explanation": "Rightward movement changes the x-coordinate only.",
       "difficulty": "Extending",
       "visual": {
         "kind": "angle",
         "degrees": 75
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Plane Shapes",
-      "standard": "OECS PS",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.6.GT.PS.3",
+      "standardText": "OECS Grade 6 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Apply",
-      "question": "How many straight sides do two squares have altogether?",
+      "question": "Which quadrilateral has two distinct pairs of adjacent sides equal?",
       "options": [
-        "9",
-        "10",
-        "8"
+        "Rectangle",
+        "Trapezium",
+        "Kite"
       ],
       "answer": 2,
-      "explanation": "The correct answer is 8.",
-      "difficulty": "Extending"
+      "explanation": "A kite has two pairs of adjacent equal sides.",
+      "difficulty": "Intermediate",
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Solid Shapes",
-      "standard": "OECS SS",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.6.GT.SS.3",
+      "standardText": "OECS Grade 6 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Apply",
-      "question": "Solve this Caribbean maths challenge: A display has 3 separate cubes. How many flat square faces do they have altogether?",
+      "question": "A cuboid is cut parallel to a rectangular face. What shape is its cross-section?",
       "options": [
-        "19",
-        "18",
-        "20"
+        "Circle",
+        "Rectangle",
+        "Triangle"
       ],
       "answer": 1,
-      "explanation": "Each separate cube has six faces.",
+      "explanation": "A cut parallel to a rectangular face is rectangular.",
       "difficulty": "Intermediate",
       "visual": {
         "kind": "cubes",
         "count": 3
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -7276,14 +7302,14 @@
       "standard": "MT.2.NS.UN.1",
       "standardText": "OECS Grade 2 UN: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Apply",
-      "question": "What is the value of the tens digit in 82?",
+      "question": "Which numeral is 4 tens and 8 ones?",
       "options": [
-        "90",
-        "70",
-        "80"
+        "58",
+        "38",
+        "48"
       ],
       "answer": 2,
-      "explanation": "Multiply the tens digit by ten.",
+      "explanation": "Tens and ones combine to make 48.",
       "difficulty": "Developing",
       "calibrationVersion": "OECS-2026-12"
     },
@@ -7292,19 +7318,24 @@
       "strand": "number",
       "strandName": "Number Sense",
       "topic": "Operational Sense",
-      "standard": "MT.2.NS.OS.2",
+      "standard": "MT.2.NS.OS.3",
       "standardText": "OECS Grade 2 OS: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Apply",
-      "question": "There are 4 groups of 5 counters. How many counters?",
+      "question": "Calculate 58 − 6.",
       "options": [
-        "18",
-        "20",
-        "22"
+        "50",
+        "52",
+        "54"
       ],
       "answer": 1,
-      "explanation": "Add equal groups of counters.",
+      "explanation": "Subtract a one-digit number from a two-digit number.",
       "difficulty": "Developing",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12",
+      "visual": {
+        "kind": "dots",
+        "count": 16,
+        "title": "Mango counters (sample)"
+      }
     },
     {
       "grade": "2",
@@ -7338,18 +7369,18 @@
       "standard": "MT.2.NS.UN.1",
       "standardText": "OECS Grade 2 UN: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Analyse",
-      "question": "Which numeral is 4 tens and 8 ones?",
+      "question": "Analyse the model or calculation: Which numeral is 7 tens and 6 ones?",
       "options": [
-        "58",
-        "38",
-        "48"
+        "66",
+        "76",
+        "86"
       ],
-      "answer": 2,
-      "explanation": "Tens and ones combine to make 48.",
+      "answer": 1,
+      "explanation": "Tens and ones combine to make 76.",
       "difficulty": "Developing",
       "visual": {
         "kind": "numberLine",
-        "start": 132,
+        "start": 121,
         "step": 1
       },
       "calibrationVersion": "OECS-2026-12"
@@ -7362,13 +7393,13 @@
       "standard": "MT.2.NS.OS.3",
       "standardText": "OECS Grade 2 OS: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Analyse",
-      "question": "Calculate 58 − 6.",
+      "question": "Analyse the model or calculation: Calculate 50 − 3.",
       "options": [
-        "50",
-        "52",
-        "54"
+        "47",
+        "49",
+        "45"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Subtract a one-digit number from a two-digit number.",
       "difficulty": "Developing",
       "visual": {
@@ -7383,24 +7414,24 @@
       "strand": "number",
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Analyse",
-      "question": "Analyse the model or calculation: A set of 4 objects is divided into halves. How many in each half?",
+      "question": "Analyse the relationship and choose the correct result: A whole of 14 objects is separated into 4 and another part. How many are in the other part?",
       "options": [
         "4",
-        "0",
-        "2"
+        "11",
+        "10"
       ],
       "answer": 2,
-      "explanation": "Two equal parts share the total equally.",
+      "explanation": "The two parts must sum to the whole.",
       "difficulty": "Developing",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 6
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "2",
@@ -7455,24 +7486,24 @@
       "strand": "number",
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
-      "standard": "MT.2.NS.PR.1",
-      "standardText": "OECS Grade 2 PR: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "standard": "MT.2.NS.PR.5",
+      "standardText": "OECS Grade 2 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Evaluate",
-      "question": "Which answer is supported by correct reasoning? A set of 6 objects is divided into halves. How many in each half?",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: A whole of 18 objects is separated into 8 and another part. How many are in the other part?",
       "options": [
-        "1 — No counting or calculation is needed.",
-        "3 — Two equal parts share the total equally.",
-        "5 — The biggest guess is always correct."
+        "11 — Numerators or rates do not matter.",
+        "10 — The two parts must sum to the whole.",
+        "8 — Guessing is sufficient."
       ],
       "answer": 1,
-      "explanation": "Two equal parts share the total equally.",
+      "explanation": "The two parts must sum to the whole.",
       "difficulty": "Developing",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 6
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "2",
@@ -7502,38 +7533,78 @@
       "grade": "2",
       "strand": "measurement",
       "strandName": "Understanding Measurement",
-      "topic": "Money Works",
-      "standard": "MT.2.M.MW.1",
-      "standardText": "OECS Grade 2 MW: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "topic": "Understanding Time",
+      "standard": "MT.2.M.UT.1",
+      "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Apply",
-      "question": "A child buys goods for EC$10 and pays EC$20. What change is due?",
+      "question": "Half an hour after 8:00 a.m. is what minute number past the hour?",
       "options": [
-        "12",
-        "8",
-        "10"
+        "35",
+        "25",
+        "30"
       ],
       "answer": 2,
-      "explanation": "Subtract the total from EC$20.",
+      "explanation": "Half an hour is 30 minutes.",
       "difficulty": "Developing",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12",
+      "visual": {
+        "kind": "clock",
+        "hour": 3,
+        "minute": 0
+      }
     },
     {
       "grade": "2",
       "strand": "measurement",
       "strandName": "Understanding Measurement",
-      "topic": "Linear Measurement",
-      "standard": "MT.2.M.LM.1",
-      "standardText": "OECS Grade 2 LM: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "topic": "Money Works",
+      "standard": "MT.2.M.MW.1",
+      "standardText": "OECS Grade 2 MW: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Apply",
-      "question": "A container has 32 cm and loses 8 cm. How much is left?",
+      "question": "A child buys goods for EC$9 and pays EC$20. What change is due?",
       "options": [
-        "22",
-        "24",
-        "26"
+        "9",
+        "11",
+        "13"
       ],
       "answer": 1,
-      "explanation": "Subtract the amount removed.",
+      "explanation": "Subtract the total from EC$20.",
       "difficulty": "Developing",
+      "calibrationVersion": "OECS-2026-12",
+      "visual": {
+        "kind": "money",
+        "amount": 22
+      }
+    },
+    {
+      "grade": "2",
+      "strand": "measurement",
+      "strandName": "Understanding Measurement",
+      "topic": "Measuring Mass",
+      "standard": "MT.2.M.MM.1",
+      "standardText": "OECS Grade 2 MM: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Analyse",
+      "question": "Analyse the model or calculation: Which measurement is greater: 37, 39 or 41 kg?",
+      "options": [
+        "39",
+        "41",
+        "43"
+      ],
+      "answer": 1,
+      "explanation": "Compare the values given in the same unit.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "bars",
+        "labels": [
+          "Yams",
+          "Potatoes"
+        ],
+        "values": [
+          10,
+          8
+        ],
+        "title": "Mass in kilograms"
+      },
       "calibrationVersion": "OECS-2026-12"
     },
     {
@@ -7544,19 +7615,19 @@
       "standard": "MT.2.M.UT.1",
       "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Analyse",
-      "question": "Analyse the model or calculation: A lesson runs from 7:00 to 8:00. How many minutes long is it?",
+      "question": "Analyse the model or calculation: Half an hour after 8:00 a.m. is what minute number past the hour?",
       "options": [
-        "55",
-        "60",
-        "65"
+        "25",
+        "30",
+        "35"
       ],
       "answer": 1,
-      "explanation": "One hour is 60 minutes.",
+      "explanation": "Half an hour is 30 minutes.",
       "difficulty": "Developing",
       "visual": {
         "kind": "clock",
-        "hour": 4,
-        "minute": 10
+        "hour": 3,
+        "minute": 0
       },
       "calibrationVersion": "OECS-2026-12"
     },
@@ -7568,18 +7639,18 @@
       "standard": "MT.2.M.MW.1",
       "standardText": "OECS Grade 2 MW: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Analyse",
-      "question": "A snack costs EC$8 and a fruit costs EC$4. What is the total?",
+      "question": "Analyse the model or calculation: A child buys goods for EC$13 and pays EC$20. What change is due?",
       "options": [
-        "14",
-        "10",
-        "12"
+        "7",
+        "9",
+        "5"
       ],
-      "answer": 2,
-      "explanation": "Add the prices.",
+      "answer": 0,
+      "explanation": "Subtract the total from EC$20.",
       "difficulty": "Developing",
       "visual": {
         "kind": "money",
-        "amount": 20
+        "amount": 19
       },
       "calibrationVersion": "OECS-2026-12"
     },
@@ -7591,30 +7662,7 @@
       "standard": "MT.2.M.LM.1",
       "standardText": "OECS Grade 2 LM: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Analyse",
-      "question": "Two objects measure 35 cm and 11 cm. What is their combined measure?",
-      "options": [
-        "44",
-        "46",
-        "48"
-      ],
-      "answer": 1,
-      "explanation": "Add the measurements in the same units.",
-      "difficulty": "Developing",
-      "visual": {
-        "kind": "ruler",
-        "units": 17
-      },
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "2",
-      "strand": "measurement",
-      "strandName": "Understanding Measurement",
-      "topic": "Measuring Capacity",
-      "standard": "MT.2.M.MC.1",
-      "standardText": "OECS Grade 2 MC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Analyse",
-      "question": "Analyse the model or calculation: A container has 40 L and loses 9 L. How much is left?",
+      "question": "Analyse the model or calculation: A container has 40 cm and loses 9 cm. How much is left?",
       "options": [
         "33",
         "29",
@@ -7624,16 +7672,32 @@
       "explanation": "Subtract the amount removed.",
       "difficulty": "Developing",
       "visual": {
-        "kind": "bars",
-        "labels": [
-          "Container A",
-          "Container B"
-        ],
-        "values": [
-          15,
-          7
-        ],
-        "title": "Capacity in litres"
+        "kind": "ruler",
+        "units": 16
+      },
+      "calibrationVersion": "OECS-2026-12"
+    },
+    {
+      "grade": "2",
+      "strand": "measurement",
+      "strandName": "Understanding Measurement",
+      "topic": "Understanding Time",
+      "standard": "MT.2.M.UT.1",
+      "standardText": "OECS Grade 2 UT: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "bloomLevel": "Evaluate",
+      "question": "Which answer is supported by correct reasoning? Half an hour after 8:00 a.m. is what minute number past the hour?",
+      "options": [
+        "30 — Half an hour is 30 minutes.",
+        "35 — The biggest guess is always correct.",
+        "25 — No counting or calculation is needed."
+      ],
+      "answer": 0,
+      "explanation": "Half an hour is 30 minutes.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "clock",
+        "hour": 3,
+        "minute": 0
       },
       "calibrationVersion": "OECS-2026-12"
     },
@@ -7645,18 +7709,18 @@
       "standard": "MT.2.M.MW.1",
       "standardText": "OECS Grade 2 MW: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Evaluate",
-      "question": "Which answer is supported by correct reasoning? A snack costs EC$6 and a fruit costs EC$4. What is the total?",
+      "question": "Which answer is supported by correct reasoning? A child buys goods for EC$12 and pays EC$20. What change is due?",
       "options": [
-        "10 — Add the prices.",
-        "12 — The biggest guess is always correct.",
-        "8 — No counting or calculation is needed."
+        "10 — The biggest guess is always correct.",
+        "6 — No counting or calculation is needed.",
+        "8 — Subtract the total from EC$20."
       ],
-      "answer": 0,
-      "explanation": "Add the prices.",
+      "answer": 2,
+      "explanation": "Subtract the total from EC$20.",
       "difficulty": "Developing",
       "visual": {
         "kind": "money",
-        "amount": 20
+        "amount": 18
       },
       "calibrationVersion": "OECS-2026-12"
     },
@@ -7668,30 +7732,7 @@
       "standard": "MT.2.M.LM.1",
       "standardText": "OECS Grade 2 LM: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Evaluate",
-      "question": "Which answer is supported by correct reasoning? Two objects measure 43 cm and 12 cm. What is their combined measure?",
-      "options": [
-        "57 — The biggest guess is always correct.",
-        "53 — No counting or calculation is needed.",
-        "55 — Add the measurements in the same units."
-      ],
-      "answer": 2,
-      "explanation": "Add the measurements in the same units.",
-      "difficulty": "Developing",
-      "visual": {
-        "kind": "ruler",
-        "units": 13
-      },
-      "calibrationVersion": "OECS-2026-12"
-    },
-    {
-      "grade": "2",
-      "strand": "measurement",
-      "strandName": "Understanding Measurement",
-      "topic": "Measuring Capacity",
-      "standard": "MT.2.M.MC.1",
-      "standardText": "OECS Grade 2 MC: numerical representation and operations remain within prescribed Grade 2 limits.",
-      "bloomLevel": "Evaluate",
-      "question": "Which answer is supported by correct reasoning? A container has 44 L and loses 13 L. How much is left?",
+      "question": "Which answer is supported by correct reasoning? A container has 44 cm and loses 13 cm. How much is left?",
       "options": [
         "29 — No counting or calculation is needed.",
         "31 — Subtract the amount removed.",
@@ -7701,16 +7742,8 @@
       "explanation": "Subtract the amount removed.",
       "difficulty": "Developing",
       "visual": {
-        "kind": "bars",
-        "labels": [
-          "Container A",
-          "Container B"
-        ],
-        "values": [
-          14,
-          7
-        ],
-        "title": "Capacity in litres"
+        "kind": "ruler",
+        "units": 15
       },
       "calibrationVersion": "OECS-2026-12"
     },
@@ -7718,11 +7751,11 @@
       "grade": "2",
       "strand": "measurement",
       "strandName": "Understanding Measurement",
-      "topic": "Measuring Mass",
-      "standard": "MT.2.M.MM.1",
-      "standardText": "OECS Grade 2 MM: numerical representation and operations remain within prescribed Grade 2 limits.",
+      "topic": "Linear Measurement",
+      "standard": "MT.2.M.LM.1",
+      "standardText": "OECS Grade 2 LM: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Evaluate",
-      "question": "Which answer is supported by correct reasoning? Which measurement is greater: 41, 43 or 45 kg?",
+      "question": "Which answer is supported by correct reasoning? Which measurement is greater: 41, 43 or 45 cm?",
       "options": [
         "45 — Compare the values given in the same unit.",
         "47 — The biggest guess is always correct.",
@@ -7732,16 +7765,8 @@
       "explanation": "Compare the values given in the same unit.",
       "difficulty": "Developing",
       "visual": {
-        "kind": "bars",
-        "labels": [
-          "Yams",
-          "Potatoes"
-        ],
-        "values": [
-          14,
-          8
-        ],
-        "title": "Mass in kilograms"
+        "kind": "ruler",
+        "units": 17
       },
       "calibrationVersion": "OECS-2026-12"
     },
@@ -7749,98 +7774,76 @@
       "grade": "2",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
-      "topic": "SS",
-      "standard": "MT.2.CS.GT.2",
-      "standardText": "Classify, compare, and describe plane shapes such as triangles, rectangles, squares, and circles.",
-      "bloomLevel": "Remember",
-      "question": "What is a face on a solid shape?",
+      "topic": "Directional Sense",
+      "standard": "OECS DS",
+      "standardText": "Draft topic practice; teacher review recommended",
+      "bloomLevel": "Apply",
+      "question": "A child stands behind a chair. Where is the chair relative to the child?",
       "options": [
-        "A line on a map",
-        "A point outside the shape",
-        "A flat surface"
+        "behind",
+        "inside",
+        "in front"
       ],
       "answer": 2,
-      "explanation": "A face is a flat surface of a solid.",
+      "explanation": "The correct answer is in front.",
       "difficulty": "Developing"
     },
     {
       "grade": "2",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
-      "topic": "DS",
-      "standard": "MT.2.CS.GT.2",
-      "standardText": "Classify, compare, and describe plane shapes such as triangles, rectangles, squares, and circles.",
-      "bloomLevel": "Remember",
-      "question": "On a compass, which direction is to the right of north?",
+      "topic": "Plane Shapes",
+      "standard": "OECS PS",
+      "standardText": "Draft topic practice; teacher review recommended",
+      "bloomLevel": "Apply",
+      "question": "How many straight sides do two squares have altogether?",
       "options": [
-        "East",
-        "West",
-        "South"
-      ],
-      "answer": 0,
-      "explanation": "East is a quarter turn clockwise from north.",
-      "difficulty": "Developing"
-    },
-    {
-      "grade": "2",
-      "strand": "geometry",
-      "strandName": "Geometric Thinking",
-      "topic": "PS",
-      "standard": "MT.2.CS.GT.2",
-      "standardText": "Classify, compare, and describe plane shapes such as triangles, rectangles, squares, and circles.",
-      "bloomLevel": "Understand",
-      "question": "Use the information to explain the result: A closed figure has 5 straight sides. Which name fits?",
-      "options": [
-        "Triangle",
-        "Pentagon",
-        "Hexagon"
+        "10",
+        "8",
+        "9"
       ],
       "answer": 1,
-      "explanation": "A pentagon has 5 straight sides.",
-      "difficulty": "Developing",
-      "visual": {
-        "kind": "polygon",
-        "sides": 5
-      }
+      "explanation": "The correct answer is 8.",
+      "difficulty": "Developing"
     },
     {
       "grade": "2",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
-      "topic": "SS",
-      "standard": "MT.2.CS.GT.2",
-      "standardText": "Classify, compare, and describe plane shapes such as triangles, rectangles, squares, and circles.",
-      "bloomLevel": "Apply",
-      "question": "Solve this Caribbean maths challenge: A closed figure has 4 straight sides. Which name fits?",
-      "options": [
-        "Quadrilateral",
-        "Triangle",
-        "Hexagon"
-      ],
-      "answer": 0,
-      "explanation": "A quadrilateral has 4 straight sides.",
-      "difficulty": "Developing",
-      "visual": {
-        "kind": "polygon",
-        "sides": 4
-      }
-    },
-    {
-      "grade": "2",
-      "strand": "geometry",
-      "strandName": "Geometric Thinking",
-      "topic": "DS",
-      "standard": "MT.2.CS.GT.2",
-      "standardText": "Classify, compare, and describe plane shapes such as triangles, rectangles, squares, and circles.",
+      "topic": "Solid Shapes",
+      "standard": "OECS SS",
+      "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Analyse",
-      "question": "A learner wrote 7. Analyse their answer to this problem: On an island map, a walker goes 11 steps east, then 5 steps west. How many steps east of the start? What correction is justified?",
+      "question": "A learner wrote 13. Analyse their answer to this problem: A display has 2 separate cubes. How many flat square faces do they have altogether? What correction is justified?",
       "options": [
-        "Use 6; Subtract the westward steps from the eastward steps.",
-        "Keep 7; the first attempt never needs checking.",
-        "Use 8; a larger number is always more accurate."
+        "Keep 13; the first attempt never needs checking.",
+        "Use 12; Each separate cube has six faces.",
+        "Use 14; a larger number is always more accurate."
+      ],
+      "answer": 1,
+      "explanation": "The justified correction is 12. Each separate cube has six faces.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "cubes",
+        "count": 2
+      }
+    },
+    {
+      "grade": "2",
+      "strand": "geometry",
+      "strandName": "Geometric Thinking",
+      "topic": "Directional Sense",
+      "standard": "OECS DS",
+      "standardText": "Draft topic practice; teacher review recommended",
+      "bloomLevel": "Analyse",
+      "question": "A learner wrote 2. Analyse their answer to this problem: On an island map, a walker goes 8 steps east, then 7 steps west. How many steps east of the start? What correction is justified?",
+      "options": [
+        "Use 1; Subtract the westward steps from the eastward steps.",
+        "Keep 2; the first attempt never needs checking.",
+        "Use 3; a larger number is always more accurate."
       ],
       "answer": 0,
-      "explanation": "The justified correction is 6. Subtract the westward steps from the eastward steps.",
+      "explanation": "The justified correction is 1. Subtract the westward steps from the eastward steps.",
       "difficulty": "Developing",
       "visual": {
         "kind": "compass"
@@ -7850,9 +7853,9 @@
       "grade": "2",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
-      "topic": "PS",
-      "standard": "MT.2.CS.GT.2",
-      "standardText": "Classify, compare, and describe plane shapes such as triangles, rectangles, squares, and circles.",
+      "topic": "Plane Shapes",
+      "standard": "OECS PS",
+      "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Analyse",
       "question": "A learner wrote Triangle. Analyse their answer to this problem: A closed figure has 4 straight sides. Which name fits? What correction is justified?",
       "options": [
@@ -7872,39 +7875,39 @@
       "grade": "2",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
-      "topic": "SS",
-      "standard": "MT.2.CS.GT.2",
-      "standardText": "Classify, compare, and describe plane shapes such as triangles, rectangles, squares, and circles.",
-      "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: A display has 3 separate cubes. How many flat square faces do they have altogether? Which conclusion is supported by the evidence?",
+      "topic": "Plane Shapes",
+      "standard": "OECS PS",
+      "standardText": "Draft topic practice; teacher review recommended",
+      "bloomLevel": "Analyse",
+      "question": "A learner wrote Pentagon. Analyse their answer to this problem: A closed figure has 3 straight sides. Which name fits? What correction is justified?",
       "options": [
-        "The result is 20; the biggest estimate must be right.",
-        "The result is 19; an unchecked guess is sufficient.",
-        "The result is 18; Each separate cube has six faces."
+        "Use Triangle; A triangle has 3 straight sides.",
+        "Keep Pentagon; the first attempt never needs checking.",
+        "Use Hexagon; a larger number is always more accurate."
       ],
-      "answer": 2,
-      "explanation": "A defensible solution checks the facts: Each separate cube has six faces.",
+      "answer": 0,
+      "explanation": "The justified correction is Triangle. A triangle has 3 straight sides.",
       "difficulty": "Developing",
       "visual": {
-        "kind": "cubes",
-        "count": 3
+        "kind": "polygon",
+        "sides": 3
       }
     },
     {
       "grade": "2",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
-      "topic": "DS",
-      "standard": "MT.2.CS.GT.2",
-      "standardText": "Classify, compare, and describe plane shapes such as triangles, rectangles, squares, and circles.",
+      "topic": "Directional Sense",
+      "standard": "OECS DS",
+      "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: On an island map, a walker goes 9 steps east, then 4 steps west. How many steps east of the start? Which conclusion is supported by the evidence?",
+      "question": "Evaluate these explanations for the problem: On an island map, a walker goes 8 steps east, then 7 steps west. How many steps east of the start? Which conclusion is supported by the evidence?",
       "options": [
-        "The result is 5; Subtract the westward steps from the eastward steps.",
-        "The result is 6; an unchecked guess is sufficient.",
-        "The result is 7; the biggest estimate must be right."
+        "The result is 3; the biggest estimate must be right.",
+        "The result is 2; an unchecked guess is sufficient.",
+        "The result is 1; Subtract the westward steps from the eastward steps."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "A defensible solution checks the facts: Subtract the westward steps from the eastward steps.",
       "difficulty": "Developing",
       "visual": {
@@ -7915,9 +7918,31 @@
       "grade": "2",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
-      "topic": "PS",
-      "standard": "MT.2.CS.GT.2",
-      "standardText": "Classify, compare, and describe plane shapes such as triangles, rectangles, squares, and circles.",
+      "topic": "Plane Shapes",
+      "standard": "OECS PS",
+      "standardText": "Draft topic practice; teacher review recommended",
+      "bloomLevel": "Evaluate",
+      "question": "Evaluate these explanations for the problem: A closed figure has 6 straight sides. Which name fits? Which conclusion is supported by the evidence?",
+      "options": [
+        "The result is Hexagon; A hexagon has 6 straight sides.",
+        "The result is Triangle; an unchecked guess is sufficient.",
+        "The result is Rectangle; the biggest estimate must be right."
+      ],
+      "answer": 0,
+      "explanation": "A defensible solution checks the facts: A hexagon has 6 straight sides.",
+      "difficulty": "Developing",
+      "visual": {
+        "kind": "polygon",
+        "sides": 6
+      }
+    },
+    {
+      "grade": "2",
+      "strand": "geometry",
+      "strandName": "Geometric Thinking",
+      "topic": "Plane Shapes",
+      "standard": "OECS PS",
+      "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Evaluate",
       "question": "Evaluate these explanations for the problem: A closed figure has 3 straight sides. Which name fits? Which conclusion is supported by the evidence?",
       "options": [
@@ -7937,22 +7962,22 @@
       "grade": "2",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
-      "topic": "SS",
-      "standard": "MT.2.CS.GT.2",
-      "standardText": "Classify, compare, and describe plane shapes such as triangles, rectangles, squares, and circles.",
+      "topic": "Plane Shapes",
+      "standard": "OECS PS",
+      "standardText": "Draft topic practice; teacher review recommended",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: A display has 6 separate cubes. How many flat square faces do they have altogether? Which conclusion is supported by the evidence?",
+      "question": "Evaluate these explanations for the problem: A closed figure has 4 straight sides. Which name fits? Which conclusion is supported by the evidence?",
       "options": [
-        "The result is 38; the biggest estimate must be right.",
-        "The result is 37; an unchecked guess is sufficient.",
-        "The result is 36; Each separate cube has six faces."
+        "The result is Hexagon; the biggest estimate must be right.",
+        "The result is Triangle; an unchecked guess is sufficient.",
+        "The result is Quadrilateral; A quadrilateral has 4 straight sides."
       ],
       "answer": 2,
-      "explanation": "A defensible solution checks the facts: Each separate cube has six faces.",
+      "explanation": "A defensible solution checks the facts: A quadrilateral has 4 straight sides.",
       "difficulty": "Developing",
       "visual": {
-        "kind": "cubes",
-        "count": 6
+        "kind": "polygon",
+        "sides": 4
       }
     },
     {
@@ -7963,16 +7988,30 @@
       "standard": "MT.2.DH.DR.1",
       "standardText": "OECS Grade 2 DR: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Apply",
-      "question": "A bar chart has 16 cricket votes and 9 netball votes. How many more chose cricket?",
+      "question": "A pictograph shows 19 mango, 16 banana and 12 orange choices. How many responses?",
       "options": [
-        "9",
-        "5",
-        "7"
+        "49",
+        "45",
+        "47"
       ],
       "answer": 2,
-      "explanation": "Compare the tallies by subtraction.",
+      "explanation": "Add the three counts.",
       "difficulty": "Developing",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12",
+      "visual": {
+        "kind": "bars",
+        "labels": [
+          "Mango",
+          "Banana",
+          "Orange"
+        ],
+        "values": [
+          11,
+          9,
+          3
+        ],
+        "title": "Class fruit survey"
+      }
     },
     {
       "grade": "2",
@@ -7982,16 +8021,30 @@
       "standard": "MT.2.DH.DI.1",
       "standardText": "OECS Grade 2 DI: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Apply",
-      "question": "Which is the greatest tally: 17, 14, or 10?",
+      "question": "A bar chart has 20 cricket votes and 13 netball votes. How many more chose cricket?",
       "options": [
-        "15",
-        "17",
-        "19"
+        "5",
+        "7",
+        "9"
       ],
       "answer": 1,
-      "explanation": "Compare the represented counts.",
+      "explanation": "Compare the tallies by subtraction.",
       "difficulty": "Developing",
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12",
+      "visual": {
+        "kind": "bars",
+        "labels": [
+          "Mango",
+          "Banana",
+          "Orange"
+        ],
+        "values": [
+          14,
+          8,
+          3
+        ],
+        "title": "Class fruit survey"
+      }
     },
     {
       "grade": "2",
@@ -8034,13 +8087,13 @@
       "standard": "MT.2.DH.DR.1",
       "standardText": "OECS Grade 2 DR: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Analyse",
-      "question": "A pictograph shows 19 mango, 16 banana and 12 orange choices. How many responses?",
+      "question": "Analyse the model or calculation: A pictograph shows 23 mango, 20 banana and 16 orange choices. How many responses?",
       "options": [
-        "49",
-        "45",
-        "47"
+        "57",
+        "59",
+        "61"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Add the three counts.",
       "difficulty": "Developing",
       "visual": {
@@ -8051,9 +8104,9 @@
           "Orange"
         ],
         "values": [
-          11,
+          12,
           9,
-          3
+          4
         ],
         "title": "Class fruit survey"
       },
@@ -8067,13 +8120,13 @@
       "standard": "MT.2.DH.DI.1",
       "standardText": "OECS Grade 2 DI: numerical representation and operations remain within prescribed Grade 2 limits.",
       "bloomLevel": "Analyse",
-      "question": "A bar chart has 20 cricket votes and 13 netball votes. How many more chose cricket?",
+      "question": "Analyse the model or calculation: A bar chart has 24 cricket votes and 17 netball votes. How many more chose cricket?",
       "options": [
-        "5",
         "7",
-        "9"
+        "9",
+        "5"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Compare the tallies by subtraction.",
       "difficulty": "Developing",
       "visual": {
@@ -8084,9 +8137,9 @@
           "Orange"
         ],
         "values": [
-          14,
-          8,
-          3
+          13,
+          6,
+          2
         ],
         "title": "Class fruit survey"
       },
@@ -8377,17 +8430,17 @@
       "strand": "number",
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.6",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Analyse",
-      "question": "Analyse the number values and choose the correct result: What is half of 270?",
+      "question": "Analyse the relationship and choose the correct result: Which is greater: 2/8 or 3/8?",
       "options": [
-        "130",
-        "135",
-        "140"
+        "They are equal",
+        "3/8",
+        "2/8"
       ],
       "answer": 1,
-      "explanation": "Half means divide into two equal parts.",
+      "explanation": "With equal denominators compare the numerators.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
@@ -8449,17 +8502,17 @@
       "strand": "number",
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
-      "standard": "MT.3.NS.PR.1",
-      "standardText": "OECS Grade 3: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.3.NS.PR.6",
+      "standardText": "OECS Grade 3 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Evaluate",
-      "question": "Which statement best evaluates the proposed solution? What is half of 310?",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: Which is greater: 2/8 or 3/8?",
       "options": [
-        "155 — Half means divide into two equal parts.",
-        "160 — The largest estimate is always right.",
-        "150 — No calculation is required."
+        "3/8 — With equal denominators compare the numerators.",
+        "2/8 — Guessing is sufficient.",
+        "They are equal — Numerators or rates do not matter."
       ],
       "answer": 0,
-      "explanation": "Half means divide into two equal parts.",
+      "explanation": "With equal denominators compare the numerators.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
@@ -9395,17 +9448,17 @@
       "strand": "number",
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.NS.PR.4",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Analyse",
-      "question": "Analyse the number values and choose the correct result: What is half of 270?",
+      "question": "Analyse the relationship and choose the correct result: Each book costs EC$5. What is the cost of 37 books?",
       "options": [
-        "135",
-        "140",
-        "130"
+        "185",
+        "42",
+        "190"
       ],
       "answer": 0,
-      "explanation": "Half means divide into two equal parts.",
+      "explanation": "Use the unit rate 5 × 37.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
@@ -9467,17 +9520,17 @@
       "strand": "number",
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
-      "standard": "MT.4.NS.PR.1",
-      "standardText": "OECS Grade 4: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.4.NS.PR.4",
+      "standardText": "OECS Grade 4 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Evaluate",
-      "question": "Which statement best evaluates the proposed solution? What is half of 310?",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: Each book costs EC$5. What is the cost of 41 books?",
       "options": [
-        "160 — The largest estimate is always right.",
-        "150 — No calculation is required.",
-        "155 — Half means divide into two equal parts."
+        "46 — Guessing is sufficient.",
+        "210 — Numerators or rates do not matter.",
+        "205 — Use the unit rate 5 × 41."
       ],
       "answer": 2,
-      "explanation": "Half means divide into two equal parts.",
+      "explanation": "Use the unit rate 5 × 41.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
@@ -10414,24 +10467,24 @@
       "strand": "number",
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
-      "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.5.NS.PR.3",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: What is 25% of 256?",
+      "question": "Analyse the relationship and choose the correct result: 33 items are packed in one box. How many items in 7 boxes?",
       "options": [
-        "68",
-        "60",
-        "64"
+        "198",
+        "264",
+        "231"
       ],
       "answer": 2,
-      "explanation": "25% equals one quarter.",
+      "explanation": "Multiply the unit rate by seven.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 5
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -10486,24 +10539,24 @@
       "strand": "number",
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
-      "standard": "MT.5.NS.PR.1",
-      "standardText": "OECS Grade 5: PR tasks with grade-appropriate number size and operations.",
+      "standard": "MT.5.NS.PR.3",
+      "standardText": "OECS Grade 5 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: What is 25% of 280?",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: 37 items are packed in one box. How many items in 7 boxes?",
       "options": [
-        "66 — Calculation is not necessary.",
-        "70 — 25% equals one quarter.",
-        "74 — The greatest estimate is always correct."
+        "296 — Numerators or rates do not matter.",
+        "259 — Multiply the unit rate by seven.",
+        "222 — Guessing is sufficient."
       ],
       "answer": 1,
-      "explanation": "25% equals one quarter.",
+      "explanation": "Multiply the unit rate by seven.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 5
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -10771,18 +10824,22 @@
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Directional Sense",
-      "standard": "OECS DS",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.5.GT.DS.2",
+      "standardText": "OECS Grade 5 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Apply",
-      "question": "A child stands behind a chair. Where is the chair relative to the child?",
+      "question": "Point P is (5, 6). Move it 2 units right. What is the new position?",
       "options": [
-        "behind",
-        "inside",
-        "in front"
+        "(5, 8)",
+        "(3, 6)",
+        "(7, 6)"
       ],
       "answer": 2,
-      "explanation": "The correct answer is in front.",
-      "difficulty": "Intermediate"
+      "explanation": "Rightward movement changes the x-coordinate only.",
+      "difficulty": "Intermediate",
+      "visual": {
+        "kind": "compass"
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -10812,43 +10869,45 @@
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Solid Shapes",
-      "standard": "OECS SS",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.5.GT.SS.2",
+      "standardText": "OECS Grade 5 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Analyse",
-      "question": "A learner wrote 13. Analyse their answer to this problem: A display has 2 separate cubes. How many flat square faces do they have altogether? What correction is justified?",
+      "question": "Analyse the geometry and choose the correct result: Which description gives the correct faces for a cube net?",
       "options": [
-        "Keep 13; the first attempt never needs checking.",
-        "Use 12; Each separate cube has six faces.",
-        "Use 14; a larger number is always more accurate."
+        "Two circles and one rectangle",
+        "Six equal squares in a valid connected arrangement",
+        "Five squares"
       ],
       "answer": 1,
-      "explanation": "The justified correction is 12. Each separate cube has six faces.",
+      "explanation": "A cube has six congruent square faces.",
       "difficulty": "Intermediate",
       "visual": {
         "kind": "cubes",
         "count": 2
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Directional Sense",
-      "standard": "OECS DS",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.5.GT.DS.2",
+      "standardText": "OECS Grade 5 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Analyse",
-      "question": "A learner wrote 9. Analyse their answer to this problem: On an island map, a walker goes 14 steps east, then 6 steps west. How many steps east of the start? What correction is justified?",
+      "question": "Analyse the geometry and choose the correct result: Point P is (3, 5). Move it 3 units right. What is the new position?",
       "options": [
-        "Use 8; Subtract the westward steps from the eastward steps.",
-        "Keep 9; the first attempt never needs checking.",
-        "Use 10; a larger number is always more accurate."
+        "(0, 5)",
+        "(6, 5)",
+        "(3, 8)"
       ],
-      "answer": 0,
-      "explanation": "The justified correction is 8. Subtract the westward steps from the eastward steps.",
+      "answer": 1,
+      "explanation": "Rightward movement changes the x-coordinate only.",
       "difficulty": "Intermediate",
       "visual": {
         "kind": "compass"
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -10878,43 +10937,45 @@
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Understanding Angles",
-      "standard": "OECS UA",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.5.GT.UA.4",
+      "standardText": "OECS Grade 5 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Analyse",
-      "question": "A learner wrote Right. Analyse their answer to this problem: An angle measures 30°. How should it be classified? What correction is justified?",
+      "question": "Analyse the geometry and choose the correct result: A triangle has angles of 35° and 50°. Find its third angle.",
       "options": [
-        "Use Acute; It is less than 90°, so it is acute.",
-        "Keep Right; the first attempt never needs checking.",
-        "Use Obtuse; a larger number is always more accurate."
+        "195",
+        "130",
+        "95"
       ],
-      "answer": 0,
-      "explanation": "The justified correction is Acute. It is less than 90°, so it is acute.",
+      "answer": 2,
+      "explanation": "Triangle angles total 180°.",
       "difficulty": "Intermediate",
       "visual": {
         "kind": "angle",
         "degrees": 30
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Directional Sense",
-      "standard": "OECS DS",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.5.GT.DS.2",
+      "standardText": "OECS Grade 5 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: On an island map, a walker goes 14 steps east, then 6 steps west. How many steps east of the start? Which conclusion is supported by the evidence?",
+      "question": "Evaluate the conclusions and select the mathematically justified one: Point P is (7, 4). Move it 4 units right. What is the new position?",
       "options": [
-        "The result is 10; the biggest estimate must be right.",
-        "The result is 9; an unchecked guess is sufficient.",
-        "The result is 8; Subtract the westward steps from the eastward steps."
+        "(11, 4) — Rightward movement changes the x-coordinate only.",
+        "(7, 8) — This must be true without examining the properties.",
+        "(3, 4) — A guess is always correct."
       ],
-      "answer": 2,
-      "explanation": "A defensible solution checks the facts: Subtract the westward steps from the eastward steps.",
+      "answer": 0,
+      "explanation": "Rightward movement changes the x-coordinate only.",
       "difficulty": "Intermediate",
       "visual": {
         "kind": "compass"
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -10944,44 +11005,46 @@
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Understanding Angles",
-      "standard": "OECS UA",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.5.GT.UA.4",
+      "standardText": "OECS Grade 5 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: An angle measures 30°. How should it be classified? Which conclusion is supported by the evidence?",
+      "question": "Evaluate the conclusions and select the mathematically justified one: A triangle has angles of 55° and 70°. Find its third angle.",
       "options": [
-        "The result is Right; an unchecked guess is sufficient.",
-        "The result is Acute; It is less than 90°, so it is acute.",
-        "The result is Obtuse; the biggest estimate must be right."
+        "110 — A guess is always correct.",
+        "55 — Triangle angles total 180°.",
+        "195 — This must be true without examining the properties."
       ],
       "answer": 1,
-      "explanation": "A defensible solution checks the facts: It is less than 90°, so it is acute.",
+      "explanation": "Triangle angles total 180°.",
       "difficulty": "Intermediate",
       "visual": {
         "kind": "angle",
         "degrees": 30
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Plane Shapes",
-      "standard": "OECS PS",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.5.GT.PS.3",
+      "standardText": "OECS Grade 5 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: A closed figure has 4 straight sides. Which name fits? Which conclusion is supported by the evidence?",
+      "question": "Evaluate the conclusions and select the mathematically justified one: A quadrilateral has two pairs of parallel opposite sides but no right angles. What could it be?",
       "options": [
-        "The result is Hexagon; the biggest estimate must be right.",
-        "The result is Triangle; an unchecked guess is sufficient.",
-        "The result is Quadrilateral; A quadrilateral has 4 straight sides."
+        "Parallelogram — Parallelograms have two pairs of parallel sides.",
+        "Kite with no parallel sides — This must be true without examining the properties.",
+        "Trapezium with exactly one pair of parallel sides — A guess is always correct."
       ],
-      "answer": 2,
-      "explanation": "A defensible solution checks the facts: A quadrilateral has 4 straight sides.",
+      "answer": 0,
+      "explanation": "Parallelograms have two pairs of parallel sides.",
       "difficulty": "Intermediate",
       "visual": {
         "kind": "polygon",
         "sides": 4
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "5",
@@ -11434,23 +11497,23 @@
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
       "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Analyse",
-      "question": "Analyse this problem and select the correct result: What is 25% of 256?",
+      "question": "Analyse the relationship and choose the correct result: Which percentage is equal to 0.75?",
       "options": [
-        "60",
-        "64",
-        "68"
+        "0.75%",
+        "75%",
+        "7.5%"
       ],
       "answer": 1,
-      "explanation": "25% equals one quarter.",
+      "explanation": "0.75 × 100 = 75%.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 6
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -11506,23 +11569,23 @@
       "strandName": "Number Sense",
       "topic": "Proportional Reasoning",
       "standard": "MT.6.NS.PR.1",
-      "standardText": "OECS Grade 6: PR tasks with grade-appropriate number size and operations.",
+      "standardText": "OECS Grade 6 Proportional Reasoning performance standards: fractions, equal shares, rates and ratios at the applicable level.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate the proposed results and choose the justified conclusion: What is 25% of 280?",
+      "question": "Evaluate the choices and select the mathematically justified conclusion: Which percentage is equal to 0.75?",
       "options": [
-        "70 — 25% equals one quarter.",
-        "74 — The greatest estimate is always correct.",
-        "66 — Calculation is not necessary."
+        "75% — 0.75 × 100 = 75%.",
+        "7.5% — Guessing is sufficient.",
+        "0.75% — Numerators or rates do not matter."
       ],
       "answer": 0,
-      "explanation": "25% equals one quarter.",
+      "explanation": "0.75 × 100 = 75%.",
       "difficulty": "Extended",
       "visual": {
         "kind": "array",
         "rows": 8,
         "cols": 6
       },
-      "calibrationVersion": "OECS-2026-12"
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -11790,22 +11853,22 @@
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Directional Sense",
-      "standard": "OECS DS",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.6.GT.DS.2",
+      "standardText": "OECS Grade 6 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Apply",
-      "question": "A child stands behind a chair. Where is the chair relative to the child?",
+      "question": "Point P is (5, 6). Move it 2 units right. What is the new position?",
       "options": [
-        "inside",
-        "in front",
-        "behind"
+        "(3, 6)",
+        "(7, 6)",
+        "(5, 8)"
       ],
       "answer": 1,
-      "explanation": "The correct answer is in front.",
+      "explanation": "Rightward movement changes the x-coordinate only.",
       "difficulty": "Intermediate",
       "visual": {
-        "kind": "cubes",
-        "count": 5
-      }
+        "kind": "compass"
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -11835,43 +11898,45 @@
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Solid Shapes",
-      "standard": "OECS SS",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.6.GT.SS.3",
+      "standardText": "OECS Grade 6 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Analyse",
-      "question": "A learner wrote 13. Analyse their answer to this problem: A display has 2 separate cubes. How many flat square faces do they have altogether? What correction is justified?",
+      "question": "Analyse the geometry and choose the correct result: A cuboid is cut parallel to a rectangular face. What shape is its cross-section?",
       "options": [
-        "Keep 13; the first attempt never needs checking.",
-        "Use 12; Each separate cube has six faces.",
-        "Use 14; a larger number is always more accurate."
+        "Rectangle",
+        "Triangle",
+        "Circle"
       ],
-      "answer": 1,
-      "explanation": "The justified correction is 12. Each separate cube has six faces.",
+      "answer": 0,
+      "explanation": "A cut parallel to a rectangular face is rectangular.",
       "difficulty": "Intermediate",
       "visual": {
         "kind": "cubes",
         "count": 2
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Directional Sense",
-      "standard": "OECS DS",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.6.GT.DS.2",
+      "standardText": "OECS Grade 6 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Analyse",
-      "question": "A learner wrote 10. Analyse their answer to this problem: On an island map, a walker goes 16 steps east, then 7 steps west. How many steps east of the start? What correction is justified?",
+      "question": "Analyse the geometry and choose the correct result: Point P is (3, 5). Move it 3 units right. What is the new position?",
       "options": [
-        "Use 11; a larger number is always more accurate.",
-        "Keep 10; the first attempt never needs checking.",
-        "Use 9; Subtract the westward steps from the eastward steps."
+        "(6, 5)",
+        "(3, 8)",
+        "(0, 5)"
       ],
-      "answer": 2,
-      "explanation": "The justified correction is 9. Subtract the westward steps from the eastward steps.",
+      "answer": 0,
+      "explanation": "Rightward movement changes the x-coordinate only.",
       "difficulty": "Intermediate",
       "visual": {
         "kind": "compass"
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -11901,43 +11966,45 @@
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Understanding Angles",
-      "standard": "OECS UA",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.6.GT.UA.4",
+      "standardText": "OECS Grade 6 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Analyse",
-      "question": "A learner wrote Right. Analyse their answer to this problem: An angle measures 30°. How should it be classified? What correction is justified?",
+      "question": "Analyse the geometry and choose the correct result: A triangle has angles of 35° and 50°. Find its third angle.",
       "options": [
-        "Use Acute; It is less than 90°, so it is acute.",
-        "Keep Right; the first attempt never needs checking.",
-        "Use Obtuse; a larger number is always more accurate."
+        "130",
+        "95",
+        "195"
       ],
-      "answer": 0,
-      "explanation": "The justified correction is Acute. It is less than 90°, so it is acute.",
+      "answer": 1,
+      "explanation": "Triangle angles total 180°.",
       "difficulty": "Intermediate",
       "visual": {
         "kind": "angle",
         "degrees": 30
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Directional Sense",
-      "standard": "OECS DS",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.6.GT.DS.2",
+      "standardText": "OECS Grade 6 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: On an island map, a walker goes 16 steps east, then 7 steps west. How many steps east of the start? Which conclusion is supported by the evidence?",
+      "question": "Evaluate the conclusions and select the mathematically justified one: Point P is (7, 4). Move it 4 units right. What is the new position?",
       "options": [
-        "The result is 11; the biggest estimate must be right.",
-        "The result is 10; an unchecked guess is sufficient.",
-        "The result is 9; Subtract the westward steps from the eastward steps."
+        "(7, 8) — This must be true without examining the properties.",
+        "(3, 4) — A guess is always correct.",
+        "(11, 4) — Rightward movement changes the x-coordinate only."
       ],
       "answer": 2,
-      "explanation": "A defensible solution checks the facts: Subtract the westward steps from the eastward steps.",
+      "explanation": "Rightward movement changes the x-coordinate only.",
       "difficulty": "Intermediate",
       "visual": {
         "kind": "compass"
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
@@ -11967,44 +12034,46 @@
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Understanding Angles",
-      "standard": "OECS UA",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.6.GT.UA.4",
+      "standardText": "OECS Grade 6 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: An angle measures 30°. How should it be classified? Which conclusion is supported by the evidence?",
+      "question": "Evaluate the conclusions and select the mathematically justified one: A triangle has angles of 55° and 70°. Find its third angle.",
       "options": [
-        "The result is Right; an unchecked guess is sufficient.",
-        "The result is Acute; It is less than 90°, so it is acute.",
-        "The result is Obtuse; the biggest estimate must be right."
+        "55 — Triangle angles total 180°.",
+        "195 — This must be true without examining the properties.",
+        "110 — A guess is always correct."
       ],
-      "answer": 1,
-      "explanation": "A defensible solution checks the facts: It is less than 90°, so it is acute.",
+      "answer": 0,
+      "explanation": "Triangle angles total 180°.",
       "difficulty": "Intermediate",
       "visual": {
         "kind": "angle",
         "degrees": 30
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
       "strand": "geometry",
       "strandName": "Geometric Thinking",
       "topic": "Plane Shapes",
-      "standard": "OECS PS",
-      "standardText": "Draft topic practice; teacher review recommended",
+      "standard": "MT.6.GT.PS.4",
+      "standardText": "OECS Grade 6 Geometric Thinking: angle and shape properties, nets and first-quadrant transformations.",
       "bloomLevel": "Evaluate",
-      "question": "Evaluate these explanations for the problem: A closed figure has 4 straight sides. Which name fits? Which conclusion is supported by the evidence?",
+      "question": "Evaluate the conclusions and select the mathematically justified one: A triangle has angles 60°, 60° and 60°. What side classification fits?",
       "options": [
-        "The result is Hexagon; the biggest estimate must be right.",
-        "The result is Triangle; an unchecked guess is sufficient.",
-        "The result is Quadrilateral; A quadrilateral has 4 straight sides."
+        "Scalene — This must be true without examining the properties.",
+        "Isosceles with exactly two equal sides — A guess is always correct.",
+        "Equilateral — Three equal angles imply three equal sides."
       ],
       "answer": 2,
-      "explanation": "A defensible solution checks the facts: A quadrilateral has 4 straight sides.",
+      "explanation": "Three equal angles imply three equal sides.",
       "difficulty": "Intermediate",
       "visual": {
         "kind": "polygon",
         "sides": 4
-      }
+      },
+      "calibrationVersion": "OECS-2026-12-reviewed"
     },
     {
       "grade": "6",
