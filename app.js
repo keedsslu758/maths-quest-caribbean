@@ -472,6 +472,7 @@ function answer(selectedIndex) {
   locked = true;
   answersSelected[pos]={id:question.qid,choice:selectedIndex};
   const correct = selectedIndex === question.answer;
+window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"correct":"incorrect",source:"app.js"}}));
   document.querySelectorAll(".answer").forEach((button, index) => {
     button.disabled = true;
     if (index === question.answer) button.classList.add("correct");
