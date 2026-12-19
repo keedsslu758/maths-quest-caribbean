@@ -41,6 +41,7 @@
   const q=state.items[state.pos],correct=choice===q.answer;
   state.answered=true;state.answers.push({id:q.id,choice});
   if(correct)state.correct++;
+window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"correct":"incorrect",source:"cpea-practice.js"}}));
   for(const [i,b] of [...$("cpeaChoices").children].entries()){
    b.disabled=true;
    if(i===q.answer)b.classList.add("is-correct");
