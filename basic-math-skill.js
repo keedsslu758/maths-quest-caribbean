@@ -42,6 +42,7 @@ function grade(value,expired){
  if(performance.now()>=deadline){expired=true;value=null;}
  locked=true;const q=qs[i],ok=!expired&&Number.isFinite(value)&&value===q.answer;
  if(ok)correct++;else wrong++;
+window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:ok?"correct":"incorrect",source:"basic-math-skill.js"}}));
  log.push({q:q.prompt,a:q.answer,value:value,ok:ok,expired:!!expired});
  el("basicFeedback").textContent=(ok?"✅ Correct! ":expired?"⏱ Time is up. ":"Not quite. ")+window.MQC_formatNumberGroups(q.why);el("basicFeedback").className="basic-feedback "+(ok?"basic-good":"basic-try");
  el("basicInput").disabled=true;el("basicSubmit").disabled=true;el("basicTimerFill").style.width="0%";el("basicTimer").textContent="0.0 s";stopClocks();status();i++;nextTimer=setTimeout(show,950);
