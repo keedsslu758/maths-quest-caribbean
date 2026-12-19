@@ -141,6 +141,7 @@
   shuffled.forEach(({text},i)=>{
    const b=B(window.MQC_formatNumberGroups(String.fromCharCode(65+i)+". "+text),()=>{
     if(answered)return;answered=true;const right=i===correctIndex;if(right)score++;
+window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:right?"correct":"incorrect",source:"discovery-lab.js"}}));
     for(const [j,x] of [...holder.children].entries()){x.disabled=true;x.classList.toggle("is-correct",j===correctIndex);x.classList.toggle("is-incorrect",j===i&&!right);}
     const fb=$("discoveryFeedback");const h=document.createElement("strong");h.textContent=right?"Correct!":"Correct choice: "+String.fromCharCode(65+correctIndex);const p=document.createElement("p");p.textContent=window.MQC_formatNumberGroups(q.explanation);fb.append(h,p);
     marks.push({level:q.level,right});$("discoveryScore").textContent=score+" / "+(index+1)+" correct";
