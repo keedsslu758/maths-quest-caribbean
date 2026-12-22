@@ -191,7 +191,7 @@ function decorateQuestions(questions) {
   return questions.map(raw=>{const q=window.MQC_formatQuestion(raw);
     const k=q.grade+":"+q.strand+":"+(q.substrand||"all");
     const index=counters.get(k)||0;counters.set(k,index+1);
-    const candidate=window.mqCandidates?.[k]?.[index];return {...q,qid:k+":"+index,...(candidate?{standard:candidate,standardText:"Provisional alignment · "+q.topic}:{})};
+    return {...q,qid:k+":"+index};
   });
 }
 async function login(role){
@@ -405,14 +405,25 @@ async function saveRound(){
 
 async function init() {
   try {
-    const response = await fetch("data/question-bank.json?v=oecs-2026-12-2", {cache:"no-cache"});
-    if (!response.ok) throw new Error("Question bank request failed (" + response.status + ")");
-    const data = await response.json();
-    if (!data || !Array.isArray(data.questions)) throw new Error("The question bank has an invalid format.");
-    bank = decorateQuestions(data.questions);
-    const extra = await fetch('data/substrand-bank.json?v=oecs-2026-12-2', {cache:'no-cache'});
-    if (!extra.ok) throw new Error('Sub-strand bank unavailable');
-    const additional = await extra.json(); focused=decorateQuestions(additional.questions); groups=additional.groups; refreshTopics();
+    const load=async name=>{
+      const res=await fetch('data/'+name+'.json?v=pilot-quality-1',{cache:'no-cache'});
+      if(!res.ok)throw Error('Could not load '+name);
+      return res.json();
+    };
+    const [whole,parts,wholeB,partsB]=await Promise.all(
+      ['question-bank','substrand-bank','question-bank-b','substrand-bank-b'].map(load));
+    function pair(a,b){
+      const base=decorateQuestions(a.questions),alt=decorateQuestions(b.questions);
+      if(base.length!==alt.length)throw Error('Incomplete second form');
+      return base.map((q,i)=>{
+        const next=alt[i];
+        if(q.qid!==next.qid||q.answer!==next.answer||q.bloomLevel!==next.bloomLevel)
+          throw Error('Mismatched forms at '+q.qid);
+        return {...q,alternate:next};
+      });
+    }
+    bank=pair(whole,wholeB);focused=pair(parts,partsB);
+    groups=parts.groups;refreshTopics();
     selectRound();
   } catch (error) {
     $("question").textContent = "We could not load the question bank. Please check your connection and refresh the page.";
@@ -431,6 +442,7 @@ function selectRound() {
   if (!bank.length) return;
   const code = gradeCode(grade);
   items = (sub ? focused : bank).filter((question) => question.grade === code && question.strand === strand && (!sub || question.substrand === sub));
+  items=MQPractice.round(items,['mq-form-v1',profile?.id||'guest',code,strand,sub].join(':'));
   pos = 0;
   score = 0;
   correctCount=0;answersSelected=[];saved=false;saving=false;
@@ -468,9 +480,12 @@ function render() {
   $("points").textContent = String(score);
   updateProgress((pos / items.length) * 100);
   $("topic").textContent = question.topic;
-  $("question").textContent = question.question;
+  $("question").textContent = question.model ? question.question.split('\n')[0] : question.question;
   renderQuestionVisual(question);
-  if(['K','1','2','3'].includes(question.grade)&&$('questionVisual').hidden)mqModel(question);
+  if(question.skill==='MW'){
+    const host=$('questionVisual');host.hidden=false;
+    const ref=document.createElement('details');ref.innerHTML='<summary>View EC coins and notes</summary>'+mqMoney();host.append(ref);
+  }else if(!question.model&&['K','1','2','3'].includes(question.grade)&&$('questionVisual').hidden)mqModel(question);
   $("answers").replaceChildren();
   $("feedback").textContent = "";
   $("feedback").className = "feedback";
@@ -494,7 +509,8 @@ function answer(selectedIndex) {
   const question = items[pos];
   if (!question || !Array.isArray(question.options) || selectedIndex < 0 || selectedIndex >= question.options.length) return;
   locked = true;
-  answersSelected[pos]={id:question.qid,choice:selectedIndex};
+  if(pos===0)MQPractice.remember(question);
+  answersSelected[pos]={id:question.qid,choice:question.original[selectedIndex]};
   const correct = selectedIndex === question.answer;
 window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"correct":"incorrect",source:"app.js"}}));
   document.querySelectorAll(".answer").forEach((button, index) => {

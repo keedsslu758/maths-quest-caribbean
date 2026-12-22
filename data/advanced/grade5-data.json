@@ -92,16 +92,16 @@
       "id": "ADV-5-data-6",
       "grade": "5",
       "strand": "data",
-      "topic": "Missing frequency",
-      "question": "Five classes collected 125 bottles. Four collected 19, 23, 27, 31. How many did the fifth collect?",
+      "topic": "Changing means",
+      "question": "The mean score for four games is 11. A fifth score is 21. What is the new mean?",
       "options": [
-        "42",
-        "18",
-        "25",
-        "29"
+        "21",
+        "11",
+        "16",
+        "13"
       ],
-      "answer": 2,
-      "explanation": "125 − 100 = 25.",
+      "answer": 3,
+      "explanation": "Spread the ten extra points across all five games. The answer is 13.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
     },
@@ -109,16 +109,16 @@
       "id": "ADV-5-data-7",
       "grade": "5",
       "strand": "data",
-      "topic": "Reverse mean from data",
-      "question": "The mean of five survey counts is 21. Four counts are 13, 17, 21, 25. What is the missing fifth count?",
+      "topic": "Missing votes",
+      "question": "Of 32 voters, half chose red and 6 chose blue. The others chose green. How many chose green?",
       "options": [
-        "24",
-        "29",
-        "34",
-        "41"
+        "26",
+        "10",
+        "6",
+        "16"
       ],
       "answer": 1,
-      "explanation": "Total required is 105. Subtract known total 76 to get 29.",
+      "explanation": "Subtract the blue votes from the remaining half. The answer is 10.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
     },
@@ -126,16 +126,16 @@
       "id": "ADV-5-data-8",
       "grade": "5",
       "strand": "data",
-      "topic": "Combining chart categories",
-      "question": "A school survey recorded 39 votes for cricket, 19 for football and 25 for netball. How many more votes did football and netball together receive than cricket?",
+      "topic": "Graph scale",
+      "question": "Each picture stands for 8 books. A class has five full pictures and another has three. How many books separate the classes?",
       "options": [
-        "5",
-        "11",
-        "18",
-        "0"
+        "2",
+        "64",
+        "16",
+        "40"
       ],
-      "answer": 0,
-      "explanation": "19 + 25 − 39 = 5.",
+      "answer": 2,
+      "explanation": "Two pictures separate the rows. Multiply by the scale. The answer is 16.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
     },
@@ -143,16 +143,16 @@
       "id": "ADV-5-data-9",
       "grade": "5",
       "strand": "data",
-      "topic": "Fractional survey data",
-      "question": "Two-fifths of 70 pupils chose cocoa tea. How many chose other drinks?",
+      "topic": "Range",
+      "question": "The lowest reading is 8 and the range is 11. A new reading is 4 above the old maximum. What is the new range?",
       "options": [
-        "49",
-        "56",
-        "35",
-        "42"
+        "11",
+        "23",
+        "15",
+        "12"
       ],
-      "answer": 3,
-      "explanation": "Three-fifths of 70 = 42.",
+      "answer": 2,
+      "explanation": "The minimum stays fixed and the maximum rises by four. The answer is 15.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
     },
@@ -160,16 +160,16 @@
       "id": "ADV-5-data-10",
       "grade": "5",
       "strand": "data",
-      "topic": "Ordering data to find median",
-      "question": "A library recorded 19, 10, 22, 13, 16 visits on five days, in that order. After arranging the values, what is the median?",
+      "topic": "Overlapping groups",
+      "question": "In a group of 24 pupils, 16 swim, 12 run and 4 do both. How many swim only?",
       "options": [
-        "31",
-        "11",
-        "16",
-        "24"
+        "12",
+        "20",
+        "8",
+        "16"
       ],
-      "answer": 2,
-      "explanation": "Arrange the values in increasing order; the middle value is 16.",
+      "answer": 0,
+      "explanation": "Remove those who do both from all swimmers. The answer is 12.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
     },
@@ -177,16 +177,16 @@
       "id": "ADV-5-data-11",
       "grade": "5",
       "strand": "data",
-      "topic": "Missing frequency",
-      "question": "Five classes collected 140 bottles. Four collected 22, 26, 30, 34. How many did the fifth collect?",
+      "topic": "Frequency",
+      "question": "On a survey, 8 families report 2 pets each and 3 families report 3 each. How many pets altogether?",
       "options": [
-        "22",
-        "28",
-        "32",
-        "44"
+        "19",
+        "55",
+        "25",
+        "11"
       ],
-      "answer": 1,
-      "explanation": "140 − 112 = 28.",
+      "answer": 2,
+      "explanation": "Multiply each frequency by its pet count before adding. The answer is 25.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
     },
@@ -194,16 +194,16 @@
       "id": "ADV-5-data-12",
       "grade": "5",
       "strand": "data",
-      "topic": "Reverse mean from data",
-      "question": "The mean of five survey counts is 24. Four counts are 16, 20, 24, 28. What is the missing fifth count?",
+      "topic": "Median",
+      "question": "The sorted results are 6, 8, □, 14, 17. The median is 11. What is the gap between the missing score and the lowest?",
       "options": [
-        "32",
-        "37",
-        "49",
-        "25"
+        "3",
+        "5",
+        "11",
+        "4"
       ],
-      "answer": 0,
-      "explanation": "Total required is 120. Subtract known total 88 to get 32.",
+      "answer": 1,
+      "explanation": "The third entry is the median. Subtract the first entry. The answer is 5.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
     },
@@ -211,16 +211,16 @@
       "id": "ADV-5-data-13",
       "grade": "5",
       "strand": "data",
-      "topic": "Combining chart categories",
-      "question": "A school survey recorded 44 votes for cricket, 22 for football and 27 for netball. How many more votes did football and netball together receive than cricket?",
+      "topic": "Correcting records",
+      "question": "A total of 80 was recorded using 11 instead of 6. What is the corrected total?",
       "options": [
-        "11",
-        "17",
-        "0",
-        "5"
+        "69",
+        "75",
+        "85",
+        "86"
       ],
-      "answer": 3,
-      "explanation": "22 + 27 − 44 = 5.",
+      "answer": 1,
+      "explanation": "Remove the wrong value, then add the correct one. The answer is 75.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
     },
@@ -228,16 +228,16 @@
       "id": "ADV-5-data-14",
       "grade": "5",
       "strand": "data",
-      "topic": "Fractional survey data",
-      "question": "Two-fifths of 80 pupils chose cocoa tea. How many chose other drinks?",
+      "topic": "Probability",
+      "question": "A bag contains 8 red counters, 6 blue and 3 yellow. How many blue counters must be added to make red and blue equally likely?",
       "options": [
-        "61",
-        "42",
-        "48",
-        "55"
+        "2",
+        "8",
+        "6",
+        "3"
       ],
-      "answer": 2,
-      "explanation": "Three-fifths of 80 = 48.",
+      "answer": 0,
+      "explanation": "Match the number of red and blue counters. The answer is 2.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
     },
@@ -245,16 +245,16 @@
       "id": "ADV-5-data-15",
       "grade": "5",
       "strand": "data",
-      "topic": "Ordering data to find median",
-      "question": "A library recorded 21, 12, 24, 15, 18 visits on five days, in that order. After arranging the values, what is the median?",
+      "topic": "Comparing groups",
+      "question": "Class A scored 24 points in 3 games. Class B scored 40 in 4 games. How much greater was B’s mean score?",
       "options": [
-        "11",
-        "18",
-        "26",
-        "32"
+        "8",
+        "10",
+        "16",
+        "2"
       ],
-      "answer": 1,
-      "explanation": "Arrange the values in increasing order; the middle value is 18.",
+      "answer": 3,
+      "explanation": "Divide each total by its own game count before comparing. The answer is 2.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
     }

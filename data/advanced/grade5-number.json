@@ -93,16 +93,16 @@
       "id": "ADV-5-number-6",
       "grade": "5",
       "strand": "number",
-      "topic": "Remainder clues",
-      "question": "A number lies between 354 and 373. It leaves remainder 3 when divided by 8, 10 and 12. Find it.",
+      "topic": "Inverse fractions",
+      "question": "After giving away one third of her beads, Ava has 16 left. How many did she start with?",
       "options": [
-        "380",
-        "356",
-        "363",
-        "367"
+        "24",
+        "32",
+        "17",
+        "8"
       ],
-      "answer": 2,
-      "explanation": "Subtracting 3 gives a multiple of 120, divisible by 8, 10 and 12.",
+      "answer": 0,
+      "explanation": "The remainder represents two equal parts. Find one part, then take three. The answer is 24.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
     },
@@ -110,16 +110,16 @@
       "id": "ADV-5-number-7",
       "grade": "5",
       "strand": "number",
-      "topic": "Grouping reasoning",
-      "question": "28 pupils sit at full desks. 5 desks seat 2 pupils each; all remaining desks seat 3. How many three-seat desks are full?",
+      "topic": "Equal groups",
+      "question": "11 teams each need 8 flags. Flags come in bags of 3. What is the minimum number of bags?",
       "options": [
-        "1",
-        "6",
-        "11",
-        "18"
+        "29",
+        "88",
+        "30",
+        "19"
       ],
-      "answer": 1,
-      "explanation": "(28 − 10) ÷ 3 = 6.",
+      "answer": 2,
+      "explanation": "Multiply first, then round the number of bags up. The answer is 30.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
     },
@@ -127,16 +127,16 @@
       "id": "ADV-5-number-8",
       "grade": "5",
       "strand": "number",
-      "topic": "Reverse operations",
-      "question": "A secret number is increased by 5, multiplied by 4, then reduced by 5. The result is 87. Find the original number.",
+      "topic": "Comparing offers",
+      "question": "One shop sells 3 pens for EC$9. Another sells 4 for EC$10. How many dollars are saved buying 12 pens at the cheaper shop?",
       "options": [
-        "18",
-        "24",
-        "31",
-        "12"
+        "4",
+        "2",
+        "8",
+        "6"
       ],
-      "answer": 0,
-      "explanation": "Undo the operations: (87 + 5) ÷ 4 − 5 = 18.",
+      "answer": 3,
+      "explanation": "Compare four packs of three with three packs of four. The answer is 6.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
     },
@@ -144,16 +144,16 @@
       "id": "ADV-5-number-9",
       "grade": "5",
       "strand": "number",
-      "topic": "Alternating patterns",
-      "question": "Find the next number in 15, 18, 23, 26, __. The steps alternate.",
+      "topic": "Remainders",
+      "question": "A farmer packs 59 limes in bags of 7. How many more limes would fill the last bag?",
       "options": [
-        "38",
-        "45",
-        "24",
-        "31"
+        "7",
+        "4",
+        "8",
+        "3"
       ],
-      "answer": 3,
-      "explanation": "The steps alternate +3 and +5; next is 31.",
+      "answer": 1,
+      "explanation": "Three limes are left. Find the complement to seven. The answer is 4.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
     },
@@ -161,16 +161,16 @@
       "id": "ADV-5-number-10",
       "grade": "5",
       "strand": "number",
-      "topic": "Two-step quantity reasoning",
-      "question": "A community group gives away 6 full baskets of 8 mangoes each and keeps 4 extra mangoes. If it began with 52 mangoes, how many mangoes did it give away?",
+      "topic": "Missing factor",
+      "question": "What whole number fits both gaps in □ × □ + 3 = 67?",
       "options": [
-        "63",
-        "43",
-        "48",
-        "56"
+        "7",
+        "11",
+        "64",
+        "8"
       ],
-      "answer": 2,
-      "explanation": "6 × 8 = 48 mangoes; the 4 kept mangoes are not given away.",
+      "answer": 3,
+      "explanation": "Remove the extra amount, then find the square root. The answer is 8.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
     },
@@ -178,16 +178,16 @@
       "id": "ADV-5-number-11",
       "grade": "5",
       "strand": "number",
-      "topic": "Remainder clues",
-      "question": "A number lies between 475 and 494. It leaves remainder 4 when divided by 8, 10 and 12. Find it.",
+      "topic": "Working backwards",
+      "question": "Kai spends half his money, then EC$3. He has EC$8 left. How many dollars did he have at first?",
       "options": [
-        "478",
-        "484",
-        "488",
-        "500"
+        "11",
+        "22",
+        "19",
+        "13"
       ],
       "answer": 1,
-      "explanation": "Subtracting 4 gives a multiple of 120, divisible by 8, 10 and 12.",
+      "explanation": "Undo the spending in reverse order. The answer is 22.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
     },
@@ -195,16 +195,16 @@
       "id": "ADV-5-number-12",
       "grade": "5",
       "strand": "number",
-      "topic": "Grouping reasoning",
-      "question": "33 pupils sit at full desks. 6 desks seat 2 pupils each; all remaining desks seat 3. How many three-seat desks are full?",
+      "topic": "Place value",
+      "question": "A two-digit number has a tens digit 3 greater than its ones digit. Its digits sum to 7. What is the number?",
       "options": [
-        "7",
-        "12",
-        "24",
-        "0"
+        "52",
+        "43",
+        "25",
+        "61"
       ],
       "answer": 0,
-      "explanation": "(33 − 12) ÷ 3 = 7.",
+      "explanation": "Subtract the digit difference from the sum and halve the remainder for the ones digit. The answer is 52.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
     },
@@ -212,16 +212,16 @@
       "id": "ADV-5-number-13",
       "grade": "5",
       "strand": "number",
-      "topic": "Reverse operations",
-      "question": "A secret number is increased by 6, multiplied by 5, then reduced by 6. The result is 129. Find the original number.",
+      "topic": "Equivalent amounts",
+      "question": "A club saves EC$8 on Monday and twice that on Tuesday. How much more must it save to reach EC$42?",
       "options": [
-        "27",
-        "33",
+        "24",
+        "18",
         "16",
-        "21"
+        "34"
       ],
-      "answer": 3,
-      "explanation": "Undo the operations: (129 + 6) ÷ 5 − 6 = 21.",
+      "answer": 1,
+      "explanation": "The club has saved three Monday amounts. Subtract these from the target. The answer is 18.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
     },
@@ -229,16 +229,16 @@
       "id": "ADV-5-number-14",
       "grade": "5",
       "strand": "number",
-      "topic": "Alternating patterns",
-      "question": "Find the next number in 19, 23, 29, 33, __. The steps alternate.",
+      "topic": "Successive changes",
+      "question": "A shop sells half of 64 buns, then a quarter of the remainder. How many buns are left?",
       "options": [
-        "52",
-        "33",
-        "39",
-        "46"
+        "16",
+        "8",
+        "24",
+        "32"
       ],
       "answer": 2,
-      "explanation": "The steps alternate +4 and +6; next is 39.",
+      "explanation": "Three quarters of the unsold half remain. The answer is 24.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
     },
@@ -246,16 +246,16 @@
       "id": "ADV-5-number-15",
       "grade": "5",
       "strand": "number",
-      "topic": "Two-step quantity reasoning",
-      "question": "A community group gives away 7 full baskets of 9 mangoes each and keeps 5 extra mangoes. If it began with 68 mangoes, how many mangoes did it give away?",
+      "topic": "Number line",
+      "question": "On a number line, 8 and 26 are six equal jumps apart. What number is two jumps from the larger number towards the smaller?",
       "options": [
-        "56",
-        "63",
-        "71",
-        "77"
+        "20",
+        "12",
+        "14",
+        "23"
       ],
-      "answer": 1,
-      "explanation": "7 × 9 = 63 mangoes; the 5 kept mangoes are not given away.",
+      "answer": 0,
+      "explanation": "Divide the difference by six and go back two jumps. The answer is 20.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
     },
@@ -263,16 +263,16 @@
       "id": "ADV-5-number-16",
       "grade": "5",
       "strand": "number",
-      "topic": "Remainder clues",
-      "question": "A number lies between 596 and 615. It leaves remainder 5 when divided by 8, 10 and 12. Find it.",
+      "topic": "Sequences",
+      "question": "The first row has 8 chairs. Each new row has 3 more than the one before. How many chairs in the first three rows combined?",
       "options": [
-        "605",
-        "609",
-        "620",
-        "600"
+        "30",
+        "33",
+        "14",
+        "42"
       ],
-      "answer": 0,
-      "explanation": "Subtracting 5 gives a multiple of 120, divisible by 8, 10 and 12.",
+      "answer": 1,
+      "explanation": "Add the first three terms, including zero, one and two increases. The answer is 33.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
     },
@@ -280,16 +280,16 @@
       "id": "ADV-5-number-17",
       "grade": "5",
       "strand": "number",
-      "topic": "Grouping reasoning",
-      "question": "38 pupils sit at full desks. 7 desks seat 2 pupils each; all remaining desks seat 3. How many three-seat desks are full?",
+      "topic": "Factors",
+      "question": "A coach wants the greatest possible number of identical groups using all 24 red and 40 blue bibs. How many groups?",
       "options": [
-        "13",
-        "24",
-        "2",
+        "3",
+        "5",
+        "64",
         "8"
       ],
       "answer": 3,
-      "explanation": "(38 − 14) ÷ 3 = 8.",
+      "explanation": "Find the greatest common factor of both counts. The answer is 8.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
     },
@@ -297,16 +297,16 @@
       "id": "ADV-5-number-18",
       "grade": "5",
       "strand": "number",
-      "topic": "Reverse operations",
-      "question": "A secret number is increased by 7, multiplied by 6, then reduced by 7. The result is 179. Find the original number.",
+      "topic": "Ratios",
+      "question": "For every 2 green flags there are 3 gold flags. There are 55 flags. How many more gold flags than green?",
       "options": [
-        "41",
-        "17",
-        "24",
-        "30"
+        "55",
+        "33",
+        "22",
+        "11"
       ],
-      "answer": 2,
-      "explanation": "Undo the operations: (179 + 7) ÷ 6 − 7 = 24.",
+      "answer": 3,
+      "explanation": "The difference is one of five equal parts. The answer is 11.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
     },
@@ -314,16 +314,16 @@
       "id": "ADV-5-number-19",
       "grade": "5",
       "strand": "number",
-      "topic": "Alternating patterns",
-      "question": "Find the next number in 23, 28, 35, 40, __. The steps alternate.",
+      "topic": "Multiples",
+      "question": "What is the smallest whole number greater than 48 divisible by both 3 and 6?",
       "options": [
-        "42",
-        "47",
         "54",
-        "59"
+        "51",
+        "60",
+        "48"
       ],
-      "answer": 1,
-      "explanation": "The steps alternate +5 and +7; next is 47.",
+      "answer": 0,
+      "explanation": "Take the next multiple of six. The answer is 54.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
     },
@@ -331,16 +331,16 @@
       "id": "ADV-5-number-20",
       "grade": "5",
       "strand": "number",
-      "topic": "Two-step quantity reasoning",
-      "question": "A community group gives away 8 full baskets of 10 mangoes each and keeps 6 extra mangoes. If it began with 86 mangoes, how many mangoes did it give away?",
+      "topic": "Balancing totals",
+      "question": "Two classes collect 22 and 10 books. How many must move from the larger collection to the smaller to make them equal?",
       "options": [
-        "80",
-        "88",
-        "93",
-        "74"
+        "12",
+        "6",
+        "3",
+        "16"
       ],
-      "answer": 0,
-      "explanation": "8 × 10 = 80 mangoes; the 6 kept mangoes are not given away.",
+      "answer": 1,
+      "explanation": "Each transfer reduces the difference by two. The answer is 6.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
     },
@@ -348,16 +348,16 @@
       "id": "ADV-5-number-21",
       "grade": "5",
       "strand": "number",
-      "topic": "Remainder clues",
-      "question": "A number lies between 717 and 736. It leaves remainder 6 when divided by 8, 10 and 12. Find it.",
+      "topic": "Fraction of a set",
+      "question": "Of 96 seeds, one third sprout on Monday and one quarter of the original set on Tuesday. How many have not sprouted?",
       "options": [
-        "730",
-        "740",
-        "719",
-        "726"
+        "56",
+        "48",
+        "32",
+        "40"
       ],
       "answer": 3,
-      "explanation": "Subtracting 6 gives a multiple of 120, divisible by 8, 10 and 12.",
+      "explanation": "Seven twelfths sprouted. Five twelfths remain. The answer is 40.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
     },
@@ -365,16 +365,16 @@
       "id": "ADV-5-number-22",
       "grade": "5",
       "strand": "number",
-      "topic": "Grouping reasoning",
-      "question": "43 pupils sit at full desks. 8 desks seat 2 pupils each; all remaining desks seat 3. How many three-seat desks are full?",
+      "topic": "Estimation",
+      "question": "Which multiple of 100 is nearest to 836 + 328?",
       "options": [
-        "24",
-        "4",
-        "9",
-        "14"
+        "1200",
+        "1300",
+        "1000",
+        "1100"
       ],
-      "answer": 2,
-      "explanation": "(43 − 16) ÷ 3 = 9.",
+      "answer": 0,
+      "explanation": "Add before rounding. The last two digits sum to 64. The answer is 1200.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
     },
@@ -382,16 +382,16 @@
       "id": "ADV-5-number-23",
       "grade": "5",
       "strand": "number",
-      "topic": "Reverse operations",
-      "question": "A secret number is increased by 8, multiplied by 7, then reduced by 8. The result is 237. Find the original number.",
+      "topic": "Combinations",
+      "question": "A stall offers 3 juices and 8 snacks. Two juice-and-snack pairings are sold out. How many different pairs remain?",
       "options": [
-        "21",
-        "27",
-        "33",
-        "43"
+        "9",
+        "18",
+        "24",
+        "22"
       ],
-      "answer": 1,
-      "explanation": "Undo the operations: (237 + 8) ÷ 7 − 8 = 27.",
+      "answer": 3,
+      "explanation": "Multiply the choices, then remove just two pairs. The answer is 22.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
     },
@@ -399,16 +399,16 @@
       "id": "ADV-5-number-24",
       "grade": "5",
       "strand": "number",
-      "topic": "Alternating patterns",
-      "question": "Find the next number in 27, 33, 41, 47, __. The steps alternate.",
+      "topic": "Profit",
+      "question": "8 notebooks cost EC$24 altogether. All sell for EC$5 each. What is the total profit in dollars?",
       "options": [
-        "55",
-        "62",
-        "72",
-        "48"
+        "24",
+        "16",
+        "40",
+        "2"
       ],
-      "answer": 0,
-      "explanation": "The steps alternate +6 and +8; next is 55.",
+      "answer": 1,
+      "explanation": "Subtract the total cost from total sales. The answer is 16.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
     },
@@ -416,16 +416,16 @@
       "id": "ADV-5-number-25",
       "grade": "5",
       "strand": "number",
-      "topic": "Two-step quantity reasoning",
-      "question": "A community group gives away 9 full baskets of 11 mangoes each and keeps 7 extra mangoes. If it began with 106 mangoes, how many mangoes did it give away?",
+      "topic": "Consecutive numbers",
+      "question": "Three consecutive whole numbers total 33. What is the largest?",
       "options": [
-        "107",
-        "111",
-        "94",
-        "99"
+        "13",
+        "10",
+        "12",
+        "11"
       ],
-      "answer": 3,
-      "explanation": "9 × 11 = 99 mangoes; the 7 kept mangoes are not given away.",
+      "answer": 2,
+      "explanation": "The mean is the middle number. Add one. The answer is 12.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
     }

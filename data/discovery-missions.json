@@ -18,8 +18,8 @@
           "question": "What is the numerator in 3/5?",
           "options": [
             "3",
-            "5",
-            "8"
+            "8",
+            "5"
           ],
           "answer": 0,
           "explanation": "The numerator is the top number.",
@@ -28,11 +28,11 @@
         {
           "question": "Which fraction equals one half?",
           "options": [
+            "3/4",
             "2/4",
-            "1/3",
-            "3/4"
+            "1/3"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "Two of four equal parts make one half.",
           "level": "Remember"
         },
@@ -50,11 +50,11 @@
         {
           "question": "Why must the fraction parts be equal?",
           "options": [
-            "To compare equal shares",
             "To make every fraction larger",
-            "To change the denominator to one"
+            "To change the denominator to one",
+            "To compare equal shares"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "Fractions of a whole are defined using equal parts.",
           "level": "Understand"
         },
@@ -73,8 +73,8 @@
           "question": "A recipe uses 3/4 cup, then 1/4 cup. How much in total?",
           "options": [
             "1 cup",
-            "1/2 cup",
-            "2 cups"
+            "2 cups",
+            "1/2 cup"
           ],
           "answer": 0,
           "explanation": "Four fourths make one whole.",
@@ -83,45 +83,45 @@
         {
           "question": "Compare 2/3 and 3/6. Which is greater?",
           "options": [
-            "2/3",
             "3/6",
+            "2/3",
             "They are equal"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "2/3=4/6, greater than 3/6.",
           "level": "Analyse"
         },
         {
-          "question": "A student says 1/2 equals 2/3. What is wrong?",
+          "question": "With the same whole, how much greater is 2/3 than 1/2?",
           "options": [
-            "The shares differ",
-            "The top numbers differ, so both are zero",
-            "All fractions are equal"
+            "1/3",
+            "1/6",
+            "1/2"
           ],
-          "answer": 0,
-          "explanation": "1/2=3/6 while 2/3=4/6.",
+          "answer": 1,
+          "explanation": "Compare 4/6 and 3/6. The difference is one sixth.",
           "level": "Analyse"
         },
         {
-          "question": "Which is the fairest share of one pizza among four pupils?",
+          "question": "Each of four pupils gets two equal slices of one pizza. Which fraction describes one share?",
           "options": [
-            "Four equal quarters",
-            "One half and three tiny pieces",
-            "Four unequal slices"
+            "1/8",
+            "2/4",
+            "2/8"
           ],
-          "answer": 0,
-          "explanation": "Equal shares give each child the same amount.",
+          "answer": 2,
+          "explanation": "Four pairs make eight slices. Each child has two.",
           "level": "Evaluate"
         },
         {
-          "question": "Which method best verifies 3/4 > 1/2?",
+          "question": "Which comparison in eighths proves 3/4 is greater than 1/2?",
           "options": [
-            "Draw equal wholes divided into fourths",
-            "Compare denominators alone",
-            "Choose the fraction with a smaller top number"
+            "6/8 > 2/8",
+            "6/8 > 4/8",
+            "3/8 > 1/8"
           ],
-          "answer": 0,
-          "explanation": "Models with the same whole make comparison valid.",
+          "answer": 1,
+          "explanation": "Double the numerator and denominator of 3/4. Multiply both parts of 1/2 by four.",
           "level": "Evaluate"
         }
       ]
@@ -133,22 +133,22 @@
         {
           "question": "What is a polygon?",
           "options": [
+            "Any two points",
             "A closed shape with straight sides",
-            "A shape made only of curves",
-            "Any two points"
+            "A shape made only of curves"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "Polygons have closed straight boundaries.",
           "level": "Remember"
         },
         {
           "question": "How many sides does a triangle have?",
           "options": [
+            "5",
             "3",
-            "4",
-            "5"
+            "4"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "A triangle has three sides.",
           "level": "Remember"
         },
@@ -156,8 +156,8 @@
           "question": "What makes a rectangle different from a square?",
           "options": [
             "A rectangle need not have equal sides",
-            "Rectangles have no right angles",
-            "Squares have no sides"
+            "Squares have no sides",
+            "Rectangles have no right angles"
           ],
           "answer": 0,
           "explanation": "Both have four right angles; squares also have equal sides.",
@@ -166,75 +166,75 @@
         {
           "question": "What does perimeter measure?",
           "options": [
-            "Distance around a boundary",
             "Space inside",
-            "Number of colours"
+            "Number of colours",
+            "Distance around a boundary"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "Perimeter is the distance around.",
           "level": "Understand"
         },
         {
           "question": "A 3-by-4 rectangle has how many square units of area?",
           "options": [
-            "12",
             "7",
-            "14"
+            "14",
+            "12"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "Area = 3×4.",
           "level": "Apply"
         },
         {
           "question": "Find perimeter of a 2-by-5 rectangle.",
           "options": [
-            "14 units",
             "10 units",
-            "7 units"
+            "7 units",
+            "14 units"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "2(2+5)=14.",
           "level": "Apply"
         },
         {
-          "question": "Why do two rectangles 2×6 and 3×4 have equal area?",
+          "question": "Compare a 2 × 6 and a 3 × 4 rectangle. Which statement is true?",
           "options": [
-            "Both have area 12",
-            "Both have perimeter 16",
-            "Both have four equal sides"
+            "Equal areas and perimeters",
+            "Equal areas only",
+            "Equal perimeters only"
           ],
-          "answer": 0,
-          "explanation": "Products 2×6 and 3×4 both equal 12.",
+          "answer": 1,
+          "explanation": "Both areas are 12. Their perimeters are 16 and 14.",
           "level": "Analyse"
         },
         {
           "question": "A shape has side lengths 2,3,2,3. What total must you calculate for perimeter?",
           "options": [
+            "12",
             "10",
-            "6",
-            "12"
+            "6"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "Sum 2+3+2+3=10.",
           "level": "Analyse"
         },
         {
-          "question": "Which is a valid justification that a square is a rectangle?",
+          "question": "Which property of a square guarantees that it is also a rectangle?",
           "options": [
-            "It has four right angles",
-            "It has three sides",
-            "It has no parallel edges"
+            "Four right angles",
+            "Two pairs of parallel sides",
+            "Four equal sides"
           ],
           "answer": 0,
-          "explanation": "A square satisfies the rectangle definition.",
+          "explanation": "A quadrilateral with four right angles is a rectangle. A slanted rhombus has the other two properties.",
           "level": "Evaluate"
         },
         {
           "question": "Which design encloses more area: 2×4 or 3×3?",
           "options": [
             "3×3",
-            "2×4",
-            "They are equal"
+            "They are equal",
+            "2×4"
           ],
           "answer": 0,
           "explanation": "9 square units exceeds 8.",
@@ -249,11 +249,11 @@
         {
           "question": "How many minutes are in an hour?",
           "options": [
+            "100",
             "60",
-            "30",
-            "100"
+            "30"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "One hour contains 60 minutes.",
           "level": "Remember"
         },
@@ -261,8 +261,8 @@
           "question": "Which hand shows minutes on a standard clock?",
           "options": [
             "Long hand",
-            "Short hand",
-            "Hour numerals"
+            "Hour numerals",
+            "Short hand"
           ],
           "answer": 0,
           "explanation": "The long hand typically shows minutes.",
@@ -293,11 +293,11 @@
         {
           "question": "What is 2:30 plus 45 minutes?",
           "options": [
+            "4:15",
             "3:15",
-            "2:75",
-            "4:15"
+            "2:75"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "2:30 + 30 min = 3:00, plus 15 = 3:15.",
           "level": "Apply"
         },
@@ -305,8 +305,8 @@
           "question": "Convert 3:20 p.m. to 24-hour time.",
           "options": [
             "15:20",
-            "03:20",
-            "13:20"
+            "13:20",
+            "03:20"
           ],
           "answer": 0,
           "explanation": "Add 12 to the hour for afternoon times.",
@@ -316,8 +316,8 @@
           "question": "A pupil says 5:50 + 20 minutes is 5:70. What's correct?",
           "options": [
             "6:10",
-            "5:30",
-            "7:10"
+            "7:10",
+            "5:30"
           ],
           "answer": 0,
           "explanation": "60 minutes must be regrouped as an hour.",
@@ -335,24 +335,24 @@
           "level": "Analyse"
         },
         {
-          "question": "Which method best checks elapsed time across an hour?",
+          "question": "Which split correctly measures the time from 7:45 to 8:20?",
           "options": [
-            "Count to the next hour then forward",
-            "Subtract the clock numerals directly",
-            "Ignore the minutes"
+            "45 min + 20 min",
+            "15 min + 40 min",
+            "15 min + 20 min"
           ],
-          "answer": 0,
-          "explanation": "Bridging the hour prevents minute errors.",
+          "answer": 2,
+          "explanation": "Reach 8:00 in 15 minutes. Then count 20 more minutes.",
           "level": "Evaluate"
         },
         {
           "question": "For arriving at 8:00, which departure allows a 35-min trip?",
           "options": [
-            "7:25",
             "7:35",
-            "8:35"
+            "8:35",
+            "7:25"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "8:00 minus 35 minutes is 7:25.",
           "level": "Evaluate"
         }
@@ -365,33 +365,33 @@
         {
           "question": "What does 'sum' mean?",
           "options": [
-            "Result of addition",
+            "Distance around",
             "Result of division",
-            "Distance around"
+            "Result of addition"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "A sum is obtained by adding.",
           "level": "Remember"
         },
         {
           "question": "What does 'factor' mean?",
           "options": [
-            "A number multiplied to make a product",
             "Any diagram",
-            "A fraction bar"
+            "A fraction bar",
+            "A number multiplied to make a product"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "Factors multiply to give products.",
           "level": "Remember"
         },
         {
           "question": "Which word describes the distance around a polygon?",
           "options": [
-            "Perimeter",
+            "Volume",
             "Area",
-            "Volume"
+            "Perimeter"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "Perimeter measures the boundary.",
           "level": "Understand"
         },
@@ -409,67 +409,67 @@
         {
           "question": "Which operation is requested by 'difference between 15 and 8'?",
           "options": [
+            "Division",
             "Subtraction",
-            "Multiplication",
-            "Division"
+            "Multiplication"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "Difference usually asks how far apart values are.",
           "level": "Apply"
         },
         {
           "question": "Which mathematical term describes 6 × 7?",
           "options": [
-            "Product",
             "Quotient",
+            "Product",
             "Difference"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "The result of multiplication is a product.",
           "level": "Apply"
         },
         {
-          "question": "What is wrong with 'a rectangle has three sides'?",
+          "question": "Which word describes a quadrilateral with four equal sides and no right angles?",
           "options": [
-            "It must have four sides",
-            "It must have five sides",
-            "It has only curves"
+            "Rectangle",
+            "Square",
+            "Rhombus"
           ],
-          "answer": 0,
-          "explanation": "Rectangles are quadrilaterals.",
+          "answer": 2,
+          "explanation": "A rhombus can have four equal sides without right angles.",
           "level": "Analyse"
         },
         {
-          "question": "Which pair describes inverse operations?",
+          "question": "Which pair of operations undoes the same change for every starting number?",
           "options": [
-            "Multiplication and division",
-            "Addition and area",
-            "Perimeter and volume"
+            "Multiply by 4, divide by 4",
+            "Multiply by 4, subtract 4",
+            "Add 4, divide by 4"
           ],
           "answer": 0,
-          "explanation": "Multiplication and division undo each other.",
+          "explanation": "Division by four reverses multiplication by four.",
           "level": "Analyse"
         },
         {
           "question": "Which definition of a prime number is correct?",
           "options": [
             "Exactly two positive factors",
-            "Any odd number",
-            "Any number greater than 2"
+            "Any number greater than 2",
+            "Any odd number"
           ],
           "answer": 0,
           "explanation": "Prime numbers have factors 1 and themselves.",
           "level": "Evaluate"
         },
         {
-          "question": "Which vocabulary word best describes 'likely outcomes divided by all equal outcomes'?",
+          "question": "What do we call favourable outcomes divided by all possible outcomes when each outcome is equally likely?",
           "options": [
-            "Probability",
-            "Perimeter",
-            "Mass"
+            "Theoretical probability",
+            "Frequency",
+            "Experimental probability"
           ],
           "answer": 0,
-          "explanation": "Probability quantifies how likely an event is.",
+          "explanation": "A theoretical probability uses the possible outcomes. Experimental probability uses recorded trials.",
           "level": "Evaluate"
         }
       ]
@@ -481,22 +481,22 @@
         {
           "question": "What number comes after 39?",
           "options": [
-            "40",
             "49",
-            "30"
+            "30",
+            "40"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "One more than 39 is 40.",
           "level": "Remember"
         },
         {
           "question": "Which numbers are multiples of 5?",
           "options": [
+            "3,6,9",
             "5,10,15",
-            "4,8,12",
-            "3,6,9"
+            "4,8,12"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "Add five each step.",
           "level": "Remember"
         },
@@ -504,8 +504,8 @@
           "question": "In a standard hundreds chart, why is 12 directly below 2?",
           "options": [
             "Each row increases by 10",
-            "Each row increases by 1",
-            "Because 12 is even"
+            "Because 12 is even",
+            "Each row increases by 1"
           ],
           "answer": 0,
           "explanation": "A ten-column chart increases by ten vertically.",
@@ -525,11 +525,11 @@
         {
           "question": "Which is the next number when skip counting 7,14,21?",
           "options": [
-            "28",
             "24",
+            "28",
             "35"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "Add 7.",
           "level": "Apply"
         },
@@ -545,46 +545,46 @@
           "level": "Apply"
         },
         {
-          "question": "Why is 36 both even and divisible by 3?",
+          "question": "Which pair of facts proves 36 is divisible by both 2 and 3?",
           "options": [
-            "It is divisible by 2 and by 3",
-            "It is greater than 30",
-            "Its digits are different"
+            "36 = 2 × 18 = 3 × 11",
+            "36 = 2 × 18 = 3 × 12",
+            "36 = 2 × 16 = 3 × 12"
           ],
-          "answer": 0,
-          "explanation": "36÷2 and 36÷3 give whole numbers.",
+          "answer": 1,
+          "explanation": "Both products must give 36.",
           "level": "Analyse"
         },
         {
           "question": "Which two numbers on a chart are 10 apart?",
           "options": [
+            "27 and 72",
             "27 and 37",
-            "27 and 28",
-            "27 and 72"
+            "27 and 28"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "37−27=10.",
           "level": "Analyse"
         },
         {
           "question": "Which rule best identifies multiples of nine on a chart?",
           "options": [
+            "All digits match",
             "The digit sum is a multiple of 9",
-            "The last digit is 9",
-            "All digits match"
+            "The last digit is 9"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "The divisibility test for nine uses digit sums.",
           "level": "Evaluate"
         },
         {
           "question": "Which pattern rule correctly predicts 12,18,24,30?",
           "options": [
-            "Add six",
             "Double each term",
-            "Add twelve"
+            "Add twelve",
+            "Add six"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "Constant difference is 6.",
           "level": "Evaluate"
         }
@@ -598,8 +598,8 @@
           "question": "How many spaces are in a ten-frame?",
           "options": [
             "10",
-            "5",
-            "12"
+            "12",
+            "5"
           ],
           "answer": 0,
           "explanation": "A ten-frame has ten cells.",
@@ -608,33 +608,33 @@
         {
           "question": "What is five plus three?",
           "options": [
+            "9",
             "8",
-            "7",
-            "9"
+            "7"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "5+3=8.",
           "level": "Remember"
         },
         {
           "question": "Why are frames arranged in rows of five?",
           "options": [
+            "Only five numbers exist",
             "Groups of five help us see ten",
-            "They prevent addition",
-            "Only five numbers exist"
+            "They prevent addition"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "Five-structured rows support number sense.",
           "level": "Understand"
         },
         {
           "question": "Which model represents 7?",
           "options": [
+            "Two filled only",
             "Five filled and two more",
-            "Five filled and five more",
-            "Two filled only"
+            "Five filled and five more"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "5+2=7.",
           "level": "Understand"
         },
@@ -652,56 +652,56 @@
         {
           "question": "What is 8+5 by making ten?",
           "options": [
+            "14",
             "13",
-            "12",
-            "14"
+            "12"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "8+2+3=13.",
           "level": "Apply"
         },
         {
-          "question": "A pupil counts 9 counters in a ten-frame as 10. What error occurred?",
+          "question": "Two ten-frames contain 9 and 6 counters. How many spaces are empty altogether?",
           "options": [
-            "One empty cell was counted",
-            "All filled cells are equal",
-            "Two frames were required"
+            "6",
+            "4",
+            "5"
           ],
-          "answer": 0,
-          "explanation": "Nine filled cells leave one empty.",
+          "answer": 2,
+          "explanation": "The first has one space and the second has four.",
           "level": "Analyse"
         },
         {
-          "question": "Why can 7+6 be regrouped as 10+3?",
+          "question": "Move counters from 6 to make the 7 into 10. How many remain from the 6?",
           "options": [
-            "Three from six make seven into ten",
-            "Seven plus six equals twelve",
-            "Six must be multiplied"
+            "3",
+            "1",
+            "4"
           ],
           "answer": 0,
-          "explanation": "7+3+3=13.",
+          "explanation": "Move three counters. Six minus three leaves three.",
           "level": "Analyse"
         },
         {
-          "question": "Which is a better visualisation of 14 counters?",
+          "question": "Which two frames show 14 counters in total?",
           "options": [
-            "One full ten-frame plus four",
-            "One frame with six",
-            "Two empty frames"
+            "10 and 6",
+            "10 and 4",
+            "9 and 4"
           ],
-          "answer": 0,
-          "explanation": "Ten plus four makes fourteen.",
+          "answer": 1,
+          "explanation": "One full frame and four extra counters make fourteen.",
           "level": "Evaluate"
         },
         {
-          "question": "A learner says 8+4=11. Which model disproves it?",
+          "question": "Which regrouping shows why 8 + 4 is greater than 11?",
           "options": [
-            "Fill ten, then show two",
-            "Count only the first eight",
-            "Hide all four counters"
+            "10 + 4",
+            "10 + 1",
+            "10 + 2"
           ],
-          "answer": 0,
-          "explanation": "8+4=10+2=12.",
+          "answer": 2,
+          "explanation": "Move two from four to eight. Two remain.",
           "level": "Evaluate"
         }
       ]
@@ -713,66 +713,66 @@
         {
           "question": "What number lies halfway between 0 and 10?",
           "options": [
+            "6",
             "5",
-            "4",
-            "6"
+            "4"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "Five is equidistant from 0 and 10.",
           "level": "Remember"
         },
         {
           "question": "Which number is left of 3 on an increasing number line?",
           "options": [
+            "5",
             "2",
-            "4",
-            "5"
+            "4"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "Smaller numbers appear to the left.",
           "level": "Remember"
         },
         {
           "question": "What does a jump of +3 mean?",
           "options": [
+            "Stay still",
             "Move right three units",
-            "Move left three units",
-            "Stay still"
+            "Move left three units"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "Positive addition moves right.",
           "level": "Understand"
         },
         {
           "question": "Why is −2 left of 0?",
           "options": [
-            "It is smaller than zero",
             "It is even",
+            "It is smaller than zero",
             "It is the same as 2"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "Negative numbers are below zero.",
           "level": "Understand"
         },
         {
           "question": "Start at 4 and jump 6 to the right. Where are you?",
           "options": [
-            "10",
+            "−2",
             "8",
-            "−2"
+            "10"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "4+6=10.",
           "level": "Apply"
         },
         {
           "question": "Start at 9 and jump 5 left. Where are you?",
           "options": [
-            "4",
+            "5",
             "14",
-            "5"
+            "4"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "9−5=4.",
           "level": "Apply"
         },
@@ -788,36 +788,36 @@
           "level": "Analyse"
         },
         {
-          "question": "Why is 3.5 between 3 and 4?",
+          "question": "Where is 3.5 on a line from 3 to 4 divided into ten equal jumps?",
           "options": [
-            "It is halfway between them",
-            "It is an integer",
-            "It is larger than 4"
+            "5 jumps after 3",
+            "5 jumps after 4",
+            "3 jumps after 3"
           ],
           "answer": 0,
-          "explanation": "3.5 is three and a half.",
+          "explanation": "Each jump adds one tenth. Five tenths make half a unit.",
           "level": "Analyse"
         },
         {
           "question": "Which number-line jump shows 6−8?",
           "options": [
             "Eight units left from 6",
-            "Eight units right from 6",
-            "Six units right from 8"
+            "Six units right from 8",
+            "Eight units right from 6"
           ],
           "answer": 0,
           "explanation": "Subtraction moves left to −2.",
           "level": "Evaluate"
         },
         {
-          "question": "Which argument best shows −3 < 2?",
+          "question": "Start at −3. Which move reaches 2?",
           "options": [
-            "−3 is left of 2",
-            "−3 has a larger digit",
-            "Both are positive"
+            "5 left",
+            "1 right",
+            "5 right"
           ],
-          "answer": 0,
-          "explanation": "Positions on the number line determine order.",
+          "answer": 2,
+          "explanation": "Move three to reach zero and two more to reach two.",
           "level": "Evaluate"
         }
       ]
@@ -829,11 +829,11 @@
         {
           "question": "How many ones equal one ten?",
           "options": [
+            "5",
             "10",
-            "100",
-            "5"
+            "100"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "Ten ones make one ten.",
           "level": "Remember"
         },
@@ -841,8 +841,8 @@
           "question": "How many tens equal a hundred?",
           "options": [
             "10",
-            "5",
-            "100"
+            "100",
+            "5"
           ],
           "answer": 0,
           "explanation": "Ten tens make one hundred.",
@@ -851,22 +851,22 @@
         {
           "question": "What does the 4 mean in 346?",
           "options": [
-            "Four tens",
             "Four hundreds",
+            "Four tens",
             "Four ones"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "346 has 3 hundreds, 4 tens, 6 ones.",
           "level": "Understand"
         },
         {
           "question": "Why can one hundred block be exchanged for ten tens?",
           "options": [
+            "They both represent 10",
             "They both represent 100",
-            "Their sizes look equal",
-            "They both represent 10"
+            "Their sizes look equal"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "10×10=100.",
           "level": "Understand"
         },
@@ -884,56 +884,56 @@
         {
           "question": "A model has 4 hundreds, 2 tens and 8 ones. What number?",
           "options": [
+            "248",
             "428",
-            "482",
-            "248"
+            "482"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "4×100+2×10+8=428.",
           "level": "Apply"
         },
         {
-          "question": "A pupil says 302 has no tens, so it has only 32. What is wrong?",
+          "question": "A learner shows 302 as 3 tens and 2 ones. Which change corrects the model?",
           "options": [
-            "The three hundreds still equal 300",
-            "Zero means remove hundreds",
-            "Two means twenty"
+            "Add 3 hundreds to the model",
+            "Replace the 2 ones with 2 tens",
+            "Replace the 3 tens with 3 hundreds"
           ],
-          "answer": 0,
-          "explanation": "A zero placeholder does not remove the hundreds.",
+          "answer": 2,
+          "explanation": "Use three hundreds, no tens and two ones.",
           "level": "Analyse"
         },
         {
-          "question": "How should 17 ones be regrouped?",
+          "question": "Which model represents 17 ones?",
           "options": [
             "1 ten and 7 ones",
             "7 tens and 1 one",
-            "17 hundreds"
+            "1 ten and 17 ones"
           ],
           "answer": 0,
-          "explanation": "Ten ones can be exchanged for one ten.",
+          "explanation": "Trade ten ones for one ten. Seven ones remain.",
           "level": "Analyse"
         },
         {
           "question": "Which model verifies 405?",
           "options": [
-            "4 hundreds, 0 tens, 5 ones",
             "4 tens, 0 hundreds, 5 ones",
-            "4 hundreds, 5 tens, 0 ones"
+            "4 hundreds, 5 tens, 0 ones",
+            "4 hundreds, 0 tens, 5 ones"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "Place values must match each digit.",
           "level": "Evaluate"
         },
         {
-          "question": "Which is an efficient regrouping for 298+5?",
+          "question": "Which model shows 298 + 5 after fully regrouping?",
           "options": [
-            "2 hundreds, 10 tens, 3 ones → 303",
-            "2 hundreds, 9 tens, 13 ones → 2913",
-            "3 hundreds, 0 tens, 8 ones → 308"
+            "3 hundreds and 3 ones",
+            "2 hundreds and 3 ones",
+            "3 hundreds and 13 ones"
           ],
           "answer": 0,
-          "explanation": "298+5=303 after regrouping.",
+          "explanation": "Two of the five ones bring 298 to 300. Three are left.",
           "level": "Evaluate"
         }
       ]
@@ -946,8 +946,8 @@
           "question": "How many beads form a typical rack row?",
           "options": [
             "10",
-            "5",
-            "20"
+            "20",
+            "5"
           ],
           "answer": 0,
           "explanation": "A rekenrek-style row has 10 beads.",
@@ -956,11 +956,11 @@
         {
           "question": "What is 5+5?",
           "options": [
+            "11",
             "10",
-            "9",
-            "11"
+            "9"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "Two groups of five make ten.",
           "level": "Remember"
         },
@@ -979,8 +979,8 @@
           "question": "Which expression shows 8 as five and extras?",
           "options": [
             "5+3",
-            "5+5",
-            "5+2"
+            "5+2",
+            "5+5"
           ],
           "answer": 0,
           "explanation": "Eight is five plus three.",
@@ -990,8 +990,8 @@
           "question": "What is 7+5?",
           "options": [
             "12",
-            "11",
-            "13"
+            "13",
+            "11"
           ],
           "answer": 0,
           "explanation": "7+5=12.",
@@ -1022,31 +1022,31 @@
         {
           "question": "Which pairs make ten?",
           "options": [
-            "6 and 4",
             "6 and 5",
-            "7 and 4"
+            "7 and 4",
+            "6 and 4"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "6+4=10.",
           "level": "Analyse"
         },
         {
-          "question": "Which method best explains 8+7?",
+          "question": "Which way of making ten keeps the total of 8 + 7?",
           "options": [
-            "Make 10, then add 5",
-            "Add only the red beads",
-            "Ignore two beads"
+            "10 + 7",
+            "10 + 5",
+            "10 + 3"
           ],
-          "answer": 0,
-          "explanation": "8+2+5=15.",
+          "answer": 1,
+          "explanation": "Move two beads from seven to eight. Five remain.",
           "level": "Evaluate"
         },
         {
           "question": "A learner says 7+8=14. Which counter grouping corrects them?",
           "options": [
             "10+5",
-            "10+4",
-            "7+7"
+            "7+7",
+            "10+4"
           ],
           "answer": 0,
           "explanation": "7+8=15.",
@@ -1083,22 +1083,22 @@
         {
           "question": "Why is 3×4 equal to 4×3?",
           "options": [
-            "Rotation changes orientation, not total",
             "All numbers multiply to 12",
+            "Rotation changes orientation, not total",
             "Because 3 equals 4"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "Multiplication is commutative.",
           "level": "Understand"
         },
         {
           "question": "What does the area of a 6-by-2 array count?",
           "options": [
+            "6 units",
             "12 unit squares",
-            "8 unit squares",
-            "6 units"
+            "8 unit squares"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "6×2=12.",
           "level": "Understand"
         },
@@ -1106,8 +1106,8 @@
           "question": "Calculate 12×3 using 10×3 + 2×3.",
           "options": [
             "36",
-            "30",
-            "32"
+            "32",
+            "30"
           ],
           "answer": 0,
           "explanation": "30+6=36.",
@@ -1116,56 +1116,56 @@
         {
           "question": "A 14×5 rectangle splits into 10×5 and 4×5. Total?",
           "options": [
-            "70",
+            "60",
             "50",
-            "60"
+            "70"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "50+20=70.",
           "level": "Apply"
         },
         {
-          "question": "Which decomposition explains 18×6?",
+          "question": "Which split represents 18 × 6?",
           "options": [
-            "10×6 + 8×6",
-            "18+6 only",
-            "18×18"
+            "10 + 8 × 6",
+            "10 × 6 + 8",
+            "10 × 6 + 8 × 6"
           ],
-          "answer": 0,
-          "explanation": "Partition 18 into 10 and 8.",
+          "answer": 2,
+          "explanation": "Both parts of 18 must be multiplied by six.",
           "level": "Analyse"
         },
         {
-          "question": "Why does 20×4+3×4 equal 23×4?",
+          "question": "Which property explains 20 × 4 + 3 × 4 = 23 × 4?",
           "options": [
-            "Distributive property",
-            "Subtraction only",
-            "Both terms are zero"
+            "Commutative",
+            "Associative",
+            "Distributive"
           ],
-          "answer": 0,
-          "explanation": "The two partial rectangles combine.",
+          "answer": 2,
+          "explanation": "The common factor four multiplies both parts of 23.",
           "level": "Analyse"
         },
         {
-          "question": "Which correctly estimates 19×6?",
+          "question": "Round 19 to the nearest ten. Which estimate for 19 × 6 follows?",
           "options": [
-            "About 120",
-            "About 20",
-            "About 600"
+            "60",
+            "120",
+            "114"
           ],
-          "answer": 0,
-          "explanation": "20×6≈120.",
+          "answer": 1,
+          "explanation": "Use 20 × 6. The exact answer is 114.",
           "level": "Evaluate"
         },
         {
-          "question": "Which model checks 17×12?",
+          "question": "Which partial products check 17 × 12?",
           "options": [
-            "17×10 plus 17×2",
-            "17+12",
-            "17×2 alone"
+            "170 + 34",
+            "170 + 24",
+            "170 + 14"
           ],
           "answer": 0,
-          "explanation": "170+34=204.",
+          "explanation": "Multiply 17 by ten and by two separately.",
           "level": "Evaluate"
         }
       ]
@@ -1188,22 +1188,22 @@
         {
           "question": "Which pattern block has three sides?",
           "options": [
+            "Square",
             "Triangle",
-            "Hexagon",
-            "Square"
+            "Hexagon"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "A triangle has three edges.",
           "level": "Remember"
         },
         {
           "question": "Why can six equilateral triangles meet around a point?",
           "options": [
+            "Their angles total 100°",
             "Six 60° angles total 360°",
-            "Triangles have four sides",
-            "Their angles total 100°"
+            "Triangles have four sides"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "6×60°=360°.",
           "level": "Understand"
         },
@@ -1211,8 +1211,8 @@
           "question": "Which shape has four right angles and four equal sides?",
           "options": [
             "Square",
-            "Rhombus without right angles",
-            "Regular pentagon"
+            "Regular pentagon",
+            "Rhombus without right angles"
           ],
           "answer": 0,
           "explanation": "A square has four equal sides and 90° corners.",
@@ -1221,66 +1221,66 @@
         {
           "question": "Find the perimeter of an equilateral triangle of side 5.",
           "options": [
-            "15",
+            "25",
             "10",
-            "25"
+            "15"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "3×5=15.",
           "level": "Apply"
         },
         {
           "question": "Two regular triangles each cover half a rhombus. How many triangles cover 3 rhombi?",
           "options": [
-            "6",
             "3",
-            "9"
+            "9",
+            "6"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "2 per rhombus yields 6.",
           "level": "Apply"
         },
         {
-          "question": "Which figure has greater area: two equal triangles or one matching rhombus?",
+          "question": "Two identical triangle tiles fit exactly into one rhombus. How many rhombuses can 10 triangles cover?",
           "options": [
-            "They have equal area",
-            "One triangle is greater",
-            "The rhombus is twice two triangles"
+            "5",
+            "10",
+            "20"
           ],
           "answer": 0,
-          "explanation": "The two triangles tile the rhombus.",
+          "explanation": "Each rhombus takes two triangles.",
           "level": "Analyse"
         },
         {
-          "question": "A learner uses four unequal triangles for symmetry. What must be checked?",
+          "question": "A pupil folds a pattern along a proposed line of symmetry. Which test settles the question?",
           "options": [
-            "Corresponding halves match exactly",
-            "They all have different colours",
-            "One is the biggest"
+            "The halves have equal area",
+            "Every point matches its reflection",
+            "Both halves have the same number of tiles"
           ],
-          "answer": 0,
-          "explanation": "Symmetry requires matching mirror halves.",
+          "answer": 1,
+          "explanation": "Equal area or tile count alone does not guarantee the outlines match.",
           "level": "Analyse"
         },
         {
-          "question": "Which reasoning confirms six identical triangles make a full turn?",
+          "question": "Six equal angles fit around a point without gaps. What must each angle measure?",
           "options": [
-            "Each angle is 60°, sum 360°",
-            "Each angle is 90°, sum 540°",
-            "Six triangles have 10 sides total"
+            "60°",
+            "90°",
+            "30°"
           ],
           "answer": 0,
-          "explanation": "6×60°=360°.",
+          "explanation": "Divide a full turn of 360° by six.",
           "level": "Evaluate"
         },
         {
           "question": "Which shape is best for tiling a plane without gaps: square or regular pentagon?",
           "options": [
+            "Both always tile regularly",
             "Square",
-            "Regular pentagon",
-            "Both always tile regularly"
+            "Regular pentagon"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "Four 90° square angles meet exactly at a vertex.",
           "level": "Evaluate"
         }
@@ -1293,11 +1293,11 @@
         {
           "question": "Which symbol means equal?",
           "options": [
+            "<",
             "=",
-            ">",
-            "<"
+            ">"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "The equals sign shows equal values.",
           "level": "Remember"
         },
@@ -1305,8 +1305,8 @@
           "question": "Which operation makes a sum?",
           "options": [
             "Addition",
-            "Division",
-            "Subtraction"
+            "Subtraction",
+            "Division"
           ],
           "answer": 0,
           "explanation": "Sum is an addition result.",
@@ -1315,89 +1315,89 @@
         {
           "question": "What does a correctly labelled diagram help show?",
           "options": [
-            "Relationships between quantities",
             "Only decoration",
-            "The teacher's name"
+            "The teacher's name",
+            "Relationships between quantities"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "Labels connect models to meaning.",
           "level": "Understand"
         },
         {
           "question": "Why should mathematical working show units?",
           "options": [
-            "Units clarify what the values measure",
+            "Units make numbers larger",
             "Units change the answer arbitrarily",
-            "Units make numbers larger"
+            "Units clarify what the values measure"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "Units are essential to interpretation.",
           "level": "Understand"
         },
         {
           "question": "Solve 36÷4.",
           "options": [
-            "9",
             "8",
-            "10"
+            "10",
+            "9"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "36 split into four groups gives nine in each.",
           "level": "Apply"
         },
         {
           "question": "A drawing has three rows of 6 dots. How many dots?",
           "options": [
+            "12",
             "18",
-            "9",
-            "12"
+            "9"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "3×6=18.",
           "level": "Apply"
         },
         {
-          "question": "Which step is wrong in 4×(5+2)=4×5+2?",
+          "question": "Which expansion keeps the value of 4 × (5 + 2)?",
           "options": [
-            "The 2 must also be multiplied by 4",
-            "Brackets always mean subtraction",
-            "4×5 is incorrect"
+            "4 × 5 + 2",
+            "4 + 5 × 2",
+            "4 × 5 + 4 × 2"
           ],
-          "answer": 0,
-          "explanation": "Distribute the 4 to both terms.",
+          "answer": 2,
+          "explanation": "Multiply each term inside the brackets by four.",
           "level": "Analyse"
         },
         {
-          "question": "A student writes 5²=10. How should it be corrected?",
+          "question": "Which calculation shows the meaning of 5²?",
           "options": [
-            "5×5=25",
-            "5+5=5",
-            "5²=52"
+            "5 × 2 = 10",
+            "2 × 2 × 2 × 2 × 2 = 32",
+            "5 × 5 = 25"
           ],
-          "answer": 0,
-          "explanation": "Squaring multiplies a number by itself.",
+          "answer": 2,
+          "explanation": "The exponent says how many factors of five to use.",
           "level": "Analyse"
         },
         {
-          "question": "Which representation best proves 3×4=12?",
+          "question": "Which drawing shows exactly three equal groups of four?",
           "options": [
-            "Three equal groups of four",
-            "Three randomly placed unequal groups",
-            "A single mark"
+            "3 + 4 + 5",
+            "4 + 4 + 4",
+            "3 + 3 + 3 + 3"
           ],
-          "answer": 0,
-          "explanation": "Equal-sized groups model multiplication.",
+          "answer": 1,
+          "explanation": "All total twelve. Only the first grouping described by 4 + 4 + 4 has three groups of four.",
           "level": "Evaluate"
         },
         {
-          "question": "Which check best confirms 48÷6=8?",
+          "question": "Which multiplication checks 48 ÷ 6 = 8?",
           "options": [
-            "Multiply 8×6 to get 48",
-            "Add 8+6 to get 14",
-            "Subtract 6 once"
+            "8 × 8 = 64",
+            "8 × 6 = 48",
+            "6 × 6 = 36"
           ],
-          "answer": 0,
-          "explanation": "Multiplication reverses division.",
+          "answer": 1,
+          "explanation": "Multiply the quotient by the divisor to recover the dividend.",
           "level": "Evaluate"
         }
       ]

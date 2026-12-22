@@ -123,7 +123,8 @@
    case "whiteboard":box.append(B("Erase board",draw));break;
   }
  }
- function questions(){return bank.tools.find(t=>t.id===tool).questions;}
+ let mission=[];
+ function questions(){return mission;}
  function nextQuestion(){
   const q=questions()[index];if(!q){finish();return;}answered=false;
   $("discoveryTaxonomy").textContent=q.level+" · Question "+(index+1)+" of 10";
@@ -157,7 +158,11 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:right?"corr
   $("discoveryScore").textContent=score+" / 10 correct";
   $("discoveryFeedback").textContent=bloom.map(x=>x+": "+marks.filter(m=>m.level===x&&m.right).length+"/2").join(" · ")+"";
  }
- function restart(){index=0;score=0;marks=[];answered=false;nextQuestion();}
+ function restart(){
+  const source=bank?.tools.find(t=>t.id===tool)?.questions;
+  if(!source)return;
+  mission=bloom.flatMap(level=>MQPractice.shuffled(source.filter(q=>q.level===level)));
+  index=0;score=0;marks=[];answered=false;nextQuestion();}
  function choose(){tool=$("discoveryTool").value;state=JSON.parse(JSON.stringify(presets[tool]));controls();draw();restart();}
  async function init(){
   if(!$("discoveryLab2"))return;
@@ -168,7 +173,7 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:right?"corr
   $("discoveryRestart").addEventListener("click",restart);
   $("discoveryNext").addEventListener("click",()=>{if(!answered)return;index++;nextQuestion();});
   try{
-   const response=await fetch("data/discovery-missions.json?v=1",{cache:"no-cache"});
+   const response=await fetch("data/discovery-missions.json?v=quality1",{cache:"no-cache"});
    if(!response.ok)throw Error("Question bank unavailable.");
    bank=await response.json();
    if(bank.tools?.length!==12||bank.tools.some(t=>t.questions.length!==10||t.questions.some((q,i)=>q.level!==bloom[Math.floor(i/2)]||q.options.length!==3||q.answer<0||q.answer>2)))throw Error("Question bank is not valid.");

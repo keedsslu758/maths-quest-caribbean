@@ -92,16 +92,16 @@
       "id": "ADV-6-geometry-6",
       "grade": "6",
       "strand": "geometry",
-      "topic": "Reverse perimeter",
-      "question": "A rectangle has perimeter 70 m and width 14 m. What is its length in metres?",
+      "topic": "Turns",
+      "question": "A robot turns right 13 quarter turns. How many more right quarter turns complete its current cycle of four? Enter zero if already complete.",
       "options": [
-        "14",
-        "21",
-        "25",
-        "38"
+        "3",
+        "1",
+        "2",
+        "0"
       ],
-      "answer": 1,
-      "explanation": "70 ÷ 2 − 14 = 21.",
+      "answer": 0,
+      "explanation": "A full turn is four quarter turns. Find the distance to the next multiple of four. The answer is 3.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
     },
@@ -109,16 +109,16 @@
       "id": "ADV-6-geometry-7",
       "grade": "6",
       "strand": "geometry",
-      "topic": "Spatial visualisation",
-      "question": "A solid 6 × 6 × 6 array of unit cubes is painted on every outside face. How many unit cubes have paint on them?",
+      "topic": "Angles",
+      "question": "Two equal angles and a 26° angle form a straight line. How many degrees is each equal angle?",
       "options": [
-        "152",
-        "157",
-        "164",
-        "147"
+        "64",
+        "154",
+        "103",
+        "77"
       ],
-      "answer": 0,
-      "explanation": "216 total cubes minus 64 inner cubes = 152.",
+      "answer": 3,
+      "explanation": "Subtract the known angle from 180° and halve the rest. The answer is 77.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
     },
@@ -126,16 +126,16 @@
       "id": "ADV-6-geometry-8",
       "grade": "6",
       "strand": "geometry",
-      "topic": "Angle deduction",
-      "question": "Two triangle angles are 59° and 74°. Find the third angle in degrees.",
+      "topic": "Coordinates",
+      "question": "From (13, 4) move 3 left, 5 up and 2 right. What is the sum of the final coordinates?",
       "options": [
-        "53",
-        "60",
-        "41",
-        "47"
+        "17",
+        "22",
+        "12",
+        "21"
       ],
       "answer": 3,
-      "explanation": "180 − 59 − 74 = 47.",
+      "explanation": "The first coordinate falls by one and the second becomes nine. The answer is 21.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
     },
@@ -143,16 +143,16 @@
       "id": "ADV-6-geometry-9",
       "grade": "6",
       "strand": "geometry",
-      "topic": "Polygon deduction",
-      "question": "A regular hexagonal garden has perimeter 84 cm on a model. Two sides need no fencing because they meet a wall. How many centimetres of fencing are needed for the other four sides?",
+      "topic": "Symmetry",
+      "question": "5 identical squares are placed in a single straight row, edge to edge. How many lines of symmetry does the resulting rectangular outline have?",
       "options": [
-        "70",
-        "49",
-        "56",
-        "63"
+        "4",
+        "1",
+        "5",
+        "2"
       ],
-      "answer": 2,
-      "explanation": "Each side is 14 cm, so four sides require 56 cm.",
+      "answer": 3,
+      "explanation": "The rectangle is longer than it is wide. Its two midlines work. The answer is 2.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
     },
@@ -160,16 +160,16 @@
       "id": "ADV-6-geometry-10",
       "grade": "6",
       "strand": "geometry",
-      "topic": "Composite shapes",
-      "question": "From a 16 cm by 10 cm rectangle, a 3 cm by 3 cm square is cut out. What area remains in square centimetres?",
+      "topic": "Nets",
+      "question": "13 separate closed cubes are made from paper. How many square faces are needed if two faces have already been cut?",
       "options": [
-        "146",
-        "151",
-        "159",
-        "166"
+        "66",
+        "76",
+        "50",
+        "78"
       ],
       "answer": 1,
-      "explanation": "160 − 9 = 151.",
+      "explanation": "Each cube requires six faces. Remove only two faces. The answer is 76.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
     },
@@ -177,16 +177,16 @@
       "id": "ADV-6-geometry-11",
       "grade": "6",
       "strand": "geometry",
-      "topic": "Reverse perimeter",
-      "question": "A rectangle has perimeter 80 m and width 16 m. What is its length in metres?",
+      "topic": "Polygons",
+      "question": "A regular polygon has 13 sides. How many degrees do its exterior angles total, taking one in the same direction at each vertex?",
       "options": [
-        "24",
-        "28",
-        "40",
-        "18"
+        "180",
+        "360",
+        "1170",
+        "27"
       ],
-      "answer": 0,
-      "explanation": "80 ÷ 2 − 16 = 24.",
+      "answer": 1,
+      "explanation": "Walking around a polygon makes one full turn. The answer is 360.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
     },
@@ -194,16 +194,16 @@
       "id": "ADV-6-geometry-12",
       "grade": "6",
       "strand": "geometry",
-      "topic": "Spatial visualisation",
-      "question": "A solid 7 × 7 × 7 array of unit cubes is painted on every outside face. How many unit cubes have paint on them?",
+      "topic": "Shared edges",
+      "question": "13 equal squares are joined in one row using matchsticks. Neighbours share a side. How many sticks are needed?",
       "options": [
-        "223",
-        "235",
-        "211",
-        "218"
+        "52",
+        "28",
+        "40",
+        "39"
       ],
-      "answer": 3,
-      "explanation": "343 total cubes minus 125 inner cubes = 218.",
+      "answer": 2,
+      "explanation": "The first square takes four sticks. Each additional square uses three. The answer is 40.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
     },
@@ -211,16 +211,16 @@
       "id": "ADV-6-geometry-13",
       "grade": "6",
       "strand": "geometry",
-      "topic": "Angle deduction",
-      "question": "Two triangle angles are 65° and 78°. Find the third angle in degrees.",
+      "topic": "Triangle inequality",
+      "question": "Two sides of a triangle are 13 cm and 5 cm. What is the greatest possible whole-number length of the third side in cm?",
       "options": [
-        "49",
-        "32",
-        "37",
-        "43"
+        "19",
+        "18",
+        "8",
+        "17"
       ],
-      "answer": 2,
-      "explanation": "180 − 65 − 78 = 37.",
+      "answer": 3,
+      "explanation": "The third side is strictly shorter than the sum of the other two. The answer is 17.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
     },
@@ -228,16 +228,16 @@
       "id": "ADV-6-geometry-14",
       "grade": "6",
       "strand": "geometry",
-      "topic": "Polygon deduction",
-      "question": "A regular hexagonal garden has perimeter 96 cm on a model. Two sides need no fencing because they meet a wall. How many centimetres of fencing are needed for the other four sides?",
+      "topic": "Rectangles",
+      "question": "A rectangle is 16 cm by 11 cm. Its length increases by 3 cm and width decreases by 3 cm. How much does the perimeter change in cm?",
       "options": [
-        "58",
-        "64",
-        "71",
-        "77"
+        "3",
+        "0",
+        "6",
+        "12"
       ],
       "answer": 1,
-      "explanation": "Each side is 16 cm, so four sides require 64 cm.",
+      "explanation": "The increase and decrease cancel in the sum of adjacent sides. The answer is 0.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
     },
@@ -245,16 +245,16 @@
       "id": "ADV-6-geometry-15",
       "grade": "6",
       "strand": "geometry",
-      "topic": "Composite shapes",
-      "question": "From a 19 cm by 11 cm rectangle, a 4 cm by 4 cm square is cut out. What area remains in square centimetres?",
+      "topic": "Solid shapes",
+      "question": "A prism has two 13-sided bases. How many edges does it have altogether?",
       "options": [
-        "193",
-        "201",
-        "207",
-        "186"
+        "28",
+        "39",
+        "15",
+        "26"
       ],
-      "answer": 0,
-      "explanation": "209 − 16 = 193.",
+      "answer": 1,
+      "explanation": "Count two sets of base edges and one set joining the bases. The answer is 39.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
     }

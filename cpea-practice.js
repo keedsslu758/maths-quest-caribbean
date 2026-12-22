@@ -39,7 +39,7 @@
  function choose(choice){
   if(state.answered||state.submitting||!state.paid)return;
   const q=state.items[state.pos],correct=choice===q.answer;
-  state.answered=true;state.answers.push({id:q.id,choice});
+  state.answered=true;state.answers.push({id:q.id,choice:q.original[choice]});
   if(correct)state.correct++;
 window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"correct":"incorrect",source:"cpea-practice.js"}}));
   for(const [i,b] of [...$("cpeaChoices").children].entries()){
@@ -94,7 +94,10 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
   const list=matching();
   if(!list.length){$("cpeaQuiz").hidden=true;set("cpeaStatus","No questions match these filters. Choose another strand or year.");return;}
   const count=$("cpeaLength").value==="all"?list.length:Number($("cpeaLength").value)||20;
-  state.items=shuffle(list).slice(0,count);state.pos=0;state.correct=0;state.answers=[];state.answered=false;
+  const previous=new Set(state.items.map(q=>q.id));
+  const pool=shuffle(list).sort((a,b)=>Number(previous.has(a.id))-Number(previous.has(b.id)));
+  state.items=pool.slice(0,count).map(q=>q.illustration||q.diagram||q.figure||q.image||q.visual?
+    {...q,original:q.options.map((_,i)=>i)}:MQPractice.options(q));state.pos=0;state.correct=0;state.answers=[];state.answered=false;
   state.strand=$("cpeaStrand").value;
   set("cpeaStatus",list.length+" matching questions · "+state.items.length+" selected for this round.");
   render();

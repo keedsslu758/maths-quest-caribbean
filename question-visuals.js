@@ -5,6 +5,12 @@ function renderQuestionVisual(question){
   if(!host)return;
   host.replaceChildren();
   host.hidden=true;
+  if(question?.model){
+    const card=document.createElement('div');
+    card.style='font:600 clamp(16px,3.2vw,23px)/1.55 system-ui;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center;background:#edfaf8;color:#064c51;border-radius:12px;padding:12px';
+    card.textContent=window.MQC_formatNumberGroups(question.model);
+    host.append(card);host.hidden=false;return;
+  }
   const info=question&&question.visual;
   if(!info||!info.kind)return;
   const ns="http://www.w3.org/2000/svg";

@@ -86,7 +86,9 @@ function start(){
  if(['K','1','2'].includes(level)&&practice==='Timed')practice='Fluency';
  stopClocks();const total=Number(el("basicCount").value),seen=new Set();qs=[];
  for(let tries=0;qs.length<total&&tries<total*50;tries++){const q=question();if(seen.has(q.prompt))continue;seen.add(q.prompt);qs.push(q);}
- while(qs.length<total)qs.push(question());
+ // A single multiplication table has only twelve facts. End at the unique
+ // pool size rather than silently padding 20- or 30-item rounds with repeats.
+ if(!qs.length)return;
  i=0;correct=0;wrong=0;log=[];el("basicPlay").hidden=false;el("basicResults").hidden=true;el("basicStart").disabled=true;show();
 }
 function init(){
@@ -100,6 +102,7 @@ function init(){
  }
  el('skillGrade').onchange=el('skillMode').onchange=configure;
  el('grade').addEventListener('change',()=>{el('skillGrade').value=gradeCode(el('grade').value);configure()});
+ el('basicCount').insertAdjacentHTML('afterend','<small>Short skill sets end when all different questions have been used.</small>');
  el("basicStart").addEventListener("click",start);el("basicStop").addEventListener("click",stop);
  el("basicSubmit").addEventListener("click",()=>{const v=el("basicInput").value.trim();if(!/^\d+$/.test(v)){el("basicFeedback").textContent="Enter a whole number.";return;}grade(Number(v),false);});
  el("basicInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();el("basicSubmit").click();}});
