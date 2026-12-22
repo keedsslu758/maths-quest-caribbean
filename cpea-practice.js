@@ -107,11 +107,11 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
   const intro=$("cpeaAccessIntro");
   if(intro)intro.textContent=isPilot
    ? "CPEA Practice is open to everyone free of charge during the pilot test. No payment or sign-in is required to practise. Sign in to save completed scores and allow teachers to monitor progress. Questions are grouped by the four OECS math strands. Click A–C or A–D to answer."
-   : "CPEA Practice requires an active, verified Student, Teacher or School annual subscription. Sign in to access the questions and save results; click A–C or A–D to answer.";
+   : "CPEA Practice requires an active, verified Student, Teacher or School subscription. Sign in to access the questions and save results; click A–C or A–D to answer.";
   const foot=$("cpeaAccessFootnote");
   if(foot)foot.textContent=isPilot
    ? "Visitors can practise without registering; guest scores are not saved. Signed-in students’ scores are saved and visible to their class teacher. Every teacher account is limited to 35 enrolled students."
-   : "CPEA Practice requires a verified annual subscription. Scores from completed signed-in assessments are saved for the student's teacher. Each teacher account is limited to 35 enrolled students.";
+   : "CPEA Practice requires a verified subscription. Scores from completed signed-in assessments are saved for the student's teacher. Each teacher account is limited to 35 enrolled students.";
  }
  function reset(){
   state.questions=[];state.items=[];state.answers=[];state.paid=false;state.submitting=false;
@@ -127,7 +127,7 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
    const pilot=await MQC_API.cpeaPilotEnabled();
    showAccessMode(pilot);
    const entitled=await MQC_API.cpeaEntitled();
-   if(!entitled){set("cpeaStatus","The free pilot has ended. Sign in with a verified active annual subscription to continue.");return;}
+   if(!entitled){set("cpeaStatus","The free pilot has ended. Sign in with a verified active subscription to continue.");return;}
    const questions=await MQC_API.cpeaQuestions();
    if(!Array.isArray(questions)||!questions.length)throw Error("No questions available.");
    if(!questions.every(q=>labels[q.strand]&&Array.isArray(q.options)&&(q.options.length===3||q.options.length===4)&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length))throw Error("Invalid question data.");

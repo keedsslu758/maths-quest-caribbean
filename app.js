@@ -191,14 +191,19 @@ function decorateQuestions(questions) {
   return questions.map(raw=>{const q=window.MQC_formatQuestion(raw);
     const k=q.grade+":"+q.strand+":"+(q.substrand||"all");
     const index=counters.get(k)||0;counters.set(k,index+1);
-    return {...q,qid:k+":"+index};
+    const candidate=window.mqCandidates?.[k]?.[index];return {...q,qid:k+":"+index,...(candidate?{standard:candidate,standardText:"Provisional alignment · "+q.topic}:{})};
   });
 }
 async function login(role){
-  const email=$('loginEmail').value.trim(),password=$('loginPassword').value;
+  let email=$('loginEmail').value.trim(),password=$('loginPassword').value;
   const name=$('loginName').value.trim(),code=$('loginCode').value.trim().toUpperCase();
   const notice=$('loginNotice');
   notice.textContent='';
+  if(role==='student'&&!$('adultLogin').checked){
+    if(!/^[A-Z0-9]{6}$/.test(code)||!/^[a-z0-9_-]{3,24}$/i.test(name)||!password){notice.textContent='Enter your class code, nickname and private password.';return;}
+    if($('authAction').value==='signup'){notice.textContent='Ask your teacher to create your nickname first.';return;}
+    email='mq.'+code.toLowerCase()+'.'+name.toLowerCase()+'@students.example.invalid';
+  }
   if(!email||!password){notice.textContent='Enter your account email and password.';return;}
   if(role==='student'&&code&&!/^[A-Z0-9]{6}$/.test(code)){notice.textContent='Enter a valid six-character class code, or leave it empty for an individual account.';return;}
   $('loginStudent').disabled=true;$('loginTeacher').disabled=true;
@@ -238,7 +243,7 @@ async function login(role){
   }finally{$('loginStudent').disabled=false;$('loginTeacher').disabled=false;}
 }
 async function logout(){
-  profile=null;locked=true;
+  profile=null;locked=true;$('loginName').value='';$('loginEmail').value='';$('adultLogin').checked=false;$('adultLogin').dispatchEvent(new Event('change'));$('practiceHistory').replaceChildren();$('processBadges').textContent='';
   if(window.MQC_CPEA)window.MQC_CPEA.reset();
   $('workspace').classList.add('hidden');$('loginView').classList.remove('hidden');
   $('studentView').classList.add('hidden');$('teacherView').classList.add('hidden');
@@ -267,7 +272,7 @@ function visualTools(){
       for(const [len,angle,width] of [[38,n*Math.PI/6,5],[53,0,3]]){const line=document.createElementNS(ns,'line');for(const [k,val] of Object.entries({x1:80,y1:80,x2:80+len*Math.sin(angle),y2:80-len*Math.cos(angle),stroke:'#123e46','stroke-width':width}))line.setAttribute(k,val);svg.append(line);}
       display.append(svg);
     }else{
-      for(let i=0;i<(type==='fraction'?8:n);i++){const cell=document.createElement('span');cell.className='model-cell '+(type==='fraction'&&i>=n?'unfilled':'');cell.textContent=type==='money'?'$1':type==='fraction'?'':'●';display.append(cell);}
+      for(let i=0;i<(type==='fraction'?8:n);i++){const cell=document.createElement('span');cell.className='model-cell '+(type==='fraction'&&i>=n?'unfilled':'');if(type==='money')cell.innerHTML='<img width=42 alt="EC$1" src="ec/1.webp">';else cell.textContent=type==='fraction'?'':'●';display.append(cell);}
     }
   }
   range.addEventListener('input',draw);v.append(range,display);draw();
@@ -303,7 +308,19 @@ function bloomDetail(scores){
 }
 async function dashboard(){
   if(!profile)return;
-  const data=await MQC_API.report(profile.role,profile.role==='teacher'?profile.classId:profile.id);
+  const owner=profile;const data=await MQC_API.report(profile.role,profile.role==='teacher'?profile.classId:profile.id);
+  if(owner!==profile)return;
+  if(!owner)return;
+  const activities=await MQC_API.history();
+  if(profile!==owner)return;
+  if(owner.role==='student'){
+    $('processBadges').textContent='Process badges · '+([...new Set(activities.map(x=>x.badge).filter(Boolean))].join(' • ')||'Try a Lab mission or Reasoning Mode.');
+    $('practiceHistory').replaceChildren(...activities.slice(0,20).map(x=>{
+      const li=document.createElement('li');li.textContent=new Date(x.completed_at).toLocaleDateString()+' · '+x.topic+' · '+x.correct+'/'+x.total+(x.points!=null?' · '+x.points+' points':'')+(x.seconds!=null?' · '+x.seconds+' s':'');return li;
+    }));
+  }
+  data.results.push(...activities);
+  data.results.sort((a,b)=>b.completed_at.localeCompare(a.completed_at));
   reportCache=data;
   const h=data.results,total=h.reduce((a,b)=>a+b.total,0),correct=h.reduce((a,b)=>a+b.correct,0);
   if(profile.role==='student')updateJourneySummary(h);
@@ -312,8 +329,14 @@ async function dashboard(){
   if(profile.role==='teacher'){
     const names=new Map(data.students.map(x=>[x.id,x.display_name]));
     for(const x of h){const tr=document.createElement('tr');
-      for(const val of [names.get(x.student_id)||'Student',x.grade==='K'?'Kindergarten':'Grade '+x.grade,x.topic,x.mode==='test'?'Formal':'Game',x.correct+'/'+x.total,Math.round(100*x.correct/x.total)+'%',bloomDetail(x.bloom_scores),new Date(x.completed_at).toLocaleDateString()]){
-        const td=document.createElement('td');td.textContent=val;tr.append(td);
+      for(const val of [names.get(x.student_id)||'Student',x.grade==='K'?'Kindergarten':'Grade '+x.grade,x.topic,x.mode==='test'?'Formal':x.mode==='game'?'Game':x.mode,x.correct+'/'+x.total,Math.round(100*x.correct/x.total)+'%',bloomDetail(x.bloom_scores),new Date(x.completed_at).toLocaleDateString()]){
+        const td=document.createElement('td');td.textContent=val;
+        if(tr.children.length===2){
+          const group=x.grade+':'+x.strand+':'+(x.substrand||'all');
+          const note=document.createElement('small');note.style.display='block';
+          note.textContent=x.standard||window.mqCodes?.[group]||(x.points!=null?x.points+' points':'');
+          td.append(note);
+        }tr.append(td);
       }tbody.append(tr);
     }
     $('studentCounts').textContent=data.students.length+' students enrolled · '+h.length+' completed assessments.';
@@ -447,6 +470,7 @@ function render() {
   $("topic").textContent = question.topic;
   $("question").textContent = question.question;
   renderQuestionVisual(question);
+  if(['K','1','2','3'].includes(question.grade)&&$('questionVisual').hidden)mqModel(question);
   $("answers").replaceChildren();
   $("feedback").textContent = "";
   $("feedback").className = "feedback";

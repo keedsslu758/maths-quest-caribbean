@@ -7,15 +7,15 @@
   <meta name="description" content="Math Quest Caribbean: primary mathematics practice for Kindergarten to Grade 6.">
   <title>Math Quest Caribbean</title>
   <link rel="stylesheet" href="styles.css?v=13">
-  <script src="online.js?v=10" defer></script>
-  <script src="number-display-format.js?v=2" defer></script>
-  <script src="question-visuals.js?v=7" defer></script>
-  <script src="app.js?v=13" defer></script>
-  <script src="discovery-lab.js?v=4" defer></script>
-  <script src="cpea-diagrams.js?v=5" defer></script>
-  <script src="cpea-practice.js?v=9" defer></script>
-  <script src="basic-math-skill.js?v=4" defer></script>
-  <script src="advanced-challenge.js?v=5" defer></script>
+  <script src="online.js?v=20261222" defer></script>
+  <script src="number-display-format.js?v=20261222" defer></script>
+  <script src="question-visuals.js?v=20261222" defer></script>
+  <script src="app.js?v=20261222" defer></script>
+  <script src="discovery-lab.js?v=20261222" defer></script>
+  <script src="cpea-diagrams.js?v=20261222" defer></script>
+  <script src="cpea-practice.js?v=20261222" defer></script>
+  <script src="basic-math-skill.js?v=20261222" defer></script>
+  <script src="advanced-challenge.js?v=20261222" defer></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap');
 #loginView:not(.hidden){display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,4vw,44px);max-width:1200px;width:100%;box-sizing:border-box;margin:24px auto;padding:clamp(16px,3vw,36px);align-items:start;background:#f1fbf7;color:#183e46;font-family:Nunito,system-ui,sans-serif}
@@ -36,59 +36,25 @@
 #loginView:not(.hidden):not(.guest-open) ~ #cpeaPractice,#loginView:not(.hidden):not(.guest-open) ~ #basicMathSkill{display:none}
 @media(max-width:760px){#loginView:not(.hidden){grid-template-columns:1fr}.welcome-auth{grid-row:1}}
 </style>
-<script src="validation/arcade-validator.js?v=1" defer></script>
-<script src="arcade-art.js?v=1" defer></script>
-<script src="math-arcade.js?v=5" defer></script>
-<script src="section-tabs.js?v=2" defer></script>
-</head>
+<script src="validation/arcade-validator.js?v=20261222" defer></script>
+<script src="arcade-art.js?v=20261222" defer></script>
+<script src="math-arcade.js?v=20261222" defer></script>
+<script src="section-tabs.js?v=20261222" defer></script>
+<script defer src="codes.js"></script><script defer src="missions.js"></script></head>
 <body>
   <header class="site-header">
     <div class="section-banner homepage-banner" role="img" aria-label="Math Quest Caribbean homepage banner"><img src="assets/banners/math-quest-caribbean.webp?v=2" alt="Math Quest Caribbean: tropical island mathematics learning across the Eastern Caribbean" width="2048" height="768" fetchpriority="high"></div>
   </header>
-  <main><section id="loginView" class="panel login-panel"><article class="welcome-copy"><h1>Welcome to Math Quest Caribbean!</h1><p>Math Quest Caribbean is an exciting, interactive online learning platform designed to make mathematics fun, meaningful and engaging for primary school students from Kindergarten to Grade 6.</p><div class="welcome-features" aria-label="Learning activities"><span>🎮 Interactive games</span><span>📝 Formal practice</span><span>🎓 CPEA Practice</span><span>🔍 Math Discovery Lab</span><span>⚡ Basic Math Skills</span><span>🏝️ Caribbean Learning Journeys</span><span>🏆 Advanced Challenges</span><span>😊 Avatar Coach</span></div><p>The site features a variety of learning activities, including interactive games, formal practice exercises, CPEA Practice, the Math Discovery Lab, Basic Math Skills, Caribbean Learning Journeys and Advanced Challenges. Students can also personalise their own avatar and enjoy the support of an interactive Avatar Coach that provides encouragement and feedback as they learn.</p><div class="welcome-oecs"><p>All learning activities are designed to align with the <strong>OECS Mathematics Curriculum, Content Standards and Learning Standards</strong>, with grade-appropriate questions that develop different levels of thinking. The platform also incorporates familiar Caribbean settings, culture and everyday experiences, making mathematics more relatable to our students.</p></div><h2>Math Quest Caribbean aims to:</h2><ul><li>Make mathematics enjoyable and accessible.</li><li>Build students’ confidence and mathematical skills.</li><li>Develop critical thinking, reasoning and problem-solving abilities.</li><li>Encourage independent learning at each student’s own pace.</li><li>Reinforce concepts taught in the classroom.</li><li>Support teachers in monitoring student performance and progress.</li></ul><p>Whether at home or in the classroom, Math Quest Caribbean provides an engaging environment where students can practise, explore, discover and grow.</p><p class="welcome-motto"><strong>Explore. Practise. Discover. Achieve!</strong></p><p>Let the mathematical adventure begin!</p></article><div class="welcome-auth"><p class="eyebrow">WELCOME TO YOUR ISLAND ADVENTURE</p><h2>Sign in to Math Quest</h2><p>Online test version. Use fictional student names and test accounts until the school privacy and security review is complete.</p><label for="authAction">Account action</label><select id="authAction"><option value="signin">Sign in</option><option value="signup">Create account</option></select><label for="loginName">Display name (required when creating an account)</label><input id="loginName" maxlength="80" autocomplete="nickname" placeholder="e.g. Student A"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"><label for="loginCode">Class code</label><input id="loginCode" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="e.g. SL7K29"><p class="muted">Classroom students: enter your teacher’s six-character class code every time you sign in. Individual Student subscribers: leave the class code empty when creating or signing into an individual account. Teachers: your code is created when your account is set up.</p><div class="mode-buttons"><button id="loginStudent" class="primary-button" type="button">Student login</button><button id="loginTeacher" class="secondary-button" type="button">Teacher login</button></div><p id="loginNotice" aria-live="polite"></p><button type="button" class="secondary-button" id="guestPractice">Explore free pilot practice</button></div></section>
+  <main><section id="loginView" class="panel login-panel"><article class="welcome-copy"><h1>Welcome to Math Quest Caribbean!</h1><p>Math Quest Caribbean is an exciting, interactive online learning platform designed to make mathematics fun, meaningful and engaging for primary school students from Kindergarten to Grade 6.</p><div class="welcome-features" aria-label="Learning activities"><span>🎮 Interactive games</span><span>📝 Formal practice</span><span>🎓 CPEA Practice</span><span>🔍 Math Discovery Lab</span><span>⚡ Basic Math Skills</span><span>🏝️ Caribbean Learning Journeys</span><span>🏆 Advanced Challenges</span><span>😊 Avatar Coach</span></div><p>The site features a variety of learning activities, including interactive games, formal practice exercises, CPEA Practice, the Math Discovery Lab, Basic Math Skills, Caribbean Learning Journeys and Advanced Challenges. Students can also personalise their own avatar and enjoy the support of an interactive Avatar Coach that provides encouragement and feedback as they learn.</p><div class="welcome-oecs"><p>All learning activities are designed to align with the <strong>OECS Mathematics Curriculum, Content Standards and Learning Standards</strong>, with grade-appropriate questions that develop different levels of thinking. The platform also incorporates familiar Caribbean settings, culture and everyday experiences, making mathematics more relatable to our students.</p></div><h2>Math Quest Caribbean aims to:</h2><ul><li>Make mathematics enjoyable and accessible.</li><li>Build students’ confidence and mathematical skills.</li><li>Develop critical thinking, reasoning and problem-solving abilities.</li><li>Encourage independent learning at each student’s own pace.</li><li>Reinforce concepts taught in the classroom.</li><li>Support teachers in monitoring student performance and progress.</li></ul><p>Whether at home or in the classroom, Math Quest Caribbean provides an engaging environment where students can practise, explore, discover and grow.</p><p class="welcome-motto"><strong>Explore. Practise. Discover. Achieve!</strong></p><p>Let the mathematical adventure begin!</p></article><div class="welcome-auth"><p class="eyebrow">WELCOME TO YOUR ISLAND ADVENTURE</p><h2>Sign in to Math Quest</h2><p>Online test version. Use fictional student names and test accounts until the school privacy and security review is complete.</p><label for="authAction">Account action</label><select id="authAction"><option value="signin">Sign in</option><option value="signup">Create account</option></select><label for="loginName">Student nickname or teacher display name</label><input id="loginName" maxlength="80" autocomplete="nickname" placeholder="e.g. Student A"><label><input type="checkbox" id="adultLogin" style="width:auto"> Teacher or existing email account</label><label for="loginEmail" hidden>Email address</label><input hidden id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"><label for="loginCode">Class code</label><input id="loginCode" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="e.g. SL7K29"><p class="muted">Students use a teacher-issued nickname and private password. Do not use your real name. Classroom students: enter your teacher’s six-character class code every time you sign in. Individual Student subscribers: leave the class code empty when creating or signing into an individual account. Teachers: your code is created when your account is set up.</p><div class="mode-buttons"><button id="loginStudent" class="primary-button" type="button">Student login</button><button id="loginTeacher" class="secondary-button" type="button">Teacher login</button></div><p id="loginNotice" aria-live="polite"></p><button type="button" class="secondary-button" id="guestPractice">Explore free pilot practice</button></div></section>
 <section id="annualPricing" class="panel subscription-pricing" aria-labelledby="pricingHeading" hidden>
   <div class="pricing-heading">
     <p class="eyebrow">MATHS QUEST CARIBBEAN MEMBERSHIP</p>
-    <h2 id="pricingHeading">Annual subscription plans</h2>
-    <p>Simple one-year access plans, priced in Eastern Caribbean dollars (EC$).</p>
-  </div>
-  <div class="pricing-grid">
-    <article class="pricing-plan">
-      <div class="plan-icon" aria-hidden="true">🎒</div>
-      <h3>Student</h3>
-      <p class="plan-price"><span>EC$</span>50.00</p>
-      <p class="plan-term">for 1 year</p>
-      <p class="plan-description">1 student account included.</p>
-      <figure class="plan-payment-qr"><img src="assets/payment-qr/student.svg" width="220" height="220" loading="lazy" decoding="async" alt="Scan to pay for the Math Quest Caribbean student annual subscription, EC$50"><figcaption>Scan to pay with PayPal</figcaption></figure>
-      <a class="primary-button paypal-payment-button" href="https://www.paypal.com/ncp/payment/6EYCQ5NAGJEWN" target="_blank" rel="noopener noreferrer" aria-label="Student annual plan: continue to PayPal, EC$50">Pay Student subscription</a>
-    </article>
-    <article class="pricing-plan">
-      <div class="plan-icon" aria-hidden="true">🍎</div>
-      <h3>Teacher</h3>
-      <p class="plan-price"><span>EC$</span>125.00</p>
-      <p class="plan-term">for 1 year</p>
-      <p class="plan-description">Up to 35 student accounts.</p>
-      <figure class="plan-payment-qr"><img src="assets/payment-qr/teacher.svg" width="220" height="220" loading="lazy" decoding="async" alt="Scan to pay for the Math Quest Caribbean teacher annual subscription, EC$125"><figcaption>Scan to pay with PayPal</figcaption></figure>
-      <a class="primary-button paypal-payment-button" href="https://www.paypal.com/ncp/payment/F4UV3YD5WZ8RY" target="_blank" rel="noopener noreferrer" aria-label="Teacher annual plan: continue to PayPal, EC$125">Pay Teacher subscription</a>
-    </article>
-    <article class="pricing-plan">
-      <div class="plan-icon" aria-hidden="true">🏫</div>
-      <h3>School</h3>
-      <p class="plan-price"><span>EC$</span>500.00</p>
-      <p class="plan-term">for 1 year</p>
-      <p class="plan-description">Up to 400 student accounts across the school.</p>
-      <figure class="plan-payment-qr"><img src="assets/payment-qr/school.svg" width="220" height="220" loading="lazy" decoding="async" alt="Scan to pay for the Math Quest Caribbean school annual subscription, EC$500"><figcaption>Scan to pay with PayPal</figcaption></figure>
-      <a class="primary-button paypal-payment-button" href="https://www.paypal.com/ncp/payment/LGMNRY8V6KK9U" target="_blank" rel="noopener noreferrer" aria-label="School annual plan: continue to PayPal, EC$500">Pay School subscription</a>
-    </article>
-  </div>
-  <div class="pricing-payment" aria-labelledby="paymentHeading">
-    <h3 id="paymentHeading">PayPal payment information</h3>
-    <p>Each annual subscription plan now has its own scannable QR code and PayPal payment button above. <strong>Before paying, confirm that PayPal displays the correct price and currency for the chosen plan.</strong> Payments must be verified before account activation.</p>
-    <p class="payment-caution"><strong>Payment verification:</strong> A PayPal payment does not automatically activate your subscription. Keep your PayPal transaction receipt and contact the Math Quest Caribbean administrator to arrange verification and account activation. Do not submit passwords or card details to the administrator. If the payment page shows a different amount, do not complete the payment.</p>
-  </div>
-  <p class="pricing-status">All three annual plans have assigned PayPal payment links. <strong>Automated confirmation, renewals and paid-access activation are not yet enabled.</strong> Pilot access remains unchanged.</p>
+    <h2 id="pricingHeading">Choose a membership</h2>
+<p>For parents, teachers and schools · One-time payments in US dollars. Sign in to the account that will receive access.</p></div>
+<div id="plans"></div><div id="paymentButtons"></div><p id="paymentStatus" role="status"></p>
 </section>
 <section id="cpeaPractice" class="panel cpea-practice" aria-labelledby="cpeaHeading">
+<p>Antigua and Barbuda · Grade 6 Mathematics Paper 1 · <a href="ec/2017.pdf">2017 PDF</a> · <a href="ec/2021.pdf">2021 PDF</a></p>
   <div class="section-banner"><img src="assets/banners/cpea-practice.webp?v=2" alt="CPEA Practice: learn, prepare and excel in Caribbean mathematics" width="2048" height="768" loading="lazy"></div>
   <div class="cpea-intro">
     <p class="eyebrow">PAST-PAPER MATHEMATICS REVIEW</p>
@@ -134,8 +100,10 @@
 <section id="basicMathSkill" class="panel basic-math-skill" aria-labelledby="basicMathHeading">
   <p class="eyebrow">FAST FACTS • MENTAL MATH • NUMBER PATTERNS</p>
   <h2 id="basicMathHeading">⚡ Basic Math Skill</h2>
-  <p>Build fluency with addition and subtraction fact families, times tables <strong>2–12</strong>, their related and alternative division facts, and growing or shrinking number patterns. Each question allows <strong>ten seconds</strong> to type a whole-number answer and press Enter or Submit.</p>
+  <p>Build fluency with addition and subtraction fact families, times tables <strong>2–12</strong>, their related and alternative division facts, and growing or shrinking number patterns. Fluency tracks accuracy at your pace. Reasoning asks you to explain addition by making ten. Timed practice is optional from Grade 3.</p>
   <div class="basic-settings">
+<label>Grade<select id="skillGrade"><option>K</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<label>Mode<select id="skillMode"><option>Fluency</option><option>Reasoning</option><option hidden disabled>Timed</option></select></label>
     <label for="basicCategory">Choose a skill
       <select id="basicCategory">
         <option value="mixed">Mixed mental math challenge</option>
@@ -157,10 +125,10 @@
       <select id="basicCount"><option value="10" selected>10 questions</option><option value="20">20 questions</option><option value="30">30 questions</option></select>
     </label>
   </div>
-  <p class="basic-help">Pilot practice is free and requires no sign-in. Questions are original, adapted to the topic types in the supplied Math-Drills worksheets. Scores are shown for this round only and are not submitted to teacher records.</p>
-  <button id="basicStart" class="primary-button" type="button">Start ten-second challenge</button>
+  <p class="basic-help">Pilot practice is free and requires no sign-in. Questions are original, adapted to the topic types in the supplied Math-Drills worksheets. Guest scores appear for this round only. Sign in to track your practice.</p>
+  <button id="basicStart" class="primary-button" type="button">Start practice</button>
   <div id="basicPlay" class="basic-play" hidden>
-    <div class="basic-stats"><strong id="basicQuestionNumber">1 / 10</strong><strong id="basicScore">0 correct</strong><strong id="basicMissed">0 missed</strong><strong id="basicTimer" aria-label="Time remaining">10.0 s</strong></div>
+    <div class="basic-stats"><strong id="basicQuestionNumber">1 / 10</strong><strong id="basicScore">0 correct</strong><strong id="basicMissed">0 missed</strong><strong id="basicTimer" aria-label="Time remaining">Untimed</strong></div>
     <div class="basic-timer-track" aria-hidden="true"><div id="basicTimerFill"></div></div>
     <p id="basicTopic" class="basic-topic"></p>
     <p id="basicPrompt" class="basic-prompt" aria-live="polite"></p>
@@ -251,13 +219,13 @@
           <li class="journey-stop" data-milestone="3"><span class="journey-island">⛵</span><strong>Grenada</strong><small>3 rounds</small></li>
           <li class="journey-stop" data-milestone="5"><span class="journey-island">🐢</span><strong>St. Vincent</strong><small>5 rounds</small></li>
           <li class="journey-stop" data-milestone="8"><span class="journey-island">🏆</span><strong>Antigua</strong><small>8 rounds</small></li>
-        </ol>
+<li class="journey-stop" data-milestone="10"><span class="journey-island">🇰🇳</span><strong>St. Kitts & Nevis</strong><small>10 rounds</small></li><li class="journey-stop" data-milestone="12"><span class="journey-island">🇲🇸</span><strong>Montserrat</strong><small>12 rounds</small></li><li class="journey-stop" data-milestone="15"><span class="journey-island">🇦🇮</span><strong>Anguilla</strong><small>15 rounds</small></li><li class="journey-stop" data-milestone="18"><span class="journey-island">🇻🇬</span><strong>British Virgin Islands</strong><small>18 rounds</small></li></ol>
         <div class="journey-summary" aria-label="Your learning progress">
           <div class="summary-card"><span aria-hidden="true">🧭</span><div><small>Completed rounds</small><strong id="completedRounds">0</strong></div></div>
           <div class="summary-card"><span aria-hidden="true">✅</span><div><small>Correct answers</small><strong id="correctAnswers">0</strong></div></div>
           <div class="summary-card"><span aria-hidden="true">⭐</span><div><small>Perfect-round badges</small><strong id="badgesEarned">0</strong></div></div>
         </div>
-        <p id="journey" class="journey-announcement" role="status" aria-live="polite">Your island adventure begins here!</p>
+        <p id="processBadges"></p><details><summary>Recent practice scores</summary><ol id="practiceHistory"></ol></details><p id="journey" class="journey-announcement" role="status" aria-live="polite">Your island adventure begins here!</p>
       </section>
       <section id="discoveryLab2" class="panel visual-lab discovery-lab" aria-labelledby="discoveryHeading">
   <p class="eyebrow">DISCOVER · BUILD · REASON</p>
@@ -281,7 +249,7 @@
       <button id="discoveryNext" type="button" class="primary-button" hidden>Next question</button>
       <button id="discoveryRestart" type="button" class="secondary-button">Restart mission</button>
     </div>
-    <p class="discovery-footnote">Independently created for Math Quest Caribbean. Pilot mission scores remain in the current browser session. The EC dollar money model is retained separately.</p>
+    <p class="discovery-footnote">Independently created for Math Quest Caribbean. Complete a mission to earn Passport progress.</p>
   </div>
   <div hidden aria-hidden="true"><label for="toolChoice">Legacy models</label><select id="toolChoice"><option value="clock">Clock</option><option value="fraction">Fraction strip</option><option value="money">EC dollar model</option><option value="count">Counters</option></select><div id="visualTool"></div></div>
 </section><aside class="process-note"><strong>Math is more than getting an answer!</strong><span>Problem Solving • Reasoning • Communicating • Connecting • Representing</span></aside>
@@ -297,11 +265,11 @@
       </div>
       <button id="previewAssessment" class="primary-button" type="button">Preview activity</button>
       <p id="assignmentNotice" class="feedback" aria-live="polite"></p>
-      <section class="local-report"><h3>Online class performance report</h3><button id="refreshReport" class="secondary-button" type="button">Refresh class results</button><p id="reportSummary"></p><div id="report"></div><h3>Student assessment records</h3><p id="studentCounts"></p><div class="report-scroll"><table class="assessment-table"><thead><tr><th>Student name</th><th>Grade</th><th>Assessment</th><th>Mode</th><th>Score</th><th>Percentage</th><th>Bloom levels (each /4)</th><th>Date</th></tr></thead><tbody id="assessmentRows"></tbody></table></div><button id="exportReport" class="secondary-button" type="button">Download CSV report</button><section class="cpea-teacher-results"><h3>CPEA Practice results</h3><p id="cpeaReportSummary" aria-live="polite">Loading completed practice results…</p><div class="report-scroll"><table class="assessment-table"><thead><tr><th>Student</th><th>Strand</th><th>Correct</th><th>Percentage</th><th>Date</th></tr></thead><tbody id="cpeaAssessmentRows"></tbody></table></div><button id="cpeaExportReport" class="secondary-button" type="button">Download CPEA CSV</button></section></section><div class="notice"><strong>Prototype limitation</strong><p>Online results are stored in Supabase. Email/password login controls identity; class codes establish student membership. Teacher self-registration is available for pilot testing only. Do not enrol real children until school approval and privacy review.</p></div>
+      <section class="local-report"><h3>Online class performance report</h3><button id="refreshReport" class="secondary-button" type="button">Refresh class results</button><p id="reportSummary"></p><div id="report"></div><h3>Student assessment records</h3><p id="studentCounts"></p><div class="report-scroll"><table class="assessment-table"><thead><tr><th>Student name</th><th>Grade</th><th>Assessment</th><th>Mode</th><th>Score</th><th>Percentage</th><th>Bloom levels (each /4)</th><th>Date</th></tr></thead><tbody id="assessmentRows"></tbody></table></div><button id="exportReport" class="secondary-button" type="button">Download CSV report</button><section class="cpea-teacher-results"><h3>CPEA Practice results</h3><p id="cpeaReportSummary" aria-live="polite">Loading completed practice results…</p><div class="report-scroll"><table class="assessment-table"><thead><tr><th>Student</th><th>Strand</th><th>Correct</th><th>Percentage</th><th>Date</th></tr></thead><tbody id="cpeaAssessmentRows"></tbody></table></div><button id="cpeaExportReport" class="secondary-button" type="button">Download CPEA CSV</button></section></section><div class="notice"><strong>Prototype limitation</strong><p>Online results are stored in Supabase. Classroom students use a nickname, class code and private password. Teacher self-registration is available for pilot testing only. Do not enrol real children until school approval and privacy review.</p></div>
     </section>
   </div></main>
   <footer><p>Math Quest Caribbean · OECS Mathematics · Kindergarten–Grade 6</p><p>Four content strands supported by five mathematical processes.</p></footer>
-<script src="avatar-builder.js?v=3" data-brand="Maths Quest" data-storage="mqc-avatar-v1"></script>
+<script src="avatar-builder.js?v=20261222" data-brand="Maths Quest" data-storage="mqc-avatar-v1"></script>
 <script>document.getElementById('guestPractice').addEventListener('click',function(){document.getElementById('loginView').classList.add('guest-open');document.getElementById('cpeaPractice').scrollIntoView({behavior:'smooth'});});document.getElementById('logout').addEventListener('click',function(){document.getElementById('loginView').classList.remove('guest-open');});</script>
 </body>
 </html>

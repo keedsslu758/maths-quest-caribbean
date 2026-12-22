@@ -150,11 +150,12 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:right?"corr
   });
  }
  function finish(){
+  mqSave('Lab',names[tool],score,marks.length);
   $("discoveryAnswers").replaceChildren();$("discoveryNext").hidden=true;
   $("discoveryTaxonomy").textContent="Five Bloom levels · Results";
   $("discoveryQuestion").textContent="Mission complete: "+score+"/10 ("+(score*10)+"%).";
   $("discoveryScore").textContent=score+" / 10 correct";
-  $("discoveryFeedback").textContent=bloom.map(x=>x+": "+marks.filter(m=>m.level===x&&m.right).length+"/2").join(" · ")+" — Pilot results are held in this session only.";
+  $("discoveryFeedback").textContent=bloom.map(x=>x+": "+marks.filter(m=>m.level===x&&m.right).length+"/2").join(" · ")+"";
  }
  function restart(){index=0;score=0;marks=[];answered=false;nextQuestion();}
  function choose(){tool=$("discoveryTool").value;state=JSON.parse(JSON.stringify(presets[tool]));controls();draw();restart();}

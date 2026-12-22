@@ -92,12 +92,7 @@ function renderQuestionVisual(question){
     }
     label(320,191,n+" separate cubes",{font:17});
   } else if(type==="money"){
-    const amount=Math.max(1,Number(info.amount)||1);
-    for(let i=0;i<Math.min(5,Math.ceil(amount/5));i++){
-      const x=130+i*91;el("circle",{cx:x,cy:101,r:37,fill:"#f8d67d",stroke:"#af772c","stroke-width":4});
-      label(x,108,"EC$",{font:15,color:"#745013"});
-    }
-    label(320,180,"Eastern Caribbean dollars",{font:17});
+    host.innerHTML=mqMoney();host.hidden=false;return;
   } else return;
   host.appendChild(svg);
   host.hidden=false;

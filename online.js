@@ -83,11 +83,11 @@ const MQC_API = (() => {
   async function report(role, id) {
     if (role === "teacher") {
       const students = await get("mqc_students?select=id,display_name&class_id=eq." + encodeURIComponent(id));
-      const results = await get("mqc_results?select=id,student_id,grade,strand,topic,mode,correct,total,bloom_scores,completed_at&order=completed_at.desc&limit=1000");
+      const results = await get("mqc_results?select=id,student_id,grade,strand,substrand,topic,mode,correct,total,bloom_scores,completed_at&order=completed_at.desc&limit=1000");
       const cpeaResults = await get("mqc_cpea_results?select=id,student_id,class_id,strand,correct,total,completed_at&order=completed_at.desc&limit=1000");
       return { students, results: results.filter(x => students.some(s => s.id === x.student_id)), cpeaResults: cpeaResults.filter(x => students.some(s => s.id === x.student_id)) };
     }
-    const results = await get("mqc_results?select=id,student_id,grade,strand,topic,mode,correct,total,bloom_scores,completed_at&order=completed_at.desc&limit=1000");
+    const results = await get("mqc_results?select=id,student_id,grade,strand,substrand,topic,mode,correct,total,bloom_scores,completed_at&order=completed_at.desc&limit=1000");
     const cpeaResults = await get("mqc_cpea_results?select=id,student_id,class_id,strand,correct,total,completed_at&order=completed_at.desc&limit=1000");
     return { students: [], results, cpeaResults };
   }
@@ -111,6 +111,11 @@ const MQC_API = (() => {
     });
   }
   async function cpeaSubmit(strand,answers){return rpc("mqc_cpea_submit",{p_strand:strand,p_answers:answers});}
-  return { cpeaPilotEnabled,cpeaEntitled,cpeaQuestions,cpeaSubmit, register, signIn, signOut, user, profile, enroll, report, submit,
+  return {
+    checkout: body=>request("/functions/v1/mqc-paypal",{auth:true,method:"POST",body}),
+    createPupil: body=>request('/functions/v1/mqc-class-student',{auth:true,method:'POST',body}),
+    activity: body=>request('/rest/v1/mqc_activity',{auth:true,method:'POST',body}),
+    history: ()=>get('mqc_activity?select=*&order=completed_at.desc&limit=1000'),
+    cpeaPilotEnabled,cpeaEntitled,cpeaQuestions,cpeaSubmit, register, signIn, signOut, user, profile, enroll, report, submit,
     verifyStudentCode, hasSession: () => !!session?.access_token };
 })();
