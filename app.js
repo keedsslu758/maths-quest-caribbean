@@ -10,128 +10,110 @@ const strandNames = {
 
 
 // Original, illustrated Caribbean heritage locations for Game Practice.
-// Each sub-strand has its own scene. Whole-strand practice uses one scene
+// Sub-strands share original OECS scenes. Whole-strand practice uses one scene
 // from that strand. The artwork is interpretive, not a historical photograph.
 const gameBackgrounds = {
   "number": {
     "UN": {
       "site": "Pigeon Island National Landmark",
       "island": "Saint Lucia",
-      "image": "assets/sites/pigeon-island.svg",
-      "photo": "assets/sites/photos/pigeon-island.webp"
+      "image": "assets/sites/pigeon-island.svg"
     },
     "OS": {
       "site": "Brimstone Hill Fortress",
       "island": "Saint Kitts",
-      "image": "assets/sites/brimstone-hill.svg",
-      "photo": "assets/sites/photos/brimstone-hill.webp"
+      "image": "assets/sites/brimstone-hill.svg"
     },
     "PR": {
       "site": "Nelson’s Dockyard",
       "island": "Antigua",
-      "image": "assets/sites/nelsons-dockyard.svg",
-      "photo": "assets/sites/photos/nelsons-dockyard.webp"
+      "image": "assets/sites/nelsons-dockyard.svg"
     },
     "NP": {
-      "site": "St. Nicholas Abbey",
-      "island": "Barbados",
-      "image": "assets/sites/st-nicholas-abbey.svg",
-      "photo": "assets/sites/photos/st-nicholas-abbey.webp"
+      "site": "Pigeon Island National Landmark",
+      "island": "Saint Lucia",
+      "image": "assets/sites/pigeon-island.svg"
     }
   },
   "measurement": {
     "LM": {
       "site": "Fort Shirley, Cabrits",
       "island": "Dominica",
-      "image": "assets/sites/fort-shirley.svg",
-      "photo": "assets/sites/photos/fort-shirley.webp"
+      "image": "assets/sites/fort-shirley.svg"
     },
     "MA": {
-      "site": "Port Royal",
-      "island": "Jamaica",
-      "image": "assets/sites/port-royal.svg",
-      "photo": "assets/sites/photos/port-royal.webp"
+      "site": "Brimstone Hill Fortress",
+      "island": "Saint Kitts",
+      "image": "assets/sites/brimstone-hill.svg"
     },
     "MC": {
       "site": "Fort George",
       "island": "Grenada",
-      "image": "assets/sites/fort-george-grenada.svg",
-      "photo": "assets/sites/photos/fort-george-grenada.webp"
+      "image": "assets/sites/fort-george-grenada.svg"
     },
     "MM": {
-      "site": "Fort George",
-      "island": "Trinidad",
-      "image": "assets/sites/fort-george-trinidad.svg",
-      "photo": "assets/sites/photos/fort-george-trinidad.webp"
+      "site": "Nelson’s Dockyard",
+      "island": "Antigua",
+      "image": "assets/sites/nelsons-dockyard.svg"
     },
     "UT": {
-      "site": "Castillo San Felipe del Morro",
-      "island": "Puerto Rico",
-      "image": "assets/sites/el-morro-puerto-rico.svg",
-      "photo": "assets/sites/photos/el-morro-puerto-rico.webp"
+      "site": "Fort Shirley, Cabrits",
+      "island": "Dominica",
+      "image": "assets/sites/fort-shirley.svg"
     },
     "MW": {
-      "site": "Alcázar de Colón",
-      "island": "Dominican Republic",
-      "image": "assets/sites/alcazar-de-colon.svg",
-      "photo": "assets/sites/photos/alcazar-de-colon.webp"
+      "site": "Fort George",
+      "island": "Grenada",
+      "image": "assets/sites/fort-george-grenada.svg"
     }
   },
   "geometry": {
     "PL": {
-      "site": "Castillo del Morro",
-      "island": "Cuba",
-      "image": "assets/sites/castillo-del-morro-cuba.svg",
-      "photo": "assets/sites/photos/castillo-del-morro-cuba.webp"
+      "site": "Plymouth Ruins",
+      "island": "Montserrat",
+      "image": "assets/sites/plymouth-ruins.svg"
     },
     "UA": {
-      "site": "Citadelle Laferrière",
-      "island": "Haiti",
-      "image": "assets/sites/citadelle-laferriere.svg",
-      "photo": "assets/sites/photos/citadelle-laferriere.webp"
+      "site": "Morne Fortune",
+      "island": "Saint Lucia",
+      "image": "assets/sites/morne-fortune.svg"
     },
     "PS": {
-      "site": "Saint-Pierre Ruins",
-      "island": "Martinique",
-      "image": "assets/sites/saint-pierre-ruins.svg",
-      "photo": "assets/sites/photos/saint-pierre-ruins.webp"
+      "site": "Pigeon Island National Landmark",
+      "island": "Saint Lucia",
+      "image": "assets/sites/pigeon-island.svg"
     },
     "SS": {
-      "site": "Fort Delgrès",
-      "island": "Guadeloupe",
-      "image": "assets/sites/fort-delgres.svg",
-      "photo": "assets/sites/photos/fort-delgres.webp"
+      "site": "Brimstone Hill Fortress",
+      "island": "Saint Kitts",
+      "image": "assets/sites/brimstone-hill.svg"
     },
     "DS": {
-      "site": "Fort Fincastle",
-      "island": "Bahamas",
-      "image": "assets/sites/fort-fincastle.svg",
-      "photo": "assets/sites/photos/fort-fincastle.webp"
+      "site": "Nelson’s Dockyard",
+      "island": "Antigua",
+      "image": "assets/sites/nelsons-dockyard.svg"
     }
   },
   "data": {
     "DC": {
       "site": "Plymouth Ruins",
       "island": "Montserrat",
-      "image": "assets/sites/plymouth-ruins.svg",
-      "photo": "assets/sites/photos/plymouth-ruins.webp"
+      "image": "assets/sites/plymouth-ruins.svg"
     },
     "DR": {
-      "site": "Fort Zoutman",
-      "island": "Aruba",
-      "image": "assets/sites/fort-zoutman.svg",
-      "photo": "assets/sites/photos/fort-zoutman.webp"
+      "site": "Fort Shirley, Cabrits",
+      "island": "Dominica",
+      "image": "assets/sites/fort-shirley.svg"
     },
     "DI": {
       "site": "Morne Fortune",
       "island": "Saint Lucia",
-      "image": "assets/sites/morne-fortune.svg",
-      "photo": "assets/sites/photos/morne-fortune.webp"
+      "image": "assets/sites/morne-fortune.svg"
     }
   }
 };
 
-// Preload photos and retain existing bundled SVG scenery if a photo is absent.
+// Keep archived photos out of the live game.
 // The incrementing token prevents slow image loads from overriding a newly selected topic.
 let gameSceneRequest = 0;
 function applyGameBackground() {
@@ -196,14 +178,14 @@ async function login(role){
   const name=$('loginName').value.trim(),code=$('loginCode').value.trim().toUpperCase();
   const notice=$('loginNotice');
   notice.textContent='';
-  if(role==='student'&&!$('adultLogin').checked){
+  if(role==='student'&&$('accountRole').value==='class'){
     if(!/^[A-Z0-9]{6}$/.test(code)||!/^[a-z0-9_-]{3,24}$/i.test(name)||!password){notice.textContent='Enter your class code, nickname and private password.';return;}
     if($('authAction').value==='signup'){notice.textContent='Ask your teacher to create your nickname first.';return;}
     email='mq.'+code.toLowerCase()+'.'+name.toLowerCase()+'@students.example.invalid';
   }
   if(!email||!password){notice.textContent='Enter your account email and password.';return;}
   if(role==='student'&&code&&!/^[A-Z0-9]{6}$/.test(code)){notice.textContent='Enter a valid six-character class code, or leave it empty for an individual account.';return;}
-  $('loginStudent').disabled=true;$('loginTeacher').disabled=true;
+  $('signIn').disabled=true;
   try{
     if($('authAction').value==='signup'){
       if(!name)throw Error('Enter a display name when creating an account.');
@@ -220,7 +202,7 @@ async function login(role){
     if(role==='student' && !p.standalone && !(await MQC_API.verifyStudentCode(code))){
       throw Error('This class code does not match your student account.');
     }
-    profile=p;
+    profile=p;$('loginView').classList.remove('guest-open');
     $('loginView').classList.add('hidden');
     $('workspace').classList.remove('hidden');
     $('signedIn').textContent=profile.name+' · '+role+(role==='teacher'?' · Class '+profile.classCode:'');
@@ -237,10 +219,10 @@ async function login(role){
     notice.textContent=error.message;
     profile=null;
     $('workspace').classList.add('hidden');$('loginView').classList.remove('hidden');
-  }finally{$('loginStudent').disabled=false;$('loginTeacher').disabled=false;}
+  }finally{$('signIn').disabled=false;}
 }
 async function logout(){
-  profile=null;locked=true;$('loginName').value='';$('loginEmail').value='';$('adultLogin').checked=false;$('adultLogin').dispatchEvent(new Event('change'));$('practiceHistory').replaceChildren();$('processBadges').textContent='';
+  profile=null;locked=true;$('loginName').value='';$('loginEmail').value='';$('practiceHistory').replaceChildren();$('processBadges').textContent='';
   if(window.MQC_CPEA)window.MQC_CPEA.reset();
   $('workspace').classList.add('hidden');$('loginView').classList.remove('hidden');
   $('studentView').classList.add('hidden');$('teacherView').classList.add('hidden');
@@ -301,7 +283,7 @@ function updateJourneySummary(results) {
 const BLOOM_SCORE_LEVELS=["Remember","Understand","Apply","Analyse","Evaluate"];
 function bloomDetail(scores){
   if(!scores)return "Not recorded (earlier assessment)";
-  return BLOOM_SCORE_LEVELS.map(level=>level+": "+(Number(scores[level])||0)+"/4").join(" · ");
+  return BLOOM_SCORE_LEVELS.map(level=>level+": "+(Number(scores[level])||0)).join(" · ");
 }
 async function dashboard(){
   if(!profile)return;
@@ -377,7 +359,7 @@ function exportCpeaReport(){
 function exportReport(){
   if(profile?.role!=='teacher')return;
   const names=new Map(reportCache.students.map(x=>[x.id,x.display_name]));
-  const rows=[['Class code','Student','Date','Grade','Strand','Assessment','Mode','Correct','Total','Percentage','Remember /4','Understand /4','Apply /4','Analyse /4','Evaluate /4'],
+  const rows=[['Class code','Student','Date','Grade','Strand','Assessment','Mode','Correct','Total','Percentage','Remember correct','Understand correct','Apply correct','Analyse correct','Evaluate correct'],
     ...reportCache.results.map(x=>[profile.classCode,names.get(x.student_id)||'Student',x.completed_at,x.grade,x.strand,x.topic,x.mode,x.correct,x.total,Math.round(100*x.correct/x.total),...BLOOM_SCORE_LEVELS.map(level=>x.bloom_scores?.[level]??"")])];
   const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/^[=+@-]/,m=>"'"+m).replaceAll('"','""')+'"').join(',')).join('\n');
   const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
@@ -387,7 +369,18 @@ async function saveRound(){
   if(saved||saving||!profile||profile.role!=='student')return;
   saving=true;$('next').disabled=true;$('standardCode').textContent='Saving assessment to the online classroom...';
   try{
-    const verified=await MQC_API.submit(gradeCode(grade),strand,sub,mode,answersSelected);
+    const owner=profile,round=items;
+    const result=await MQC_API.submit(gradeCode(grade),strand,sub,mode,answersSelected);
+    if(owner!==profile||items!==round)return;
+    const verified=mode==='test'?result.correct:result;
+    if(mode==='test'){
+      const review=document.createElement('ol');
+      result.feedback.forEach((f,i)=>{
+        const li=document.createElement('li');
+        li.textContent=(f.right?'Correct. ':'Review. ')+round[i].question+' — '+f.why;review.append(li);
+      });
+      $('explain').replaceChildren(review);
+    }
     score=mode==='game'?verified*10:verified;
     $('points').textContent=String(score);
     $('feedback').textContent='Verified score: '+verified+'/'+items.length+' ('+Math.round(verified/items.length*100)+'%).';
@@ -403,7 +396,7 @@ async function saveRound(){
 async function init() {
   try {
     const load=async name=>{
-      const res=await fetch('data/'+name+'.json?v=review2',{cache:'no-cache'});
+      const res=await fetch('data/'+name+'.json?v=review3',{cache:'no-cache'});
       if(!res.ok)throw Error('Could not load '+name);
       return res.json();
     };
@@ -414,7 +407,7 @@ async function init() {
       if(base.length!==alt.length)throw Error('Incomplete second form');
       return base.map((q,i)=>{
         const next=alt[i];
-        if(q.qid!==next.qid||q.answer!==next.answer||q.bloomLevel!==next.bloomLevel)
+        if(q.qid!==next.qid||'answer' in next||'explanation' in b.questions[i])
           throw Error('Mismatched forms at '+q.qid);
         return {...q,alternate:next};
       });
@@ -439,7 +432,14 @@ function selectRound() {
   if (!bank.length) return;
   const code = gradeCode(grade);
   items = (sub ? focused : bank).filter((question) => question.grade === code && question.strand === strand && (!sub || question.substrand === sub));
-  items=MQPractice.round(items,['mq-form-v1',profile?.id||'guest',code,strand,sub].join(':'));
+  items=MQPractice.shuffled(items).map(pair=>{
+    const {alternate,...game}=pair;
+    const q=mode==='test'?alternate:game;
+    const original=MQPractice.shuffled(q.options.map((_,i)=>i));
+    const copy={...q,original,options:original.map(i=>q.options[i])};
+    if(mode!=='test')copy.answer=original.indexOf(q.answer);
+    return copy;
+  });
   pos = 0;
   score = 0;
   correctCount=0;answersSelected=[];saved=false;saving=false;
@@ -479,9 +479,9 @@ function render() {
   $("topic").textContent = question.topic;
   $("question").textContent = question.model ? question.question.split('\n')[0] : question.question;
   renderQuestionVisual(question);
-  if(question.skill==='MW'){
+  if(question.skill==='MW'&&question.grade!=='K'){
     const host=$('questionVisual');host.hidden=false;
-    const ref=document.createElement('details');ref.innerHTML='<summary>View EC coins and notes</summary>'+mqMoney();host.append(ref);
+    const ref=document.createElement('details');ref.innerHTML='<summary>View EC coins and notes</summary>'+mqMoney(question.grade);host.append(ref);
   }
   $("answers").replaceChildren();
   $("feedback").textContent = "";
@@ -496,21 +496,33 @@ function render() {
     button.type = "button";
     button.className = "answer";
     button.textContent = String.fromCharCode(65 + index) + ". " + option;
+    if(/^[■□]+$/.test(option)){
+      button.textContent=String.fromCharCode(65+index)+'. ';
+      const chart=document.createElement('span');button.append(chart);renderQuestionVisual({model:option},chart);
+    }
     button.addEventListener("click", () => answer(index));
     $("answers").appendChild(button);
   });
 }
 
+function canPractise(){
+ return profile?.role==='student'&&!profile.standalone||(!profile&&mode==='game'&&$('loginView').classList.contains('guest-open'));
+}
 function answer(selectedIndex) {
-  if (!profile || profile.role!=='student' || locked || finished) return;
+  if (!canPractise() || locked || finished) return;
   const question = items[pos];
   if (!question || !Array.isArray(question.options) || selectedIndex < 0 || selectedIndex >= question.options.length) return;
   locked = true;
-  if(pos===0)MQPractice.remember(question);
+
   answersSelected[pos]={id:question.qid,choice:question.original[selectedIndex]};
+  if(mode==='test'){
+    [...$('answers').children].forEach((b,i)=>{b.disabled=true;b.setAttribute('aria-pressed',String(i===selectedIndex));if(i===selectedIndex)b.style.outline='3px solid #087e75'});
+    $('feedback').textContent='Answer recorded. Feedback follows the full round.';
+    $('next').disabled=false;updateProgress((pos+1)/items.length*100);return;
+  }
   const correct = selectedIndex === question.answer;
 window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"correct":"incorrect",source:"app.js"}}));
-  document.querySelectorAll(".answer").forEach((button, index) => {
+  document.querySelectorAll("#answers .answer").forEach((button, index) => {
     button.disabled = true;
     if (index === question.answer) button.classList.add("correct");
     if (index === selectedIndex && !correct) button.classList.add("wrong");
@@ -528,7 +540,7 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
 }
 
 function next() {
-  if(!profile || profile.role!=='student')return;
+  if(!canPractise())return;
   if(finished){if(!saved)saveRound();return;}
   if(!locked)return;
   if(pos < items.length-1){pos+=1;render();return;}
@@ -543,10 +555,12 @@ function next() {
   $('standardCode').textContent='Preparing submission...';
   $('next').disabled=true;$('next').textContent='Round completed';
   updateProgress(100);
+  if(!profile){$('feedback').textContent=correctCount+' of '+items.length+' correct.';$('explain').textContent='Guest round complete.';$('standardCode').textContent='Guest scores stay on this page.';return}
   saveRound();
 }
 
 function setMode(nextMode) {
+  if(nextMode==='test'&&!profile)return;
   mode = nextMode;
   $("gameMode").classList.toggle("active", mode === "game");
   $("testMode").classList.toggle("active", mode === "test");
@@ -566,7 +580,7 @@ function showView(view) {
 function bindEvents() {
   $('refreshReport').addEventListener('click',async()=>{try{await dashboard();$('assignmentNotice').textContent='Class results updated.';}catch(error){$('assignmentNotice').textContent='Could not refresh: '+error.message;}});
   $('copyClassCode').addEventListener('click',async()=>{if(profile?.role!=='teacher')return;try{await navigator.clipboard.writeText(profile.classCode);$('copyNotice').textContent='Class code copied.'}catch{$('copyNotice').textContent='Select and copy the displayed code manually.'}});
-  $('loginStudent').addEventListener('click',()=>login('student'));$('loginTeacher').addEventListener('click',()=>login('teacher'));$('logout').addEventListener('click',logout);$('toolChoice').addEventListener('change',visualTools);$('exportReport').addEventListener('click',exportReport);$('cpeaExportReport').addEventListener('click',exportCpeaReport);visualTools();
+  $('signIn').addEventListener('click',()=>login($('accountRole').value==='teacher'?'teacher':'student'));$('logout').addEventListener('click',logout);$('toolChoice').addEventListener('change',visualTools);$('exportReport').addEventListener('click',exportReport);$('cpeaExportReport').addEventListener('click',exportCpeaReport);visualTools();
   $("substrand").addEventListener("change",event=>{sub=event.target.value;selectRound();});
   $("next").addEventListener("click", next);
   $("restart").addEventListener("click", selectRound);

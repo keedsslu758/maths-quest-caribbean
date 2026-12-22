@@ -1,10 +1,53 @@
 "use strict";
 // Accessible SVG diagrams drawn from question data; no external images required.
-function renderQuestionVisual(question){
-  const host=document.getElementById("questionVisual");
+function renderQuestionVisual(question,target){
+  const host=target||document.getElementById("questionVisual");
   if(!host)return;
   host.replaceChildren();
   host.hidden=true;
+  if(!question)return;
+  const q=question;
+  if(q.coin){
+    const img=document.createElement('img');img.src='ec/'+q.coin+'c.webp';img.alt='EC coin marked '+q.coin;img.width=100;host.append(img);host.hidden=false;return;
+  }
+  const bars=q.model?.includes('■')&&q.model.split('\n').map(row=>row.match(/^([^■□]*?)([■□]+)\s*$/));
+  if(q.clock||q.tiles||q.line||bars&&bars.every(Boolean)){
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    const add=(type,props,txt)=>{
+      const item=document.createElementNS('http://www.w3.org/2000/svg',type);
+      for(const [k,v] of Object.entries(props))item.setAttribute(k,v);
+      if(txt!=null)item.textContent=String(txt);svg.append(item);
+    };
+    const label=(x,y,t)=>add('text',{x,y,'text-anchor':'middle','font-size':16,fill:'#123957'},t);
+    const rule=(x1,y1,x2,y2,width=2)=>add('line',{x1,y1,x2,y2,stroke:'#066259','stroke-width':width,'stroke-linecap':'round'});
+    let w=360,h=180,alt='';
+    if(q.clock){
+      const [hour,min]=q.clock;w=h=220;
+      add('circle',{cx:110,cy:110,r:106,fill:'#fffcf1',stroke:'#0a6059','stroke-width':3});
+      const xy=(n,r)=>[110+r*Math.sin(n*Math.PI/6),110-r*Math.cos(n*Math.PI/6)];
+      for(let i=1;i<=12;i++){const [x,y]=xy(i,86);label(x,y+6,i)}
+      rule(110,110,...xy(hour+min/60,46),7);rule(110,110,...xy(min/5,72),3);
+      alt='Short hand '+(min?'between '+hour+' and '+(hour%12+1):'at '+hour)+', long hand at '+(min?6:12);
+    }else if(q.line){
+      const top=Math.max(...q.line)+2;let prev;
+      rule(27,8,27,144);rule(27,144,344,144);
+      q.line.forEach((v,i)=>{const x=56+85*i,y=144-128*v/top;
+        if(prev)rule(...prev,x,y,3);prev=[x,y];
+        add('circle',{cx:x,cy:y,r:5,fill:'#ac3f13'});label(x,y-10,v);label(x,166,['Mon','Tue','Wed','Thu'][i]);
+      });alt='Sales from Monday through Thursday: '+q.line.join(', ');
+    }else{
+      const rows=q.tiles?[['','','■'.repeat(q.tiles[0])+'□'.repeat(q.tiles[1]-q.tiles[0])]]:bars;
+      const left=rows.some(r=>r[1].trim())?96:4;
+      const step=Math.min(46,(w-left-4)/Math.max(...rows.map(r=>r[2].length)));
+      h=rows.length*44+6;
+      rows.forEach(([,name,str],i)=>{
+        if(name.trim())label(46,30+i*44,name.trim());
+        [...str].forEach((c,j)=>add('rect',{x:left+j*step,y:7+i*44,width:step-3,height:32,rx:2,fill:c==='■'?'#1964ae':'white',stroke:'#12416a'}));
+      });alt=rows.map(([,name,str])=>name.trim()+' '+[...str].filter(c=>c==='■').length+' filled out of '+str.length).join(', ');
+    }
+    svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('width',w);svg.setAttribute('role','img');svg.setAttribute('aria-label',alt);
+    host.append(svg);host.hidden=false;return;
+  }
   if(question?.model){
     const card=document.createElement('div');
     card.style='font:600 clamp(16px,3.2vw,23px)/1.55 system-ui;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center;background:#edfaf8;color:#064c51;border-radius:12px;padding:12px';

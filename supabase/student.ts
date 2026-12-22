@@ -1,8 +1,10 @@
 // A signed-in teacher creates a confirmed alias for a pupil in their own class.
 const base=Deno.env.get('SUPABASE_URL')!, secret=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
-const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization, apikey, content-type'}
+const origin='https://keedsslu758.github.io'
+const headers={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Vary':'Origin','Access-Control-Allow-Headers':'authorization, apikey, content-type'}
 Deno.serve(async req=>{
  const reply=(message:string,status=400)=>Response.json({message},{status,headers})
+ if(req.headers.has('origin')&&req.headers.get('origin')!==origin)return reply('Origin unavailable.',403)
  if(req.method==='OPTIONS')return new Response('ok',{headers})
  if(req.method!=='POST')return reply('POST required',405)
  const token=req.headers.get('authorization')||''
@@ -14,6 +16,8 @@ Deno.serve(async req=>{
  if(!/^[A-Z0-9]{6}$/.test(code)||typeof name!=='string'||!/^[a-z0-9_-]{3,24}$/i.test(name)||typeof password!=='string'||password.length<8||password.length>64)return reply('Check nickname and password.')
  const classes=await api('/rest/v1/mqc_classes?select=id&teacher_id=eq.'+id+'&code=eq.'+code,token)
  if(!classes.ok||!(await classes.json()).length)return reply('Your own class is required.',403)
+ const approved=await api('/rest/v1/rpc/mqc_teacher_approved',token,{})
+ if(!approved.ok||await approved.json()!==true)return reply('Teacher approval required before enrolment.',403)
  const admin='Bearer '+secret
  const email='mq.'+code.toLowerCase()+'.'+name.toLowerCase()+'@students.example.invalid'
  const created=await api('/auth/v1/admin/users',admin,{email,password,email_confirm:true})

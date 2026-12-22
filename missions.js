@@ -1,8 +1,9 @@
 "use strict";
 const node=id=>document.getElementById(id);
-function mqMoney(){
+function mqMoney(g){
  return '<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:white;color:#134354;padding:10px">'+
  ['5c.webp','10c.webp','25c.jpg','1.webp','5.webp','10.jpg','20.webp','50.jpg','100.webp'].map((f,i)=>{
+ if(g==="K"&&i>1||g==="1"&&(i===2||i>5)||g==="2"&&i>6)return "";
  const label=i<3?f.split('c')[0]+'¢':'EC$'+f.split('.')[0];
  return '<a href="ec/'+f+'" target="_blank" rel="noopener"><img style="display:block;width:auto;height:'+(i<4?54:112)+'px" alt="'+label+'" src="ec/'+f+'">'+label+'</a>'
  }).join('')+'</div>';
@@ -19,11 +20,6 @@ async function mqSave(mode,topic,correct,total,extra={}){
  }catch(e){if(profile===owner)el.textContent='Check your Passport · '+e.message}
 }
 node('signedIn').insertAdjacentHTML('afterend','<small id="saveNotice" role="status"></small>');
-node('adultLogin').onchange=e=>{
- node('loginEmail').hidden=document.querySelector('label[for=loginEmail]').hidden=!e.target.checked;
- if(!e.target.checked)node('loginEmail').value='';
-};
-node('loginTeacher').addEventListener('click',()=>{node('adultLogin').checked=true;node('adultLogin').onchange({target:node('adultLogin')})},true);
 node('teacherView').insertAdjacentHTML('afterbegin',`<details class="panel"><summary>Create a student nickname (approved teachers only)</summary>
 <p>Use a unique nickname without personal details. Give each pupil a different private password. Confirm school or parent authorisation before enrolling.</p>
 <form id="pupilForm"><label>Nickname <input required name="alias" pattern="[a-zA-Z0-9_\\-]{3,24}" placeholder="e.g. BlueParrot7"></label>

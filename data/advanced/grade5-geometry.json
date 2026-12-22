@@ -93,7 +93,7 @@
       "grade": "5",
       "strand": "geometry",
       "topic": "Turns",
-      "question": "A robot turns right 8 quarter turns. How many more right quarter turns complete its current cycle of four? Enter zero if already complete.",
+      "question": "A robot turns right 8 quarter turns. How many more right quarter turns complete its current cycle of four? Choose 0 if the cycle is complete.",
       "options": [
         "1",
         "0",
@@ -177,17 +177,17 @@
       "id": "ADV-5-geometry-11",
       "grade": "5",
       "strand": "geometry",
-      "topic": "Polygons",
-      "question": "A regular polygon has 8 sides. How many degrees do its exterior angles total, taking one in the same direction at each vertex?",
+      "topic": "Turns",
+      "question": "A path makes three quarter turns right and one half turn left. How many degrees is the net turn to the right?",
       "options": [
-        "45",
         "180",
-        "360",
-        "720"
+        "270",
+        "90",
+        "450"
       ],
       "answer": 2,
-      "explanation": "Walking around a polygon makes one full turn. The answer is 360.",
-      "bloomLevel": "Analyse",
+      "explanation": "Three quarter turns make 270°. Subtract 180°.",
+      "bloomLevel": "Apply",
       "difficulty": "Advanced"
     },
     {
@@ -211,16 +211,16 @@
       "id": "ADV-5-geometry-13",
       "grade": "5",
       "strand": "geometry",
-      "topic": "Triangle inequality",
-      "question": "Two sides of a triangle are 8 cm and 3 cm. What is the greatest possible whole-number length of the third side in cm?",
+      "topic": "Perimeter",
+      "question": "A rectangular court has perimeter 54 m. Its length is 3 m more than twice its width. How wide is it in m?",
       "options": [
-        "8",
         "9",
-        "10",
-        "5"
+        "12",
+        "8",
+        "18"
       ],
       "answer": 2,
-      "explanation": "The third side is strictly shorter than the sum of the other two. The answer is 10.",
+      "explanation": "Half the perimeter is 27 m. Subtract 3 m and divide by 3.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
     },

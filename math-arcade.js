@@ -9,7 +9,7 @@ showCode();};menu.append(b)}function showCode(){
 }
 $('maGrade').onchange=()=>{stop();showCode()};
 $('grade').addEventListener('change',()=>{stop();if(!$('maGrade').disabled)$('maGrade').value=$('grade').selectedIndex;showCode()});
-function candidate(){let g=+$('maGrade').value,a=rand(1,[5,10,20,50,100,200,500][g]),b=rand(1,Math.min(a,12)),ans=a+b,t=a+' + '+b;if(game[2]==='blast'){a=rand(2,12);b=rand(2,12);if(rand(0,1)){ans=a*b;t=a+' × '+b}else{ans=b;t=a*b+' ÷ '+a}}else if(game[2]==='shop'){ans=a-b;t='EC$'+a+' paid − EC$'+b+' cost = ?'}else if(g>=2&&rand(0,1)){ans=a-b;t=a+' − '+b}// Use a neighbouring fact, missed carry or operation mix-up.
+function candidate(){let g=+$('maGrade').value,a=rand(1,[4,10,20,50,100,200,500][g]),b=rand(1,Math.min(a,12)),ans=a+b,t=a+' + '+b;if(game[2]==='blast'){a=rand(2,12);b=rand(2,12);if(rand(0,1)){ans=a*b;t=a+' × '+b}else{ans=b;t=a*b+' ÷ '+a}}else if(game[2]==='shop'){ans=a-b;t='EC$'+a+' paid − EC$'+b+' cost = ?'}else if(g>=2&&rand(0,1)){ans=a-b;t=a+' − '+b}// Use a neighbouring fact, missed carry or operation mix-up.
 const max=MQArcadeValidator.limits[g];
 const errors=t.includes('×')?[ans-a,ans+a,ans-b,ans+b,a+b]:
  t.includes('÷')?[b-1,b+1,a,a*b-b]:

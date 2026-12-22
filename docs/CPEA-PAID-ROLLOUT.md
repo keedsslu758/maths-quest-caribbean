@@ -15,53 +15,21 @@ where singleton = true;
 
 After a page refresh, unauthenticated/unpaid users will no longer receive questions and the pricing/payment section will reappear. Existing active verified memberships will still work. No pilot end date or automated cutover is scheduled. The previous private question bank and subscription records remain intact. Because pilot questions are intentionally shared with guests, copies may remain in users' browser caches or prior session data even after pilot mode ends; this is practice, not a secure exam.
 
-# Maths Quest Caribbean — Paid CPEA Operations
+# Math Quest Caribbean — Paid CPEA Operations
 
 ## Subscription prices and limits
 
-| Plan | One-year price | Accounts |
-| --- | ---: | ---: |
-| Student | EC$50.00 | One individual student |
-| Teacher | EC$125.00 | Up to 35 class students |
-| School | EC$500.00 | Up to 400 students across assigned teachers |
+| Plan | PayPal amount | Access | Account limit |
+| --- | --- | --- | --- |
+| Student | US$10 | 9 months | 1 |
+| Teacher | US$56 | 12 months | 35 |
+| School | US$185 | 12 months | 400 |
 
-PayPal checkout links are displayed in the subscription cards. **The links are not automated webhooks or proof of purchase.** Amount, currency, payee and completed transaction must be checked in the business's own authenticated PayPal merchant dashboard.
+The pilot remains free. The USD catalogue in `mqc_usd_checkout` drives PayPal. The matching `mqc_subscription_plans` catalogue provides seat limits. Confirm both catalogues before changing prices. Completed payments must pass server verification. Old XCD links and QR codes are retired.
 
-## Safe activation sequence
+## Checkout activation
 
-1. The person registers a Maths Quest account, using a Teacher account for a classroom, or an individual Student account without a class code. A School's owner must have an authenticated account and have its teachers provisioned by a trusted operator.
-2. A trusted administrator verifies a **completed and settled** PayPal transaction in the merchant dashboard. Confirm the **specific plan**, actual **currency**, payment total, uniqueness of transaction and authenticated account to be activated. Do not rely on payment screenshots or an email sent by a buyer.
-3. Only from the authorised Supabase SQL editor, populate a row like the following. Never embed service-role credentials or this administrative action in the website.
-
-```sql
--- Administrative example only. Do not execute until the payment is independently verified.
-begin;
-insert into public.mqc_subscriptions (
-    account_id, plan_code, status, starts_at, ends_at,
-    provider, provider_subscription_id
-) values (
-    '<verified-auth-user-uuid>'::uuid,
-    'teacher', -- student | teacher | school
-    'active',
-    now(), now() + interval '1 year',
-    'paypal',
-    '<unique-merchant-verified-paypal-transaction-id>'
-);
-commit;
-```
-
-The database enforces uniqueness of non-null provider transaction identifiers. Use the actual matched account ID and original PayPal merchant transaction ID. The administrator must also monitor refunds and chargebacks and revoke/expire the subscription where appropriate. No live automatic refund, webhook, renewal, or manual-review interface has been delivered.
-
-To assign existing teacher accounts to a paid school, after confirming the teacher belongs to that school:
-
-```sql
--- Administrative example; verified school and teacher UUIDs only.
-insert into public.mqc_school_teacher_memberships (school_owner_id, teacher_id)
-values ('<verified-school-owner-uuid>'::uuid, '<verified-teacher-uuid>'::uuid)
-on conflict do nothing;
-```
-
-Only trusted administrators can write school memberships or subscription rows. The service checks current subscription status and dates **on every paid question fetch and each completed assessment submission**. A teacher's class is capped at 35 new students for an active Teacher plan; all linked classes combined are capped at 400 for an active School plan. Existing pilot users who exceed those totals need administrative resolution before paid CPEA access can be granted.
+Use the signed-in account and the deployed PayPal function. Verify the merchant, currency, total, account and completed capture on the server. Do not provision a second subscription from a screenshot or a duplicate order. Teacher approval and class limits still apply.
 
 ## Scores and reports
 

@@ -280,34 +280,34 @@
       "id": "ADV-5-number-17",
       "grade": "5",
       "strand": "number",
-      "topic": "Factors",
-      "question": "A coach wants the greatest possible number of identical groups using all 24 red and 40 blue bibs. How many groups?",
+      "topic": "Decimals",
+      "question": "Four boxes each hold 2.75 kg of bananas. A vendor sells 3.5 kg. How many grams remain?",
       "options": [
-        "3",
-        "5",
-        "64",
-        "8"
+        "750",
+        "8500",
+        "11000",
+        "7500"
       ],
       "answer": 3,
-      "explanation": "Find the greatest common factor of both counts. The answer is 8.",
-      "bloomLevel": "Analyse",
+      "explanation": "11 kg less 3.5 kg leaves 7.5 kg or 7 500 g.",
+      "bloomLevel": "Apply",
       "difficulty": "Advanced"
     },
     {
       "id": "ADV-5-number-18",
       "grade": "5",
       "strand": "number",
-      "topic": "Ratios",
-      "question": "For every 2 green flags there are 3 gold flags. There are 55 flags. How many more gold flags than green?",
+      "topic": "Equivalent fractions",
+      "question": "A baker uses 3/4 of a bag of flour on Friday and 1/8 of the same full bag on Saturday. How many eighths are left?",
       "options": [
-        "55",
-        "33",
-        "22",
-        "11"
+        "2",
+        "3",
+        "7",
+        "1"
       ],
       "answer": 3,
-      "explanation": "The difference is one of five equal parts. The answer is 11.",
-      "bloomLevel": "Evaluate",
+      "explanation": "Six eighths plus one eighth leaves one eighth.",
+      "bloomLevel": "Apply",
       "difficulty": "Advanced"
     },
     {

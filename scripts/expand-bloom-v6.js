@@ -1,6 +1,6 @@
 "use strict";
 /**
- * Maths Quest Caribbean: additive V6 bank builder.
+ * Math Quest Caribbean: additive V6 bank builder.
  * Preserves the ten original questions in each grade/topic and creates ten
  * further questions: 2 Remember, 1 Understand, 1 Apply, 2 Analyse, 4 Evaluate.
  * Output is deterministic; IDs are indexed by existing runtime per-set ordering.
@@ -204,6 +204,13 @@ function buildExtra(existing,strand,sub,g){
   }else{
    q=transformScenario(scenario(topic,g,i),level,i);
   }
+  // Apply grammar fixes before shuffling to keep the scoring key in sync.
+  const clean=value=>String(value)
+    .replace(/\b1 (votes|blocks|cups|cubes|duplicates|rows|more clicks|clockwise quarter turns)\b/g,m=>m.slice(0,-1))
+    .replace(/\b(A|a) (octagon|8|11|18)\b/g,'$1n $2')
+    .replace(/\b(A|a)n 16\b/g,'$1 16')
+    .replace(/bag of (stones|flags)/gi,'bag of rice');
+  for(const k of ['question','correct','wrongA','wrongB','explanation'])q[k]=clean(q[k]);
   const order=makeOptions(q.correct,q.wrongA,q.wrongB,i+g*3+(strand.length));
   result.push({
    grade:base.grade,strand,strandName:base.strandName,

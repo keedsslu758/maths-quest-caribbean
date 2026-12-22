@@ -92,7 +92,8 @@ const MQC_API = (() => {
     return { students: [], results, cpeaResults };
   }
   async function submit(grade, strand, sub, mode, answers) {
-    return rpc("mqc_submit_round", { p_grade: grade, p_strand: strand,
+    if(mode==='test')return rpc('mqc_submit_formal',{p_grade:grade,p_strand:strand,p_substrand:sub||'',p_answers:answers});
+    return rpc("mqc_submit_round" , { p_grade: grade, p_strand: strand,
       p_substrand: sub || "", p_mode: mode, p_answers: answers });
   }
   // Anonymous users can load pilot questions, while signed-in users retain

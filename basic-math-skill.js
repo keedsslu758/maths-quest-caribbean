@@ -17,7 +17,7 @@ function question(){
  if(mode==="multiply"){const b=rand(1,12);return make(table+" × "+b+" = ?",table*b,table+" × "+b+" = "+(table*b)+".","Multiplication tables");}
  if(mode==="divide"){const b=rand(1,12),product=table*b;return rand(0,1)?make(product+" ÷ "+table+" = ?",b,product+" ÷ "+table+" = "+b+".","Division facts"):make(product+" ÷ "+b+" = ?",table,product+" ÷ "+b+" = "+table+".","Alternative division facts");}
  if(mode==="add"||mode==="subtract"){
-  const max=level==="K"?10:Number(el("basicSum").value),a=rand(0,max),b=rand(0,max-a),sum=a+b;
+  const max=level==="K"?9:Number(el("basicSum").value),a=rand(0,max),b=rand(0,max-a),sum=a+b;
   if(mode==="add")return rand(0,1)?make(a+" + □ = "+sum,b,a+" + "+b+" = "+sum+".","Addition fact family"):make(a+" + "+b+" = ?",sum,a+" + "+b+" = "+sum+".","Addition fact family");
   return rand(0,1)?make(sum+" − □ = "+a,b,sum+" − "+b+" = "+a+".","Subtraction fact family"):make(sum+" − "+a+" = ?",b,sum+" − "+a+" = "+b+".","Subtraction fact family");
  }

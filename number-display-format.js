@@ -25,7 +25,7 @@
       options: Array.isArray(question.options)
         ? question.options.map(format)
         : question.options,
-      explanation: format(question.explanation),
+      ...("explanation" in question ? {explanation:format(question.explanation)} : {}),
       standardText: format(question.standardText)
     };
   }

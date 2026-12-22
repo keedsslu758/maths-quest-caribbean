@@ -4,14 +4,12 @@ document.addEventListener('DOMContentLoaded',()=>{
  const role=el('accountRole');
  function switchRole(){
   const teacher=role.value==='teacher', pupil=role.value==='class';
-  el('adultLogin').checked=!pupil;
-  el('adultLogin').dispatchEvent(new Event('change'));
-  el('loginTeacher').hidden=!teacher;
-  el('loginStudent').hidden=teacher;
+  el('loginEmail').hidden=document.querySelector('label[for=loginEmail]').hidden=pupil;
+  el('signIn').textContent='Sign in';
   for(const [id,hidden] of [['authAction',pupil],['loginCode',teacher]]){
    el(id).hidden=document.querySelector('label[for="'+id+'"]').hidden=hidden;
   }
-  el('authAction').value='signin';
+  el('authAction').value='signin';el('authAction').onchange();
   for(const id of ['loginName','loginPassword','loginCode','loginEmail','loginNotice'])el(id).value='';
   el('loginNotice').textContent='';
   document.querySelector('label[for=loginName]').textContent=pupil?'Nickname':'Display name for new profiles';
@@ -19,6 +17,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    teacher?'New teachers need approval before setting up a class. Contact keedsslu@gmail.com from your registered email.':
    'Use your account email. Leave the class code empty for individual practice.';
  }
+ el('authAction').onchange=()=>{const create=el('authAction').value==='signup';el('signIn').textContent=create?'Create account':'Sign in';el('loginPassword').autocomplete=create?'new-password':'current-password'};
  role.onchange=switchRole;
  el('logout').addEventListener('click',()=>{role.value='class';switchRole()});
  switchRole();

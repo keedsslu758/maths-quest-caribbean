@@ -2,7 +2,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const read=f=>fs.readFileSync(f,'utf8');
 const elements={},callbacks=[];
 class Element{
- children=[];style={};options=[{},{},{}];value='';hidden=false;set textContent(v){this.children=[];this.txt=v}get textContent(){return this.txt||''}
+ selectedOptions=[{}];children=[];style={};options=[{},{},{}];value='';hidden=false;set textContent(v){this.children=[];this.txt=v}get textContent(){return this.txt||''}
  set innerHTML(v){this.textContent=v.replace(/<[^>]+>/g,'');this.children=[]}
  setAttribute(){} insertAdjacentHTML(){} focus(){} addEventListener(key,f){this[key]=f}
  append(...xs){for(const x of xs){x.parent=this;this.children.push(x)}}
@@ -21,19 +21,19 @@ callbacks.at(-1)();
 const total={};
 for(const f of ['question','substrand']){
  for(const q of JSON.parse(read('data/'+f+'-bank.json')).questions){
- if(!['K','1','2','3'].includes(q.grade))continue;
- ctx.renderQuestionVisual(q);if(el('questionVisual').hidden)ctx.mqModel(q);
+ if(!(q.model||q.visual||q.coin||q.tiles||q.line||q.clock))continue;
+ ctx.renderQuestionVisual(q);
  assert.equal(el('questionVisual').hidden,false);
  total[q.grade]=(total[q.grade]||0)+1;
  }}
-assert.equal(Object.values(ctx.mqCandidates).flat().filter(Boolean).length,2840);
+assert.equal(Object.values(ctx.mqCandidates).flat().filter(Boolean).length,2860);
 for(const n of [0,0,0,1,1,3])el('steps').children[n].click();
 while(el('fruit').children.length){let f=el('fruit').children[0];f.click();el('fruitBins').children.find(x=>x.textContent.startsWith(f.textContent)).click()}
 el('cash').children[1].click();el('cash').children[0].click();
 assert.deepEqual(logs.slice(0,3).map(x=>x.correct),[1,9,1]);
-for(const g of ['K','1','2','3']){
+for(const g of ['K','1','2','3','4','5','6']){
  el('skillGrade').value=g;el('skillGrade').onchange();
- assert.equal(el('skillMode').options[2].disabled,g!=='3');
+ assert.equal(el('skillMode').options[2].disabled,['K','1','2'].includes(g));
 }
 el('skillGrade').value='1';el('skillMode').value='Reasoning';el('basicCount').value='10';
 el('basicStart').click();assert.equal(el('basicTimer').textContent,'Untimed');

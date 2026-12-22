@@ -15,38 +15,21 @@ where singleton = true;
 
 After a page refresh, unauthenticated/unpaid users will no longer receive questions and the pricing/payment section will reappear. Existing active verified memberships will still work. No pilot end date or automated cutover is scheduled. The previous private question bank and subscription records remain intact. Because pilot questions are intentionally shared with guests, copies may remain in users' browser caches or prior session data even after pilot mode ends; this is practice, not a secure exam.
 
-# Math Quest Caribbean — V6.0 Twenty-Question Bloom Assessment Edition
+# Math Quest Caribbean
 
-A Caribbean-themed mathematics practice app for Kindergarten through Grade 6, with four OECS content strands and teacher-specific online classrooms.
+This K–6 pilot uses four OECS strands. Each of the 143 selectable sets has a game and a formal form of 20 items each. Each form comprises 560 whole-strand questions and 2,300 focused questions. Grade 1 includes proportional reasoning. Bloom labels are provisional and counts vary by task.
 
-## Lesser Antilles map asset
-The user's supplied **Lesser Antilles map** is now stored directly at the repository root as `caribbean map.jpg`. The site references this actual JPG in the header, four strand cards, student progress journey and teacher-area decoration. No separate ZIP import is required. The former SVG map is kept as a fallback.
+## Access and scoring
 
-The historic-site photographs shown in Game Practice are **separate and unchanged**.
+- Guests can explore games, Basic Math Skills, Discovery Lab and pilot CPEA practice without saving scores.
+- A school-verified teacher creates class nicknames. Class pupils sign in with a nickname, class code and password. Use fictional accounts until privacy and consent reviews are complete.
+- Game practice has public answers. Formal form B omits solutions and uses independently ordered options. An authenticated full round returns feedback after database scoring. These are repeatable practice tasks, unsuitable for high-stakes examinations.
+- Signed-in Discovery Lab, Basic Math Skills, Arcade and Advanced Challenge totals are labelled unverified. Reports show correct counts by provisional level. Lab missions vary by grade and include an EC dollar model.
+- Run `node validation/core.test.cjs`, `node validation/run.cjs` and `node tests/launch.cjs` from the root. The legacy V6 builder is historical. Never use it to overwrite the deployed banks.
 
-## Caribbean visual experience
-- Illustrated regional Caribbean map with highlighted Saint Lucia in the header, welcoming students before login.
-- Four island-themed mathematics strand cards, retaining their original controls and sub-strand selections.
-- An island passport with five milestones (Saint Lucia, Dominica, Grenada, Barbados, Antigua) showing actual completed online rounds, correct answers and perfect-round badges.
-- Responsive mobile styling, accessible card selections and a decorative map illustration labelled as not to scale.
+## Island passport
 
-## Historical-site photographs in game practice
-- The app now prefers **user-supplied historical-site photographs** for all 18 OECS sub-strands, with the existing original SVG scenes as a fallback when a photograph is unavailable.
-- Photographs are packaged in `maths-quest-caribbean-heritage-photos-v5.3.zip`. To import without extracting manually: open the GitHub repository, click **Add file → Upload files**, upload the ZIP to the **repository root** of `main`, and commit it. The [GitHub Actions photograph importer](.github/workflows/import-heritage-photos.yml) will validate and extract all 18 required photographs plus the optional alternative image, commit them to `assets/sites/photos/` and remove the ZIP. In **Actions**, check that the **Import Math Quest heritage photographs** run succeeds. The repository's GitHub Actions workflow token must have **Read and write permissions** (Settings → Actions → General → Workflow permissions).
-- Review the rights and any required credits for uploaded photographs before public distribution.
-
-## Previous illustrated heritage backgrounds
-- Game Practice now displays a different historical Caribbean landmark scene for each of the 18 OECS sub-strands (one unique background per sub-strand). Whole-strand practice uses a default landmark from the current strand.
-- The selected location and island appear in a readable caption above the questions.
-- Original SVG illustrations remain bundled as fallback scenes if the matching photograph is not installed.
-- Changing grade, strand, sub-strand or practice mode updates the presentation immediately. Formal Practice retains its plain background.
-- Site illustrations are bundled in `assets/sites/`, so no additional image service or image-host account is required.
-
-## V6 academic content and grading
-- The additional question text and standards inherited from the previous draft banks are **automatically generated pilot material**. Teachers should review wording, answer accuracy, Bloom classification, local curriculum-standard mappings and appropriateness for each grade before formal assessment use. Evaluating a suggested method is not a substitute for written mathematical justification.
-- Some original draft items contained duplicates; the expansion script repairs repeated prompts and a duplicated distractor. Review all updated questions before using them with pupils.
-- Question-bank generator: `scripts/expand-bloom-v6.js`. Student-facing question diagrams: `question-visuals.js`.
-- Since answer keys are included in public JSON for immediate learning feedback, students can inspect them; this is **practice software, not a secure exam platform**.
+The nine stops are Saint Lucia, Dominica, Grenada, St. Vincent, Antigua, St. Kitts & Nevis, Montserrat, Anguilla and the British Virgin Islands. The seven-island banner is decorative. The passport list defines the route. The game uses original illustrated OECS scenes. The older regional map and archived photographs do not define the route.
 
 ## Automatic checkout
 Student US$10 for nine months, teacher US$56 and school US$185 for one year each. Earlier XCD links and QR codes are legacy material. Keep those out of checkout.
@@ -56,85 +39,7 @@ Use fictional data. Verify each teacher independently with their school. An oper
 
 Code reference from [OECS Mathematics Learning Standards K–6, 2018](https://camdu.edu.lc/wp-content/uploads/2018/08/OECS-Learning-Standards-Mathematics.pdf). The list records identifiers found in the document, including M and UM as printed. Code presence does not establish question alignment. Review both forms, answer explanations and Bloom classifications with a teacher. Confirm redistribution rights for photographs, mock items and Antigua papers before public use. The PDFs remain in repository history and storage. Confirm a retention period and move pupil data to a separate project before real enrolment.
 
-## CPEA Practice — free pilot (paid access after pilot)
-The homepage includes a standalone **CPEA Practice** section. Its question controls are **open free to guests and signed-in users during the pilot**; paid access is retained for reinstatement afterward. The public-site question JSON has been deleted. The site calls `mqc_cpea_pilot_enabled` and `mqc_cpea_entitled` before retrieving the bank through `mqc_cpea_questions`; the SQL functions check free-pilot mode or paid membership.
 
-- **352 curated multiple-choice items from 25 uploaded papers** (2008–2026, plus two undated district mock papers); **67 include source-based redrawn illustrations**. The five newest papers contributed 178 questions.
-- Strand distribution: Number Sense **200**, Understanding Measurement **79**, Geometric Thinking **39**, Data Handling **34**.
-- Filters: strand, source paper, year (including undated papers), search term and 10/20/all matching questions. Each item retains the original three-choice format or uses four choices for previously adapted past-paper questions, with clickable answers, feedback, an explanation and a source reference. Some written-response items are marked as adapted.
-- Drawings include shaded-square and matchstick patterns, time clocks, area and perimeter figures, geometry diagrams, charts and tables. These are redrawn *practice visuals*, not guaranteed facsimiles of every figure in every source.
-- The uploaded sources include Montessori Centre CPEA Mock 2022, District One and District 8 CPEA mocks 2026, two undated District VII and District 2 mocks, 2023–2024 Grade 5 annual assessments, and 2008–2019 Guyana National Grade Six papers. The combined bank is **practice content, not exclusively official CPEA examination questions**.
-- All CPEA questions and answer keys are in the private `mqc_private.cpea_questions` table. The source code is `cpea-practice.js`, with visual rendering in `cpea-diagrams.js`. Old CPEA bank versions remain visible in public GitHub history; treat the content as study material, not a secure examination.
-- Final answers are checked and scored through `mqc_cpea_submit`. Scores are stored in `mqc_cpea_results` and appear in enrolled teachers' dashboards and CPEA CSV exports. RLS restricts access to each pupil and their class teacher.
-- All teacher accounts allow up to **35 class pupils**, including free pilot accounts; School subscriptions support up to **400 pupils across administrator-linked classes**; individual Student subscribers can create their account without a class code and access CPEA Practice after activation.
-- The current bank is a **curated subset**, not every question in every exam. Items with unreadable figure details or ambiguous keys are excluded. Further teacher checking is required before treating it as an official assessment resource.
-- PayPal payment links are **hidden during the free pilot** and do **not** activate paid access by themselves. There are presently no auto-activated customers. A trusted administrator must verify payment in PayPal and provision the corresponding subscription in Supabase.
+## Source and review scope
 
-For operational guidance see [Paid CPEA rollout](docs/CPEA-PAID-ROLLOUT.md).
-
-## Maths Discovery Lab 2.0 — original interactive manipulatives
-The student learning workspace now provides **12 independently implemented mathematics tools**, based on widely used mathematical models rather than copying or embedding third-party software:
-
-| Discovery model | Maths strand/skill |
-| --- | --- |
-| Fraction Studio | Number Sense: fraction parts, comparison and operations |
-| Pegboard Geometry | Geometric Thinking: polygons, coordinates, area and perimeter |
-| Time Explorer | Measurement: clock hands, elapsed time and conversions |
-| Maths Word Cards | Vocabulary: mathematical terms and their meaning |
-| Number Chart | Number Sense: counting, patterns and multiples |
-| Ten-Frame Builder | Number Sense: number bonds, grouping and early operations |
-| Number Line | Number Sense: location, addition and subtraction jumps |
-| Base-Ten Builder | Number Sense: place value and regrouping |
-| Bead Rack | Number Sense: groups of five and ten |
-| Array Multiplication | Number Sense: rectangular arrays and distributive property |
-| Pattern Tiles | Geometry: polygons, patterns and symmetry |
-| Maths Whiteboard | Reasoning, representing and mathematical working |
-
-**Every tool has one independent ten-question mission**, with exactly two items at each of **Remember, Understand, Apply, Analyse and Evaluate** (120 independently written items). Questions give instant multiple-choice feedback and a local score /10 with a per-level breakdown. This is a pilot content set; teacher verification of accuracy, Bloom levels and OECS alignment is recommended.
-
-Source files: `discovery-lab.js`, `data/discovery-missions.json`. No third-party software, source files, graphics, branding, API, or embed are used. The legacy EC dollar model remains available in the prior application code but is not offered in the new 12-tool lab. Model interactions are independent of assessment responses: students use the model to think and then select an answer. **Discovery mission scores are session-only and are not yet integrated into teacher reports or saved to Supabase**.
-
-## OECS number-range calibration (December 2026)
-
-The Game Practice and Formal Practice assessment banks were revised following pilot feedback about numbers being too small for the selected grade. Grades **2–6** now have recalibrated numeracy, operations, measurement, money and data items, alongside more demanding Grades 5–6 geometry tasks. Kindergarten and Grade 1 retain their smaller foundation-level quantities. Both modes load the same two updated question banks; whole-strand practice draws from multiple appropriate sub-strands.
-
-For the exact distinctions between number-recognition, calculation and money ceilings in the uploaded OECS standards, see [OECS Game/Formal practice range map](docs/OECS-PRACTICE-RANGES.md). The 20-item and five-level Bloom distribution has been preserved for every grade/strand and accessible grade/sub-strand. This is a substantial pilot adjustment, not a substitute for a teacher's final content/standards audit.
-
-## Learning content
-- **560 whole-strand questions plus 2,280 sub-strand questions = 2,840 items across 142 twenty-question sets.**
-- Select grade, strand, whole-strand or an age-appropriate sub-strand; choose game or formal practice.
-- Exactly four questions at each level of **Remember, Understand, Apply, Analyse and Evaluate** for every available grade/strand/sub-strand set.
-- Three answer options, immediate explanations, EC currency and interactive learning models. Where relevant, questions include original, responsive diagrams (number lines, arrays, clocks, bar charts, shapes, rulers, compass diagrams and more).
-- Draft curriculum mappings and content: **teacher review is required before any formal or graded school use**.
-
-## Online classroom pilot
-- Supabase email/password authentication and email verification (when enabled).
-- A six-character class code for each new teacher account.
-- Students must enter a valid class code every time they sign in; student accounts belong to one class.
-- All 20 assessment answers are graded by the database. Scores are recorded **out of 20**, and percentages are calculated as correct/20 × 100.
-- Each new record stores per-Bloom-level marks (each **out of four**) for teacher reports and CSV exports; previous 10-question scores remain stored as scores out of 10, without a breakdown.
-- Teachers see only students and results in their own classroom; download CSV reports.
-- Data is synchronised through Supabase across internet-connected devices.
-
-## Getting started
-1. Download the repository and extract its files.
-2. Open the folder in Visual Studio Code, then launch `index.html` using **Live Server** (do not use `file://`).
-3. Choose **Create account**; create an adult-controlled test teacher account. Use a fictional display name and verify the test email if asked.
-4. Sign in as the teacher and copy your class code.
-5. Create a separate test student account with another test email and the teacher's class code.
-6. Complete a 20-question practice assessment, log out, log in as teacher, and click **Refresh class results** to see the saved score.
-7. Try the same flow from another device to verify cloud synchronisation.
-
-The connected Supabase project also serves another application. Math Quest uses isolated `mqc_` database tables. Read [supabase/README.md](supabase/README.md) before changing backend settings.
-
-## Hosting
-GitHub Pages can host the static website. Enable Pages under repository Settings → Pages and deploy the `main` branch root, if it is not already enabled. Set the appropriate Supabase Auth redirect URLs when publishing a permanent address.
-
-## Pilot security and privacy limitations
-- **Use fictional student names and adult-controlled test email accounts only.** Do not enrol real children until school/parental consent, privacy, security and data retention reviews are completed.
-- Teacher account creation is currently self-serve for pilot testing; approval and school provisioning need to be added for real deployment.
-- Class codes are join invitations, not passwords. Access to results is enforced using authenticated user IDs and row-level security.
-- Public question JSON still contains answer keys for immediate learning feedback; this is not anti-cheat exam software.
-- Account sign-up/sign-in and multi-device end-to-end tests must be completed before a school rollout.
-- Online results do not automatically import older local-browser results.
-- Assignment publishing and detailed administrative controls are not yet available.
+[OECS K–6 mathematics standards](https://camdu.edu.lc/wp-content/uploads/2018/08/OECS-Learning-Standards-Mathematics.pdf) are the authoritative descriptors. The local catalogue contains identifiers, summaries and selected constraints. A broad skill label is marked with specific=false. The assessment report distinguishes automated findings from pending educator review. See [backend setup](supabase/README.md) and [CPEA rollout](docs/CPEA-PAID-ROLLOUT.md).

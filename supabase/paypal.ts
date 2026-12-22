@@ -1,8 +1,10 @@
 const env=(s:string)=>Deno.env.get(s)||''
 const base=env('SUPABASE_URL'),key=env('SUPABASE_SERVICE_ROLE_KEY')
-const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization, apikey, content-type'}
+const origin='https://keedsslu758.github.io'
+const headers={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Vary':'Origin','Access-Control-Allow-Headers':'authorization, apikey, content-type'}
 Deno.serve(async req=>{
  const reply=(message:string,status=400)=>Response.json({message},{status,headers})
+ if(req.headers.has('origin')&&req.headers.get('origin')!==origin)return reply('Origin unavailable.',403)
  if(req.method==='OPTIONS')return new Response('ok',{headers})
  if(req.method!=='POST')return reply('POST required',405)
  try{
@@ -24,6 +26,8 @@ Deno.serve(async req=>{
  const [price]=await db('mqc_usd_checkout?enabled=eq.true&currency=eq.USD&code=eq.'+plan)
  if(!price)return reply('Plan unavailable.')
  if(action==='config')return Response.json({client},{headers})
+ const active=async()=> (await db('mqc_subscriptions?select=id&account_id=eq.'+id+'&status=eq.active&ends_at=gt.'+encodeURIComponent(new Date().toISOString())+'&limit=1')).length>0
+ if(action==='create'&&await active())return reply('You already have an active subscription.',409)
  const root='https://api-m.paypal.com'
  const token=await fetch(root+'/v1/oauth2/token',{method:'POST',headers:{Authorization:'Basic '+btoa(client+':'+secret),'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=client_credentials'})
  if(!token.ok)throw Error()
@@ -46,7 +50,7 @@ Deno.serve(async req=>{
  return data
  }
  let data=await read()
- if(data.status==='APPROVED'){await paypal('/'+order+'/capture',{});data=await read()}
+ if(data.status==='APPROVED'){if(await active())return reply('You already have an active subscription.',409);await paypal('/'+order+'/capture',{});data=await read()}
  const caps=data.purchase_units[0].payments?.captures,c=caps?.[0]
  if(data.status!=='COMPLETED'||caps?.length!==1||!c?.id||c.status!=='COMPLETED'||c.amount.currency_code!=='USD'||c.amount.value!==amount.value)return reply('Payment has not completed.')
  await db('rpc/mqc_activate_capture',{p_account:id,p_plan:plan,p_capture:c.id,p_cents:price.price_minor})

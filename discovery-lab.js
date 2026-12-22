@@ -2,7 +2,7 @@
 /* Original Math Quest Caribbean interactive manipulatives; not MLC software. */
 (()=>{
  const $=id=>document.getElementById(id),ns="http://www.w3.org/2000/svg";
- const names={fractions:"Fraction Studio",geoboard:"Pegboard Geometry",clock:"Time Explorer",vocabulary:"Math Word Cards",chart:"Number Chart",frames:"Ten-Frame Builder",line:"Number Line",pieces:"Base-Ten Builder",rack:"Bead Rack",products:"Array Multiplication",shapes:"Pattern Tiles",whiteboard:"Math Whiteboard"};
+ const names={money:"EC Dollar Model",fractions:"Fraction Studio",geoboard:"Pegboard Geometry",clock:"Time Explorer",vocabulary:"Math Word Cards",chart:"Number Chart",frames:"Ten-Frame Builder",line:"Number Line",pieces:"Base-Ten Builder",rack:"Bead Rack",products:"Array Multiplication",shapes:"Pattern Tiles",whiteboard:"Math Whiteboard"};
  const bloom=["Remember","Understand","Apply","Analyse","Evaluate"];
  let bank,tool="fractions",state={},index=0,score=0,answered=false,marks=[];
  function E(tag,attributes={},parent){const e=document.createElementNS(ns,tag);Object.entries(attributes).forEach(([k,v])=>e.setAttribute(k,String(v)));if(parent)parent.append(e);return e;}
@@ -12,7 +12,8 @@
  function C(s,x,y,r,color="#6ebcb5"){return E("circle",{cx:x,cy:y,r,fill:color,stroke:"#367882","stroke-width":1.2},s);}
  function B(title,click){const e=document.createElement("button");e.type="button";e.className="discovery-tool-btn";e.textContent=title;e.addEventListener("click",click);return e;}
  function S(name,min,max,key,step=1){const label=document.createElement("label");label.className="discovery-slider";const text=document.createElement("span");const val=document.createElement("strong");text.textContent=name+": ";val.textContent=state[key];const control=document.createElement("input");control.type="range";control.min=min;control.max=max;control.step=step;control.value=state[key];control.setAttribute("aria-label",name);control.addEventListener("input",()=>{state[key]=Number(control.value);val.textContent=state[key];draw();});label.append(text,val,control);$("discoveryControls").append(label);}
- const presets={fractions:{num:2,den:4},geoboard:{pts:[]},clock:{hour:3,minute:30},vocabulary:{term:0},chart:{multiple:3,marked:[]},frames:{count:8},line:{start:1,jump:3},pieces:{hundreds:2,tens:3,ones:6},rack:{count:8},products:{rows:4,cols:6},shapes:{tiles:[]},whiteboard:{}};
+ const presets={money:{},fractions:{num:2,den:4},geoboard:{pts:[]},clock:{hour:3,minute:30},vocabulary:{term:0},chart:{multiple:3,marked:[]},frames:{count:8},line:{start:1,jump:3},pieces:{hundreds:2,tens:3,ones:6},rack:{count:8},products:{rows:4,cols:6},shapes:{tiles:[]},whiteboard:{}};
+ const gradeNow=()=>$('grade').value==='Kindergarten'?'K':$('grade').value.replace('Grade ','');
  function svgModel(s){
   switch(tool){
    case "fractions":{
@@ -62,9 +63,9 @@
    }
    case "line":{
     T(s,320,27,"Start at "+state.start+" and jump "+state.jump,18);L(s,58,133,582,133);
-    for(let n=-10;n<=10;n++){const x=320+n*24;L(s,x,125,x,142);if(n%2===0)T(s,x,164,n,13);}
-    L(s,320+24*state.start,97,320+24*(state.start+state.jump),97,"#de9556",5);
-    C(s,320+24*(state.start+state.jump),97,7,"#d57d4e");T(s,320,207,"Answer "+(state.start+state.jump),20);break;
+    for(let n=0;n<=10;n++){const x=80+n*48;L(s,x,125,x,142);if(n%2===0)T(s,x,164,n,13);}
+    L(s,80+48*state.start,97,80+48*(state.start+state.jump),97,"#de9556",5);
+    C(s,80+48*(state.start+state.jump),97,7,"#d57d4e");T(s,320,207,"Answer "+(state.start+state.jump),20);break;
    }
    case "pieces":{
     const a=[state.hundreds,state.tens,state.ones];T(s,320,27,a[0]*100+a[1]*10+a[2]+" = "+a[0]+" hundreds, "+a[1]+" tens, "+a[2]+" ones",18);
@@ -105,17 +106,17 @@
   canvas.addEventListener("pointermove",e=>{if(on){const p=coord(e);ctx.lineTo(p[0],p[1]);ctx.stroke();}});
   ["pointerup","pointercancel","pointerleave"].forEach(t=>canvas.addEventListener(t,()=>on=false));
  }
- function draw(){const stage=$("discoveryStage");stage.replaceChildren();if(tool==="whiteboard"){whiteboard(stage);return;}const s=E("svg",{viewBox:"0 0 640 254",role:"img","aria-label":names[tool]+" model"},stage);svgModel(s);}
+ function draw(){const stage=$("discoveryStage");stage.replaceChildren();if(tool==="money"){stage.innerHTML=mqMoney(gradeNow());return}if(tool==="whiteboard"){whiteboard(stage);return;}const s=E("svg",{viewBox:"0 0 640 254",role:"img","aria-label":names[tool]+" model"},stage);svgModel(s);}
  function controls(){
   const box=$("discoveryControls");box.replaceChildren();
   switch(tool){
    case "fractions":S("Denominator",2,12,"den");S("Numerator",0,12,"num");break;
    case "geoboard":box.append(B("Clear pegs",()=>{state.pts=[];draw();}));break;
-   case "clock":S("Hours",1,12,"hour");S("Minutes",0,55,"minute",5);break;
+   case "clock":S("Hours",1,12,"hour");if(!["K","1"].includes(gradeNow()))S("Minutes",0,gradeNow()==="2"?30:55,"minute",gradeNow()==="2"?30:5);break;
    case "vocabulary":box.append(B("Previous",()=>{state.term=(state.term+9)%10;draw();}),B("Next card",()=>{state.term=(state.term+1)%10;draw();}));break;
    case "chart":S("Highlight every",2,12,"multiple");box.append(B("Clear marks",()=>{state.marked=[];draw();}));break;
    case "frames":S("Counters",0,20,"count");break;
-   case "line":S("Starting number",-6,6,"start");S("Jump",-4,4,"jump");break;
+   case "line":S("Starting number",0,5,"start");S("Jump",0,5,"jump");break;
    case "pieces":S("Hundreds",0,9,"hundreds");S("Tens",0,9,"tens");S("Ones",0,9,"ones");break;
    case "rack":S("Selected beads",0,20,"count");break;
    case "products":S("Rows",1,10,"rows");S("Columns",1,12,"cols");break;
@@ -128,7 +129,7 @@
  function nextQuestion(){
   const q=questions()[index];if(!q){finish();return;}answered=false;
   $("discoveryTaxonomy").textContent="Question "+(index+1)+" of 10";
-  $("discoveryQuestion").textContent=window.MQC_formatNumberGroups(q.question);$("discoveryScore").textContent=score+" / "+index+" correct";
+  $("discoveryQuestion").textContent=window.MQC_formatNumberGroups(q.question.split("\n")[0]);renderQuestionVisual(q,$("labModel"));$("discoveryScore").textContent=score+" / "+index+" correct";
   $("discoveryNext").hidden=true;$("discoveryFeedback").replaceChildren();
   const holder=$("discoveryAnswers");holder.replaceChildren();
   // Randomise option positions per question while tracking the original correct answer.
@@ -151,33 +152,45 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:right?"corr
   });
  }
  function finish(){
-  mqSave('Lab',names[tool],score,marks.length);
+  mqSave('Lab',names[tool],score,marks.length,{grade:gradeNow()});$('labModel').replaceChildren();
   $("discoveryAnswers").replaceChildren();$("discoveryNext").hidden=true;
-  $("discoveryTaxonomy").textContent="Five Bloom levels · Results";
+  $("discoveryTaxonomy").textContent="Practice results";
   $("discoveryQuestion").textContent="Mission complete: "+score+"/10 ("+(score*10)+"%).";
   $("discoveryScore").textContent=score+" / 10 correct";
-  $("discoveryFeedback").textContent=bloom.map(x=>x+": "+marks.filter(m=>m.level===x&&m.right).length+"/2").join(" · ")+"";
+  $("discoveryFeedback").textContent=bloom.filter(x=>marks.some(m=>m.level===x)).map(x=>x+": "+marks.filter(m=>m.level===x&&m.right).length +"/"+marks.filter(m=>m.level===x).length).join(" · ")+"";
  }
  function restart(){
-  const source=bank?.tools.find(t=>t.id===tool)?.questions;
+  const source=bank?.tools.find(t=>t.id===tool)?.grades[gradeNow()];
   if(!source)return;
-  mission=bloom.flatMap(level=>MQPractice.shuffled(source.filter(q=>q.level===level)));
+  mission=MQPractice.shuffled(source);
   index=0;score=0;marks=[];answered=false;nextQuestion();}
- function choose(){tool=$("discoveryTool").value;state=JSON.parse(JSON.stringify(presets[tool]));controls();draw();restart();}
+ function choose(){tool=$("discoveryTool").value;state=JSON.parse(JSON.stringify(presets[tool]));if(["K","1"].includes(gradeNow())&&tool==="clock")state.minute=0;controls();draw();restart();}
  async function init(){
   if(!$("discoveryLab2"))return;
   const select=$("discoveryTool");select.replaceChildren();
-  Object.entries(names).forEach(([id,label])=>{const opt=document.createElement("option");opt.value=id;opt.textContent=label;select.append(opt);});
+  $('discoveryQuestion').insertAdjacentHTML('afterend','<div id="labModel"></div>');
+  select.insertAdjacentHTML('beforebegin','<label>Lab grade <select id="labGrade"></select></label>');
+  const pick=$('labGrade');pick.innerHTML=$('grade').innerHTML;pick.value=$('grade').value;
+  pick.onchange=()=>{$('grade').value=pick.value;$('grade').dispatchEvent(new Event('change',{bubbles:true}))};
+  function refresh(){
+  pick.value=$('grade').value;if(!bank)return;
+  select.replaceChildren();
+  Object.entries(names).forEach(([id,label])=>{if(!bank.tools.find(t=>t.id===id)?.grades[gradeNow()])return;const opt=document.createElement("option");opt.value=id;opt.textContent=label;select.append(opt);});
+  if([...select.options].some(o=>o.value===tool))select.value=tool;
+  document.querySelectorAll('#islandLab details').forEach((d,i)=>{d.hidden=pick.selectedIndex<[2,3,6][i]});
+  choose();
+  }
+  $('grade').addEventListener('change',refresh);
   select.addEventListener("change",choose);
-  $("discoveryReset").addEventListener("click",()=>{state=JSON.parse(JSON.stringify(presets[tool]));controls();draw();});
+  $("discoveryReset").addEventListener("click",()=>{state=JSON.parse(JSON.stringify(presets[tool]));if(["K","1"].includes(gradeNow())&&tool==="clock")state.minute=0;controls();draw();});
   $("discoveryRestart").addEventListener("click",restart);
   $("discoveryNext").addEventListener("click",()=>{if(!answered)return;index++;nextQuestion();});
   try{
-   const response=await fetch("data/discovery-missions.json?v=quality1",{cache:"no-cache"});
+   const response=await fetch("data/discovery-missions.json?v=grade3",{cache:"no-cache"});
    if(!response.ok)throw Error("Question bank unavailable.");
    bank=await response.json();
-   if(bank.tools?.length!==12||bank.tools.some(t=>t.questions.length!==10||t.questions.some((q,i)=>q.level!==bloom[Math.floor(i/2)]||q.options.length!==3||q.answer<0||q.answer>2)))throw Error("Question bank is not valid.");
-   choose();
+   if(bank.tools?.length!==13||bank.tools.some(t=>Object.values(t.grades).some(qs=>qs.length!==10)))throw Error('Invalid Lab bank');
+   refresh();
   }catch(e){$("discoveryQuestion").textContent="Unable to start Discovery Lab: "+e.message;}
  }
  document.addEventListener("DOMContentLoaded",init);

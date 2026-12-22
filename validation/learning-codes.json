@@ -1,1 +1,3597 @@
-["MT.1.DH.DC.1","MT.1.DH.DC.2","MT.1.DH.DI.1","MT.1.DH.DI.2","MT.1.DH.DI.3","MT.1.DH.DR.1","MT.1.DH.DR.2","MT.1.GT.DS.1","MT.1.GT.DS.2","MT.1.GT.PS.1","MT.1.GT.PS.2","MT.1.GT.PS.3","MT.1.GT.PS.4","MT.1.GT.SS.1","MT.1.GT.SS.2","MT.1.GT.SS.3","MT.1.GT.SS.4","MT.1.M.LM.1","MT.1.M.LM.2","MT.1.M.LM.3","MT.1.M.MC.1","MT.1.M.MC.2","MT.1.M.MM.1","MT.1.M.MM.2","MT.1.M.MM.3","MT.1.M.MW.1","MT.1.M.MW.2","MT.1.M.MW.3","MT.1.M.MW.4","MT.1.M.UT.1","MT.1.M.UT.2","MT.1.M.UT.3","MT.1.M.UT.4","MT.1.M.UT.5","MT.1.M.UT.6","MT.1.M.UT.7","MT.1.M.UT.8","MT.1.NS.NP.1","MT.1.NS.NP.2","MT.1.NS.NP.3","MT.1.NS.OS.1","MT.1.NS.OS.10","MT.1.NS.OS.11","MT.1.NS.OS.2","MT.1.NS.OS.3","MT.1.NS.OS.4","MT.1.NS.OS.5","MT.1.NS.OS.6","MT.1.NS.OS.7","MT.1.NS.OS.8","MT.1.NS.OS.9","MT.1.NS.PR.1","MT.1.NS.PR.2","MT.1.NS.PR.3","MT.1.NS.UN.1","MT.1.NS.UN.2","MT.1.NS.UN.3","MT.1.NS.UN.4","MT.1.NS.UN.5","MT.1.NS.UN.6","MT.1.NS.UN.7","MT.1.NS.UN.8","MT.1.NS.UN.9","MT.2.DH.DC.1","MT.2.DH.DC.2","MT.2.DH.DC.3","MT.2.DH.DI.1","MT.2.DH.DI.2","MT.2.DH.DR.1","MT.2.DH.DR.2","MT.2.GT.DS.1","MT.2.GT.DS.2","MT.2.GT.DS.3","MT.2.GT.PL.1","MT.2.GT.PL.2","MT.2.GT.PL.3","MT.2.GT.PS.1","MT.2.GT.PS.2","MT.2.GT.PS.3","MT.2.GT.SS.1","MT.2.GT.SS.2","MT.2.M.LM.1","MT.2.M.LM.2","MT.2.M.LM.3","MT.2.M.MC.1","MT.2.M.MC.2","MT.2.M.MC.3","MT.2.M.MM.1","MT.2.M.MM.2","MT.2.M.MM.3","MT.2.M.MW.1","MT.2.M.MW.2","MT.2.M.MW.3","MT.2.M.MW.4","MT.2.M.MW.5","MT.2.M.UT.1","MT.2.M.UT.2","MT.2.M.UT.3","MT.2.M.UT.4","MT.2.M.UT.5","MT.2.NS.NP.1","MT.2.NS.NP.2","MT.2.NS.NP.3","MT.2.NS.NP.4","MT.2.NS.OS.1","MT.2.NS.OS.10","MT.2.NS.OS.11","MT.2.NS.OS.12","MT.2.NS.OS.2","MT.2.NS.OS.3","MT.2.NS.OS.4","MT.2.NS.OS.5","MT.2.NS.OS.6","MT.2.NS.OS.7","MT.2.NS.OS.8","MT.2.NS.OS.9","MT.2.NS.PR.1","MT.2.NS.PR.2","MT.2.NS.PR.3","MT.2.NS.PR.5","MT.2.NS.UN.1","MT.2.NS.UN.2","MT.2.NS.UN.3","MT.2.NS.UN.4","MT.2.NS.UN.5","MT.2.NS.UN.6","MT.2.NS.UN.7","MT.2.NS.UN.8","MT.2.NS.UN.9","MT.3.DH.DC.1","MT.3.DH.DC.2","MT.3.DH.DC.3","MT.3.DH.DC.4","MT.3.DH.DI.1","MT.3.DH.DR.1","MT.3.DH.DR.2","MT.3.DH.DR.3","MT.3.GT.DS.1","MT.3.GT.DS.2","MT.3.GT.DS.3","MT.3.GT.PL.1","MT.3.GT.PL.2","MT.3.GT.PL.3","MT.3.GT.PS.1","MT.3.GT.PS.2","MT.3.GT.PS.3","MT.3.GT.PS.4","MT.3.GT.PS.5","MT.3.GT.PS.6","MT.3.GT.SS.1","MT.3.GT.SS.2","MT.3.GT.SS.3","MT.3.GT.SS.4","MT.3.M.LM.1","MT.3.M.LM.2","MT.3.M.LM.3","MT.3.M.LM.4","MT.3.M.LM.5","MT.3.M.LM.6","MT.3.M.MC.1","MT.3.M.MC.2","MT.3.M.MC.3","MT.3.M.MC.4","MT.3.M.MM.1","MT.3.M.MM.2","MT.3.M.MM.3","MT.3.M.MW.1","MT.3.M.MW.2","MT.3.M.MW.3","MT.3.M.MW.4","MT.3.M.UT.1","MT.3.M.UT.2","MT.3.M.UT.3","MT.3.M.UT.4","MT.3.M.UT.5","MT.3.M.UT.6","MT.3.NS.NP.1","MT.3.NS.NP.2","MT.3.NS.NP.3","MT.3.NS.NP.4","MT.3.NS.OS.1","MT.3.NS.OS.2","MT.3.NS.OS.3","MT.3.NS.OS.4","MT.3.NS.OS.5","MT.3.NS.OS.6","MT.3.NS.OS.7","MT.3.NS.OS.8","MT.3.NS.PR.1","MT.3.NS.PR.2","MT.3.NS.PR.3","MT.3.NS.PR.4","MT.3.NS.PR.5","MT.3.NS.PR.6","MT.3.NS.PR.7","MT.3.NS.UN.1","MT.3.NS.UN.2","MT.3.NS.UN.3","MT.3.NS.UN.4","MT.3.NS.UN.5","MT.3.NS.UN.6","MT.3.NS.UN.7","MT.4.DH.DC.1","MT.4.DH.DC.2","MT.4.DH.DC.3","MT.4.DH.DI.1","MT.4.DH.DI.2","MT.4.DH.DI.3","MT.4.DH.DR.1","MT.4.DH.DR.2","MT.4.DH.DR.3","MT.4.DH.DR.4","MT.4.GT.DS.1","MT.4.GT.DS.2","MT.4.GT.DS.3","MT.4.GT.DS.4","MT.4.GT.PL.1","MT.4.GT.PL.2","MT.4.GT.PS.1","MT.4.GT.PS.2","MT.4.GT.PS.3","MT.4.GT.PS.4","MT.4.GT.PS.5","MT.4.GT.PS.6","MT.4.GT.SS.1","MT.4.GT.SS.2","MT.4.GT.SS.3","MT.4.GT.UA.1","MT.4.GT.UA.2","MT.4.GT.UA.3","MT.4.NS.NP.1","MT.4.NS.NP.2","MT.4.NS.NP.3","MT.4.NS.OS.1","MT.4.NS.OS.2","MT.4.NS.OS.3","MT.4.NS.OS.4","MT.4.NS.OS.5","MT.4.NS.OS.6","MT.4.NS.OS.7","MT.4.NS.PR.1","MT.4.NS.PR.2","MT.4.NS.PR.3","MT.4.NS.PR.4","MT.4.NS.PR.5","MT.4.NS.PR.6","MT.4.NS.UN.1","MT.4.NS.UN.2","MT.4.NS.UN.3","MT.4.NS.UN.4","MT.4.NS.UN.5","MT.4.NS.UN.6","MT.4.NS.UN.7","MT.4.UM.LM.1","MT.4.UM.LM.2","MT.4.UM.LM.3","MT.4.UM.MA.1","MT.4.UM.MA.2","MT.4.UM.MC.1","MT.4.UM.MC.2","MT.4.UM.MC.3","MT.4.UM.MM.1","MT.4.UM.MM.2","MT.4.UM.MM.3","MT.4.UM.MW.1","MT.4.UM.MW.2","MT.4.UM.MW.3","MT.4.UM.MW.4","MT.4.UM.UT.1","MT.4.UM.UT.2","MT.4.UM.UT.3","MT.5.DH.DC.1","MT.5.DH.DC.2","MT.5.DH.DC.3","MT.5.DH.DI.1","MT.5.DH.DI.2","MT.5.DH.DI.3","MT.5.DH.DR.1","MT.5.DH.DR.2","MT.5.DH.DR.3","MT.5.GT.DS.1","MT.5.GT.DS.2","MT.5.GT.DS.3","MT.5.GT.PL.1","MT.5.GT.PL.2","MT.5.GT.PL.3","MT.5.GT.PS.1","MT.5.GT.PS.2","MT.5.GT.PS.3","MT.5.GT.PS.4","MT.5.GT.PS.5","MT.5.GT.PS.6","MT.5.GT.SS.1","MT.5.GT.SS.2","MT.5.GT.SS.3","MT.5.GT.SS.4","MT.5.GT.UA.1","MT.5.GT.UA.2","MT.5.GT.UA.3","MT.5.GT.UA.4","MT.5.GT.UA.5","MT.5.NM.OS.10","MT.5.NM.OS.11","MT.5.NS.NP.1","MT.5.NS.NP.2","MT.5.NS.NP.3","MT.5.NS.OS.1","MT.5.NS.OS.2","MT.5.NS.OS.3","MT.5.NS.OS.4","MT.5.NS.OS.5","MT.5.NS.OS.6","MT.5.NS.OS.7","MT.5.NS.OS.8","MT.5.NS.OS.9","MT.5.NS.PR.1","MT.5.NS.PR.2","MT.5.NS.PR.3","MT.5.NS.UN.1","MT.5.NS.UN.2","MT.5.NS.UN.3","MT.5.NS.UN.4","MT.5.NS.UN.5","MT.5.NS.UN.6","MT.5.NS.UN.7","MT.5.UM.LM.1","MT.5.UM.LM.2","MT.5.UM.LM.3","MT.5.UM.MA.1","MT.5.UM.MA.2","MT.5.UM.MA.3","MT.5.UM.MA.4","MT.5.UM.MC.1","MT.5.UM.MC.2","MT.5.UM.MC.3","MT.5.UM.MC.4","MT.5.UM.MM.1","MT.5.UM.MM.2","MT.5.UM.MM.3","MT.5.UM.MM.4","MT.5.UM.MW.1","MT.5.UM.MW.2","MT.5.UM.MW.3","MT.5.UM.MW.4","MT.5.UM.MW.5","MT.5.UM.UT.1","MT.5.UM.UT.2","MT.5.UM.UT.3","MT.6.DH.DC.1","MT.6.DH.DC.2","MT.6.DH.DC.3","MT.6.DH.DI.1","MT.6.DH.DI.2","MT.6.DH.DI.3","MT.6.DH.DI.4","MT.6.DH.DR.1","MT.6.DH.DR.2","MT.6.DH.DR.3","MT.6.GT.DS.1","MT.6.GT.DS.2","MT.6.GT.DS.3","MT.6.GT.DS.4","MT.6.GT.DS.5","MT.6.GT.DS.6","MT.6.GT.PL.1","MT.6.GT.PL.2","MT.6.GT.PS.1","MT.6.GT.PS.2","MT.6.GT.PS.3","MT.6.GT.PS.4","MT.6.GT.PS.5","MT.6.GT.PS.6","MT.6.GT.PS.7","MT.6.GT.SS.1","MT.6.GT.SS.2","MT.6.GT.SS.3","MT.6.GT.SS.4","MT.6.GT.UA.1","MT.6.GT.UA.2","MT.6.GT.UA.3","MT.6.GT.UA.4","MT.6.NS.NP.1","MT.6.NS.NP.2","MT.6.NS.NP.3","MT.6.NS.NP.4","MT.6.NS.OS.1","MT.6.NS.OS.10","MT.6.NS.OS.2","MT.6.NS.OS.3","MT.6.NS.OS.4","MT.6.NS.OS.5","MT.6.NS.OS.6","MT.6.NS.OS.7","MT.6.NS.OS.8","MT.6.NS.OS.9","MT.6.NS.PR.1","MT.6.NS.PR.2","MT.6.NS.PR.3","MT.6.NS.PR.4","MT.6.NS.PR.5","MT.6.NS.PR.6","MT.6.NS.UN.1","MT.6.NS.UN.2","MT.6.NS.UN.3","MT.6.NS.UN.4","MT.6.NS.UN.5","MT.6.NS.UN.6","MT.6.NS.UN.7","MT.6.NS.UN.8","MT.6.UM.LM.1","MT.6.UM.LM.2","MT.6.UM.LM.3","MT.6.UM.LM.4","MT.6.UM.MA.1","MT.6.UM.MA.2","MT.6.UM.MA.3","MT.6.UM.MA.4","MT.6.UM.MC.1","MT.6.UM.MC.2","MT.6.UM.MC.3","MT.6.UM.MC.4","MT.6.UM.MC.5","MT.6.UM.MM.1","MT.6.UM.MM.2","MT.6.UM.MM.3","MT.6.UM.MM.4","MT.6.UM.MM.5","MT.6.UM.MW.1","MT.6.UM.MW.2","MT.6.UM.MW.3","MT.6.UM.MW.4","MT.6.UM.MW.5","MT.6.UM.MW.6","MT.6.UM.UT.1","MT.6.UM.UT.2","MT.6.UM.UT.3","MT.K.DH.DC.1","MT.K.DH.DC.2","MT.K.DH.DI.1","MT.K.DH.DI.2","MT.K.DH.DR.1","MT.K.DH.DR.2","MT.K.GT.DS.1","MT.K.GT.DS.2","MT.K.GT.PS.1","MT.K.GT.PS.2","MT.K.GT.PS.3","MT.K.GT.PS.4","MT.K.GT.SS.1","MT.K.GT.SS.2","MT.K.GT.SS.3","MT.K.GT.SS.4","MT.K.NS.NP.1","MT.K.NS.NP.2","MT.K.NS.NP.3","MT.K.NS.NP.4","MT.K.NS.OS.1","MT.K.NS.OS.2","MT.K.NS.OS.3","MT.K.NS.OS.4","MT.K.NS.OS.5","MT.K.NS.OS.6","MT.K.NS.OS.7","MT.K.NS.OS.8","MT.K.NS.UN.1","MT.K.NS.UN.10","MT.K.NS.UN.2","MT.K.NS.UN.3","MT.K.NS.UN.4","MT.K.NS.UN.5","MT.K.NS.UN.6","MT.K.NS.UN.7","MT.K.NS.UN.8","MT.K.NS.UN.9","MT.K.UM.LM.1","MT.K.UM.LM.2","MT.K.UM.LM.4","MT.K.UM.LM.5","MT.K.UM.LM.6","MT.K.UM.MC.1","MT.K.UM.MC.2","MT.K.UM.MC.3","MT.K.UM.MM.1","MT.K.UM.MM.2","MT.K.UM.MM.3","MT.K.UM.MW.1","MT.K.UM.MW.2","MT.K.UM.UT.1","MT.K.UM.UT.4","MT.K.UM.UT.5"]
+{
+  "MT.1.DH.DC.1": {
+    "grade": "1",
+    "strand": "DH",
+    "skill": "DC",
+    "summary": "Collecting and sorting data",
+    "specific": false
+  },
+  "MT.1.DH.DC.2": {
+    "grade": "1",
+    "strand": "DH",
+    "skill": "DC",
+    "summary": "Collecting and sorting data",
+    "specific": false
+  },
+  "MT.1.DH.DI.1": {
+    "grade": "1",
+    "strand": "DH",
+    "skill": "DI",
+    "summary": "Reading and interpreting data",
+    "specific": false
+  },
+  "MT.1.DH.DI.2": {
+    "grade": "1",
+    "strand": "DH",
+    "skill": "DI",
+    "summary": "Reading and interpreting data",
+    "specific": false
+  },
+  "MT.1.DH.DI.3": {
+    "grade": "1",
+    "strand": "DH",
+    "skill": "DI",
+    "summary": "Reading and interpreting data",
+    "specific": false
+  },
+  "MT.1.DH.DR.1": {
+    "grade": "1",
+    "strand": "DH",
+    "skill": "DR",
+    "summary": "Representing data",
+    "specific": false
+  },
+  "MT.1.DH.DR.2": {
+    "grade": "1",
+    "strand": "DH",
+    "skill": "DR",
+    "summary": "Representing data",
+    "specific": false
+  },
+  "MT.1.GT.DS.1": {
+    "grade": "1",
+    "strand": "GT",
+    "skill": "DS",
+    "summary": "Position and movement",
+    "specific": false
+  },
+  "MT.1.GT.DS.2": {
+    "grade": "1",
+    "strand": "GT",
+    "skill": "DS",
+    "summary": "Position and movement",
+    "specific": false
+  },
+  "MT.1.GT.PS.1": {
+    "grade": "1",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.1.GT.PS.2": {
+    "grade": "1",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.1.GT.PS.3": {
+    "grade": "1",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.1.GT.PS.4": {
+    "grade": "1",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.1.GT.SS.1": {
+    "grade": "1",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.1.GT.SS.2": {
+    "grade": "1",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.1.GT.SS.3": {
+    "grade": "1",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.1.GT.SS.4": {
+    "grade": "1",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.1.M.LM.1": {
+    "grade": "1",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.1.M.LM.2": {
+    "grade": "1",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.1.M.LM.3": {
+    "grade": "1",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.1.M.MC.1": {
+    "grade": "1",
+    "strand": "UM",
+    "skill": "MC",
+    "summary": "Capacity",
+    "specific": false
+  },
+  "MT.1.M.MC.2": {
+    "grade": "1",
+    "strand": "UM",
+    "skill": "MC",
+    "summary": "Capacity",
+    "specific": false
+  },
+  "MT.1.M.MM.1": {
+    "grade": "1",
+    "strand": "UM",
+    "skill": "MM",
+    "summary": "Mass",
+    "specific": false
+  },
+  "MT.1.M.MM.2": {
+    "grade": "1",
+    "strand": "UM",
+    "skill": "MM",
+    "summary": "Mass",
+    "specific": false
+  },
+  "MT.1.M.MM.3": {
+    "grade": "1",
+    "strand": "UM",
+    "skill": "MM",
+    "summary": "Mass",
+    "specific": false
+  },
+  "MT.1.M.MW.1": {
+    "grade": "1",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 2000
+  },
+  "MT.1.M.MW.2": {
+    "grade": "1",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 2000
+  },
+  "MT.1.M.MW.3": {
+    "grade": "1",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 2000
+  },
+  "MT.1.M.MW.4": {
+    "grade": "1",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 2000
+  },
+  "MT.1.M.UT.1": {
+    "grade": "1",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false,
+    "minutes": [
+      0
+    ]
+  },
+  "MT.1.M.UT.2": {
+    "grade": "1",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false,
+    "minutes": [
+      0
+    ]
+  },
+  "MT.1.M.UT.3": {
+    "grade": "1",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false,
+    "minutes": [
+      0
+    ]
+  },
+  "MT.1.M.UT.4": {
+    "grade": "1",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false,
+    "minutes": [
+      0
+    ]
+  },
+  "MT.1.M.UT.5": {
+    "grade": "1",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false,
+    "minutes": [
+      0
+    ]
+  },
+  "MT.1.M.UT.6": {
+    "grade": "1",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false,
+    "minutes": [
+      0
+    ]
+  },
+  "MT.1.M.UT.7": {
+    "grade": "1",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false,
+    "minutes": [
+      0
+    ]
+  },
+  "MT.1.M.UT.8": {
+    "grade": "1",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false,
+    "minutes": [
+      0
+    ]
+  },
+  "MT.1.NS.NP.1": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.1.NS.NP.2": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.1.NS.NP.3": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.1.NS.OS.1": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.1.NS.OS.10": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.1.NS.OS.11": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.1.NS.OS.2": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.1.NS.OS.3": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.1.NS.OS.4": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.1.NS.OS.5": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.1.NS.OS.6": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.1.NS.OS.7": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.1.NS.OS.8": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.1.NS.OS.9": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.1.NS.PR.1": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Distinguish a whole from its parts",
+    "specific": true
+  },
+  "MT.1.NS.PR.2": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Model one half and one quarter using equal shares",
+    "specific": true
+  },
+  "MT.1.NS.PR.3": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Connect written fraction symbols and words",
+    "specific": true
+  },
+  "MT.1.NS.UN.1": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.1.NS.UN.2": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.1.NS.UN.3": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.1.NS.UN.4": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.1.NS.UN.5": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.1.NS.UN.6": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.1.NS.UN.7": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.1.NS.UN.8": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.1.NS.UN.9": {
+    "grade": "1",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.2.DH.DC.1": {
+    "grade": "2",
+    "strand": "DH",
+    "skill": "DC",
+    "summary": "Collecting and sorting data",
+    "specific": false
+  },
+  "MT.2.DH.DC.2": {
+    "grade": "2",
+    "strand": "DH",
+    "skill": "DC",
+    "summary": "Collecting and sorting data",
+    "specific": false
+  },
+  "MT.2.DH.DC.3": {
+    "grade": "2",
+    "strand": "DH",
+    "skill": "DC",
+    "summary": "Collecting and sorting data",
+    "specific": false
+  },
+  "MT.2.DH.DI.1": {
+    "grade": "2",
+    "strand": "DH",
+    "skill": "DI",
+    "summary": "Reading and interpreting data",
+    "specific": false
+  },
+  "MT.2.DH.DI.2": {
+    "grade": "2",
+    "strand": "DH",
+    "skill": "DI",
+    "summary": "Reading and interpreting data",
+    "specific": false
+  },
+  "MT.2.DH.DR.1": {
+    "grade": "2",
+    "strand": "DH",
+    "skill": "DR",
+    "summary": "Representing data",
+    "specific": false
+  },
+  "MT.2.DH.DR.2": {
+    "grade": "2",
+    "strand": "DH",
+    "skill": "DR",
+    "summary": "Representing data",
+    "specific": false
+  },
+  "MT.2.GT.DS.1": {
+    "grade": "2",
+    "strand": "GT",
+    "skill": "DS",
+    "summary": "Position and movement",
+    "specific": false
+  },
+  "MT.2.GT.DS.2": {
+    "grade": "2",
+    "strand": "GT",
+    "skill": "DS",
+    "summary": "Position and movement",
+    "specific": false
+  },
+  "MT.2.GT.DS.3": {
+    "grade": "2",
+    "strand": "GT",
+    "skill": "DS",
+    "summary": "Position and movement",
+    "specific": false
+  },
+  "MT.2.GT.PL.1": {
+    "grade": "2",
+    "strand": "GT",
+    "skill": "PL",
+    "summary": "Points, lines and dimensions",
+    "specific": false
+  },
+  "MT.2.GT.PL.2": {
+    "grade": "2",
+    "strand": "GT",
+    "skill": "PL",
+    "summary": "Points, lines and dimensions",
+    "specific": false
+  },
+  "MT.2.GT.PL.3": {
+    "grade": "2",
+    "strand": "GT",
+    "skill": "PL",
+    "summary": "Points, lines and dimensions",
+    "specific": false
+  },
+  "MT.2.GT.PS.1": {
+    "grade": "2",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.2.GT.PS.2": {
+    "grade": "2",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.2.GT.PS.3": {
+    "grade": "2",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.2.GT.SS.1": {
+    "grade": "2",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.2.GT.SS.2": {
+    "grade": "2",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.2.M.LM.1": {
+    "grade": "2",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Estimate and compare using metres",
+    "specific": true
+  },
+  "MT.2.M.LM.2": {
+    "grade": "2",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.2.M.LM.3": {
+    "grade": "2",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.2.M.MC.1": {
+    "grade": "2",
+    "strand": "UM",
+    "skill": "MC",
+    "summary": "Estimate and compare using litres",
+    "specific": true
+  },
+  "MT.2.M.MC.2": {
+    "grade": "2",
+    "strand": "UM",
+    "skill": "MC",
+    "summary": "Capacity",
+    "specific": false
+  },
+  "MT.2.M.MC.3": {
+    "grade": "2",
+    "strand": "UM",
+    "skill": "MC",
+    "summary": "Capacity",
+    "specific": false
+  },
+  "MT.2.M.MM.1": {
+    "grade": "2",
+    "strand": "UM",
+    "skill": "MM",
+    "summary": "Mass",
+    "specific": false
+  },
+  "MT.2.M.MM.2": {
+    "grade": "2",
+    "strand": "UM",
+    "skill": "MM",
+    "summary": "Mass",
+    "specific": false
+  },
+  "MT.2.M.MM.3": {
+    "grade": "2",
+    "strand": "UM",
+    "skill": "MM",
+    "summary": "Mass",
+    "specific": false
+  },
+  "MT.2.M.MW.1": {
+    "grade": "2",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 2000
+  },
+  "MT.2.M.MW.2": {
+    "grade": "2",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 2000
+  },
+  "MT.2.M.MW.3": {
+    "grade": "2",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 2000
+  },
+  "MT.2.M.MW.4": {
+    "grade": "2",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 2000
+  },
+  "MT.2.M.MW.5": {
+    "grade": "2",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 2000
+  },
+  "MT.2.M.UT.1": {
+    "grade": "2",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Read hours and half hours",
+    "specific": true,
+    "minutes": [
+      0,
+      30
+    ]
+  },
+  "MT.2.M.UT.2": {
+    "grade": "2",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false,
+    "minutes": [
+      0,
+      30
+    ]
+  },
+  "MT.2.M.UT.3": {
+    "grade": "2",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false,
+    "minutes": [
+      0,
+      30
+    ]
+  },
+  "MT.2.M.UT.4": {
+    "grade": "2",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false,
+    "minutes": [
+      0,
+      30
+    ]
+  },
+  "MT.2.M.UT.5": {
+    "grade": "2",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false,
+    "minutes": [
+      0,
+      30
+    ]
+  },
+  "MT.2.NS.NP.1": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.2.NS.NP.2": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.2.NS.NP.3": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.2.NS.NP.4": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.2.NS.OS.1": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.2.NS.OS.10": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.2.NS.OS.11": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.2.NS.OS.12": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.2.NS.OS.2": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.2.NS.OS.3": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.2.NS.OS.4": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.2.NS.OS.5": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.2.NS.OS.6": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.2.NS.OS.7": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.2.NS.OS.8": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.2.NS.OS.9": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.2.NS.PR.1": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Parts, groups and proportional relationships",
+    "specific": false
+  },
+  "MT.2.NS.PR.2": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Parts, groups and proportional relationships",
+    "specific": false
+  },
+  "MT.2.NS.PR.3": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Parts, groups and proportional relationships",
+    "specific": false
+  },
+  "MT.2.NS.PR.5": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Parts, groups and proportional relationships",
+    "specific": false
+  },
+  "MT.2.NS.UN.1": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.2.NS.UN.2": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.2.NS.UN.3": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.2.NS.UN.4": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.2.NS.UN.5": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Represent two-digit values in tens and ones",
+    "specific": true
+  },
+  "MT.2.NS.UN.6": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.2.NS.UN.7": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Compare unit fractions",
+    "specific": true
+  },
+  "MT.2.NS.UN.8": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.2.NS.UN.9": {
+    "grade": "2",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.3.DH.DC.1": {
+    "grade": "3",
+    "strand": "DH",
+    "skill": "DC",
+    "summary": "Collecting and sorting data",
+    "specific": false
+  },
+  "MT.3.DH.DC.2": {
+    "grade": "3",
+    "strand": "DH",
+    "skill": "DC",
+    "summary": "Collecting and sorting data",
+    "specific": false
+  },
+  "MT.3.DH.DC.3": {
+    "grade": "3",
+    "strand": "DH",
+    "skill": "DC",
+    "summary": "Collecting and sorting data",
+    "specific": false
+  },
+  "MT.3.DH.DC.4": {
+    "grade": "3",
+    "strand": "DH",
+    "skill": "DC",
+    "summary": "Collecting and sorting data",
+    "specific": false
+  },
+  "MT.3.DH.DI.1": {
+    "grade": "3",
+    "strand": "DH",
+    "skill": "DI",
+    "summary": "Reading and interpreting data",
+    "specific": false
+  },
+  "MT.3.DH.DR.1": {
+    "grade": "3",
+    "strand": "DH",
+    "skill": "DR",
+    "summary": "Representing data",
+    "specific": false
+  },
+  "MT.3.DH.DR.2": {
+    "grade": "3",
+    "strand": "DH",
+    "skill": "DR",
+    "summary": "Representing data",
+    "specific": false
+  },
+  "MT.3.DH.DR.3": {
+    "grade": "3",
+    "strand": "DH",
+    "skill": "DR",
+    "summary": "Representing data",
+    "specific": false
+  },
+  "MT.3.GT.DS.1": {
+    "grade": "3",
+    "strand": "GT",
+    "skill": "DS",
+    "summary": "Position and movement",
+    "specific": false
+  },
+  "MT.3.GT.DS.2": {
+    "grade": "3",
+    "strand": "GT",
+    "skill": "DS",
+    "summary": "Position and movement",
+    "specific": false
+  },
+  "MT.3.GT.DS.3": {
+    "grade": "3",
+    "strand": "GT",
+    "skill": "DS",
+    "summary": "Position and movement",
+    "specific": false
+  },
+  "MT.3.GT.PL.1": {
+    "grade": "3",
+    "strand": "GT",
+    "skill": "PL",
+    "summary": "Points, lines and dimensions",
+    "specific": false
+  },
+  "MT.3.GT.PL.2": {
+    "grade": "3",
+    "strand": "GT",
+    "skill": "PL",
+    "summary": "Points, lines and dimensions",
+    "specific": false
+  },
+  "MT.3.GT.PL.3": {
+    "grade": "3",
+    "strand": "GT",
+    "skill": "PL",
+    "summary": "Points, lines and dimensions",
+    "specific": false
+  },
+  "MT.3.GT.PS.1": {
+    "grade": "3",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.3.GT.PS.2": {
+    "grade": "3",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.3.GT.PS.3": {
+    "grade": "3",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false,
+    "skillAlias": "UA"
+  },
+  "MT.3.GT.PS.4": {
+    "grade": "3",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.3.GT.PS.5": {
+    "grade": "3",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.3.GT.PS.6": {
+    "grade": "3",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.3.GT.SS.1": {
+    "grade": "3",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.3.GT.SS.2": {
+    "grade": "3",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.3.GT.SS.3": {
+    "grade": "3",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.3.GT.SS.4": {
+    "grade": "3",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.3.M.LM.1": {
+    "grade": "3",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.3.M.LM.2": {
+    "grade": "3",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.3.M.LM.3": {
+    "grade": "3",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.3.M.LM.4": {
+    "grade": "3",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.3.M.LM.5": {
+    "grade": "3",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.3.M.LM.6": {
+    "grade": "3",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.3.M.MC.1": {
+    "grade": "3",
+    "strand": "UM",
+    "skill": "MC",
+    "summary": "Capacity",
+    "specific": false
+  },
+  "MT.3.M.MC.2": {
+    "grade": "3",
+    "strand": "UM",
+    "skill": "MC",
+    "summary": "Capacity",
+    "specific": false
+  },
+  "MT.3.M.MC.3": {
+    "grade": "3",
+    "strand": "UM",
+    "skill": "MC",
+    "summary": "Capacity",
+    "specific": false
+  },
+  "MT.3.M.MC.4": {
+    "grade": "3",
+    "strand": "UM",
+    "skill": "MC",
+    "summary": "Capacity",
+    "specific": false
+  },
+  "MT.3.M.MM.1": {
+    "grade": "3",
+    "strand": "UM",
+    "skill": "MM",
+    "summary": "Mass",
+    "specific": false
+  },
+  "MT.3.M.MM.2": {
+    "grade": "3",
+    "strand": "UM",
+    "skill": "MM",
+    "summary": "Mass",
+    "specific": false
+  },
+  "MT.3.M.MM.3": {
+    "grade": "3",
+    "strand": "UM",
+    "skill": "MM",
+    "summary": "Mass",
+    "specific": false
+  },
+  "MT.3.M.MW.1": {
+    "grade": "3",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 5000
+  },
+  "MT.3.M.MW.2": {
+    "grade": "3",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 5000
+  },
+  "MT.3.M.MW.3": {
+    "grade": "3",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 5000
+  },
+  "MT.3.M.MW.4": {
+    "grade": "3",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 5000
+  },
+  "MT.3.M.UT.1": {
+    "grade": "3",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false
+  },
+  "MT.3.M.UT.2": {
+    "grade": "3",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false
+  },
+  "MT.3.M.UT.3": {
+    "grade": "3",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false
+  },
+  "MT.3.M.UT.4": {
+    "grade": "3",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false
+  },
+  "MT.3.M.UT.5": {
+    "grade": "3",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false
+  },
+  "MT.3.M.UT.6": {
+    "grade": "3",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false
+  },
+  "MT.3.NS.NP.1": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.3.NS.NP.2": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.3.NS.NP.3": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.3.NS.NP.4": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.3.NS.OS.1": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.3.NS.OS.2": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.3.NS.OS.3": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.3.NS.OS.4": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.3.NS.OS.5": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.3.NS.OS.6": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.3.NS.OS.7": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.3.NS.OS.8": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.3.NS.PR.1": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Parts, groups and proportional relationships",
+    "specific": false,
+    "denominators": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+    ]
+  },
+  "MT.3.NS.PR.2": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Parts, groups and proportional relationships",
+    "specific": false,
+    "denominators": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+    ]
+  },
+  "MT.3.NS.PR.3": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Parts, groups and proportional relationships",
+    "specific": false,
+    "denominators": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+    ]
+  },
+  "MT.3.NS.PR.4": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Parts, groups and proportional relationships",
+    "specific": false,
+    "denominators": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+    ]
+  },
+  "MT.3.NS.PR.5": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Model equivalent fractions",
+    "specific": true,
+    "denominators": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+    ]
+  },
+  "MT.3.NS.PR.6": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Compare unit or like fractions",
+    "specific": true,
+    "denominators": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+    ]
+  },
+  "MT.3.NS.PR.7": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Parts, groups and proportional relationships",
+    "specific": false,
+    "denominators": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+    ]
+  },
+  "MT.3.NS.UN.1": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.3.NS.UN.2": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.3.NS.UN.3": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.3.NS.UN.4": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.3.NS.UN.5": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.3.NS.UN.6": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.3.NS.UN.7": {
+    "grade": "3",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.4.DH.DC.1": {
+    "grade": "4",
+    "strand": "DH",
+    "skill": "DC",
+    "summary": "Collecting and sorting data",
+    "specific": false
+  },
+  "MT.4.DH.DC.2": {
+    "grade": "4",
+    "strand": "DH",
+    "skill": "DC",
+    "summary": "Collecting and sorting data",
+    "specific": false
+  },
+  "MT.4.DH.DC.3": {
+    "grade": "4",
+    "strand": "DH",
+    "skill": "DC",
+    "summary": "Collecting and sorting data",
+    "specific": false
+  },
+  "MT.4.DH.DI.1": {
+    "grade": "4",
+    "strand": "DH",
+    "skill": "DI",
+    "summary": "Reading and interpreting data",
+    "specific": false
+  },
+  "MT.4.DH.DI.2": {
+    "grade": "4",
+    "strand": "DH",
+    "skill": "DI",
+    "summary": "Reading and interpreting data",
+    "specific": false
+  },
+  "MT.4.DH.DI.3": {
+    "grade": "4",
+    "strand": "DH",
+    "skill": "DI",
+    "summary": "Reading and interpreting data",
+    "specific": false
+  },
+  "MT.4.DH.DR.1": {
+    "grade": "4",
+    "strand": "DH",
+    "skill": "DR",
+    "summary": "Representing data",
+    "specific": false
+  },
+  "MT.4.DH.DR.2": {
+    "grade": "4",
+    "strand": "DH",
+    "skill": "DR",
+    "summary": "Representing data",
+    "specific": false
+  },
+  "MT.4.DH.DR.3": {
+    "grade": "4",
+    "strand": "DH",
+    "skill": "DR",
+    "summary": "Representing data",
+    "specific": false
+  },
+  "MT.4.DH.DR.4": {
+    "grade": "4",
+    "strand": "DH",
+    "skill": "DR",
+    "summary": "Representing data",
+    "specific": false
+  },
+  "MT.4.GT.DS.1": {
+    "grade": "4",
+    "strand": "GT",
+    "skill": "DS",
+    "summary": "Position and movement",
+    "specific": false
+  },
+  "MT.4.GT.DS.2": {
+    "grade": "4",
+    "strand": "GT",
+    "skill": "DS",
+    "summary": "Position and movement",
+    "specific": false
+  },
+  "MT.4.GT.DS.3": {
+    "grade": "4",
+    "strand": "GT",
+    "skill": "DS",
+    "summary": "Position and movement",
+    "specific": false
+  },
+  "MT.4.GT.DS.4": {
+    "grade": "4",
+    "strand": "GT",
+    "skill": "DS",
+    "summary": "Position and movement",
+    "specific": false
+  },
+  "MT.4.GT.PL.1": {
+    "grade": "4",
+    "strand": "GT",
+    "skill": "PL",
+    "summary": "Points, lines and dimensions",
+    "specific": false
+  },
+  "MT.4.GT.PL.2": {
+    "grade": "4",
+    "strand": "GT",
+    "skill": "PL",
+    "summary": "Points, lines and dimensions",
+    "specific": false
+  },
+  "MT.4.GT.PS.1": {
+    "grade": "4",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.4.GT.PS.2": {
+    "grade": "4",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.4.GT.PS.3": {
+    "grade": "4",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.4.GT.PS.4": {
+    "grade": "4",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.4.GT.PS.5": {
+    "grade": "4",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.4.GT.PS.6": {
+    "grade": "4",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.4.GT.SS.1": {
+    "grade": "4",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.4.GT.SS.2": {
+    "grade": "4",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.4.GT.SS.3": {
+    "grade": "4",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.4.GT.UA.1": {
+    "grade": "4",
+    "strand": "GT",
+    "skill": "UA",
+    "summary": "Angles and turns",
+    "specific": false
+  },
+  "MT.4.GT.UA.2": {
+    "grade": "4",
+    "strand": "GT",
+    "skill": "UA",
+    "summary": "Angles and turns",
+    "specific": false
+  },
+  "MT.4.GT.UA.3": {
+    "grade": "4",
+    "strand": "GT",
+    "skill": "UA",
+    "summary": "Angles and turns",
+    "specific": false
+  },
+  "MT.4.NS.NP.1": {
+    "grade": "4",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.4.NS.NP.2": {
+    "grade": "4",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.4.NS.NP.3": {
+    "grade": "4",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.4.NS.OS.1": {
+    "grade": "4",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.4.NS.OS.2": {
+    "grade": "4",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.4.NS.OS.3": {
+    "grade": "4",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.4.NS.OS.4": {
+    "grade": "4",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.4.NS.OS.5": {
+    "grade": "4",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Equivalence of halves, quarters and eighths",
+    "specific": true
+  },
+  "MT.4.NS.OS.6": {
+    "grade": "4",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.4.NS.OS.7": {
+    "grade": "4",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.4.NS.PR.1": {
+    "grade": "4",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Parts, groups and proportional relationships",
+    "specific": false
+  },
+  "MT.4.NS.PR.2": {
+    "grade": "4",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Parts, groups and proportional relationships",
+    "specific": false
+  },
+  "MT.4.NS.PR.3": {
+    "grade": "4",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Parts, groups and proportional relationships",
+    "specific": false
+  },
+  "MT.4.NS.PR.4": {
+    "grade": "4",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Parts, groups and proportional relationships",
+    "specific": false
+  },
+  "MT.4.NS.PR.5": {
+    "grade": "4",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Patterns in even and odd sums",
+    "specific": true
+  },
+  "MT.4.NS.PR.6": {
+    "grade": "4",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Parts, groups and proportional relationships",
+    "specific": false
+  },
+  "MT.4.NS.UN.1": {
+    "grade": "4",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Represent and compare whole numbers",
+    "specific": true
+  },
+  "MT.4.NS.UN.2": {
+    "grade": "4",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.4.NS.UN.3": {
+    "grade": "4",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.4.NS.UN.4": {
+    "grade": "4",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.4.NS.UN.5": {
+    "grade": "4",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.4.NS.UN.6": {
+    "grade": "4",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Tenths in decimal notation",
+    "specific": true
+  },
+  "MT.4.NS.UN.7": {
+    "grade": "4",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.4.UM.LM.1": {
+    "grade": "4",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.4.UM.LM.2": {
+    "grade": "4",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.4.UM.LM.3": {
+    "grade": "4",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.4.UM.MA.1": {
+    "grade": "4",
+    "strand": "UM",
+    "skill": "MA",
+    "summary": "Area",
+    "specific": false
+  },
+  "MT.4.UM.MA.2": {
+    "grade": "4",
+    "strand": "UM",
+    "skill": "MA",
+    "summary": "Area",
+    "specific": false
+  },
+  "MT.4.UM.MC.1": {
+    "grade": "4",
+    "strand": "UM",
+    "skill": "MC",
+    "summary": "Capacity",
+    "specific": false
+  },
+  "MT.4.UM.MC.2": {
+    "grade": "4",
+    "strand": "UM",
+    "skill": "MC",
+    "summary": "Capacity",
+    "specific": false
+  },
+  "MT.4.UM.MC.3": {
+    "grade": "4",
+    "strand": "UM",
+    "skill": "MC",
+    "summary": "Capacity",
+    "specific": false
+  },
+  "MT.4.UM.MM.1": {
+    "grade": "4",
+    "strand": "UM",
+    "skill": "MM",
+    "summary": "Mass",
+    "specific": false
+  },
+  "MT.4.UM.MM.2": {
+    "grade": "4",
+    "strand": "UM",
+    "skill": "MM",
+    "summary": "Mass",
+    "specific": false
+  },
+  "MT.4.UM.MM.3": {
+    "grade": "4",
+    "strand": "UM",
+    "skill": "MM",
+    "summary": "Mass",
+    "specific": false
+  },
+  "MT.4.UM.MW.1": {
+    "grade": "4",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 10000
+  },
+  "MT.4.UM.MW.2": {
+    "grade": "4",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 10000
+  },
+  "MT.4.UM.MW.3": {
+    "grade": "4",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 10000
+  },
+  "MT.4.UM.MW.4": {
+    "grade": "4",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 10000
+  },
+  "MT.4.UM.UT.1": {
+    "grade": "4",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false
+  },
+  "MT.4.UM.UT.2": {
+    "grade": "4",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false
+  },
+  "MT.4.UM.UT.3": {
+    "grade": "4",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false
+  },
+  "MT.5.DH.DC.1": {
+    "grade": "5",
+    "strand": "DH",
+    "skill": "DC",
+    "summary": "Collecting and sorting data",
+    "specific": false
+  },
+  "MT.5.DH.DC.2": {
+    "grade": "5",
+    "strand": "DH",
+    "skill": "DC",
+    "summary": "Collecting and sorting data",
+    "specific": false
+  },
+  "MT.5.DH.DC.3": {
+    "grade": "5",
+    "strand": "DH",
+    "skill": "DC",
+    "summary": "Collecting and sorting data",
+    "specific": false
+  },
+  "MT.5.DH.DI.1": {
+    "grade": "5",
+    "strand": "DH",
+    "skill": "DI",
+    "summary": "Reading and interpreting data",
+    "specific": false
+  },
+  "MT.5.DH.DI.2": {
+    "grade": "5",
+    "strand": "DH",
+    "skill": "DI",
+    "summary": "Reading and interpreting data",
+    "specific": false
+  },
+  "MT.5.DH.DI.3": {
+    "grade": "5",
+    "strand": "DH",
+    "skill": "DI",
+    "summary": "Reading and interpreting data",
+    "specific": false
+  },
+  "MT.5.DH.DR.1": {
+    "grade": "5",
+    "strand": "DH",
+    "skill": "DR",
+    "summary": "Representing data",
+    "specific": false
+  },
+  "MT.5.DH.DR.2": {
+    "grade": "5",
+    "strand": "DH",
+    "skill": "DR",
+    "summary": "Representing data",
+    "specific": false
+  },
+  "MT.5.DH.DR.3": {
+    "grade": "5",
+    "strand": "DH",
+    "skill": "DR",
+    "summary": "Representing data",
+    "specific": false
+  },
+  "MT.5.GT.DS.1": {
+    "grade": "5",
+    "strand": "GT",
+    "skill": "DS",
+    "summary": "Read points in the first quadrant",
+    "specific": true
+  },
+  "MT.5.GT.DS.2": {
+    "grade": "5",
+    "strand": "GT",
+    "skill": "DS",
+    "summary": "Position and movement",
+    "specific": false
+  },
+  "MT.5.GT.DS.3": {
+    "grade": "5",
+    "strand": "GT",
+    "skill": "DS",
+    "summary": "Position and movement",
+    "specific": false
+  },
+  "MT.5.GT.PL.1": {
+    "grade": "5",
+    "strand": "GT",
+    "skill": "PL",
+    "summary": "Points, lines and dimensions",
+    "specific": false
+  },
+  "MT.5.GT.PL.2": {
+    "grade": "5",
+    "strand": "GT",
+    "skill": "PL",
+    "summary": "Points, lines and dimensions",
+    "specific": false
+  },
+  "MT.5.GT.PL.3": {
+    "grade": "5",
+    "strand": "GT",
+    "skill": "PL",
+    "summary": "Points, lines and dimensions",
+    "specific": false
+  },
+  "MT.5.GT.PS.1": {
+    "grade": "5",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.5.GT.PS.2": {
+    "grade": "5",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.5.GT.PS.3": {
+    "grade": "5",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.5.GT.PS.4": {
+    "grade": "5",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.5.GT.PS.5": {
+    "grade": "5",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.5.GT.PS.6": {
+    "grade": "5",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.5.GT.SS.1": {
+    "grade": "5",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.5.GT.SS.2": {
+    "grade": "5",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.5.GT.SS.3": {
+    "grade": "5",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.5.GT.SS.4": {
+    "grade": "5",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.5.GT.UA.1": {
+    "grade": "5",
+    "strand": "GT",
+    "skill": "UA",
+    "summary": "Angles and turns",
+    "specific": false
+  },
+  "MT.5.GT.UA.2": {
+    "grade": "5",
+    "strand": "GT",
+    "skill": "UA",
+    "summary": "Angles and turns",
+    "specific": false
+  },
+  "MT.5.GT.UA.3": {
+    "grade": "5",
+    "strand": "GT",
+    "skill": "UA",
+    "summary": "Angles and turns",
+    "specific": false
+  },
+  "MT.5.GT.UA.4": {
+    "grade": "5",
+    "strand": "GT",
+    "skill": "UA",
+    "summary": "Angles and turns",
+    "specific": false
+  },
+  "MT.5.GT.UA.5": {
+    "grade": "5",
+    "strand": "GT",
+    "skill": "UA",
+    "summary": "Angles and turns",
+    "specific": false
+  },
+  "MT.5.NM.OS.10": {
+    "grade": "5",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.5.NM.OS.11": {
+    "grade": "5",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.5.NS.NP.1": {
+    "grade": "5",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.5.NS.NP.2": {
+    "grade": "5",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.5.NS.NP.3": {
+    "grade": "5",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.5.NS.OS.1": {
+    "grade": "5",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.5.NS.OS.2": {
+    "grade": "5",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.5.NS.OS.3": {
+    "grade": "5",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.5.NS.OS.4": {
+    "grade": "5",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.5.NS.OS.5": {
+    "grade": "5",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.5.NS.OS.6": {
+    "grade": "5",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.5.NS.OS.7": {
+    "grade": "5",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.5.NS.OS.8": {
+    "grade": "5",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.5.NS.OS.9": {
+    "grade": "5",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.5.NS.PR.1": {
+    "grade": "5",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Parts, groups and proportional relationships",
+    "specific": false
+  },
+  "MT.5.NS.PR.2": {
+    "grade": "5",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Parts, groups and proportional relationships",
+    "specific": false
+  },
+  "MT.5.NS.PR.3": {
+    "grade": "5",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Parts, groups and proportional relationships",
+    "specific": false
+  },
+  "MT.5.NS.UN.1": {
+    "grade": "5",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Whole number place value and order",
+    "specific": true
+  },
+  "MT.5.NS.UN.2": {
+    "grade": "5",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.5.NS.UN.3": {
+    "grade": "5",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.5.NS.UN.4": {
+    "grade": "5",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.5.NS.UN.5": {
+    "grade": "5",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.5.NS.UN.6": {
+    "grade": "5",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Round whole numbers and decimals",
+    "specific": true
+  },
+  "MT.5.NS.UN.7": {
+    "grade": "5",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.5.UM.LM.1": {
+    "grade": "5",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.5.UM.LM.2": {
+    "grade": "5",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.5.UM.LM.3": {
+    "grade": "5",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.5.UM.MA.1": {
+    "grade": "5",
+    "strand": "UM",
+    "skill": "MA",
+    "summary": "Area",
+    "specific": false
+  },
+  "MT.5.UM.MA.2": {
+    "grade": "5",
+    "strand": "UM",
+    "skill": "MA",
+    "summary": "Area",
+    "specific": false
+  },
+  "MT.5.UM.MA.3": {
+    "grade": "5",
+    "strand": "UM",
+    "skill": "MA",
+    "summary": "Area",
+    "specific": false
+  },
+  "MT.5.UM.MA.4": {
+    "grade": "5",
+    "strand": "UM",
+    "skill": "MA",
+    "summary": "Area",
+    "specific": false
+  },
+  "MT.5.UM.MC.1": {
+    "grade": "5",
+    "strand": "UM",
+    "skill": "MC",
+    "summary": "Capacity",
+    "specific": false
+  },
+  "MT.5.UM.MC.2": {
+    "grade": "5",
+    "strand": "UM",
+    "skill": "MC",
+    "summary": "Capacity",
+    "specific": false
+  },
+  "MT.5.UM.MC.3": {
+    "grade": "5",
+    "strand": "UM",
+    "skill": "MC",
+    "summary": "Capacity",
+    "specific": false
+  },
+  "MT.5.UM.MC.4": {
+    "grade": "5",
+    "strand": "UM",
+    "skill": "MC",
+    "summary": "Capacity",
+    "specific": false
+  },
+  "MT.5.UM.MM.1": {
+    "grade": "5",
+    "strand": "UM",
+    "skill": "MM",
+    "summary": "Mass",
+    "specific": false
+  },
+  "MT.5.UM.MM.2": {
+    "grade": "5",
+    "strand": "UM",
+    "skill": "MM",
+    "summary": "Mass",
+    "specific": false
+  },
+  "MT.5.UM.MM.3": {
+    "grade": "5",
+    "strand": "UM",
+    "skill": "MM",
+    "summary": "Mass",
+    "specific": false
+  },
+  "MT.5.UM.MM.4": {
+    "grade": "5",
+    "strand": "UM",
+    "skill": "MM",
+    "summary": "Mass",
+    "specific": false
+  },
+  "MT.5.UM.MW.1": {
+    "grade": "5",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 100000
+  },
+  "MT.5.UM.MW.2": {
+    "grade": "5",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 100000
+  },
+  "MT.5.UM.MW.3": {
+    "grade": "5",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 100000
+  },
+  "MT.5.UM.MW.4": {
+    "grade": "5",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 100000
+  },
+  "MT.5.UM.MW.5": {
+    "grade": "5",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 100000
+  },
+  "MT.5.UM.UT.1": {
+    "grade": "5",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false
+  },
+  "MT.5.UM.UT.2": {
+    "grade": "5",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false
+  },
+  "MT.5.UM.UT.3": {
+    "grade": "5",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false
+  },
+  "MT.6.DH.DC.1": {
+    "grade": "6",
+    "strand": "DH",
+    "skill": "DC",
+    "summary": "Collecting and sorting data",
+    "specific": false
+  },
+  "MT.6.DH.DC.2": {
+    "grade": "6",
+    "strand": "DH",
+    "skill": "DC",
+    "summary": "Collecting and sorting data",
+    "specific": false
+  },
+  "MT.6.DH.DC.3": {
+    "grade": "6",
+    "strand": "DH",
+    "skill": "DC",
+    "summary": "Collecting and sorting data",
+    "specific": false
+  },
+  "MT.6.DH.DI.1": {
+    "grade": "6",
+    "strand": "DH",
+    "skill": "DI",
+    "summary": "Reading and interpreting data",
+    "specific": false
+  },
+  "MT.6.DH.DI.2": {
+    "grade": "6",
+    "strand": "DH",
+    "skill": "DI",
+    "summary": "Reading and interpreting data",
+    "specific": false
+  },
+  "MT.6.DH.DI.3": {
+    "grade": "6",
+    "strand": "DH",
+    "skill": "DI",
+    "summary": "Range, median, mode and arithmetic mean",
+    "specific": true
+  },
+  "MT.6.DH.DI.4": {
+    "grade": "6",
+    "strand": "DH",
+    "skill": "DI",
+    "summary": "Reading and interpreting data",
+    "specific": false
+  },
+  "MT.6.DH.DR.1": {
+    "grade": "6",
+    "strand": "DH",
+    "skill": "DR",
+    "summary": "Representing data",
+    "specific": false
+  },
+  "MT.6.DH.DR.2": {
+    "grade": "6",
+    "strand": "DH",
+    "skill": "DR",
+    "summary": "Representing data",
+    "specific": false
+  },
+  "MT.6.DH.DR.3": {
+    "grade": "6",
+    "strand": "DH",
+    "skill": "DR",
+    "summary": "Representing data",
+    "specific": false
+  },
+  "MT.6.GT.DS.1": {
+    "grade": "6",
+    "strand": "GT",
+    "skill": "DS",
+    "summary": "Position and movement",
+    "specific": false
+  },
+  "MT.6.GT.DS.2": {
+    "grade": "6",
+    "strand": "GT",
+    "skill": "DS",
+    "summary": "Position and movement",
+    "specific": false
+  },
+  "MT.6.GT.DS.3": {
+    "grade": "6",
+    "strand": "GT",
+    "skill": "DS",
+    "summary": "Position and movement",
+    "specific": false
+  },
+  "MT.6.GT.DS.4": {
+    "grade": "6",
+    "strand": "GT",
+    "skill": "DS",
+    "summary": "Position and movement",
+    "specific": false
+  },
+  "MT.6.GT.DS.5": {
+    "grade": "6",
+    "strand": "GT",
+    "skill": "DS",
+    "summary": "Position and movement",
+    "specific": false
+  },
+  "MT.6.GT.DS.6": {
+    "grade": "6",
+    "strand": "GT",
+    "skill": "DS",
+    "summary": "Position and movement",
+    "specific": false
+  },
+  "MT.6.GT.PL.1": {
+    "grade": "6",
+    "strand": "GT",
+    "skill": "PL",
+    "summary": "Points, lines and dimensions",
+    "specific": false
+  },
+  "MT.6.GT.PL.2": {
+    "grade": "6",
+    "strand": "GT",
+    "skill": "PL",
+    "summary": "Points, lines and dimensions",
+    "specific": false
+  },
+  "MT.6.GT.PS.1": {
+    "grade": "6",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.6.GT.PS.2": {
+    "grade": "6",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.6.GT.PS.3": {
+    "grade": "6",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.6.GT.PS.4": {
+    "grade": "6",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.6.GT.PS.5": {
+    "grade": "6",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.6.GT.PS.6": {
+    "grade": "6",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.6.GT.PS.7": {
+    "grade": "6",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.6.GT.SS.1": {
+    "grade": "6",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.6.GT.SS.2": {
+    "grade": "6",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.6.GT.SS.3": {
+    "grade": "6",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.6.GT.SS.4": {
+    "grade": "6",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.6.GT.UA.1": {
+    "grade": "6",
+    "strand": "GT",
+    "skill": "UA",
+    "summary": "Angles and turns",
+    "specific": false
+  },
+  "MT.6.GT.UA.2": {
+    "grade": "6",
+    "strand": "GT",
+    "skill": "UA",
+    "summary": "Angles and turns",
+    "specific": false
+  },
+  "MT.6.GT.UA.3": {
+    "grade": "6",
+    "strand": "GT",
+    "skill": "UA",
+    "summary": "Angles and turns",
+    "specific": false
+  },
+  "MT.6.GT.UA.4": {
+    "grade": "6",
+    "strand": "GT",
+    "skill": "UA",
+    "summary": "Angles and turns",
+    "specific": false
+  },
+  "MT.6.NS.NP.1": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.6.NS.NP.2": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.6.NS.NP.3": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.6.NS.NP.4": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.6.NS.OS.1": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.6.NS.OS.10": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.6.NS.OS.2": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.6.NS.OS.3": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.6.NS.OS.4": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.6.NS.OS.5": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Addition and subtraction of decimals",
+    "specific": true
+  },
+  "MT.6.NS.OS.6": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Scale by decimal powers of ten",
+    "specific": true
+  },
+  "MT.6.NS.OS.7": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Fraction equivalence",
+    "specific": true
+  },
+  "MT.6.NS.OS.8": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false
+  },
+  "MT.6.NS.OS.9": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Fraction of a whole-number quantity",
+    "specific": true
+  },
+  "MT.6.NS.PR.1": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Parts, groups and proportional relationships",
+    "specific": false
+  },
+  "MT.6.NS.PR.2": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Parts, groups and proportional relationships",
+    "specific": false
+  },
+  "MT.6.NS.PR.3": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Parts, groups and proportional relationships",
+    "specific": false
+  },
+  "MT.6.NS.PR.4": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Parts, groups and proportional relationships",
+    "specific": false
+  },
+  "MT.6.NS.PR.5": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Parts, groups and proportional relationships",
+    "specific": false
+  },
+  "MT.6.NS.PR.6": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "PR",
+    "summary": "Parts, groups and proportional relationships",
+    "specific": false
+  },
+  "MT.6.NS.UN.1": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.6.NS.UN.2": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.6.NS.UN.3": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.6.NS.UN.4": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Prime and composite numbers",
+    "specific": true
+  },
+  "MT.6.NS.UN.5": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Factors, multiples, HCF and LCM",
+    "specific": true
+  },
+  "MT.6.NS.UN.6": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.6.NS.UN.7": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.6.NS.UN.8": {
+    "grade": "6",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.6.UM.LM.1": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.6.UM.LM.2": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.6.UM.LM.3": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.6.UM.LM.4": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.6.UM.MA.1": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "MA",
+    "summary": "Area of a right triangle",
+    "specific": true
+  },
+  "MT.6.UM.MA.2": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "MA",
+    "summary": "Area of compound figures",
+    "specific": true
+  },
+  "MT.6.UM.MA.3": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "MA",
+    "summary": "Area",
+    "specific": false
+  },
+  "MT.6.UM.MA.4": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "MA",
+    "summary": "Area",
+    "specific": false
+  },
+  "MT.6.UM.MC.1": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "MC",
+    "summary": "Capacity",
+    "specific": false
+  },
+  "MT.6.UM.MC.2": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "MC",
+    "summary": "Capacity",
+    "specific": false
+  },
+  "MT.6.UM.MC.3": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "MC",
+    "summary": "Capacity",
+    "specific": false
+  },
+  "MT.6.UM.MC.4": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "MC",
+    "summary": "Capacity",
+    "specific": false
+  },
+  "MT.6.UM.MC.5": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "MC",
+    "summary": "Capacity",
+    "specific": false
+  },
+  "MT.6.UM.MM.1": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "MM",
+    "summary": "Mass",
+    "specific": false
+  },
+  "MT.6.UM.MM.2": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "MM",
+    "summary": "Mass",
+    "specific": false
+  },
+  "MT.6.UM.MM.3": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "MM",
+    "summary": "Mass",
+    "specific": false
+  },
+  "MT.6.UM.MM.4": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "MM",
+    "summary": "Mass",
+    "specific": false
+  },
+  "MT.6.UM.MM.5": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "MM",
+    "summary": "Mass",
+    "specific": false
+  },
+  "MT.6.UM.MW.1": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 1000000
+  },
+  "MT.6.UM.MW.2": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 1000000
+  },
+  "MT.6.UM.MW.3": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 1000000
+  },
+  "MT.6.UM.MW.4": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 1000000
+  },
+  "MT.6.UM.MW.5": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 1000000
+  },
+  "MT.6.UM.MW.6": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 1000000
+  },
+  "MT.6.UM.UT.1": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false
+  },
+  "MT.6.UM.UT.2": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false
+  },
+  "MT.6.UM.UT.3": {
+    "grade": "6",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false
+  },
+  "MT.K.DH.DC.1": {
+    "grade": "K",
+    "strand": "DH",
+    "skill": "DC",
+    "summary": "Collecting and sorting data",
+    "specific": false,
+    "maxObjects": 10
+  },
+  "MT.K.DH.DC.2": {
+    "grade": "K",
+    "strand": "DH",
+    "skill": "DC",
+    "summary": "Count and group at most ten objects",
+    "specific": true,
+    "maxObjects": 10
+  },
+  "MT.K.DH.DI.1": {
+    "grade": "K",
+    "strand": "DH",
+    "skill": "DI",
+    "summary": "Reading and interpreting data",
+    "specific": false
+  },
+  "MT.K.DH.DI.2": {
+    "grade": "K",
+    "strand": "DH",
+    "skill": "DI",
+    "summary": "Reading and interpreting data",
+    "specific": false
+  },
+  "MT.K.DH.DR.1": {
+    "grade": "K",
+    "strand": "DH",
+    "skill": "DR",
+    "summary": "Representing data",
+    "specific": false
+  },
+  "MT.K.DH.DR.2": {
+    "grade": "K",
+    "strand": "DH",
+    "skill": "DR",
+    "summary": "Representing data",
+    "specific": false
+  },
+  "MT.K.GT.DS.1": {
+    "grade": "K",
+    "strand": "GT",
+    "skill": "DS",
+    "summary": "Position and movement",
+    "specific": false
+  },
+  "MT.K.GT.DS.2": {
+    "grade": "K",
+    "strand": "GT",
+    "skill": "DS",
+    "summary": "Position and movement",
+    "specific": false
+  },
+  "MT.K.GT.PS.1": {
+    "grade": "K",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.K.GT.PS.2": {
+    "grade": "K",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.K.GT.PS.3": {
+    "grade": "K",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.K.GT.PS.4": {
+    "grade": "K",
+    "strand": "GT",
+    "skill": "PS",
+    "summary": "Properties of plane shapes",
+    "specific": false
+  },
+  "MT.K.GT.SS.1": {
+    "grade": "K",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.K.GT.SS.2": {
+    "grade": "K",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.K.GT.SS.3": {
+    "grade": "K",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.K.GT.SS.4": {
+    "grade": "K",
+    "strand": "GT",
+    "skill": "SS",
+    "summary": "Solids and their properties",
+    "specific": false
+  },
+  "MT.K.NS.NP.1": {
+    "grade": "K",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.K.NS.NP.2": {
+    "grade": "K",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.K.NS.NP.3": {
+    "grade": "K",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.K.NS.NP.4": {
+    "grade": "K",
+    "strand": "NS",
+    "skill": "NP",
+    "summary": "Sequences and numerical relationships",
+    "specific": false
+  },
+  "MT.K.NS.OS.1": {
+    "grade": "K",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false,
+    "maxTotal": 9,
+    "operands": 2
+  },
+  "MT.K.NS.OS.2": {
+    "grade": "K",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false,
+    "maxTotal": 9,
+    "operands": 2
+  },
+  "MT.K.NS.OS.3": {
+    "grade": "K",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Join two groups with a total up to nine",
+    "specific": true,
+    "maxTotal": 9,
+    "operands": 2
+  },
+  "MT.K.NS.OS.4": {
+    "grade": "K",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Take away using objects or pictures",
+    "specific": true,
+    "maxTotal": 9,
+    "operands": 2
+  },
+  "MT.K.NS.OS.5": {
+    "grade": "K",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false,
+    "maxTotal": 9,
+    "operands": 2
+  },
+  "MT.K.NS.OS.6": {
+    "grade": "K",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false,
+    "maxTotal": 9,
+    "operands": 2
+  },
+  "MT.K.NS.OS.7": {
+    "grade": "K",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false,
+    "maxTotal": 9,
+    "operands": 2
+  },
+  "MT.K.NS.OS.8": {
+    "grade": "K",
+    "strand": "NS",
+    "skill": "OS",
+    "summary": "Operations and calculation",
+    "specific": false,
+    "maxTotal": 9,
+    "operands": 2
+  },
+  "MT.K.NS.UN.1": {
+    "grade": "K",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.K.NS.UN.10": {
+    "grade": "K",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.K.NS.UN.2": {
+    "grade": "K",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.K.NS.UN.3": {
+    "grade": "K",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.K.NS.UN.4": {
+    "grade": "K",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.K.NS.UN.5": {
+    "grade": "K",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.K.NS.UN.6": {
+    "grade": "K",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.K.NS.UN.7": {
+    "grade": "K",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.K.NS.UN.8": {
+    "grade": "K",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.K.NS.UN.9": {
+    "grade": "K",
+    "strand": "NS",
+    "skill": "UN",
+    "summary": "Number representation and comparison",
+    "specific": false
+  },
+  "MT.K.UM.LM.1": {
+    "grade": "K",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.K.UM.LM.2": {
+    "grade": "K",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.K.UM.LM.4": {
+    "grade": "K",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.K.UM.LM.5": {
+    "grade": "K",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.K.UM.LM.6": {
+    "grade": "K",
+    "strand": "UM",
+    "skill": "LM",
+    "summary": "Length and distance",
+    "specific": false
+  },
+  "MT.K.UM.MC.1": {
+    "grade": "K",
+    "strand": "UM",
+    "skill": "MC",
+    "summary": "Capacity",
+    "specific": false
+  },
+  "MT.K.UM.MC.2": {
+    "grade": "K",
+    "strand": "UM",
+    "skill": "MC",
+    "summary": "Capacity",
+    "specific": false
+  },
+  "MT.K.UM.MC.3": {
+    "grade": "K",
+    "strand": "UM",
+    "skill": "MC",
+    "summary": "Capacity",
+    "specific": false
+  },
+  "MT.K.UM.MM.1": {
+    "grade": "K",
+    "strand": "UM",
+    "skill": "MM",
+    "summary": "Mass",
+    "specific": false
+  },
+  "MT.K.UM.MM.2": {
+    "grade": "K",
+    "strand": "UM",
+    "skill": "MM",
+    "summary": "Mass",
+    "specific": false
+  },
+  "MT.K.UM.MM.3": {
+    "grade": "K",
+    "strand": "UM",
+    "skill": "MM",
+    "summary": "Mass",
+    "specific": false
+  },
+  "MT.K.UM.MW.1": {
+    "grade": "K",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Recognise and distinguish EC five- and ten-cent coins",
+    "specific": true,
+    "maxOperationCents": 10
+  },
+  "MT.K.UM.MW.2": {
+    "grade": "K",
+    "strand": "UM",
+    "skill": "MW",
+    "summary": "Eastern Caribbean money",
+    "specific": false,
+    "maxOperationCents": 10
+  },
+  "MT.K.UM.UT.1": {
+    "grade": "K",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false,
+    "minutes": [
+      0
+    ]
+  },
+  "MT.K.UM.UT.4": {
+    "grade": "K",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Time and calendar",
+    "specific": false,
+    "minutes": [
+      0
+    ]
+  },
+  "MT.K.UM.UT.5": {
+    "grade": "K",
+    "strand": "UM",
+    "skill": "UT",
+    "summary": "Read whole hours",
+    "specific": true,
+    "minutes": [
+      0
+    ]
+  }
+}

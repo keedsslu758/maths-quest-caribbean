@@ -10,7 +10,7 @@ assert(!has("2","EC$2.50","decimal-precision"));
 assert(!has("5","Measure 3 centimetres","measurement-unit"));
 assert(has("4","Read 12 345","number-magnitude"));
 assert(has("3","Each symbol represents 3","graph-scale","data"));
-assert.equal(require("./core.cjs").version,"1.2.0");
+assert.equal(require("./core.cjs").version,"1.3.0");
 console.log("Curriculum review tests passed");
 
 const codes=require('./learning-codes.json');
@@ -24,9 +24,21 @@ for(const g of ['5','6'])for(const s of ['measurement','number','geometry','data
 assert(counts.every(n=>n>=30&&n<=45),'Advanced numeric rank imbalance');
 for(const bank of ['question-bank','substrand-bank','question-bank-b','substrand-bank-b']){
  const questions=require('../data/'+bank+'.json').questions;
+ const seen=new Set();
  for(const item of questions){
-  assert(codes.includes(item.standard));
+  const signature=JSON.stringify([item.grade,item.strand,item.substrand,item.question,item.line,item.clock,item.tiles,item.coin,[...item.options].sort()]);
+  assert(!seen.has(signature),signature);seen.add(signature);
+  if(bank.endsWith('-b'))assert(!('answer' in item||'explanation' in item));
+  assert(codes[item.standard]);
   assert(!/is shared by|Follow this scoring rule|There are already 1 dot|Which pair of consecutive whole numbers ends/.test(item.question));
   if(['5','6'].includes(item.grade))assert(!/What day is tomorrow/.test(item.question));
  }
 }
+
+for(const unit of ['cm','mm','km','kg','g','mL','L'])assert(has('1','Measure 8 '+unit,'measurement-unit','measurement'));
+assert(has('K','Pay 25¢','kindergarten-money'));
+assert(has('4','Find change from EC$105','money-limit'));
+assert(review({grade:'2',skill:'UN',standard:'MT.2.NS.UN.7',question:'What is the ones digit of 86?'}).some(i=>i.code==='place-value-code'));
+
+const {execFileSync}=require('node:child_process');
+for(const file of ['tests/paired-runtime.cjs','tests/launch.cjs'])execFileSync(process.execPath,[file],{stdio:'inherit'});
