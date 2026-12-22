@@ -222,7 +222,7 @@ async function login(role){
   }finally{$('signIn').disabled=false;}
 }
 async function logout(){
-  profile=null;locked=true;$('loginName').value='';$('loginEmail').value='';$('practiceHistory').replaceChildren();$('processBadges').textContent='';
+  window.mqPortal?.(null,[]);profile=null;locked=true;$('loginName').value='';$('loginEmail').value='';$('practiceHistory').replaceChildren();$('processBadges').textContent='';
   if(window.MQC_CPEA)window.MQC_CPEA.reset();
   $('workspace').classList.add('hidden');$('loginView').classList.remove('hidden');
   $('studentView').classList.add('hidden');$('teacherView').classList.add('hidden');
@@ -298,6 +298,7 @@ async function dashboard(){
       const li=document.createElement('li');li.textContent=new Date(x.completed_at).toLocaleDateString()+' · '+x.topic+' · '+x.correct+'/'+x.total+(x.points!=null?' · '+x.points+' points':'')+(x.seconds!=null?' · '+x.seconds+' s':'');return li;
     }));
   }
+  window.mqPortal?.(owner,data.results);
   data.results.push(...activities);
   data.results.sort((a,b)=>b.completed_at.localeCompare(a.completed_at));
   reportCache=data;
@@ -603,7 +604,7 @@ function bindEvents() {
   $("roleTeacher").addEventListener("click", () => showView("teacher"));
   $("previewAssessment").addEventListener("click", () => {
     const title = $("assessTitle").value.trim() || "Untitled practice activity";
-    $("assignmentNotice").textContent = "Preview prepared: " + title + " • " + $("assessGrade").value + " • " + $("assessStrand").value + ". This is a preview only; assignment publishing is not yet enabled.";
+    $("assignmentNotice").textContent = "Preview prepared: " + title + " • " + $("assessGrade").value + " • " + $("assessStrand").value + ". Choose Publish to class to share this activity.";
   });
 }
 

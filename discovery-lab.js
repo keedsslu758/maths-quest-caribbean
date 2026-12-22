@@ -43,6 +43,22 @@ function addDefs(s) {
  function wood(s,x,y,w,h){
   E('rect',{x,y,width:w,height:h,rx:12,fill:'url(#dlWood)',stroke:'#764421','stroke-width':2,filter:'url(#dlShadow)'},s);
  }
+ function measure(points){
+  const n=points.length;if(n<3)return null;
+  const cross=([x,y],[a,b],[c,d])=>(a-x)*(d-y)-(b-y)*(c-x);
+  let area=0,rectangle=n===4;const sides=[];
+  for(let i=0;i<n;i++){
+   const a=points[i],b=points[(i+1)%n],c=points[(i+2)%n];
+   if((b[0]-a[0])*(c[0]-b[0])+(b[1]-a[1])*(c[1]-b[1])!==0)rectangle=false;
+   sides.push(Math.hypot(b[0]-a[0],b[1]-a[1]));area+=cross([0,0],a,b);
+   for(let j=0;j<n;j++){
+    const d=points[j],e=points[(j+1)%n];
+    if(d!==a&&d!==b&&!cross(a,b,d)&&[0,1].every(k=>(d[k]-a[k])*(d[k]-b[k])<=0))return null;
+    if(cross(a,b,d)*cross(a,b,e)<0&&cross(d,e,a)*cross(d,e,b)<0)return null;
+   }
+  }
+  return area?{area:Math.abs(area)/2,rectangle,sides,perimeter:sides.reduce((a,b)=>a+b)}:null;
+ }
  function svgModel(s){
   addDefs(s);
   switch(tool){
@@ -53,15 +69,19 @@ function addDefs(s) {
    }
    case "geoboard":{
     T(s,320,27,"Click pegs to connect a polygon",17);
-    wood(s,154,33,332,200);
+    wood(s,208,33,224,205);
+    if(+gradeNow()>=5)for(let i=0;i<=4;i++){T(s,234+i*43,252,i,12);T(s,196,225-i*43,i,13)}
     for(let y=0;y<5;y++)for(let x=0;x<5;x++){
-     const px=182+x*69,py=49+y*43,p=glossy(s,px,py,11,state.pts.some(z=>z[0]===x&&z[1]===y)?"#dc9861":"#6ebfb2");
-     p.style.cursor="pointer";p.setAttribute("tabindex","0");p.setAttribute("role","button");p.setAttribute("aria-label","Peg row "+(y+1)+" column "+(x+1));
-     const select=()=>{if(state.pts.length<16){state.pts.push([x,y]);draw();}};
+     const px=234+x*43,py=221-y*43,p=glossy(s,px,py,11,state.pts.some(z=>z[0]===x&&z[1]===y)?"#dc9861":"#6ebfb2");
+     p.style.cursor="pointer";p.setAttribute("tabindex","0");p.setAttribute("role","button");p.setAttribute("aria-label","Peg "+x+", "+y);
+     const select=()=>{if(!state.pts.some(([a,b])=>a===x&&b===y)){state.pts.push([x,y]);draw();}};
      p.addEventListener("click",select);p.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select();}});
     }
-    if(state.pts.length>1){const p=state.pts.map(z=>(182+z[0]*69)+","+(49+z[1]*43));E("polyline",{"pointer-events":"none",points:p.join(" ")+(p.length>2?" "+p[0]:""),fill:p.length>2?"#b6e9d76a":"none",stroke:"#19718a","stroke-width":4},s);}
-    T(s,320,246,state.pts.length+" vertices selected");break;
+    if(state.pts.length>1){const p=state.pts.map(z=>(234+z[0]*43)+","+(221-z[1]*43));E("polyline",{"pointer-events":"none",points:p.join(" ")+(p.length>2?" "+p[0]:""),fill:p.length>2?"#b6e9d76a":"none",stroke:"#19718a","stroke-width":4},s);}
+    const shape=measure(state.pts);
+    T(s,520,75,state.pts.length+" vertices");
+    if(shape){T(s,520,108,"Area "+shape.area);T(s,520,141,"Perimeter "+shape.perimeter.toFixed(2))}
+    else if(state.pts.length>=3)T(s,520,108,"Check for crossings",13);break;
    }
    case "clock":{
     E('circle',{cx:320,cy:124,r:109,fill:'url(#dlBrass)',filter:'url(#dlShadow)'},s);
@@ -98,10 +118,13 @@ function addDefs(s) {
     }break;
    }
    case "line":{
-    T(s,320,27,"Start at "+state.start+" and jump "+state.jump,18);L(s,58,133,582,133);
-    for(let n=0;n<=10;n++){const x=80+n*48;L(s,x,125,x,142);if(n%2===0)T(s,x,164,n,13);}
-    L(s,80+48*state.start,97,80+48*(state.start+state.jump),97,"#de9556",5);
-    C(s,80+48*(state.start+state.jump),97,7,"#d57d4e");T(s,320,207,"Answer "+(state.start+state.jump),20);break;
+    const lo=state.kind==="Integers"?-10:0,hi=state.kind==="Tenths"?2:10;
+    const x=n=>55+530*(n-lo)/(hi-lo),fmt=n=>hi===2?n.toFixed(1):n;
+    const end=state.start+state.jump;
+    L(s,55,133,585,133);
+    for(let j=0;j<=10;j++){let n=lo+(hi-lo)*j/10;L(s,x(n),125,x(n),142);T(s,x(n),164,fmt(n),14)}
+    T(s,320,35,fmt(state.start)+(state.jump<0?" − ":" + ")+fmt(Math.abs(state.jump))+" = "+fmt(end),20);
+    L(s,x(state.start),97,x(end),97,"#de9556",5);C(s,x(state.start),97,6);C(s,x(end),97,8,"#d57d4e");break;
    }
    case "pieces":{
     const a=[state.hundreds,state.tens,state.ones];T(s,320,27,a[0]*100+a[1]*10+a[2]+" = "+a[0]+" hundreds, "+a[1]+" tens, "+a[2]+" ones",18);
@@ -140,21 +163,44 @@ function addDefs(s) {
   const canvas=document.createElement("canvas");canvas.width=720;canvas.height=300;canvas.className="discovery-whiteboard";canvas.setAttribute("aria-label","Math freehand drawing area");host.append(canvas);
   const ctx=canvas.getContext("2d");if(!ctx)return;ctx.fillStyle="#fff";ctx.fillRect(0,0,720,300);ctx.strokeStyle="#226980";ctx.lineWidth=4;ctx.lineCap="round";let on=false;
   const coord=e=>{const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*720/r.width,(e.clientY-r.top)*300/r.height];};
-  canvas.addEventListener("pointerdown",e=>{on=true;const p=coord(e);ctx.beginPath();ctx.moveTo(p[0],p[1]);canvas.setPointerCapture?.(e.pointerId);});
-  canvas.addEventListener("pointermove",e=>{if(on){const p=coord(e);ctx.lineTo(p[0],p[1]);ctx.stroke();}});
+  const history=[];let shape="Pen",start;
+  const restore=()=>{if(history.length)ctx.putImageData(history.at(-1),0,0)};
+  for(const color of ["teal","crimson","navy","black"])p.append(B(color,()=>{ctx.strokeStyle=color;shape="Pen"}));
+  for(const name of ["Pen","Eraser","Ruler","Rectangle","Circle"])p.append(B(name,()=>shape=name));
+  p.append(B("Undo",()=>{restore();history.pop()}));
+  canvas.addEventListener("pointerdown",e=>{if(on)return;
+   history.push(ctx.getImageData(0,0,720,300));if(history.length>15)history.shift();
+   start=coord(e);on=true;const p=coord(e);ctx.beginPath();ctx.moveTo(p[0],p[1]);canvas.setPointerCapture?.(e.pointerId);});
+  canvas.addEventListener("pointermove",e=>{if(on){const p=coord(e);ctx.save();
+   if(shape==="Pen"||shape==="Eraser"){if(shape==="Eraser"){ctx.lineWidth=20;ctx.strokeStyle="white"}ctx.lineTo(...p)}
+   else{restore();ctx.beginPath();const [x,y]=start,w=p[0]-x,h=p[1]-y;
+    if(shape==="Ruler"){ctx.moveTo(x,y);ctx.lineTo(...p)}
+    if(shape==="Rectangle")ctx.rect(x,y,w,h);
+    if(shape==="Circle")ctx.arc(x,y,Math.hypot(w,h),0,Math.PI*2)}
+   ctx.stroke();ctx.restore();}});
   ["pointerup","pointercancel","pointerleave"].forEach(t=>canvas.addEventListener(t,()=>on=false));
  }
- function draw(){const stage=$("discoveryStage");stage.replaceChildren();if(tool==="money"){stage.innerHTML=mqMoney(gradeNow());return}if(tool==="whiteboard"){whiteboard(stage);return;}const s=E("svg",{viewBox:"0 0 640 254",role:"img","aria-label":names[tool]+" model"},stage);svgModel(s);}
+ function draw(){const stage=$("discoveryStage");stage.replaceChildren();if(tool==="money"){stage.innerHTML=mqMoney(gradeNow());return}if(tool==="whiteboard"){whiteboard(stage);return;}const s=E("svg",{viewBox:"0 0 640 254",role:"img","aria-label":names[tool]+" model"},stage);svgModel(s);
+ if(tool==="geoboard"){
+  const m=measure(state.pts),note=document.createElement("p");
+  note.textContent=(+gradeNow()>=5?state.pts.map(p=>"("+p.join(", ")+")").join(" → "):"")+(m?" • Side lengths "+m.sides.map(x=>+x.toFixed(2)).join(", ")+" units":"");
+  stage.append(note)
+ }}
  function controls(){
   const box=$("discoveryControls");box.replaceChildren();
   switch(tool){
    case "fractions":S("Denominator",2,12,"den");S("Numerator",0,12,"num");break;
-   case "geoboard":box.append(B("Clear pegs",()=>{state.pts=[];draw();}));break;
+   case "geoboard":box.append(B("Undo last peg",()=>{state.pts.pop();draw()}),B("Clear pegs",()=>{state.pts=[];draw();}));break;
    case "clock":S("Hours",1,12,"hour");if(!["K","1"].includes(gradeNow()))S("Minutes",0,gradeNow()==="2"?30:55,"minute",gradeNow()==="2"?30:5);break;
    case "vocabulary":box.append(B("Previous",()=>{state.term=(state.term+9)%10;draw();}),B("Next card",()=>{state.term=(state.term+1)%10;draw();}));break;
    case "chart":S("Highlight every",2,12,"multiple");box.append(B("Clear marks",()=>{state.marked=[];draw();}));break;
    case "frames":S("Counters",0,20,"count");break;
-   case "line":S("Starting number",0,5,"start");S("Jump",0,5,"jump");break;
+   case "line":{
+    for(const kind of ["Addition","Subtraction",...(+gradeNow()>=4?["Tenths"]:[]),...(+gradeNow()>=6?["Integers"]:[])])
+     box.append(B(kind,()=>{state={kind,start:kind==="Subtraction"?7:1,jump:0};controls();draw()}));
+    const decimal=state.kind==="Tenths",signed=state.kind==="Integers",left=state.kind==="Subtraction",step=decimal?0.1:1;
+    S("Starting number",signed?-5:left?5:0,decimal?1:left?10:5,"start",step);
+    S("Jump",decimal?-1:signed||left?-5:0,decimal?1:left?0:5,"jump",step);break;}
    case "pieces":S("Hundreds",0,9,"hundreds");S("Tens",0,9,"tens");S("Ones",0,9,"ones");break;
    case "rack":S("Selected beads",0,20,"count");break;
    case "products":S("Rows",1,10,"rows");S("Columns",1,12,"cols");break;
@@ -170,6 +216,22 @@ function addDefs(s) {
   $("discoveryQuestion").textContent=window.MQC_formatNumberGroups(q.question.split("\n")[0]);renderQuestionVisual(q,$("labModel"));$("discoveryScore").textContent=score+" / "+index+" correct";
   $("discoveryNext").hidden=true;$("discoveryFeedback").replaceChildren();
   const holder=$("discoveryAnswers");holder.replaceChildren();
+  const g=+gradeNow()||0;
+  const tasks={
+   fractions:g>=3?["Shade three quarters using four equal parts.",()=>state.num===3&&state.den===4]:["Shade one half using two equal parts.",()=>state.num===1&&state.den===2],
+   pieces:g>=3?["Build 245 with base-ten blocks.",()=>state.hundreds===2&&state.tens===4&&state.ones===5]:["Build 14 with blocks.",()=>100*state.hundreds+10*state.tens+state.ones===14],
+   clock:["Set the clock to "+(g>=3?"4:15":g===2?"4:30":"4:00")+".",()=>state.hour===4&&state.minute===(g>=3?15:g===2?30:0)],
+   geoboard:g>=4&&["Plot a rectangle of area 12 square units.",()=>{const m=measure(state.pts);return m?.rectangle&&m.area===12}]
+  };
+  if(index===0&&tasks[tool]){
+   const [prompt,check]=tasks[tool];$("labModel").replaceChildren();$("discoveryQuestion").textContent=prompt;
+   holder.append(B("Check my model",()=>{
+    if(answered)return;answered=true;const right=check();if(right)score++;
+    marks.push({level:"Apply",right});holder.replaceChildren();
+    $("discoveryFeedback").textContent=right?"Correct!":({clock:"Check both hands. Each number represents five minutes for the long hand.",pieces:"Read hundreds, tens and ones from left to right.",fractions:"The denominator counts equal parts. The numerator counts shaded parts.",geoboard:"Try joining the four corners of a 3 by 4 rectangle in order."})[tool];
+    $("discoveryScore").textContent=score+" / 1 correct";$("discoveryNext").hidden=false;$("discoveryNext").textContent="Next question";
+   }));return
+  }
   // Randomise option positions per question while tracking the original correct answer.
   // Fisher-Yates shuffles all choices, so scoring remains accurate after reordering.
   const shuffled=q.options.map((text,originalIndex)=>({text,originalIndex}));

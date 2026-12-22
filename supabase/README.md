@@ -53,5 +53,15 @@ The pilot remains free. The USD catalogue in `mqc_usd_checkout` drives PayPal. T
 - `mqc_cpea_results` permits individual learners to read their own completed rounds, and teachers to read only results belonging to students in their own class. The website displays these in the teacher dashboard and offers a separate CPEA CSV.
 - `mqc_individual_students` and `mqc_register_individual_student` allow direct individual Student subscribers to register without a teacher code. They are restricted to CPEA Practice rather than the original classroom scoring workflow.
 - Every Teacher account is limited to **35 enrolled students**, regardless of subscription or free pilot; an active School plan is limited to **400 students across classes whose teachers are explicitly assigned to the school**. Existing pilot accounts retain ordinary login behavior, but do not unlock CPEA unless covered by a subscription.
-- `mqc_school_teacher_memberships` is an admin-only association table. School links and payments must be independently verified before a trusted operator creates them. This is not a self-service school console yet.
+- `mqc_school_teacher_memberships` is an admin-only association table. An active school owner can manage links by teacher ID through mqc_school_panel. The database checks plan ownership and seats.
 - The previous public CPEA JSON was deleted from the current GitHub branch, but historical commits may still contain the old material; access gating protects the current Supabase bank, not public Git history.
+
+## Classroom and retention
+
+The classroom migration restricts publishing to the teacher of the current class. Each assignment counts any matching graded round submitted since publication, including matching practice started outside the checklist. Identical open assignments can share a completion. Due dates are reminders. Mastery uses the report window and current form composition. Practice logs remain unverified.
+
+The administrator console previews records older than 12 months across all classes. Typing the displayed confirmation deletes those activity, assessment and CPEA rows. No automatic purge runs. Clearing personal activity retains graded assessments and login details. Email recovery requires the production site URL in Supabase Auth redirects.
+
+## PayPal notifications
+
+Register https://szuszyrcnyfpjhgdlhmm.supabase.co/functions/v1/mqc-paypal-webhook on the corresponding live PayPal app for PAYMENT.CAPTURE.REFUNDED, PAYMENT.CAPTURE.REVERSED and CUSTOMER.DISPUTE.RESOLVED. Set MQC_PAYPAL_WEBHOOK_ID in Supabase secrets. The handler checks the signature with PayPal and fetches the event before cancelling active subscriptions matching a capture. Any refund including a partial refund cancels access. Buyer-favour resolutions also cancel access. The function returns 503 until live checkout and the webhook ID are configured. Reconcile out-of-order events against PayPal before launch.

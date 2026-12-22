@@ -9,3 +9,14 @@ $("signin").addEventListener("submit",e=>{e.preventDefault();run(async()=>{const
 $("refresh").onclick=()=>run(load);
 $("toggle").onclick=()=>{if(typeof pilot!=="boolean"||!confirm("Confirm "+(pilot?"disabling":"enabling")+" free CPEA pilot access?"))return;run(async()=>{await request("/rest/v1/rpc/mqc_console_set_pilot",{p_enabled:!pilot});await load();});};
 $("logout").onclick=()=>run(async()=>{try{await request("/auth/v1/logout",{});}finally{clear();}});
+
+$("retention").onclick=()=>run(async()=>{
+ const path="/rest/v1/rpc/mqc_retention", {count,cutoff}=await request(path,{});
+ const note=$("retentionResult");
+ note.textContent=count+" practice, assessment and CPEA records before "+new Date(cutoff).toLocaleString();
+ if(!count)return;
+ const phrase="PURGE "+count;
+ if(prompt(note.textContent+". Permanently delete across all classes? Type "+phrase)!==phrase)return;
+ const result=await request(path,{confirmation:phrase});
+ note.textContent=result.count+" records deleted.";await load();
+});

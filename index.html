@@ -7,17 +7,17 @@
   <meta name="description" content="Math Quest Caribbean: primary mathematics practice for Kindergarten to Grade 6.">
   <title>Math Quest Caribbean</title>
   <link rel="stylesheet" href="styles.css?v=13">
-  <script src="online.js?v=review3" defer></script>
-  <script src="number-display-format.js?v=review3" defer></script>
-  <script src="question-visuals.js?v=review3" defer></script>
+  <script src="online.js?v=6" defer></script>
+  <script src="number-display-format.js?v=6" defer></script>
+  <script src="question-visuals.js?v=6" defer></script>
   <script defer src="practice-quality.js?v=1"></script>
-  <script src="app.js?v=review3" defer></script>
-  <script src="discovery-lab.js?v=art4" defer></script>
-  <script src="cpea-diagrams.js?v=review3" defer></script>
+  <script src="app.js?v=6" defer></script>
+  <script src="discovery-lab.js?v=6" defer></script>
+  <script src="cpea-diagrams.js?v=6" defer></script>
   <script defer src="cpea-codes.js"></script>
-  <script src="cpea-practice.js?v=review3" defer></script>
-  <script src="basic-math-skill.js?v=review3" defer></script>
-  <script src="advanced-challenge.js?v=review3" defer></script>
+  <script src="cpea-practice.js?v=6" defer></script>
+  <script src="basic-math-skill.js?v=6" defer></script>
+  <script src="advanced-challenge.js?v=6" defer></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap');
 #loginView:not(.hidden){display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,4vw,44px);max-width:1200px;width:100%;box-sizing:border-box;margin:24px auto;padding:clamp(16px,3vw,36px);align-items:start;background:#f1fbf7;color:#183e46;font-family:Nunito,system-ui,sans-serif}
@@ -38,11 +38,11 @@
 #loginView:not(.hidden):not(.guest-open) ~ #cpeaPractice,#loginView:not(.hidden):not(.guest-open) ~ #basicMathSkill{display:none}
 @media(max-width:760px){#loginView:not(.hidden){grid-template-columns:1fr}.welcome-auth{grid-row:1}}
 </style>
-<script src="validation/arcade-validator.js?v=review3" defer></script>
-<script src="arcade-art.js?v=art4" defer></script>
-<script src="math-arcade.js?v=art4" defer></script>
-<script src="section-tabs.js?v=review3" defer></script>
-<script defer src="codes.js?v=review3"></script><script defer src="missions.js?v=review3"></script><script defer src="pilot.js?v=3"></script>
+<script src="validation/arcade-validator.js?v=6" defer></script>
+<script src="arcade-art.js?v=6" defer></script>
+<script src="math-arcade.js?v=6" defer></script>
+<script src="section-tabs.js?v=6" defer></script>
+<script defer src="codes.js?v=6"></script><script defer src="missions.js?v=6"></script><script defer src="pilot.js?v=3"></script>
 <style>
 #loginView [hidden],#basicMathSkill [hidden]{display:none!important}
 body:has(#loginView:not(.hidden)) .site-header{display:none}
@@ -56,7 +56,7 @@ body:has(#loginView:not(.hidden)) .site-header{display:none}
 #loginView.guest-open~#workspace :is(.session-bar,#testMode,#advMode,#advGradeHelp,.journey-panel,#teacherView,#advMode:checked){display:none!important}
 #loginView.guest-open~#workspace label:has(#advMode){display:none!important}
 #labModel svg,#answers svg,#questionVisual svg{max-width:100%;height:auto}
-</style></head>
+</style><script defer src="classroom.js?v=6"></script></head>
 <body>
   <header class="site-header">
     <div class="section-banner homepage-banner" role="img" aria-label="Math Quest Caribbean homepage banner"><img src="assets/banners/math-quest-caribbean.webp?v=2" alt="Math Quest Caribbean: tropical island mathematics learning across the Eastern Caribbean" width="2048" height="768" fetchpriority="high"></div>
@@ -272,19 +272,20 @@ body:has(#loginView:not(.hidden)) .site-header{display:none}
 
     <section id="teacherView" class="panel teacher-panel hidden">
       <p class="eyebrow">YOUR CARIBBEAN CLASSROOM</p><h2>🏝️ Teacher island headquarters</h2><div class="class-code-box"><p>Your class code</p><strong id="classCodeDisplay"></strong><button id="copyClassCode" class="secondary-button" type="button">Copy class code</button><p id="copyNotice" aria-live="polite"></p><p>Share this code with students so they can join your class from any supported device.</p></div>
-      <p class="muted">This is a reporting dashboard with a separate, non-publishing activity preview. Completed rounds are saved to the online classroom database and linked to authenticated student accounts.</p>
+      <p class="muted">Preview an activity or publish it to your class. A matching round finished after publication counts as completion. Completed rounds are saved to the online classroom database and linked to authenticated student accounts.</p>
       <div class="teacher-grid">
         <label>Assessment title<input id="assessTitle" type="text" value="Mathematics practice" maxlength="80"></label>
         <label>Grade<select id="assessGrade"><option>Kindergarten</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option></select></label>
         <label>Content strand<select id="assessStrand"><option>Number Sense</option><option>Understanding Measurement</option><option>Geometric Thinking</option><option>Data Handling</option></select></label>
       </div>
+      <label>Focus<select id="taskSub"></select></label><label>Mode<select id="taskMode"><option value="test">Formal</option><option value="game">Game</option></select></label><label>Due date (optional)<input id="taskDue" type="date"></label><button id="publishTask" class="primary-button">Publish to class</button>
       <button id="previewAssessment" class="primary-button" type="button">Preview activity</button>
       <p id="assignmentNotice" class="feedback" aria-live="polite"></p>
       <section class="local-report"><h3>Online class performance report</h3><button id="refreshReport" class="secondary-button" type="button">Refresh class results</button><p id="reportSummary"></p><div id="report"></div><h3>Student assessment records</h3><p id="studentCounts"></p><div class="report-scroll"><table class="assessment-table"><thead><tr><th>Student name</th><th>Grade</th><th>Assessment</th><th>Mode</th><th>Score</th><th>Percentage</th><th>Correct by provisional Bloom level</th><th>Date</th></tr></thead><tbody id="assessmentRows"></tbody></table></div><button id="exportReport" class="secondary-button" type="button">Download CSV report</button><section class="cpea-teacher-results"><h3>CPEA Practice results</h3><p id="cpeaReportSummary" aria-live="polite">Loading completed practice results…</p><div class="report-scroll"><table class="assessment-table"><thead><tr><th>Student</th><th>Strand</th><th>Correct</th><th>Percentage</th><th>Date</th></tr></thead><tbody id="cpeaAssessmentRows"></tbody></table></div><button id="cpeaExportReport" class="secondary-button" type="button">Download CPEA CSV</button></section></section><div class="notice"><strong>Prototype limitation</strong><p>Online results are stored in Supabase. Classroom students use a nickname, class code and private password. Teacher self-registration is available for pilot testing only. Do not enrol real children until school approval and privacy review.</p></div>
     </section>
   </div></main>
   <footer><p>Math Quest Caribbean · OECS Mathematics · Kindergarten–Grade 6</p><p>Four content strands supported by five mathematical processes.</p></footer>
-<script src="avatar-builder.js?v=review3" data-brand="Math Quest" data-storage="mqc-avatar-v1"></script>
+<script src="avatar-builder.js?v=6" data-brand="Math Quest" data-storage="mqc-avatar-v1"></script>
 <script>document.getElementById('guestPractice').addEventListener('click',function(){document.getElementById('loginView').classList.add('guest-open');document.getElementById('workspace').classList.remove('hidden');document.getElementById('studentView').classList.remove('hidden');document.getElementById('gameMode').click();document.querySelector('.mq-tabs').scrollIntoView();});document.getElementById('logout').addEventListener('click',function(){document.getElementById('loginView').classList.remove('guest-open');});</script>
 </body>
 </html>

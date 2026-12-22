@@ -113,6 +113,14 @@ const MQC_API = (() => {
   }
   async function cpeaSubmit(strand,answers){return rpc("mqc_cpea_submit",{p_strand:strand,p_answers:answers});}
   return {
+    classwork:task=>rpc('mqc_classwork',{task:task||null}),
+    school:(change='',member=null)=>rpc('mqc_school_panel',{change,member}),
+    clearActivity:confirmation=>rpc('mqc_clear_activity',{confirmation}),
+    recover:email=>request('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',body:{email}}),
+    reset:async(token,password)=>{
+      const r=await fetch(base+'/auth/v1/user',{method:'PUT',headers:{apikey:key,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({password})});
+      if(!r.ok)throw Error('Could not change password. Request a new link or choose a stronger password.');
+    },
     checkout: body=>request("/functions/v1/mqc-paypal",{auth:true,method:"POST",body}),
     createPupil: body=>request('/functions/v1/mqc-class-student',{auth:true,method:'POST',body}),
     activity: body=>request('/rest/v1/mqc_activity',{auth:true,method:'POST',body}),

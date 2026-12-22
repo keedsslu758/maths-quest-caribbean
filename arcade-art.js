@@ -581,7 +581,7 @@
     c.textAlign = 'center';
     c.textBaseline = 'middle';
     c.fillStyle = '#ffffff';
-    c.fillText((m === 'shop' ? 'EC$' : '') + o.n, 0, 1, badgeW - 6);
+    c.fillText(o.label ?? ((m === 'shop' ? 'EC$' : '') + o.n), 0, 1, badgeW - 6);
 
     c.restore();
   }
