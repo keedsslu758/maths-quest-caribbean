@@ -7,7 +7,7 @@ create table public.mqc_usd_checkout(
 alter table public.mqc_usd_checkout enable row level security;
 revoke all on public.mqc_usd_checkout from anon,authenticated;
 grant select on public.mqc_usd_checkout to service_role;
-insert into public.mqc_usd_checkout(code,price_minor,term_months) values ('student',900,9),('teacher',5600,12),('school',18500,12);
+insert into public.mqc_usd_checkout(code,price_minor,term_months) values ('student',1000,9),('teacher',5600,12),('school',18500,12);
 create unique index mqc_capture_once on public.mqc_subscriptions(provider_subscription_id) where provider='paypal-v2';
 create function public.mqc_activate_capture(p_account uuid,p_plan text,p_capture text,p_cents int) returns void language plpgsql set search_path='' as $$
 declare months int; expiry timestamptz;

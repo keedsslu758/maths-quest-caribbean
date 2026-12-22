@@ -143,7 +143,7 @@ async function checkout(plan){
  await window.paypal.Buttons({createOrder:async()=>(await call('create')).id,onApprove:data=>verify(data.orderID),onError:()=>{status.textContent='Check your PayPal activity before retrying.'}}).render(box)
  }catch(e){status.textContent=e.message}
 }
-for(const [plan,label] of [['student','Student · US$9 / 9 months'],['teacher','Teacher · US$56 / year · 35 students'],['school','School · US$185 / year · 400 students']]){
+for(const [plan,label] of [['student','Student · US$10 / 9 months'],['teacher','Teacher · US$56 / year · 35 students'],['school','School · US$185 / year · 400 students']]){
  button('plans',label,()=>checkout(plan)).className='primary-button';
 }
 node('logout').addEventListener('click',()=>{node('paymentButtons').replaceChildren();node('paymentStatus').textContent=''});
