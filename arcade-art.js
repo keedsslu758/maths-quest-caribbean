@@ -1,1 +1,590 @@
-(()=>{'use strict';const W=800,H=420;function grad(c,x,y,X,Y,st){let g=c.createLinearGradient(x,y,X,Y);st.forEach((v,i)=>g.addColorStop(i/(st.length-1),v));return g}function ellipse(c,x,y,rx,ry,color){c.fillStyle=color;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill()}function path(c,pts,color){c.fillStyle=color;c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill()}function rect(c,x,y,w,h,r,color){c.fillStyle=color;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}function rng(seed){return ()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}function palm(c,x,y,h){c.save();c.translate(x,y);c.strokeStyle='#79523a';c.lineWidth=h*.075;c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(-h*.13,-h*.55,h*.08,-h);c.stroke();for(let i=0;i<8;i++){c.save();c.translate(h*.08,-h);c.rotate(i*Math.PI/4);c.fillStyle=i%2?'#226c45':'#398d51';c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(h*.38,-h*.19,h*.58,h*.08);c.quadraticCurveTo(h*.28,-h*.02,0,0);c.fill();c.restore()}c.restore()}const cache={};function backdrop(m,scale){const key=m+':'+scale;if(cache[key])return cache[key];let b=document.createElement('canvas');b.width=W*scale;b.height=H*scale;let c=b.getContext('2d');c.scale(scale,scale);let r=rng(42);if(['space','blast'].includes(m)){c.fillStyle=grad(c,0,0,800,420,['#050c23','#263052','#10122c']);c.fillRect(0,0,W,H);for(let i=0;i<12;i++){let x=r()*W,y=r()*H,g=c.createRadialGradient(x,y,0,x,y,120);g.addColorStop(0,i%2?'#7541aa35':'#258fba35');g.addColorStop(1,'#00000000');c.fillStyle=g;c.fillRect(x-120,y-120,240,240)}for(let i=0;i<220;i++){let x=r()*W,y=r()*H;ellipse(c,x,y,r()*1.5+.3,r()*1.5+.3,i%4?'#dceaff':'#ffe0ad')}let g=c.createRadialGradient(630,95,5,660,125,90);g.addColorStop(0,'#f4d4a1');g.addColorStop(.55,'#9b6a83');g.addColorStop(1,'#24243e');ellipse(c,660,125,83,83,g);return cache[key]=b}c.fillStyle=grad(c,0,0,0,420,['#2789c1','#a9e6ed','#fff1c9']);c.fillRect(0,0,W,H);ellipse(c,690,75,38,38,'#fff2c0');for(let i=0;i<9;i++){let x=r()*W,y=45+r()*65;ellipse(c,x,y,40,9,'#ffffff77');ellipse(c,x+20,y-8,24,12,'#ffffff66')}c.fillStyle=grad(c,0,150,0,340,['#42b8c5','#0b778b']);c.fillRect(0,150,W,190);for(let i=0;i<65;i++){let x=r()*W,y=160+r()*165;c.fillStyle='#d7ffff55';c.fillRect(x,y,8+r()*35,1)}for(const [x,y,w] of [[145,65,180],[340,100,210]]){path(c,[[x-w,300],[x-w*.6,220],[x-25,y+45],[x,y],[x+25,y+25],[x+w*.6,240],[x+w,300]],grad(c,x-w,0,x+w,0,['#164e48','#44896b','#215d4d']));path(c,[[x,y],[x+25,y+25],[x+w*.6,240],[x+w,300],[x+30,280]],'#123f3c55')}if(m==='fly'||m==='jump'||m==='odd'){for(let i=0;i<110;i++){let x=r()*W,y=255+r()*110;ellipse(c,x,y,15+r()*32,10+r()*19,['#245f43','#377d46','#53994f','#174f3d'][i%4])}}c.fillStyle=grad(c,0,345,0,420,['#e6cb87','#a77b48']);c.fillRect(0,345,W,75);for(let i=0;i<350;i++){let x=r()*W,y=350+r()*70;ellipse(c,x,y,1+r()*2,1,'#765e3c35')}if(m==='race'){c.fillStyle=grad(c,0,0,0,420,['#52606b','#222e38']);c.fillRect(40,0,720,420);for(let x of [40,760]){c.fillStyle='#f4d568';c.fillRect(x-3,0,6,420)}for(let x of [280,520])for(let y=0;y<420;y+=65){c.fillStyle='#e8ecee';c.fillRect(x-2,y,4,32)}}else{palm(c,35,365,160);palm(c,765,365,190);if(m==='shop'){for(let x of [80,340,600]){rect(c,x,110,120,90,4,'#95613d');for(let j=0;j<6;j++)rect(c,x+j*20,100,20,25,2,j%2?'#fff3c4':'#d86d43');for(let j=0;j<7;j++)ellipse(c,x+10+j*16,165,8,8,j%2?'#f5ae35':'#6caa45')}}}return cache[key]=b}function actor(c,m,p,t){c.save();c.translate(p.x,p.y);ellipse(c,0,18,22,6,'#00000040');if(m==='space'||m==='blast'){if(m==='space')c.rotate(p.a+Math.PI/2);path(c,[[-8,15],[0,31+Math.sin(t/70)*5],[8,15]],'#ffb33b');path(c,[[0,-27],[-18,17],[-7,12],[0,18],[7,12],[18,17]],grad(c,-18,0,18,0,['#627b98','#f1f6ff','#6888a6']));ellipse(c,0,-5,6,10,'#27b7d8')}else if(m==='race'){rect(c,-18,-28,36,56,10,grad(c,-18,0,18,0,['#8e182c','#ff6550','#9b1628']));for(let x of [-20,13])for(let y of [-19,11])rect(c,x,y,7,13,3,'#17222b');rect(c,-12,-12,24,19,5,'#173f58');rect(c,-12,12,24,6,2,'#ffc16b')}else if(m==='fly'){let flap=Math.sin(t/85)*13;ellipse(c,0,0,18,12,'#438c45');path(c,[[-5,0],[-26,-18-flap],[-18,9],[0,9]],'#266d54');path(c,[[5,0],[26,-18-flap],[18,9],[0,9]],'#2d8060');ellipse(c,12,-9,10,11,'#356e9c');ellipse(c,16,-9,2,2,'#fff');path(c,[[20,-8],[29,-4],[20,1]],'#d9b674');path(c,[[-12,5],[-28,19],[-18,0]],'#a54a38')}else{let swing=Math.sin(t/100)*5;for(let x of [-7,7]){c.strokeStyle='#294960';c.lineWidth=7;c.beginPath();c.moveTo(x,5);c.lineTo(x+swing*(x<0?1:-1),19);c.stroke()}rect(c,-12,-12,24,23,8,'#f2a83c');ellipse(c,0,-21,12,13,'#a76b43');ellipse(c,0,-27,12,7,'#302a27');ellipse(c,4,-20,2,2,'#292929')}c.restore()}function item(c,m,o,t){c.save();c.translate(o.x,o.y);ellipse(c,0,25,m==='chest'||m==='shop'?75:28,7,'#00000035');if(m==='space'){let r=rng(o.n+5),pts=Array.from({length:11},(_,i)=>{let a=i*Math.PI*2/11,d=27+r()*5;return [Math.cos(a)*d,Math.sin(a)*d]});path(c,pts,grad(c,-25,-25,25,25,['#b3a49b','#716e78','#3d4353']));for(let i=0;i<5;i++)ellipse(c,r()*35-17,r()*35-17,4+r()*4,3,'#4d4d5b')}else if(m==='jump'){ellipse(c,0,0,28,28,'#a76a16');ellipse(c,0,-2,25,25,grad(c,-20,-20,20,20,['#fff0a0','#e9b33e','#b47b1a']))}else if(m==='chest'){rect(c,-80,-25,160,50,9,grad(c,0,-25,0,25,['#a96732','#663a23']));for(let x of [-65,65])rect(c,x-5,-25,10,50,2,'#e6b64b');rect(c,-9,-6,18,17,3,'#f7ce65')}else if(m==='fly'){ellipse(c,0,0,29,25,grad(c,-20,-20,20,20,['#ffd477','#f08a38','#b64d24']));path(c,[[0,-23],[20,-32],[10,-20]],'#4d9747')}else if(m==='odd'){rect(c,-30,-25,60,50,17,grad(c,0,-25,0,25,['#9bcf65','#347c59']));ellipse(c,-15,-15,5,6,'#fff');ellipse(c,15,-15,5,6,'#fff')}else{rect(c,m==='shop'?-80:-30,-25,m==='shop'?160:60,50,10,grad(c,0,-25,0,25,['#278ba3','#12405e']));}rect(c,m==='shop'||m==='chest'?-56:-24,-12,m==='shop'||m==='chest'?112:48,26,6,'#122a40e8');c.font='bold 20px system-ui';c.textAlign='center';c.fillStyle='#fff';c.fillText((m==='shop'?'EC$':'')+o.n,0,8);c.restore()}window.MQArcadeArt={backdrop,actor,item};})();
+(() => {
+  'use strict';
+
+  const W = 800;
+  const H = 420;
+  const cache = new Map();
+
+  function grad(c, x, y, X, Y, stops) {
+    const g = c.createLinearGradient(x, y, X, Y);
+    stops.forEach((v, i) => g.addColorStop(i / (stops.length - 1), v));
+    return g;
+  }
+
+  function rgrad(c, x0, y0, r0, x1, y1, r1, stops) {
+    const g = c.createRadialGradient(x0, y0, r0, x1, y1, r1);
+    stops.forEach((v, i) => g.addColorStop(i / (stops.length - 1), v));
+    return g;
+  }
+
+  function ellipse(c, x, y, rx, ry, fill, stroke, lw) {
+    c.beginPath();
+    c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    if (fill) {
+      c.fillStyle = fill;
+      c.fill();
+    }
+    if (stroke) {
+      c.strokeStyle = stroke;
+      c.lineWidth = lw || 1.5;
+      c.stroke();
+    }
+  }
+
+  function path(c, pts, fill, stroke, lw) {
+    c.beginPath();
+    pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+    c.closePath();
+    if (fill) {
+      c.fillStyle = fill;
+      c.fill();
+    }
+    if (stroke) {
+      c.strokeStyle = stroke;
+      c.lineWidth = lw || 1.5;
+      c.stroke();
+    }
+  }
+
+  function rect(c, x, y, w, h, r, fill, stroke, lw) {
+    c.beginPath();
+    c.roundRect(x, y, w, h, r);
+    if (fill) {
+      c.fillStyle = fill;
+      c.fill();
+    }
+    if (stroke) {
+      c.strokeStyle = stroke;
+      c.lineWidth = lw || 1.5;
+      c.stroke();
+    }
+  }
+
+  function rng(seed) {
+    return () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+  }
+
+  /* Realistic curved segmented coconut palm with feathered fronds & coconuts */
+  function palm(c, x, y, h, lean = 1) {
+    c.save();
+    c.translate(x, y);
+
+    const topX = lean * h * 0.14;
+    const topY = -h;
+
+    // Ground shadow
+    ellipse(c, lean * 12, 4, h * 0.22, h * 0.05, 'rgba(20, 35, 25, 0.22)');
+
+    // Curved trunk with bark rings
+    const steps = 14;
+    for (let i = 0; i < steps; i++) {
+      const t0 = i / steps;
+      const t1 = (i + 1) / steps;
+      const bx0 = lean * h * 0.14 * Math.pow(t0, 1.5) - lean * h * 0.04 * Math.sin(t0 * Math.PI);
+      const by0 = -h * t0;
+      const bx1 = lean * h * 0.14 * Math.pow(t1, 1.5) - lean * h * 0.04 * Math.sin(t1 * Math.PI);
+      const by1 = -h * t1;
+      const w0 = h * (0.068 - t0 * 0.036);
+      const w1 = h * (0.068 - t1 * 0.036);
+
+      c.fillStyle = grad(c, bx0 - w0, by0, bx0 + w0, by0, ['#553624', '#8e6244', '#4a2e1d']);
+      c.beginPath();
+      c.moveTo(bx0 - w0 * 0.5, by0);
+      c.lineTo(bx0 + w0 * 0.5, by0);
+      c.lineTo(bx1 + w1 * 0.5, by1);
+      c.lineTo(bx1 - w1 * 0.5, by1);
+      c.closePath();
+      c.fill();
+    }
+
+    // Coconuts cluster
+    for (const [cx, cy] of [[-5, 6], [4, 7], [0, 11]]) {
+      ellipse(c, topX + cx, topY + cy, h * 0.038, h * 0.042, rgrad(c, topX + cx - 2, topY + cy - 2, 1, topX + cx, topY + cy, h * 0.045, ['#8d6437', '#583b1c', '#33200d']));
+    }
+
+    // Feathered drooping fronds
+    const frondAngles = [-2.55, -2.05, -1.5, -0.85, -0.35, 0.2, 0.72, 2.85];
+    frondAngles.forEach((ang, idx) => {
+      c.save();
+      c.translate(topX, topY);
+      c.rotate(ang);
+      const len = h * (idx % 2 ? 0.56 : 0.48);
+
+      // Central spine
+      c.strokeStyle = idx % 2 ? '#5d8e3e' : '#4a7a33';
+      c.lineWidth = 2.2;
+      c.beginPath();
+      c.moveTo(0, 0);
+      c.quadraticCurveTo(len * 0.55, -len * 0.14, len, len * 0.18);
+      c.stroke();
+
+      // Leaflets along spine
+      for (let f = 0.12; f < 0.98; f += 0.065) {
+        const sx = len * f;
+        const sy = -len * 0.14 * 2 * f * (1 - f) + len * 0.18 * f * f;
+        const leafLen = len * 0.22 * Math.sin(f * Math.PI);
+        c.fillStyle = idx % 2
+          ? (f > 0.5 ? '#3d994e' : '#2b7a40')
+          : (f > 0.5 ? '#2f8245' : '#1e6336');
+        c.beginPath();
+        c.moveTo(sx, sy);
+        c.quadraticCurveTo(sx + 5, sy + leafLen * 0.55, sx - 2, sy + leafLen);
+        c.quadraticCurveTo(sx - 2, sy + leafLen * 0.45, sx, sy);
+        c.fill();
+      }
+      c.restore();
+    });
+
+    c.restore();
+  }
+
+  /* Volumetric soft cumulus cloud */
+  function cloud(c, x, y, s) {
+    c.save();
+    c.translate(x, y);
+    const puffs = [
+      [-32 * s, 4 * s, 22 * s, 11 * s],
+      [-10 * s, -4 * s, 28 * s, 15 * s],
+      [18 * s, -2 * s, 25 * s, 13 * s],
+      [38 * s, 5 * s, 18 * s, 9 * s]
+    ];
+    for (const [px, py, rx, ry] of puffs) {
+      ellipse(c, px, py + 4 * s, rx, ry, 'rgba(182, 215, 232, 0.45)');
+      ellipse(c, px, py, rx, ry, rgrad(c, px - rx * 0.2, py - ry * 0.4, 2, px, py, rx, ['#ffffff', '#f3fbff', '#d9eef7']));
+    }
+    c.restore();
+  }
+
+  /* Textured Piton-style volcanic peak with sunlight & atmospheric haze */
+  function piton(c, x, peakY, baseW) {
+    const baseY = 292;
+    const pts = [
+      [x - baseW, baseY],
+      [x - baseW * 0.62, baseY - (baseY - peakY) * 0.42],
+      [x - baseW * 0.2, peakY + 34],
+      [x, peakY],
+      [x + baseW * 0.16, peakY + 26],
+      [x + baseW * 0.58, baseY - (baseY - peakY) * 0.36],
+      [x + baseW, baseY]
+    ];
+    path(c, pts, grad(c, x - baseW, peakY, x + baseW, baseY, ['#4d9c73', '#2d7258', '#15443c']));
+
+    // Sunlit left ridge
+    path(c, [
+      [x - baseW * 0.55, baseY - (baseY - peakY) * 0.44],
+      [x - baseW * 0.2, peakY + 34],
+      [x, peakY],
+      [x - baseW * 0.06, baseY - 20],
+      [x - baseW * 0.48, baseY]
+    ], 'rgba(148, 224, 168, 0.22)');
+
+    // Deep shadow face on right
+    path(c, [
+      [x, peakY],
+      [x + baseW * 0.16, peakY + 26],
+      [x + baseW * 0.58, baseY - (baseY - peakY) * 0.36],
+      [x + baseW, baseY],
+      [x + baseW * 0.14, baseY]
+    ], 'rgba(10, 36, 40, 0.32)');
+  }
+
+  function backdrop(m, scale) {
+    const key = m + ':' + scale;
+    if (cache.has(key)) return cache.get(key);
+    // Bound canvas memory when switching games or changing quality.
+    if (cache.size >= 3) cache.delete(cache.keys().next().value);
+
+    const b = document.createElement('canvas');
+    b.width = Math.round(W * scale);
+    b.height = Math.round(H * scale);
+    const c = b.getContext('2d');
+    c.scale(b.width / W, b.height / H);
+    const r = rng(42);
+
+    /* ---- SPACE / BLAST ---- */
+    if (m === 'space' || m === 'blast') {
+      c.fillStyle = grad(c, 0, 0, W, H, ['#03081a', '#132046', '#0b0e24']);
+      c.fillRect(0, 0, W, H);
+
+      // Rich layered nebulae
+      for (let i = 0; i < 16; i++) {
+        const x = r() * W;
+        const y = r() * H;
+        const rad = 90 + r() * 110;
+        const g = c.createRadialGradient(x, y, 0, x, y, rad);
+        const col = i % 3 === 0 ? 'rgba(125, 68, 198, 0.18)' : i % 3 === 1 ? 'rgba(32, 165, 206, 0.18)' : 'rgba(232, 118, 92, 0.10)';
+        g.addColorStop(0, col);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = g;
+        c.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+      }
+
+      // Crisp multi-scale starfield with subtle diffraction flares
+      for (let i = 0; i < 240; i++) {
+        const x = r() * W;
+        const y = r() * H;
+        const rad = r() * 1.45 + 0.25;
+        const tint = ['#e6f2ff', '#ffe4b5', '#b9ecff', '#ffffff'][i % 4];
+        ellipse(c, x, y, rad, rad, tint);
+        if (i % 24 === 0) {
+          c.strokeStyle = 'rgba(255,255,255,0.45)';
+          c.lineWidth = 0.8;
+          c.beginPath();
+          c.moveTo(x - 6, y); c.lineTo(x + 6, y);
+          c.moveTo(x, y - 6); c.lineTo(x, y + 6);
+          c.stroke();
+        }
+      }
+
+      // Realistic lit ringed planetoid
+      c.save();
+      c.translate(655, 122);
+      const pg = c.createRadialGradient(-28, -28, 6, 0, 0, 88);
+      pg.addColorStop(0, '#ffe3b3');
+      pg.addColorStop(0.45, '#b67b87');
+      pg.addColorStop(0.82, '#3d3358');
+      pg.addColorStop(1, '#121329');
+      ellipse(c, 0, 0, 80, 80, pg);
+      // Atmospheric limb glow
+      ellipse(c, 0, 0, 81, 81, null, 'rgba(170, 224, 255, 0.22)', 2.5);
+      // Tilted planetary ring
+      c.rotate(-0.24);
+      c.strokeStyle = 'rgba(244, 214, 168, 0.35)';
+      c.lineWidth = 7;
+      c.beginPath();
+      c.ellipse(0, 0, 128, 22, 0, 0.12, Math.PI - 0.12);
+      c.stroke();
+      c.restore();
+
+      cache.set(key, b); return b;
+    }
+
+    /* ---- RACING HIGHWAY ---- */
+    if (m === 'race') {
+      // Tropical roadside grass shoulders
+      c.fillStyle = grad(c, 0, 0, 0, H, ['#2e7844', '#1d522f']);
+      c.fillRect(0, 0, W, H);
+      for (let i = 0; i < 120; i++) {
+        ellipse(c, r() * 55, r() * H, 12 + r() * 14, 8 + r() * 10, i % 2 ? '#3e9251' : '#25663b');
+        ellipse(c, 745 + r() * 55, r() * H, 12 + r() * 14, 8 + r() * 10, i % 2 ? '#3e9251' : '#25663b');
+      }
+
+      // Asphalt surface with subtle texture
+      c.fillStyle = grad(c, 45, 0, 755, 0, ['#2c3742', '#3f4d59', '#2b3540']);
+      c.fillRect(50, 0, 700, H);
+      for (let i = 0; i < 500; i++) {
+        c.fillStyle = i % 2 ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.08)';
+        c.fillRect(55 + r() * 690, r() * H, 2, 2);
+      }
+
+      // Alternating red/white racing kerbs
+      for (let y = 0; y < H; y += 28) {
+        const alt = (y / 28) % 2 === 0;
+        c.fillStyle = alt ? '#e24c3b' : '#f4f6f7';
+        c.fillRect(42, y, 10, 28);
+        c.fillRect(748, y, 10, 28);
+      }
+
+      // Double amber road edge lines
+      c.fillStyle = '#f5cf60';
+      c.fillRect(60, 0, 4, H);
+      c.fillRect(736, 0, 4, H);
+
+      // Lane markings scroll in the frame renderer.
+      cache.set(key, b); return b;
+    }
+
+    /* ---- TROPICAL CARIBBEAN COAST / RAINFOREST ---- */
+    // Warm sunlit sky gradient
+    c.fillStyle = grad(c, 0, 0, 0, 210, ['#1b7ec2', '#70cfe2', '#dff8f4']);
+    c.fillRect(0, 0, W, 210);
+
+    // Soft glowing tropical sun
+    const sun = rgrad(c, 688, 72, 4, 688, 72, 95, ['#fffbe0', 'rgba(255, 240, 175, 0.72)', 'rgba(255, 232, 160, 0)']);
+    ellipse(c, 688, 72, 95, 95, sun);
+    ellipse(c, 688, 72, 28, 28, '#fffdf0');
+
+    // Fluffy volumetric clouds
+    cloud(c, 130, 58, 0.9);
+    cloud(c, 420, 46, 1.05);
+    cloud(c, 595, 86, 0.75);
+
+    // Turquoise-to-deep-cobalt Caribbean Sea
+    c.fillStyle = grad(c, 0, 155, 0, 345, ['#57d0d6', '#1696aa', '#095f75']);
+    c.fillRect(0, 155, W, 190);
+
+    // Sunlit ocean wave glints
+    for (let i = 0; i < 95; i++) {
+      const wx = r() * W;
+      const wy = 162 + r() * 165;
+      const wlen = 12 + r() * 44;
+      c.fillStyle = wy < 210 ? 'rgba(255, 253, 224, 0.42)' : 'rgba(205, 255, 255, 0.28)';
+      c.fillRect(wx, wy, wlen, 1.4);
+    }
+
+    // Volcanic Pitons on the horizon + atmospheric mist
+    piton(c, 155, 62, 165);
+    piton(c, 335, 96, 190);
+    c.fillStyle = grad(c, 0, 235, 0, 295, ['rgba(220, 248, 245, 0)', 'rgba(220, 248, 245, 0.28)']);
+    c.fillRect(0, 235, W, 60);
+
+    // Lush rainforest canopy for fly / jump / odd
+    if (m === 'fly' || m === 'jump' || m === 'odd') {
+      for (let i = 0; i < 120; i++) {
+        const fx = r() * W;
+        const fy = 262 + r() * 88;
+        const fr = 16 + r() * 28;
+        ellipse(c, fx, fy, fr, fr * 0.68, rgrad(c, fx - 4, fy - 5, 2, fx, fy, fr, [
+          ['#5db158', '#338148', '#174c37'][i % 3],
+          '#113b2d'
+        ]));
+      }
+    }
+
+    // Wet shoreline foam & curved golden beach
+    c.fillStyle = grad(c, 0, 334, 0, H, ['#fff5d6', '#e7c981', '#ad7e47']);
+    c.beginPath();
+    c.moveTo(0, 342);
+    c.quadraticCurveTo(W * 0.5, 332, W, 346);
+    c.lineTo(W, H);
+    c.lineTo(0, H);
+    c.closePath();
+    c.fill();
+
+    // Surf foam edge
+    c.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+    c.lineWidth = 4;
+    c.beginPath();
+    c.moveTo(0, 341);
+    c.quadraticCurveTo(W * 0.5, 331, W, 345);
+    c.stroke();
+
+    // Fine sand grain
+    for (let i = 0; i < 420; i++) {
+      ellipse(c, r() * W, 348 + r() * 72, 1 + r() * 1.6, 0.9, i % 2 ? 'rgba(115, 84, 46, 0.22)' : 'rgba(255, 248, 220, 0.25)');
+    }
+
+    // Framing palms
+    palm(c, 42, 368, 165, 1);
+    palm(c, 758, 372, 195, -1);
+
+    // Realistic Caribbean open-air market stalls for Shop mode
+    if (m === 'shop') {
+      for (const sx of [75, 335, 595]) {
+        // Wooden posts & back wall
+        rect(c, sx + 4, 114, 122, 88, 4, grad(c, sx, 114, sx, 202, ['#9e6942', '#6e4225']));
+        rect(c, sx, 108, 130, 8, 3, '#5c361d');
+        // Striped cloth canopy with scalloped shadow
+        for (let j = 0; j < 6; j++) {
+          const stripe = j % 2 ? '#fff4cf' : '#d65d38';
+          rect(c, sx - 4 + j * 23, 94, 23, 24, [2, 2, 7, 7], stripe, 'rgba(60, 25, 10, 0.22)', 1);
+        }
+        // Display crates with tropical produce
+        rect(c, sx + 8, 168, 114, 30, 4, '#875431', '#4d2c15', 1.2);
+        for (let j = 0; j < 6; j++) {
+          const fx = sx + 20 + j * 18;
+          const fy = 166;
+          ellipse(c, fx, fy, 8, 7.5, rgrad(c, fx - 2, fy - 2, 1, fx, fy, 9, j % 2 ? ['#ffd56b', '#e58f24'] : ['#9be066', '#468a32']));
+        }
+      }
+    }
+
+    cache.set(key, b); return b;
+  }
+
+  function actor(c, m, p, t) {
+    c.save();
+    c.translate(p.x, p.y);
+
+    // Soft grounded shadow
+    ellipse(c, 0, 20, 22, 6, 'rgba(4, 22, 28, 0.34)');
+
+    /* ---- SPACECRAFT (space / blast) ---- */
+    if (m === 'space' || m === 'blast') {
+      if (m === 'space') c.rotate(p.a + Math.PI / 2);
+
+      // Flickering plasma exhaust
+      const flame = 12 + Math.sin(t / 45) * 6;
+      ellipse(c, 0, 20 + flame * 0.35, 9, flame * 0.65, rgrad(c, 0, 14, 1, 0, 24, flame, ['#ffffff', '#ffdf6b', 'rgba(255, 115, 36, 0)']));
+
+      // Wing fins + metallic fuselage
+      path(c, [[-21, 16], [-12, -2], [12, -2], [21, 16], [10, 12], [-10, 12]],
+        grad(c, -21, 0, 21, 0, ['#3e5c78', '#8ba7c4', '#3e5c78']), '#1f3347', 1.4);
+      path(c, [[0, -30], [-13, 14], [0, 18], [13, 14]],
+        grad(c, -13, -10, 13, 10, ['#9db8d4', '#f7fbff', '#587898']), '#29435c', 1.5);
+
+      // Glass cockpit canopy with highlight
+      ellipse(c, 0, -6, 6, 11, rgrad(c, -2, -10, 1, 0, -6, 12, ['#b8f6ff', '#27a9cf', '#0d4e6b']), '#e6fbff', 1);
+      c.restore();
+      return;
+    }
+
+    /* ---- SPORTS RACE CAR (race) ---- */
+    if (m === 'race') {
+      // Treaded rubber tires
+      for (const [tx, ty] of [[-21, -18], [14, -18], [-21, 10], [14, 10]]) {
+        rect(c, tx, ty, 7, 14, 3, '#1a2026', '#0a0e12', 1);
+      }
+      // Headlight beams
+      path(c, [[-12, -27], [-24, -68], [-4, -68]], 'rgba(255, 248, 195, 0.22)');
+      path(c, [[12, -27], [4, -68], [24, -68]], 'rgba(255, 248, 195, 0.22)');
+
+      // Aerodynamic curved chassis
+      rect(c, -18, -29, 36, 58, 12, grad(c, -18, 0, 18, 0, ['#9b1426', '#ff5442', '#8f1224']), '#540812', 1.5);
+      // Racing stripe
+      rect(c, -3, -28, 6, 56, 2, 'rgba(255, 245, 210, 0.85)');
+      // Tinted windshield with diagonal reflection
+      rect(c, -13, -12, 26, 20, 6, grad(c, -13, -12, 13, 8, ['#286382', '#102b3d']), '#d8f4ff', 1);
+      path(c, [[-10, -10], [-2, -10], [-8, 4], [-11, 4]], 'rgba(255, 255, 255, 0.32)');
+      // Rear spoiler
+      rect(c, -19, 20, 38, 6, 2, '#222b33', '#ffc257', 1);
+      c.restore();
+      return;
+    }
+
+    /* ---- JACQUOT THE SAINT LUCIAN PARROT (fly) ---- */
+    if (m === 'fly') {
+      const flap = Math.sin(t / 75) * 14;
+      // Red/gold/blue tail feathers
+      path(c, [[-10, 3], [-32, 18], [-22, 2], [-30, -4]], grad(c, -30, 0, -10, 10, ['#e8b93b', '#b83d2e']));
+      // Back wing
+      path(c, [[-2, -2], [-22, -22 - flap], [-14, 7], [2, 6]], grad(c, -22, -20, 0, 6, ['#1e5e47', '#3f9959']), '#154433', 1);
+      // Emerald body with signature Saint Lucian red chest patch
+      ellipse(c, 0, 1, 19, 12.5, rgrad(c, -4, -4, 2, 0, 1, 20, ['#63c258', '#338847', '#1a5632']));
+      ellipse(c, 7, 4, 8, 6.5, '#d6453a');
+      // Front wing
+      path(c, [[2, 0], [22, -18 - flap], [14, 10], [-2, 8]], grad(c, 0, -15, 20, 10, ['#4eb860', '#216e47']), '#154433', 1);
+      // Cobalt-blue head, white eye ring & curved parrot beak
+      ellipse(c, 13, -9, 10.5, 10.5, rgrad(c, 10, -12, 2, 13, -9, 12, ['#4fa2e8', '#255d96', '#163c66']));
+      ellipse(c, 16, -10, 3.6, 3.6, '#fff');
+      ellipse(c, 16.5, -10, 1.8, 1.8, '#111');
+      path(c, [[21, -11], [31, -5], [24, 1], [20, -2]], grad(c, 21, -11, 30, 0, ['#f3d68a', '#b88c3a']), '#5e4418', 1);
+      c.restore();
+      return;
+    }
+
+    /* ---- CARIBBEAN STUDENT EXPLORER (jump / odd / chest) ---- */
+    const stride = Math.sin(t / 95) * 6;
+    // Backpack
+    rect(c, -16, -12, 10, 20, 4, '#246685', '#154054', 1.2);
+    // Legs + sneakers
+    for (const side of [-1, 1]) {
+      const lx = side * 6;
+      const swing = stride * side;
+      c.strokeStyle = '#254a68';
+      c.lineWidth = 6.5;
+      c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(lx, 7);
+      c.lineTo(lx + swing, 19);
+      c.stroke();
+      ellipse(c, lx + swing + 2, 20, 5.5, 3, '#fff');
+    }
+    // Shirt with collar & highlight
+    rect(c, -11, -12, 22, 22, 8, grad(c, -11, -12, 11, 10, ['#ffb947', '#e58822']), '#8f500d', 1.3);
+    // Head with natural skin shading
+    ellipse(c, 0, -22, 12, 12.5, rgrad(c, -3, -25, 2, 0, -22, 14, ['#c48354', '#945a33', '#6b3e1f']));
+    // Hair & expressive eyes
+    ellipse(c, -1, -29, 12.5, 6.5, '#2b221e');
+    ellipse(c, 4.5, -21, 2.5, 2.8, '#fff');
+    ellipse(c, 5.2, -21, 1.3, 1.5, '#1b1b1b');
+    // Sun visor / brim
+    path(c, [[-11, -28], [13, -28], [16, -24], [-10, -25]], '#218b7e', '#11544b', 1);
+
+    c.restore();
+  }
+
+  function item(c, m, o, t) {
+    c.save();
+    c.translate(o.x, o.y);
+
+    const wide = m === 'chest' || m === 'shop' || m === 'race';
+    ellipse(c, 0, 27, wide ? 74 : 29, 7.5, 'rgba(0, 0, 0, 0.28)');
+
+    if (m === 'space') {
+      // Craggy 3D-lit asteroid
+      const r = rng(o.n + 5);
+      const pts = Array.from({ length: 12 }, (_, i) => {
+        const a = (i * Math.PI * 2) / 12;
+        const d = 27 + r() * 7;
+        return [Math.cos(a) * d, Math.sin(a) * d];
+      });
+      path(c, pts, rgrad(c, -12, -14, 4, 4, 4, 34, ['#cfc2b6', '#7d7782', '#353847']), '#242733', 1.6);
+      for (let i = 0; i < 4; i++) {
+        const cx = r() * 28 - 14;
+        const cy = r() * 24 - 12;
+        ellipse(c, cx, cy, 4 + r() * 3, 2.8, 'rgba(40, 42, 54, 0.55)', 'rgba(225, 215, 205, 0.22)', 0.8);
+      }
+    } else if (m === 'jump') {
+      // Realistic 3D-rimmed Eastern Caribbean gold coin
+      const glint = Math.sin(t / 280 + o.x * 0.05) * 0.15 + 0.85;
+      ellipse(c, 0, 2, 29, 29, '#8a5710');
+      ellipse(c, 0, -1, 28, 28, rgrad(c, -9, -11, 2, 0, -1, 29, ['#fff7b8', '#f0ba42', '#9e6b14']), '#7a500c', 1.5);
+      ellipse(c, 0, -1, 22, 22, null, `rgba(255, 248, 198, ${glint})`, 1.4);
+    } else if (m === 'chest') {
+      // Domed wood-and-brass treasure chest
+      rect(c, -78, -28, 156, 54, 10, grad(c, 0, -28, 0, 26, ['#c47b3a', '#7c441e', '#4d2811']), '#3a1d0b', 1.8);
+      // Wood plank lines
+      c.strokeStyle = 'rgba(48, 22, 8, 0.5)';
+      c.lineWidth = 1.4;
+      for (const py of [-10, 8]) {
+        c.beginPath(); c.moveTo(-76, py); c.lineTo(76, py); c.stroke();
+      }
+      // Brass straps & rivets
+      for (const sx of [-62, 54]) {
+        rect(c, sx, -28, 11, 54, 2, grad(c, sx, 0, sx + 11, 0, ['#ffe68a', '#d49a2a', '#8c6010']), '#6b4708', 1);
+      }
+      rect(c, -11, -10, 22, 20, 4, grad(c, 0, -10, 0, 10, ['#ffec9e', '#d69d2c']), '#6b4708', 1.2);
+    } else if (m === 'fly') {
+      // Ripe blushed Saint Lucian mango with veined leaf
+      c.save();
+      c.rotate(-0.18);
+      ellipse(c, 0, 1, 30, 25, rgrad(c, -10, -10, 3, 2, 2, 32, ['#ffe57a', '#f28c2c', '#bd3c1e']), '#852810', 1.4);
+      ellipse(c, -9, -8, 9, 4.5, 'rgba(255, 255, 255, 0.38)');
+      path(c, [[2, -23], [22, -34], [12, -19]], grad(c, 2, -23, 22, -34, ['#68ba54', '#2e7c3a']), '#1e5727', 1);
+      c.restore();
+    } else if (m === 'odd') {
+      // Shelled Caribbean island crab enemy
+      for (const side of [-1, 1]) {
+        // Claws & legs
+        path(c, [[side * 22, -4], [side * 36, -16], [side * 28, -22], [side * 20, -10]], '#d44835', '#7a2015', 1.2);
+        for (const ly of [4, 12, 20]) {
+          c.strokeStyle = '#a83122'; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(side * 22, ly - 4); c.lineTo(side * 35, ly + 2); c.stroke();
+        }
+      }
+      ellipse(c, 0, 0, 31, 24, rgrad(c, -8, -8, 3, 0, 0, 32, ['#ff8d63', '#c8422f', '#731d14']), '#54120b', 1.6);
+      ellipse(c, -12, -18, 5, 6, '#fff', '#54120b', 1);
+      ellipse(c, 12, -18, 5, 6, '#fff', '#54120b', 1);
+      ellipse(c, -11, -18, 2.2, 2.8, '#111');
+      ellipse(c, 13, -18, 2.2, 2.8, '#111');
+    } else if (m === 'shop') {
+      // Woven crate / market tag
+      rect(c, -78, -26, 156, 52, 10, grad(c, 0, -26, 0, 26, ['#e8c682', '#b98744']), '#6b491c', 1.8);
+      rect(c, -72, -20, 144, 40, 7, grad(c, 0, -20, 0, 20, ['#fffaf0', '#f5e7c8']), '#b58d52', 1.2);
+    } else if (m === 'race') {
+      // 3D overhead/lane highway checkpoint arch
+      rect(c, -72, -24, 144, 48, 12, grad(c, 0, -24, 0, 24, ['#2a94b0', '#124666']), '#9ce6f8', 1.8);
+    } else {
+      // Blast target pod
+      ellipse(c, 0, 0, 31, 26, rgrad(c, -8, -8, 3, 0, 0, 32, ['#58d8eb', '#186c8c', '#0b3247']), '#a8f4ff', 1.8);
+    }
+
+    // High-contrast crisp badge for the number so realism never hurts legibility
+    const badgeW = m === 'shop' || m === 'chest' || m === 'race' ? 116 : 50;
+    const badgeH = 28;
+    rect(c, -badgeW / 2, -14, badgeW, badgeH, 7, 'rgba(11, 30, 48, 0.90)', 'rgba(255, 240, 185, 0.65)', 1.2);
+    c.font = '800 20px system-ui, -apple-system, sans-serif';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillStyle = '#ffffff';
+    c.fillText((m === 'shop' ? 'EC$' : '') + o.n, 0, 1, badgeW - 6);
+
+    c.restore();
+  }
+
+  window.MQArcadeArt = { backdrop, actor, item };
+})();

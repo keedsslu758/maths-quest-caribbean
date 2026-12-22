@@ -14,7 +14,37 @@
  function S(name,min,max,key,step=1){const label=document.createElement("label");label.className="discovery-slider";const text=document.createElement("span");const val=document.createElement("strong");text.textContent=name+": ";val.textContent=state[key];const control=document.createElement("input");control.type="range";control.min=min;control.max=max;control.step=step;control.value=state[key];control.setAttribute("aria-label",name);control.addEventListener("input",()=>{state[key]=Number(control.value);val.textContent=state[key];draw();});label.append(text,val,control);$("discoveryControls").append(label);}
  const presets={money:{},fractions:{num:2,den:4},geoboard:{pts:[]},clock:{hour:3,minute:30},vocabulary:{term:0},chart:{multiple:3,marked:[]},frames:{count:8},line:{start:1,jump:3},pieces:{hundreds:2,tens:3,ones:6},rack:{count:8},products:{rows:4,cols:6},shapes:{tiles:[]},whiteboard:{}};
  const gradeNow=()=>$('grade').value==='Kindergarten'?'K':$('grade').value.replace('Grade ','');
+function addDefs(s) {
+  const d = E("defs", {}, s);
+  // Warm wood grain gradient for Pegboard & Bead Rack
+  const wood = E("linearGradient", { id: "dlWood", x1: "0%", y1: "0%", x2: "0%", y2: "100%" }, d);
+  [["0%", "#d9a96c"], ["50%", "#b88246"], ["100%", "#8a5c2c"]].forEach(([o, col]) =>
+    E("stop", { offset: o, "stop-color": col }, wood)
+  );
+  // Metallic bezel gradient for Clock
+  const brass = E("linearGradient", { id: "dlBrass", x1: "0%", y1: "0%", x2: "100%", y2: "100%" }, d);
+  [["0%", "#fff0ad"], ["45%", "#d6a236"], ["100%", "#8a6012"]].forEach(([o, col]) =>
+    E("stop", { offset: o, "stop-color": col }, brass)
+  );
+  // 3D Sphere gloss for pegs, beads, and counters
+  const bead = E("radialGradient", { id: "dlGloss", cx: "32%", cy: "28%", r: "68%" }, d);
+  [["0%", "#ffffff", "0.75"], ["45%", "#ffffff", "0.15"], ["100%", "#0a2a33", "0.28"]].forEach(([o, col, op]) =>
+    E("stop", { offset: o, "stop-color": col, "stop-opacity": op }, bead)
+  );
+  // Soft drop shadow
+  const sh = E("filter", { id: "dlShadow", x: "-15%", y: "-15%", width: "135%", height: "135%" }, d);
+  E("feDropShadow", { dx: 0, dy: 3, stdDeviation: 2.5, "flood-color": "#093038", "flood-opacity": 0.25 }, sh);
+}
+ function glossy(s,x,y,r,color){
+  const base=C(s,x,y,r,color);
+  E('circle',{cx:x,cy:y,r,fill:'url(#dlGloss)','pointer-events':'none','aria-hidden':'true'},s);
+  return base;
+ }
+ function wood(s,x,y,w,h){
+  E('rect',{x,y,width:w,height:h,rx:12,fill:'url(#dlWood)',stroke:'#764421','stroke-width':2,filter:'url(#dlShadow)'},s);
+ }
  function svgModel(s){
+  addDefs(s);
   switch(tool){
    case "fractions":{
     const n=Math.min(state.num,state.den),d=state.den,w=510/d;T(s,320,33,n+"/"+d+" of one whole",24);
@@ -23,17 +53,23 @@
    }
    case "geoboard":{
     T(s,320,27,"Click pegs to connect a polygon",17);
+    wood(s,154,33,332,200);
     for(let y=0;y<5;y++)for(let x=0;x<5;x++){
-     const px=182+x*69,py=49+y*43,p=C(s,px,py,9,state.pts.some(z=>z[0]===x&&z[1]===y)?"#dc9861":"#6ebfb2");
+     const px=182+x*69,py=49+y*43,p=glossy(s,px,py,11,state.pts.some(z=>z[0]===x&&z[1]===y)?"#dc9861":"#6ebfb2");
      p.style.cursor="pointer";p.setAttribute("tabindex","0");p.setAttribute("role","button");p.setAttribute("aria-label","Peg row "+(y+1)+" column "+(x+1));
      const select=()=>{if(state.pts.length<16){state.pts.push([x,y]);draw();}};
      p.addEventListener("click",select);p.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select();}});
     }
-    if(state.pts.length>1){const p=state.pts.map(z=>(182+z[0]*69)+","+(49+z[1]*43));E("polyline",{points:p.join(" ")+(p.length>2?" "+p[0]:""),fill:p.length>2?"#b6e9d76a":"none",stroke:"#19718a","stroke-width":4},s);}
+    if(state.pts.length>1){const p=state.pts.map(z=>(182+z[0]*69)+","+(49+z[1]*43));E("polyline",{"pointer-events":"none",points:p.join(" ")+(p.length>2?" "+p[0]:""),fill:p.length>2?"#b6e9d76a":"none",stroke:"#19718a","stroke-width":4},s);}
     T(s,320,246,state.pts.length+" vertices selected");break;
    }
    case "clock":{
+    E('circle',{cx:320,cy:124,r:109,fill:'url(#dlBrass)',filter:'url(#dlShadow)'},s);
     C(s,320,124,98,"#fff9e4");
+    for(let i=0;i<60;i++){
+     const a=i*Math.PI/30,inner=i%5?93:89;
+     L(s,320+inner*Math.sin(a),124-inner*Math.cos(a),320+96*Math.sin(a),124-96*Math.cos(a),'#6e5323',i%5?1:2);
+    }
     for(let i=1;i<=12;i++){const a=i*Math.PI/6;T(s,320+78*Math.sin(a),129-78*Math.cos(a),i,16);}
     const a=(state.hour+state.minute/60)*Math.PI/6,b=state.minute*Math.PI/30;
     L(s,320,124,320+55*Math.sin(a),124-55*Math.cos(a),"#16536d",6);L(s,320,124,320+76*Math.sin(b),124-76*Math.cos(b),"#ce8551",4);
@@ -58,7 +94,7 @@
     T(s,320,25,state.count+" counters in ten-frames",19);
     for(let i=0;i<20;i++){
      const x=90+(i%5)*90,y=47+Math.floor(i/10)*90+Math.floor(i%10/5)*39;
-     R(s,x,y,85,35,"#fff");if(i<state.count)C(s,x+43,y+17,13,i%5<5?"#e6ad76":"#5ebcaf");
+     R(s,x,y,85,35,"#fff");if(i<state.count)glossy(s,x+43,y+17,13,i%10<5?"#e6ad76":"#5ebcaf");
     }break;
    }
    case "line":{
@@ -74,8 +110,10 @@
    }
    case "rack":{
     T(s,320,28,"Beads grouped in fives",17);
-    for(let row=0;row<2;row++){L(s,70,89+row*94,575,89+row*94);
-     for(let i=0;i<10;i++){const n=row*10+i;C(s,100+i*45+(n>=state.count?30:0),89+row*94,14,i<5?"#d66a64":"#efc77f");}}
+    wood(s,48,43,549,178);
+    R(s,64,56,517,152,'#fff7e8');
+    for(let row=0;row<2;row++){L(s,64,89+row*94,581,89+row*94,'#596876',4);
+     for(let i=0;i<10;i++){const n=row*10+i;glossy(s,100+i*45+(n>=state.count?30:0),89+row*94,14,i<5?"#d66a64":"#efc77f");}}
     T(s,320,239,state.count+" selected beads",17);break;
    }
    case "products":{
