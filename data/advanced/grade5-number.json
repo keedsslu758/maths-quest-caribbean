@@ -13,7 +13,7 @@
       "options": [
         "246",
         "254",
-        "237",
+        "255",
         "242"
       ],
       "answer": 3,
@@ -28,10 +28,10 @@
       "topic": "Grouping reasoning",
       "question": "23 pupils sit at full desks. 4 desks seat 2 pupils each; all remaining desks seat 3. How many three-seat desks are full?",
       "options": [
-        "18",
+        "4",
         "0",
         "5",
-        "10"
+        "3"
       ],
       "answer": 2,
       "explanation": "(23 − 8) ÷ 3 = 5.",
@@ -65,7 +65,7 @@
         "23",
         "30",
         "38",
-        "18"
+        "39"
       ],
       "answer": 0,
       "explanation": "The steps alternate +2 and +4; next is 23.",
@@ -79,8 +79,8 @@
       "topic": "Two-step quantity reasoning",
       "question": "A community group gives away 5 full baskets of 7 mangoes each and keeps 3 extra mangoes. If it began with 38 mangoes, how many mangoes did it give away?",
       "options": [
-        "43",
-        "51",
+        "33",
+        "34",
         "29",
         "35"
       ],
@@ -164,7 +164,7 @@
       "topic": "Missing factor",
       "question": "What whole number fits both gaps in □ × □ + 3 = 67?",
       "options": [
-        "7",
+        "65",
         "11",
         "64",
         "8"
@@ -334,10 +334,10 @@
       "topic": "Balancing totals",
       "question": "Two classes collect 22 and 10 books. How many must move from the larger collection to the smaller to make them equal?",
       "options": [
-        "12",
+        "4",
         "6",
         "3",
-        "16"
+        "5"
       ],
       "answer": 1,
       "explanation": "Each transfer reduces the difference by two. The answer is 6.",
@@ -405,7 +405,7 @@
         "24",
         "16",
         "40",
-        "2"
+        "41"
       ],
       "answer": 1,
       "explanation": "Subtract the total cost from total sales. The answer is 16.",

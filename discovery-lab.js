@@ -127,7 +127,7 @@
  function questions(){return mission;}
  function nextQuestion(){
   const q=questions()[index];if(!q){finish();return;}answered=false;
-  $("discoveryTaxonomy").textContent=q.level+" · Question "+(index+1)+" of 10";
+  $("discoveryTaxonomy").textContent="Question "+(index+1)+" of 10";
   $("discoveryQuestion").textContent=window.MQC_formatNumberGroups(q.question);$("discoveryScore").textContent=score+" / "+index+" correct";
   $("discoveryNext").hidden=true;$("discoveryFeedback").replaceChildren();
   const holder=$("discoveryAnswers");holder.replaceChildren();

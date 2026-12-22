@@ -7,18 +7,6 @@ function mqMoney(){
  return '<a href="ec/'+f+'" target="_blank" rel="noopener"><img style="display:block;width:auto;height:'+(i<4?54:112)+'px" alt="'+label+'" src="ec/'+f+'">'+label+'</a>'
  }).join('')+'</div>';
 }
-function mqModel(q){
- const host=node('questionVisual');host.hidden=false;
- const n=Number(q.question.match(/\b\d+\b/)?.[0]||0);
- if(q.substrand==='MW'||/EC\$|money|cent|coin|dollar/i.test(q.question)){host.innerHTML=mqMoney();return}
- let model='0 ─ 1 ─ 2 ─ 3 ─ 4 ─ 5 ─ 6 ─ 7 ─ 8 ─ 9 ─ 10';
- if(q.strand==='geometry')model=/direction|left|right|above|below|north|east/i.test(q.question)?'↑\n← 🧭 →\n↓':'△    □    ◯    ▭    ◇';
- else if(q.strand==='data')model='Tally → Bar\nⅠ   ▰\nⅡ   ▰▰\nⅢ   ▰▰▰';
- else if(q.strand==='measurement')model='📏    ⚖️    🕒    🥛';
- else if(n>0&&n<=100)model=n+'\n'+('▮ '.repeat(Math.floor(n/10))+'● '.repeat(n%10))+'\n▮ = ten    ● = one';
- else if(n>100)model=String(n).split('').map((x,i)=>x+' × '+10**(String(n).length-1-i)).join('  +  ');
- const p=document.createElement('div');p.style='text-align:center;white-space:pre-wrap;font-size:1.2rem;color:#075b60;background:#eefbf6;padding:12px';p.textContent=model;host.append(p)
-}
 async function mqSave(mode,topic,correct,total,extra={}){
  if(profile?.role!=='student'||!total)return;
  const owner=profile,el=node('saveNotice');
@@ -36,17 +24,17 @@ node('adultLogin').onchange=e=>{
  if(!e.target.checked)node('loginEmail').value='';
 };
 node('loginTeacher').addEventListener('click',()=>{node('adultLogin').checked=true;node('adultLogin').onchange({target:node('adultLogin')})},true);
-node('teacherView').insertAdjacentHTML('afterbegin',`<details class="panel"><summary>Create a student nickname</summary>
+node('teacherView').insertAdjacentHTML('afterbegin',`<details class="panel"><summary>Create a student nickname (approved teachers only)</summary>
 <p>Use a unique nickname without personal details. Give each pupil a different private password. Confirm school or parent authorisation before enrolling.</p>
 <form id="pupilForm"><label>Nickname <input required name="alias" pattern="[a-zA-Z0-9_\\-]{3,24}" placeholder="e.g. BlueParrot7"></label>
 <label>Password <input required type="password" name="pass" autocomplete="new-password" minlength="8" maxlength="64"></label>
-<button class="primary-button">Enrol in my class</button></form><p id="enrolStatus" role="status"></p></details>`);
+<label><input type="checkbox" required> I have school and parent permission for this test account.</label><button class="primary-button">Enrol in my class</button></form><p id="enrolStatus" role="status"></p></details>`);
 node('pupilForm').onsubmit=async e=>{
  e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;
  try{node('enrolStatus').textContent=(await MQC_API.createPupil({name:f.alias.value,password:f.pass.value,code:profile.classCode})).message;f.reset();await dashboard()}
  catch(err){node('enrolStatus').textContent=err.message}finally{b.disabled=false}
 };
-node('discoveryHeading').insertAdjacentHTML('afterend',`<style>
+node('discoveryHeading').insertAdjacentHTML('afterend',`<p>Enrichment activities • Grade and OECS mappings are under review.</p><style>
 #islandLab details{margin:10px auto;border:1px solid #9accc7;padding:14px;border-radius:14px;background:#f2fbfa;color:#174951}
 #islandLab summary{font-weight:800;cursor:pointer}#islandLab button,#reasonChoices button{background:#075b60;color:white;border:none;border-radius:10px;padding:12px;margin:4px;cursor:pointer;font-size:1rem}
 #islandLab button:disabled{opacity:.6}#islandLab button[aria-pressed=true]{background:#944306}

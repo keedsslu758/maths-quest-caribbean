@@ -10,10 +10,10 @@
       "topic": "Reverse perimeter",
       "question": "A rectangle has perimeter 60 m and width 12 m. What is its length in metres?",
       "options": [
-        "30",
+        "17",
         "13",
         "18",
-        "22"
+        "16"
       ],
       "answer": 2,
       "explanation": "60 ÷ 2 − 12 = 18.",
@@ -45,8 +45,8 @@
       "question": "Two triangle angles are 53° and 70°. Find the third angle in degrees.",
       "options": [
         "57",
-        "63",
-        "71",
+        "55",
+        "56",
         "50"
       ],
       "answer": 0,
@@ -79,7 +79,7 @@
       "question": "From a 13 cm by 9 cm rectangle, a 2 cm by 2 cm square is cut out. What area remains in square centimetres?",
       "options": [
         "129",
-        "107",
+        "130",
         "113",
         "121"
       ],
@@ -216,7 +216,7 @@
       "options": [
         "19",
         "18",
-        "8",
+        "20",
         "17"
       ],
       "answer": 3,

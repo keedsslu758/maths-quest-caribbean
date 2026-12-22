@@ -163,10 +163,7 @@ function applyGameBackground() {
   };
   panel.classList.add("game-background-mode");
   setScene(chosen.image, false);
-  const testImage = new Image();
-  testImage.onload = () => setScene(chosen.photo, true);
-  testImage.onerror = () => setScene(chosen.image, false);
-  testImage.src = chosen.photo;
+  // Use original illustrations until photo publication rights are documented.
 }
 
 let bank = [];
@@ -311,7 +308,7 @@ async function dashboard(){
   const owner=profile;const data=await MQC_API.report(profile.role,profile.role==='teacher'?profile.classId:profile.id);
   if(owner!==profile)return;
   if(!owner)return;
-  const activities=await MQC_API.history();
+  const activities=(await MQC_API.history()).map(x=>({...x,topic:x.topic+' · Unverified'}));
   if(profile!==owner)return;
   if(owner.role==='student'){
     $('processBadges').textContent='Process badges · '+([...new Set(activities.map(x=>x.badge).filter(Boolean))].join(' • ')||'Try a Lab mission or Reasoning Mode.');
@@ -339,7 +336,7 @@ async function dashboard(){
         }tr.append(td);
       }tbody.append(tr);
     }
-    $('studentCounts').textContent=data.students.length+' students enrolled · '+h.length+' completed assessments.';
+    $('studentCounts').textContent=data.students.length+' students enrolled · '+h.length+' completed rounds. Bloom classifications are provisional.';
   }
   for(const [key,name] of Object.entries(strandNames)){
     const rows=h.filter(x=>x.strand===key),n=rows.reduce((a,b)=>a+b.total,0),c=rows.reduce((a,b)=>a+b.correct,0);
@@ -406,7 +403,7 @@ async function saveRound(){
 async function init() {
   try {
     const load=async name=>{
-      const res=await fetch('data/'+name+'.json?v=pilot-quality-1',{cache:'no-cache'});
+      const res=await fetch('data/'+name+'.json?v=review2',{cache:'no-cache'});
       if(!res.ok)throw Error('Could not load '+name);
       return res.json();
     };
@@ -476,7 +473,7 @@ function render() {
   $("strandTitle").textContent = roundTitle();
   $("modeKicker").textContent = mode === "game" ? "GAME PRACTICE" : "FORMAL PRACTICE";
   applyGameBackground();
-  $("qMeta").textContent = grade + " • Question " + (pos + 1) + " of " + items.length + " • " + question.bloomLevel;
+  $("qMeta").textContent = grade + " • Question " + (pos + 1) + " of " + items.length;
   $("points").textContent = String(score);
   updateProgress((pos / items.length) * 100);
   $("topic").textContent = question.topic;
@@ -485,7 +482,7 @@ function render() {
   if(question.skill==='MW'){
     const host=$('questionVisual');host.hidden=false;
     const ref=document.createElement('details');ref.innerHTML='<summary>View EC coins and notes</summary>'+mqMoney();host.append(ref);
-  }else if(!question.model&&['K','1','2','3'].includes(question.grade)&&$('questionVisual').hidden)mqModel(question);
+  }
   $("answers").replaceChildren();
   $("feedback").textContent = "";
   $("feedback").className = "feedback";

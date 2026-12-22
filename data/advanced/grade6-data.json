@@ -10,10 +10,10 @@
       "topic": "Missing frequency",
       "question": "Five classes collected 130 bottles. Four collected 20, 24, 28, 32. How many did the fifth collect?",
       "options": [
-        "38",
+        "25",
         "21",
         "26",
-        "30"
+        "24"
       ],
       "answer": 2,
       "explanation": "130 − 104 = 26.",
@@ -47,7 +47,7 @@
         "5",
         "11",
         "19",
-        "0"
+        "20"
       ],
       "answer": 0,
       "explanation": "20 + 27 − 42 = 5.",
@@ -61,8 +61,8 @@
       "topic": "Fractional survey data",
       "question": "Two-fifths of 80 pupils chose cocoa tea. How many chose other drinks?",
       "options": [
-        "55",
-        "63",
+        "46",
+        "47",
         "43",
         "48"
       ],
@@ -98,7 +98,7 @@
         "26",
         "18",
         "21",
-        "16"
+        "27"
       ],
       "answer": 1,
       "explanation": "Spread the ten extra points across all five games. The answer is 18.",
@@ -113,9 +113,9 @@
       "question": "Of 52 voters, half chose red and 11 chose blue. The others chose green. How many chose green?",
       "options": [
         "15",
-        "26",
+        "13",
         "11",
-        "41"
+        "14"
       ],
       "answer": 0,
       "explanation": "Subtract the blue votes from the remaining half. The answer is 15.",
@@ -165,7 +165,7 @@
       "options": [
         "22",
         "35",
-        "13",
+        "36",
         "26"
       ],
       "answer": 0,
@@ -199,8 +199,8 @@
       "options": [
         "3",
         "5",
-        "11",
-        "16"
+        "2",
+        "4"
       ],
       "answer": 1,
       "explanation": "The third entry is the median. Subtract the first entry. The answer is 5.",

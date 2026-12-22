@@ -10,10 +10,10 @@
       "topic": "Remainder clues",
       "question": "A number lies between 353 and 372. It leaves remainder 2 when divided by 8, 10 and 12. Find it.",
       "options": [
-        "374",
+        "361",
         "357",
         "362",
-        "366"
+        "360"
       ],
       "answer": 2,
       "explanation": "Subtracting 2 gives a multiple of 120, divisible by 8, 10 and 12.",
@@ -45,8 +45,8 @@
       "question": "A secret number is increased by 5, multiplied by 3, then reduced by 5. The result is 76. Find the original number.",
       "options": [
         "22",
-        "28",
-        "36",
+        "20",
+        "21",
         "15"
       ],
       "answer": 0,
@@ -79,7 +79,7 @@
       "question": "A community group gives away 6 full baskets of 8 mangoes each and keeps 4 extra mangoes. If it began with 52 mangoes, how many mangoes did it give away?",
       "options": [
         "64",
-        "42",
+        "65",
         "48",
         "56"
       ],
@@ -98,7 +98,7 @@
         "27",
         "39",
         "13",
-        "52"
+        "38"
       ],
       "answer": 1,
       "explanation": "The remainder represents two equal parts. Find one part, then take three. The answer is 39.",
@@ -114,8 +114,8 @@
       "options": [
         "42",
         "208",
-        "29",
-        "41"
+        "209",
+        "210"
       ],
       "answer": 0,
       "explanation": "Multiply first, then round the number of bags up. The answer is 42.",
@@ -132,7 +132,7 @@
         "8",
         "4",
         "6",
-        "2"
+        "9"
       ],
       "answer": 2,
       "explanation": "Compare four packs of three with three packs of four. The answer is 6.",
@@ -146,8 +146,8 @@
       "topic": "Remainders",
       "question": "A farmer packs 94 limes in bags of 7. How many more limes would fill the last bag?",
       "options": [
-        "7",
-        "13",
+        "1",
+        "2",
         "4",
         "3"
       ],
@@ -197,8 +197,8 @@
       "topic": "Place value",
       "question": "A two-digit number has a tens digit 5 greater than its ones digit. Its digits sum to 9. What is the number?",
       "options": [
-        "27",
-        "63",
+        "82",
+        "83",
         "72",
         "81"
       ],
@@ -217,7 +217,7 @@
         "54",
         "28",
         "39",
-        "26"
+        "55"
       ],
       "answer": 1,
       "explanation": "The club has saved three Monday amounts. Subtract these from the target. The answer is 28.",
@@ -231,7 +231,7 @@
       "topic": "Successive changes",
       "question": "A shop sells half of 104 buns, then a quarter of the remainder. How many buns are left?",
       "options": [
-        "13",
+        "53",
         "52",
         "39",
         "26"
@@ -249,7 +249,7 @@
       "question": "On a number line, 13 and 43 are six equal jumps apart. What number is two jumps from the larger number towards the smaller?",
       "options": [
         "20",
-        "38",
+        "32",
         "23",
         "33"
       ],
@@ -266,9 +266,9 @@
       "question": "The first row has 13 chairs. Each new row has 5 more than the one before. How many chairs in the first three rows combined?",
       "options": [
         "69",
-        "23",
+        "70",
         "54",
-        "49"
+        "71"
       ],
       "answer": 2,
       "explanation": "Add the first three terms, including zero, one and two increases. The answer is 54.",
@@ -282,7 +282,7 @@
       "topic": "Factors",
       "question": "A coach wants the greatest possible number of identical groups using all 39 red and 65 blue bibs. How many groups?",
       "options": [
-        "3",
+        "105",
         "13",
         "5",
         "104"
@@ -316,7 +316,7 @@
       "topic": "Multiples",
       "question": "What is the smallest whole number greater than 78 divisible by both 3 and 6?",
       "options": [
-        "90",
+        "83",
         "84",
         "78",
         "81"
@@ -352,8 +352,8 @@
       "options": [
         "65",
         "52",
-        "91",
-        "78"
+        "64",
+        "63"
       ],
       "answer": 0,
       "explanation": "Seven twelfths sprouted. Five twelfths remain. The answer is 65.",
@@ -367,9 +367,9 @@
       "topic": "Estimation",
       "question": "Which multiple of 100 is nearest to 1336 + 528?",
       "options": [
-        "1800",
+        "2002",
         "2000",
-        "1700",
+        "2001",
         "1900"
       ],
       "answer": 3,
@@ -385,7 +385,7 @@
       "question": "A stall offers 5 juices and 13 snacks. Two juice-and-snack pairings are sold out. How many different pairs remain?",
       "options": [
         "55",
-        "16",
+        "66",
         "63",
         "65"
       ],
@@ -418,7 +418,7 @@
       "topic": "Consecutive numbers",
       "question": "Three consecutive whole numbers total 48. What is the largest?",
       "options": [
-        "18",
+        "14",
         "17",
         "16",
         "15"

@@ -27,10 +27,10 @@
       "topic": "Spatial visualisation",
       "question": "A solid 4 × 4 × 4 array of unit cubes is painted on every outside face. How many unit cubes have paint on them?",
       "options": [
-        "69",
+        "55",
         "50",
         "56",
-        "61"
+        "54"
       ],
       "answer": 2,
       "explanation": "64 total cubes minus 8 inner cubes = 56.",
@@ -62,8 +62,8 @@
       "question": "A regular hexagonal garden has perimeter 54 cm on a model. Two sides need no fencing because they meet a wall. How many centimetres of fencing are needed for the other four sides?",
       "options": [
         "36",
-        "43",
-        "51",
+        "34",
+        "35",
         "31"
       ],
       "answer": 0,
@@ -115,7 +115,7 @@
         "82",
         "98",
         "74",
-        "164"
+        "81"
       ],
       "answer": 0,
       "explanation": "Subtract the known angle from 180° and halve the rest. The answer is 82.",
@@ -214,8 +214,8 @@
       "topic": "Triangle inequality",
       "question": "Two sides of a triangle are 8 cm and 3 cm. What is the greatest possible whole-number length of the third side in cm?",
       "options": [
-        "11",
-        "12",
+        "8",
+        "9",
         "10",
         "5"
       ],

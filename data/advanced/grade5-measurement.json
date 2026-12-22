@@ -29,7 +29,7 @@
       "question": "A 12 m by 8 m garden has a path 1 m wide built outside all four sides. What is the area of the path in square metres?",
       "options": [
         "57",
-        "38",
+        "58",
         "44",
         "49"
       ],
@@ -47,8 +47,8 @@
       "options": [
         "1",
         "8",
-        "14",
-        "22"
+        "6",
+        "7"
       ],
       "answer": 1,
       "explanation": "(5000 − 1000) ÷ 500 = 8.",
@@ -81,7 +81,7 @@
       "options": [
         "30",
         "38",
-        "16",
+        "39",
         "22"
       ],
       "answer": 3,
@@ -113,10 +113,10 @@
       "topic": "Elapsed time",
       "question": "A ferry leaves at 9:38 am and arrives at 11:15 am. How many minutes is the crossing?",
       "options": [
-        "112",
+        "95",
         "67",
         "97",
-        "113"
+        "96"
       ],
       "answer": 2,
       "explanation": "Count to 10:00, add one hour and then 15 minutes. The answer is 97.",
@@ -147,9 +147,9 @@
       "topic": "Scale",
       "question": "On a map 2 cm represents 5 km. A route is 16 cm long and includes a 3 km stretch already walked. How many km remain?",
       "options": [
-        "40",
+        "35",
         "37",
-        "77",
+        "36",
         "13"
       ],
       "answer": 1,
@@ -199,7 +199,7 @@
       "question": "A project starts on Monday and lasts 15 days, counting Monday as day one. How many days pass before the last day starts?",
       "options": [
         "8",
-        "16",
+        "13",
         "14",
         "15"
       ],
@@ -216,9 +216,9 @@
       "question": "A 8 m rope is cut into as many 60 cm lengths as possible. How many centimetres remain?",
       "options": [
         "20",
-        "40",
+        "18",
         "13",
-        "60"
+        "19"
       ],
       "answer": 0,
       "explanation": "Divide the centimetres by 60 and use the remainder. The answer is 20.",

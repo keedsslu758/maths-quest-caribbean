@@ -1,0 +1,43 @@
+'use strict';
+document.addEventListener('DOMContentLoaded',()=>{
+ const el=id=>document.getElementById(id);
+ const role=el('accountRole');
+ function switchRole(){
+  const teacher=role.value==='teacher', pupil=role.value==='class';
+  el('adultLogin').checked=!pupil;
+  el('adultLogin').dispatchEvent(new Event('change'));
+  el('loginTeacher').hidden=!teacher;
+  el('loginStudent').hidden=teacher;
+  for(const [id,hidden] of [['authAction',pupil],['loginCode',teacher]]){
+   el(id).hidden=document.querySelector('label[for="'+id+'"]').hidden=hidden;
+  }
+  el('authAction').value='signin';
+  for(const id of ['loginName','loginPassword','loginCode','loginEmail','loginNotice'])el(id).value='';
+  el('loginNotice').textContent='';
+  document.querySelector('label[for=loginName]').textContent=pupil?'Nickname':'Display name for new profiles';
+  el('roleHelp').textContent=pupil?'Use the nickname and six-character code from your teacher.':
+   teacher?'New teachers need approval before setting up a class. Contact keedsslu@gmail.com from your registered email.':
+   'Use your account email. Leave the class code empty for individual practice.';
+ }
+ role.onchange=switchRole;
+ el('logout').addEventListener('click',()=>{role.value='class';switchRole()});
+ switchRole();
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
+ const speech=window.speechSynthesis;
+ const stop=()=>speech.cancel();
+ for(const id of ['next','advNext','logout','basicStop','grade'])el(id)?.addEventListener('click',stop);
+ document.addEventListener('mq:section-change',stop);
+ for(const [prompt,choices] of [['question','answers'],['basicPrompt','reasonChoices'],['advQuestion','advChoices'],['discoveryQuestion','discoveryAnswers'],['cpeaPrompt','cpeaChoices']]){
+  const p=el(prompt);if(!p)continue;
+  const read=document.createElement('button');
+  read.type='button';read.className='secondary-button';read.textContent='🔊 Read aloud';
+  p.after(read);
+  new MutationObserver(stop).observe(p,{childList:true,characterData:true,subtree:true});
+  read.onclick=()=>{
+   if(speech.speaking||speech.pending){stop();return}
+   const text=[p.innerText,prompt==='question'?el('questionVisual').querySelector('div')?.innerText:'',el(choices)?.innerText].filter(Boolean).join('. ')
+    .replace(/(\d) (?=\d{3}\b)/g,'$1').replaceAll('×',' times ').replaceAll('÷',' divided by ').replaceAll('−',' minus ').replaceAll('+',' plus ').replaceAll('=',' equals ').replaceAll('□',' blank ').replaceAll('\n','. ');
+   const line=new SpeechSynthesisUtterance(text);line.lang='en-GB';line.rate=.85;speech.speak(line);
+  };
+ }
+});

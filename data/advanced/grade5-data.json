@@ -12,7 +12,7 @@
       "options": [
         "26",
         "34",
-        "17",
+        "35",
         "22"
       ],
       "answer": 3,
@@ -27,7 +27,7 @@
       "topic": "Reverse mean from data",
       "question": "The mean of five survey counts is 18. Four counts are 10, 14, 18, 22. What is the missing fifth count?",
       "options": [
-        "39",
+        "25",
         "20",
         "26",
         "31"
@@ -46,8 +46,8 @@
       "options": [
         "0",
         "5",
-        "11",
-        "19"
+        "3",
+        "4"
       ],
       "answer": 1,
       "explanation": "16 + 23 − 34 = 5.",
@@ -80,7 +80,7 @@
       "options": [
         "22",
         "30",
-        "8",
+        "31",
         "14"
       ],
       "answer": 3,
@@ -95,7 +95,7 @@
       "topic": "Changing means",
       "question": "The mean score for four games is 11. A fifth score is 21. What is the new mean?",
       "options": [
-        "21",
+        "12",
         "11",
         "16",
         "13"
@@ -112,10 +112,10 @@
       "topic": "Missing votes",
       "question": "Of 32 voters, half chose red and 6 chose blue. The others chose green. How many chose green?",
       "options": [
-        "26",
+        "9",
         "10",
         "6",
-        "16"
+        "8"
       ],
       "answer": 1,
       "explanation": "Subtract the blue votes from the remaining half. The answer is 10.",
@@ -165,7 +165,7 @@
       "options": [
         "12",
         "20",
-        "8",
+        "21",
         "16"
       ],
       "answer": 0,
@@ -216,8 +216,8 @@
       "options": [
         "69",
         "75",
-        "85",
-        "86"
+        "73",
+        "74"
       ],
       "answer": 1,
       "explanation": "Remove the wrong value, then add the correct one. The answer is 75.",

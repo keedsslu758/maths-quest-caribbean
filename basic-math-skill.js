@@ -96,17 +96,25 @@ function init(){
  el('basicPrompt').insertAdjacentHTML('afterend','<div id="reasonChoices"></div>');
  function configure(){
  stop();const young=['K','1','2'].includes(el('skillGrade').value),m=el('skillMode');
+ const cat=el('basicCategory'),k=el('skillGrade').value==='K';
+ for(const o of cat.options)o.hidden=o.disabled=young&&!['add','subtract','mixed'].includes(o.value);
+ if(cat.selectedOptions[0]?.disabled)cat.value='mixed';
+ el('basicTableRow').hidden=young;
+ el('basicSumRow').hidden=k;
+ m.options[1].disabled=m.options[1].hidden=k;
+ if(k)m.value='Fluency';
  m.options[2].hidden=m.options[2].disabled=young;
  if(young&&m.value==='Timed')m.value='Fluency';
  el('basicCategory').disabled=m.value==='Reasoning';
  }
+ configure();
  el('skillGrade').onchange=el('skillMode').onchange=configure;
  el('grade').addEventListener('change',()=>{el('skillGrade').value=gradeCode(el('grade').value);configure()});
  el('basicCount').insertAdjacentHTML('afterend','<small>Short skill sets end when all different questions have been used.</small>');
  el("basicStart").addEventListener("click",start);el("basicStop").addEventListener("click",stop);
  el("basicSubmit").addEventListener("click",()=>{const v=el("basicInput").value.trim();if(!/^\d+$/.test(v)){el("basicFeedback").textContent="Enter a whole number.";return;}grade(Number(v),false);});
  el("basicInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();el("basicSubmit").click();}});
- el("basicCategory").addEventListener("change",()=>{const c=el("basicCategory").value;el("basicTableRow").hidden=!["multiply","divide","mixed"].includes(c);el("basicSumRow").hidden=!["add","subtract","mixed"].includes(c);if(active)stop();});
+ el("basicCategory").addEventListener("change",()=>{const c=el("basicCategory").value;el("basicTableRow").hidden=["K","1","2"].includes(el("skillGrade").value)||!["multiply","divide","mixed"].includes(c);el("basicSumRow").hidden=el("skillGrade").value==="K"||!["add","subtract","mixed"].includes(c);if(active)stop();});
  ["basicTable","basicSum","basicCount"].forEach(id=>el(id).addEventListener("change",()=>{if(active)stop();}));
 }
 document.addEventListener("DOMContentLoaded",init);

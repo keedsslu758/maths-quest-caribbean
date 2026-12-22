@@ -10,10 +10,10 @@
       "topic": "Time cycles",
       "question": "Two buses leave a terminal together and return every 25 and 31 minutes respectively. After how many minutes do they next leave together?",
       "options": [
-        "787",
+        "774",
         "770",
         "775",
-        "779"
+        "773"
       ],
       "answer": 2,
       "explanation": "The least common multiple of 25 and 31 is 775.",
@@ -47,7 +47,7 @@
         "12",
         "18",
         "26",
-        "5"
+        "27"
       ],
       "answer": 0,
       "explanation": "(7000 − 1000) ÷ 500 = 12.",
@@ -61,8 +61,8 @@
       "topic": "Money reasoning",
       "question": "At a school book fair, 3 books cost EC$15 each. A buyer pays EC$200. What change in EC dollars is owed?",
       "options": [
-        "162",
-        "170",
+        "153",
+        "154",
         "150",
         "155"
       ],
@@ -112,8 +112,8 @@
       "topic": "Elapsed time",
       "question": "A ferry leaves at 9:43 am and arrives at 11:15 am. How many minutes is the crossing?",
       "options": [
-        "118",
-        "107",
+        "91",
+        "90",
         "92",
         "62"
       ],
@@ -180,8 +180,8 @@
       "topic": "Perimeter",
       "question": "A square field has area 169 m². How many metres of fencing are needed if a 2 m opening is left?",
       "options": [
-        "52",
-        "167",
+        "48",
+        "49",
         "24",
         "50"
       ],
@@ -268,7 +268,7 @@
         "5000",
         "7500",
         "10000",
-        "4500"
+        "10001"
       ],
       "answer": 1,
       "explanation": "Allow one and a half hours and convert kilometres to metres. The answer is 7500.",
@@ -282,7 +282,7 @@
       "topic": "Time intervals",
       "question": "A bell rings every 5 minutes starting at noon. How many rings from noon through 1 pm, including both endpoints?",
       "options": [
-        "55",
+        "10",
         "13",
         "12",
         "11"
@@ -299,10 +299,10 @@
       "topic": "Tiling",
       "question": "A 13 m by 2 m floor is covered with square tiles of side 50 cm. How many tiles?",
       "options": [
-        "52",
+        "210",
         "104",
         "208",
-        "26"
+        "209"
       ],
       "answer": 1,
       "explanation": "Four tiles fit each square metre. The answer is 104.",
@@ -334,7 +334,7 @@
       "question": "13 notebooks cost EC$1.75 each. How many cents are needed in addition to EC$13?",
       "options": [
         "2275",
-        "75",
+        "2276",
         "975",
         "325"
       ],

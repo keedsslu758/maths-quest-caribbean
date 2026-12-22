@@ -12,6 +12,8 @@ function validate(q,standards){
  if(!/^(K|[1-6])$/.test(grade)||!strand)add("review","grade-strand-missing");
  if(sub&&subs[sub]!==strand)add("error","substrand");
  const s=standards[q.standard];
+ if(s?.skill&&s.skillAlias!==(sub||q.skill)&&s.skill!==(sub||q.skill))add('error','skill-mismatch');
+ if(q.standard&&!s&&q.skill)add('error','unknown-learning-code');
  if(!s)add("review","unverified-standard");else if(String(s.grade)!==grade||s.strand!==strand)add("error","standard-mismatch");
  const bloom=q.bloomLevel??q.level;
  if(!levels.includes(bloom))add("review","bloom-unverified");
@@ -28,4 +30,4 @@ function validate(q,standards){
  add("review","performance-standard-review");
  return issues.concat(require("./curriculum-rules.cjs").review(q));
 }
-module.exports={validate,levels,strands,subs,version:"1.1.0"};
+module.exports={validate,levels,strands,subs,version:"1.2.0"};

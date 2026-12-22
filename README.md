@@ -15,7 +15,7 @@ where singleton = true;
 
 After a page refresh, unauthenticated/unpaid users will no longer receive questions and the pricing/payment section will reappear. Existing active verified memberships will still work. No pilot end date or automated cutover is scheduled. The previous private question bank and subscription records remain intact. Because pilot questions are intentionally shared with guests, copies may remain in users' browser caches or prior session data even after pilot mode ends; this is practice, not a secure exam.
 
-# Maths Quest Caribbean — V6.0 Twenty-Question Bloom Assessment Edition
+# Math Quest Caribbean — V6.0 Twenty-Question Bloom Assessment Edition
 
 A Caribbean-themed mathematics practice app for Kindergarten through Grade 6, with four OECS content strands and teacher-specific online classrooms.
 
@@ -32,7 +32,7 @@ The historic-site photographs shown in Game Practice are **separate and unchange
 
 ## Historical-site photographs in game practice
 - The app now prefers **user-supplied historical-site photographs** for all 18 OECS sub-strands, with the existing original SVG scenes as a fallback when a photograph is unavailable.
-- Photographs are packaged in `maths-quest-caribbean-heritage-photos-v5.3.zip`. To import without extracting manually: open the GitHub repository, click **Add file → Upload files**, upload the ZIP to the **repository root** of `main`, and commit it. The [GitHub Actions photograph importer](.github/workflows/import-heritage-photos.yml) will validate and extract all 18 required photographs plus the optional alternative image, commit them to `assets/sites/photos/` and remove the ZIP. In **Actions**, check that the **Import Maths Quest heritage photographs** run succeeds. The repository's GitHub Actions workflow token must have **Read and write permissions** (Settings → Actions → General → Workflow permissions).
+- Photographs are packaged in `maths-quest-caribbean-heritage-photos-v5.3.zip`. To import without extracting manually: open the GitHub repository, click **Add file → Upload files**, upload the ZIP to the **repository root** of `main`, and commit it. The [GitHub Actions photograph importer](.github/workflows/import-heritage-photos.yml) will validate and extract all 18 required photographs plus the optional alternative image, commit them to `assets/sites/photos/` and remove the ZIP. In **Actions**, check that the **Import Math Quest heritage photographs** run succeeds. The repository's GitHub Actions workflow token must have **Read and write permissions** (Settings → Actions → General → Workflow permissions).
 - Review the rights and any required credits for uploaded photographs before public distribution.
 
 ## Previous illustrated heritage backgrounds
@@ -48,29 +48,13 @@ The historic-site photographs shown in Game Practice are **separate and unchange
 - Question-bank generator: `scripts/expand-bloom-v6.js`. Student-facing question diagrams: `question-visuals.js`.
 - Since answer keys are included in public JSON for immediate learning feedback, students can inspect them; this is **practice software, not a secure exam platform**.
 
-## PayPal payment links (manual verification)
-Each annual subscription plan has a dedicated merchant-supplied PayPal payment URL:
+## Automatic checkout
+Student US$10 for nine months, teacher US$56 and school US$185 for one year each. Earlier XCD links and QR codes are legacy material. Keep those out of checkout.
 
-| Plan | Annual price (XCD) | Students | PayPal |
-| --- | ---: | ---: | --- |
-| Student | EC$50.00 | 1 | https://www.paypal.com/ncp/payment/6EYCQ5NAGJEWN |
-| Teacher | EC$125.00 | 35 | https://www.paypal.com/ncp/payment/F4UV3YD5WZ8RY |
-| School | EC$500.00 | 400 | https://www.paypal.com/ncp/payment/LGMNRY8V6KK9U |
+## Pilot controls
+Use fictional data. Verify each teacher independently with their school. An operator can approve the confirmed Auth UUID in Supabase with `insert into mqc_private.pilot_teacher_approvals(teacher_id) values ('<verified UUID>')`. Existing teachers need approval before adding pupils. Delete the approval row to block new enrolments. This does not remove existing records or dashboard access.
 
-The QR codes provided by the owner have been recreated as resolution-independent SVGs in `assets/payment-qr/{student,teacher,school}.svg` using the decoded 33×33 black-and-white QR matrices. The website displays each QR graphic beside its assigned payment button; scanning and clicking open the same respective PayPal URL. The Student link was formerly shown as an unassigned general link; it is **now exclusively displayed in the Student pricing card**. Plan selection on the website is a link to a PayPal hosted payment page, not an automatic exchange of amount or currency. Users must verify that the PayPal page matches the intended amount and currency before paying. The PayPal-hosted prices have not been independently verified from the site.
-
-**Payment status:** These are manual-payment links. No payment webhook/merchant API, automated receipt validation, subscription activation, renewal, or access enforcement is connected. A merchant administrator must confirm payment independently through a trusted PayPal account before access is granted. Do not activate from customer screenshots or unverified transaction IDs; never ask for passwords or card details. Future automatic activation requires authenticated, signature-verified, replay-safe payment confirmation and secure account linking.
-
-## Annual subscription plans (prepared, not yet on sale)
-The official one-year prices are:
-
-| Plan | Price (XCD) | Term | Student accounts included |
-| --- | ---: | --- | ---: |
-| Student | EC$50.00 | 12 months | 1 |
-| Teacher | EC$125.00 | 12 months | 35 |
-| School | EC$500.00 | 12 months | 400 |
-
-These prices are displayed on the homepage and registered in Supabase tables `mqc_subscription_plans` and `mqc_subscriptions`, with RLS protecting customers' subscription records. Browser accounts have read-only access to their own subscription status; creating paid entitlements requires a future trusted server/payment-webhook integration. This project provides a **merchant-supplied PayPal payment link** but does not automatically verify payments, restrict trial users, renew subscriptions or activate paid access. Student-account entitlements are configured as 1, 35 and 400 respectively. Limits are currently catalogue metadata only: payment checkout, school-to-class grouping and secure seat enforcement have **not yet** been implemented. Renewal conditions and school administrative features remain to be designed.
+Code reference from [OECS Mathematics Learning Standards K–6, 2018](https://camdu.edu.lc/wp-content/uploads/2018/08/OECS-Learning-Standards-Mathematics.pdf). The list records identifiers found in the document, including M and UM as printed. Code presence does not establish question alignment. Review both forms, answer explanations and Bloom classifications with a teacher. Confirm redistribution rights for photographs, mock items and Antigua papers before public use. The PDFs remain in repository history and storage. Confirm a retention period and move pupil data to a separate project before real enrolment.
 
 ## CPEA Practice — free pilot (paid access after pilot)
 The homepage includes a standalone **CPEA Practice** section. Its question controls are **open free to guests and signed-in users during the pilot**; paid access is retained for reinstatement afterward. The public-site question JSON has been deleted. The site calls `mqc_cpea_pilot_enabled` and `mqc_cpea_entitled` before retrieving the bank through `mqc_cpea_questions`; the SQL functions check free-pilot mode or paid membership.
@@ -141,7 +125,7 @@ For the exact distinctions between number-recognition, calculation and money cei
 6. Complete a 20-question practice assessment, log out, log in as teacher, and click **Refresh class results** to see the saved score.
 7. Try the same flow from another device to verify cloud synchronisation.
 
-The connected Supabase project also serves another application. Maths Quest uses isolated `mqc_` database tables. Read [supabase/README.md](supabase/README.md) before changing backend settings.
+The connected Supabase project also serves another application. Math Quest uses isolated `mqc_` database tables. Read [supabase/README.md](supabase/README.md) before changing backend settings.
 
 ## Hosting
 GitHub Pages can host the static website. Enable Pages under repository Settings → Pages and deploy the `main` branch root, if it is not already enabled. Set the appropriate Supabase Auth redirect URLs when publishing a permanent address.
