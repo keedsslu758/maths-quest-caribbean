@@ -65,7 +65,8 @@ const MQC_API = (() => {
     const teachers = await get("mqc_teachers?select=id,display_name&id=eq." + encodeURIComponent(me.id));
     if (teachers.length) {
       const classes = await get("mqc_classes?select=id,code&teacher_id=eq." + encodeURIComponent(me.id));
-      return { role: "teacher", id: me.id, name: teachers[0].display_name, classId: classes[0]?.id, classCode: classes[0]?.code };
+      const canOpenConsole = (await rpc("mqc_can_open_console", {}).catch(() => false)) === true;
+      return { canOpenConsole, role: "teacher", id: me.id, name: teachers[0].display_name, classId: classes[0]?.id, classCode: classes[0]?.code };
     }
     const students = await get("mqc_students?select=id,display_name,class_id&id=eq." + encodeURIComponent(me.id));
     if (students.length) return { role: "student", id: me.id, name: students[0].display_name, classId: students[0].class_id };
