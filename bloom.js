@@ -20,12 +20,81 @@ window.mountBloom=function(root,owner){
  function field(p,label,tag='input'){
   const l=add(p,'label',label+' ');return add(l,tag);
  }
+ add(root,'style',`
+ .bloom-tasks article.bq{--wash:#e7f4ff;--ink:#145490;margin:18px 0;padding:clamp(12px,3vw,24px);background:white;color:#123350;border:1px solid #cee2ea;border-radius:20px;box-shadow:0 5px 18px #163c5510;text-align:left;font:1rem/1.5 Nunito,system-ui,sans-serif}
+ .bloom-tasks .bq.cash{--wash:#fff3d8;--ink:#814907}
+ .bloom-tasks .bq.shape{--wash:#e0f8ee;--ink:#08614e}
+ .bq strong{display:block;font-size:clamp(1.15rem,3vw,1.5rem);line-height:1.35;margin:12px 0;white-space:pre-line}
+ .bq .bloom-model{background:var(--wash);font:600 clamp(1rem,3vw,1.28rem)/1.55 system-ui;padding:14px;white-space:pre-wrap;color:#14384c}
+ .bq svg{display:block;margin:auto;width:100%;max-width:380px;max-height:200px}
+ .bq .objects{font-size:clamp(26px,5vw,40px);word-break:normal}
+ .bq .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:10px}
+ .bloom-tasks .bq .tile{box-sizing:border-box;display:flex;align-items:center;gap:10px;border:2px solid #d4e4ed;border-radius:14px;background:white;color:#123350;padding:12px;text-align:left;margin:0;font:600 1.06rem/1.4 system-ui;white-space:normal;overflow-wrap:anywhere;min-height:54px}
+ .bq .tile span{padding:5px 10px;border-radius:9px;color:var(--ink);background:var(--wash)}
+ .bloom-tasks .bq .tile[aria-pressed=true]{background:var(--ink);color:white}
+ .bq textarea{box-sizing:border-box;border:2px solid #afc9d7;border-radius:12px}
+ .bq .tile:focus-visible{outline:3px solid #f90}
+ `);
+ function diagram(p,s){
+  // Only fixed drawings and numeric captures enter the SVG. Keep supplied text separate.
+  let m,art='';
+  const label=(x,y,v)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="17" fill="#133554">'+v+'</text>';
+  const coin=(x,v)=>'<circle cx="'+x+'" cy="61" r="38" fill="#d5dce0" stroke="#677888" stroke-width="3"/><circle cx="'+x+'" cy="61" r="33" fill="none" stroke="white" stroke-width="2"/>'+label(x,54,'EC')+label(x,77,v);
+  if((m=s.match(/^EC coins • A: (\d+¢)\s+B: (\d+¢)/))){
+   art=coin(95,m[1])+coin(225,m[2])+label(95,124,'A')+label(225,124,'B');
+  }else if(s==='One each: $20, $10 and $5'){
+   art=[20,10,5].map((v,i)=>'<g transform="translate('+ (6+i*105)+' 5)"><rect width="94" height="128" rx="9" fill="'+['#75479e','#215fa4','#187556'][i]+'"/><path fill="#ffffff88" d="M6 82L32 37L56 66L70 45L88 82Z"/><rect x="5" y="87" width="84" height="30" rx="6" fill="white"/>'+label(47,108,'EC$'+v)+'</g>').join('');
+  }else if((m=s.match(/^Rectangular garden • (\d+) m by (\d+) m/))){
+   const scale=Math.min(225/m[1],98/m[2]),w=m[1]*scale,h=m[2]*scale;
+   art='<rect x="'+(145-w/2)+'" y="'+(82-h/2)+'" width="'+w+'" height="'+h+'" fill="#91cd68" stroke="#805331" stroke-width="4"/>'+label(145,21,m[1]+' m')+label(179+w/2,88,m[2]+' m');
+  }else if((m=s.match(/^Circle with centre O and radius (\d+) cm\. A and B are opposite/))){
+   art='<circle cx="160" cy="70" r="62" fill="#fff" stroke="#197e70" stroke-width="3"/><path stroke="#197e70" stroke-width="3" d="M98 70H222"/><circle cx="160" cy="70" r="4"/>'+label(83,76,'A')+label(237,76,'B')+label(160,94,'O')+label(184,61,m[1]+' cm');
+  }else if((m=s.match(/^Model: (ball|tin|party hat|die|cereal box)\./))){
+   art=({ball:'<circle cx="160" cy="70" r="58" fill="#ee7734"/><path d="M122 93Q109 44 164 27" stroke="#ffd896" stroke-width="10" fill="none"/>',tin:'<path fill="#19978f" d="M118 22H202V116Q160 142 118 116Z"/><ellipse cx="160" cy="22" rx="42" ry="13" fill="#8ed7cc"/>','party hat':'<path fill="#eb6953" d="M160 7L101 113Q160 149 219 113Z"/><path stroke="#ffd354" stroke-width="14" d="M121 80L177 47"/>'})[m[1]];
+   if(!art){
+    const die=m[1]==='die';
+    art='<g transform="'+(die?'translate(0 22) scale(1 .8)':'translate(48 0) scale(.7 1)')+'"><path fill="#2983bc" d="M100 32H190V132H100Z"/><path fill="#8ed2ec" d="M100 32L130 7H220L190 32Z"/><path fill="#16578b" d="M190 32L220 7V107L190 132Z"/>'+(die?'<g fill="white"><circle cx="122" cy="56" r="8"/><circle cx="168" cy="108" r="8"/><circle cx="145" cy="82" r="8"/></g>':label(145,88,'Cereal'))+'</g>';
+   }
+  }
+  if(!art&&(m=s.match(/Change: (\d+¢) \+ (\d+¢) \+ (\d+¢)$/))){
+   art=label(160,128,'Change')+coin(60,m[1])+coin(160,m[2])+coin(260,m[3]);
+  }
+  if(art){
+   const el=add(p,'div');el.setAttribute('aria-hidden','true');
+   el.innerHTML='<svg viewBox="0 0 320 140">'+art+'</svg>';
+  }
+ }
+ function tiles(p,q,input){
+  const grid=add(p,'div');grid.className='tiles';
+  const nodes=q.options.map((value,i)=>{
+   const el=add(grid,input?'button':'div');el.className='tile';
+   if(!/^[A-Z][.)] /.test(value))add(el,'span',String.fromCharCode(65+i));
+   add(el,'div',value);
+   if(input){el.type='button';el.onclick=()=>{input.value=value;sync()}}
+   return el;
+  });
+  function sync(){nodes.forEach((el,i)=>el.setAttribute('aria-pressed',String(input.value===q.options[i])))}
+  if(input){sync();input.parentElement.hidden=true;input.parentElement.setAttribute("style","display:none");input.focus=()=>nodes[0].focus()}
+ }
  function question(p,q,key){
-  if(q.slot&&q.picture)add(p,'div',q.picture).className='bloom-model';
+  const s=q.picture||'';
+  p.className='bq'+(/¢|\$|coin|money/i.test(s+q.stem)?' cash':/garden|triangle|Model:|Circle|angle|grid/i.test(s+q.stem)?' shape':'');
   add(p,'strong',q.num+'. '+q.stem);
-  if(!q.slot&&q.picture)add(p,'div',q.picture).className='bloom-model';
+  if(s){
+   const panel=add(p,'div');panel.className='bloom-model';
+   diagram(panel,s);
+   if(s.startsWith('Class poll • Choose one fruit:')){
+    const fruit={banana:'🍌',mango:'🥭',melon:'🍈',orange:'🍊',pear:'🍐',lime:'🍋‍🟩'};
+    const names=s.slice(s.indexOf(':')+1).trim().replace('.','').split(/, | or /);
+    if(names.every(n=>Object.hasOwn(fruit,n))){
+     const line=add(panel,'div',names.map(n=>fruit[n]).join('   '));line.className='objects';line.setAttribute('aria-hidden','true');
+    }
+   }
+   const caption=add(panel,'div',s);
+   if(/^[🥭⭐\s]+$/u.test(s))caption.className='objects';
+  }
   if(key){
-   q.options.forEach(x=>add(p,'div',x));
+   if(q.options.length)tiles(p,q);
    const details=add(p,'details');add(details,'summary','Answer and marking note');
    add(details,'p',q.answer);add(details,'p',q.rubric);
   }
@@ -157,7 +226,7 @@ window.mountBloom=function(root,owner){
      const input=field(card,'Answer '+q.num,q.options.length?'select':'textarea');
      if(q.options.length){input.add(new Option('Choose an answer',''));q.options.forEach(x=>input.add(new Option(x,x)))}
      else input.maxLength=2000;
-     input.value=work?.responses[i]||'';return input;
+     input.value=work?.responses[i]||'';if(q.options.length)tiles(card,q,input);return input;
     });
     if(work?.submitted){form.disabled=true;return}
     const status=add(form,'p');status.setAttribute('role','status');
@@ -177,3 +246,4 @@ window.mountBloom=function(root,owner){
  button(root,'Refresh teacher assignments',refresh);
  refresh().catch(e=>{if(active())alert.textContent=e.message});
 };
+
