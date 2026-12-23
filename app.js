@@ -437,7 +437,7 @@ function selectRound() {
   items = (sub ? focused : bank).filter((question) => question.grade === code && question.strand === strand && (!sub || question.substrand === sub));
   items=MQPractice.shuffled(items).map(pair=>{
     const {alternate,...game}=pair;
-    const q=MQPictures.prepare(mode==='test'?alternate:game);
+    const q=MQPictures.student(mode==='test'?alternate:game);
     const original=MQPractice.shuffled(q.options.map((_,i)=>i));
     const copy={...q,original,options:original.map(i=>q.options[i])};
     if(mode!=='test')copy.answer=original.indexOf(q.answer);

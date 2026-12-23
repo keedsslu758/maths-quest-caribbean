@@ -1,3 +1,120 @@
+// Keep the full teacher prompt in the bank. Shorten only the pupil-facing copy.
+function infantQuestion(q){
+ if(!['K','1','2'].includes(q.grade))return q;
+ const suffix=q.model?'\n'+q.model:'';
+ const text=(q.model?q.question.slice(0,-q.model.length):q.question).trim();
+ const core=text.split(/\s+(?:Compare “|Look at |\w+ (?:says|chose|thinks it is) “|Could it be “|Which explanation stands)/)[0];
+ const rules=[
+ [/^Each ■ stands for 1 vote\. /,''],
+ [/^\w+ records one vote per pupil\. /,''],
+ [/^Which number should label the total votes for (.*) and (.*)\?/,'How many votes for $1 and $2 together?'],
+ [/^Match the label to the coin.*/,'Which label matches the coin?'],
+ [/^(?:Find|What is) the value of the coin on the left.*/,'How much is the left coin worth?'],
+ [/^(?:Which|What) shape has a curved edge and no corners.*/,'Which round shape has no corners?'],
+ [/^Which shape has four corners and two long sides.*/,'Four corners, two long sides. Which shape?'],
+ [/^Which solid resembles a toy block.*/,'Which block has six matching square faces?'],
+ [/^(?:Which|What) solid has sides that meet at a tip.*/,'Which solid has a pointed top?'],
+ [/^Which solid has flat faces like a long box.*/,'Which solid looks like a long box?'],
+ [/^What solid has this clue\? Six Identical.*/,'Which solid has six matching faces?'],
+ [/^What solid has this clue\? Flat Faces.*/,'Which solid looks like a brick?'],
+ [/^\w+ marks one dot at every corner of a (\w+)\. There (?:is|are) already (\d+) .*/,'Mark each $1 corner. $2 marked. How many more?'],
+ [/^If one voter switches from (\w+) to (\w+),.*/,'One leaves $1 for $2. How many stayed with $1?'],
+ [/^\w+ counted a vote for (\w+) twice.*/,'One $1 vote counted twice. How can you fix it?'],
+ [/^\w+ needs (\d+) responses and has (\d+).*/,'Need $1 replies. Got $2. How many more?'],
+ [/^\w+ needs a row for (\d+) vote for (\w+)\. .*/,'Which bar shows $1 vote for $2?'],
+ [/^(\d+) pupils chose (\w+) and (\d+) chose (\w+)\. How many votes are recorded\?/,'$1 chose $2. $3 chose $4. How many votes?'],
+ [/^(\d+) pupils were asked and (\d+) replied.*/,'$1 asked. $2 replied. How many replies are missing?'],
+ [/^\w+ records (\d+) votes\. Another group sends (\d+) more.*/,'$1 votes plus $2 more. How many votes now?'],
+ [/^The chart is correct\. A copy shows (\d+ votes?) for (\w+).*/,'Copy shows $1 for $2. Which row needs fixing?'],
+ [/^(\w+) gains (\d+) new votes\. It had (\d+) blocks?.*/,'$1 had $3 votes. Add $2. How many now?'],
+ [/^(\w+) has (\d+) blocks but needs only (\d+).*/,'$1 has $2 blocks. Keep $3. How many go?'],
+ [/^\w+ drew (\d+) blocks for (\d+) votes.*/,'$1 blocks for $2 votes. How many more blocks?'],
+ [/^\w+ wants to list the two most popular choices.*/,'Keep the top two. Which one goes?'],
+ [/^\w+ predicts (\w+) will win\. .*pass (\w+)\?/,'How many more votes for $1 to beat $2?'],
+ [/^A bag of (\w+) costs (\d+) cents\. A bag of (\w+) costs (\d+) cents more.*/,'$1 cost $2¢. $3 costs $4¢ more. How much for $3?'],
+ [/^The total for .* is (\d+ (?:kg|cents))\. .* accounts for (\d+ (?:kg|cents))\. What is left\?/,'Total $1. Take away $2. How much is left?'],
+ [/^A fish measures (\d+) kg\. A pot measures (\d+) kg more.*/,'Fish weighs $1 kg. Pot weighs $2 kg more. Pot’s mass?'],
+ [/^Two identical items together cost (\d+) cents.*/,'Two cost $1 cents. What does one cost?'],
+ [/^.* must cost at least (\d+ cents)\. .*from (\d+ cents)\?/,'How much more takes $2 to $1?'],
+ [/^.*clock.*\?$/i,'What time is it?'],
+ [/^What time does .*Read the clock\.$/,'What time is it?'],
+ [/^\w+ has (\d+) shells\. (\d+) go in a box.*/,'$1 shells. Put $2 away. How many left?'],
+ [/^Which row has more dots\?/,'Which row has more?'],
+ [/^Which is longer than the other two\?/,'Which is longest?'],
+ [/^Which is heavier than the other two\?/,'Which is heaviest?'],
+ [/^Which is larger in capacity than the other two\?/,'Which holds the most?'],
+ [/^Which solid has this clue\? A Base.*|^Which solid resembles a model with triangular.*/,'Which solid has triangular sides and a tip?'],
+ [/^Which solid has this clue\? (.+)\.$/,(_,s)=>'Which solid has '+s.toLowerCase()+'?'],
+ [/^Which solid rolls on its side.*/,'Which solid can roll and stand upright?'],
+ [/^\w+ is sorting solids\. /,''],
+ [/^\w+ repeats a group of (\d+) shapes\. Which shape goes in position (\d+)\?/,'Groups of $1 repeat. Which shape goes in space $2?'],
+ [/^Bead totals .*day (\d+)\?/,'Count on by equal steps. How many on day $1?'],
+ [/^\w+ predicts the next term is (\d+)\..*/,'What comes next? Check $1.'],
+ [/^How many equal parts .*one half\?/,'How many halves make a whole?'],
+ [/^How many equal parts .*one quarter\?/,'How many quarters make a whole?'],
+ [/^\w+ cuts a cake into (\d+) equal pieces.*/,'A cake has $1 equal slices. How many make it whole?'],
+ [/^Share (.+) equally between (\d+) friends.*/,'$2 friends share $1 equally. What does each get?'],
+ [/^Which tool can \w+ use to record one mark per (\w+) vote\?/,'Which tool records each $1 vote?'],
+ [/^\w+ wants the favourite choice of the whole class.*/,'Who should vote for the class favourite?'],
+ [/^\w+ needs a row for (\d+) votes for (\w+)\. .*/,'Which tally shows $1 votes for $2?'],
+ [/^Which label goes with a bar of (\d+) blocks\?/,'Which row has $1 votes?'],
+ [/^How many votes separate the longest and shortest bars\?/,'Most votes minus fewest votes. What is the difference?'],
+ [/^Which row needs a new mark when someone else chooses (\w+)\?/,'One more vote for $1. Which row changes?'],
+ [/^Which category should have (\d+) marks\?/,'Which row has $1 votes?'],
+ [/^How many blocks must be added to (\w+) to match (\w+)\?/,'How many more votes for $1 to match $2?'],
+ [/^\w+ has (\d+) tiles?\. Each is a (\w+)\..*/,(_,n,s)=>n==='1'?'How many corners does a '+s+' have?':n+' '+s+'s. How many corners in all?'],
+ [/^\w+ turns this tile upside down.*/,'Turn the tile upside down. What shape is it?'],
+ [/^\w+ marks one dot at every corner of a (\w+)\. There are already (\d+) dots.*/,'A $1 needs one dot per corner. $2 marked. How many more?'],
+ [/^\w+ needs a shape with three straight sides.*/,'Which shape has three straight sides?'],
+ [/^\w+ cuts a square from one corner.*/,'Cut a square diagonally. Which two shapes do you get?'],
+ [/^\w+ joins two equal squares.*/,'Join two equal squares side by side. What shape forms?'],
+ [/^\w+ sorts tiles by the number of sides.*/,'Which two have the same number of sides?'],
+ [/^Which part of a triangle should .*three corners\?/,'What do you count to check a triangle’s corners?'],
+ [/^\w+ must match this stamp.*/,'Which shape matches the stamp?'],
+ [/^\w+ needs a stamp with no straight edges.*/,'Which stamp has no straight edges?'],
+ [/^Which sticks can .*square\?/,'Which sticks can make a square?'],
+ [/^One of (\d+) (\w+) falls out.*/,'$1 $2. One falls out. How many are left?'],
+ [/^\w+ puts (\d+) (\w+) in a box of (\d+)\. .*/,'$3 spaces. $1 $2. How many empty spaces?'],
+ [/^A register shows (\d+) visitors.*/,'$1 visitors now. How many before the last arrival?'],
+ [/^\w+ packs (\d+) bundles of (\d+) tickets and (\d+) loose tickets.*/,'$1 packs of $2 tickets, plus $3 more. How many tickets?'],
+ [/^\w+ needs a matching set of (\w+)\. .*/,'How many $1 make a matching set?'],
+ [/^The jumps are equal.*/,'Equal jumps. Which number is missing?'],
+ [/^Which card is missing from the descending row.*/,'Count back. Which card is missing?'],
+ [/^\w+ wrote (\d+) instead of (\d+).*/,'$1 instead of $2. How much too high?'],
+ [/^\w+ picked (\d+) (\w+) and found (\d+) more.*/,'$1 $2 and $3 more. How many now?'],
+ [/^\w+ ended with (\d+) (\w+) after gaining (\d+)\..*/,'Got $3 more. Now $1 $2. How many before?'],
+ [/^\w+ has (\d+) (\w+)\. How many are left after giving away (\d+)\?/,'$1 $2. Give away $3. How many left?'],
+ [/^\w+ had (\d+) beads and lost (\d+).*/,'$1 beads. Lose $2. How many left?'],
+ [/^\w+ adds (\d+), then removes one from a pile of (\d+)\..*/,'Start with $2. Add $1. Take away one. How many now?'],
+ [/^There were (\d+) birds\. All but (\d+) flew away.*/,'$1 birds. $2 stayed. How many flew away?'],
+ [/^\w+ says (\d+ . \d+) is (\d+)\. Which total.*/,'Check $1. Is $2 right? Pick the total.'],
+ [/^A score of (\d+) and (\d+) combined.*/,'The goal is one above $1 + $2. What is it?'],
+ [/^Read the chart\. What is the price of (.*)\?/,'How much is $1?'],
+ [/^A bag of .* costs (\d+ cents)\. What is (\d+ cents) less\?/,'What is $2 less than $1?'],
+ [/^What is double .* (\d+ (?:kg|cents))\?/,'What is double $1?'],
+ [/^\w+ needs the total for the two items shown\. /,''],
+ [/^.* changes from (\d+ (?:kg|cents)) to (\d+ (?:kg|cents))\. How much was added\?/,'From $1 to $2. How much more?'],
+ [/^\w+ combines two amounts of (\d+ (?:kg|cents)) and one of (\d+ (?:kg|cents))\..*/,'How much is $1 + $1 + $2?'],
+ [/^How many (kg|cents) must be added to the smaller entry.*/,'How many more $1 will make them equal?'],
+ [/^\w+ records the larger entry twice.*/,'Count only the larger amount twice. What is the total?'],
+ [/^Two identical items together measure (\d+ kg).*/,'Two equal masses total $1. How heavy is one?'],
+ [/^Two equal amounts and an extra (\d+ (?:kg|cents)) make (\d+ (?:kg|cents))\..*/,'Take $1 from $2. What is half the rest?'],
+ [/^\w+ says the chart total is (\d+ (?:kg|cents))\. .*/,'Check the total. Is $1 right? Choose the total.'],
+ [/^Which value is closest to .* (\d+ (?:kg|cents))\?/,'Which amount is closest to $1?'],
+ [/^\w+ has a limit of (\d+ (?:kg|cents))\. After using (\d+ (?:kg|cents)),.*/,'Limit $1. Used $2. How much is left?'],
+ [/^.* must measure at least (\d+ kg)\. .*from (\d+ kg)\?/,'How much more takes $2 to $1?']
+ ];
+ let s=core;
+ for(const [pattern,replacement] of rules)s=s.replace(pattern,replacement);
+ // Keep a brief check for judgement tasks when it fits on the same short stem.
+ const claim=text.match(/(?:says|chose) “([^”]+)”/);
+ if(q.bloomLevel==='Evaluate' && claim && !/[●■]/.test(q.model||'') &&
+    !s.includes('Check') && /^\d+(?:[.:/]\d+)?$/.test(claim[1]) &&
+    s.split(/\s+/).length <= (q.grade==='K'?5:8)){
+  s+=' Is '+claim[1]+' right?';
+ }
+ return {...q,question:s+suffix};
+}
 // Infant picture models. All artwork is local. The original item and scoring order stay intact.
 const MQPictures=(()=>{
  const art={
@@ -11,13 +128,13 @@ const MQPictures=(()=>{
   bear:['bears',['#b76431','M2 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M24 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M4 22a16 15 0 1 0 32 0a16 15 0 1 0 -32 0'],['#ffdfa3','M10 27a10 8 0 1 0 20 0a10 8 0 1 0 -20 0'],['#302035','M11 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M25 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M16 22Q20 19 24 22Q20 30 16 22Z']]
  };
  const names=Object.keys(art);
- function prepare(q){
+ function prepare(q,originalPrompt=q.question){
   if(!['K','1','2'].includes(q.grade)||!['UN','OS','DC','DR','DI'].includes(q.skill)||!/[●■]/.test(q.model||''))return q;
   const data=['DC','DR','DI'].includes(q.skill);
   const rows=q.model.trim().split('\n').map(s=>s.trim().match(/^([a-z]*)\s*([●○■□+ ]+)$/i));
   if(!rows.every(Boolean))return q;
   const vote=data&&rows.length===3;
-  const seed=Array.from(q.qid+q.question).reduce((h,c)=>Math.imul(31,h)+c.charCodeAt(0)|0,0)>>>0;
+  const seed=Array.from(q.qid+originalPrompt).reduce((h,c)=>Math.imul(31,h)+c.charCodeAt(0)|0,0)>>>0;
   const first=seed%8;
   const keys=rows.map((_,i)=>names[data?(first+i*(1+seed%3))%8:first]);
   const labels=keys.map(k=>vote?k==='melon'?'melon slice':k:art[k][0]);
@@ -32,7 +149,7 @@ const MQPictures=(()=>{
    return s.replace(/\b(dots|shells|stars|coconuts|plums|flowers|stickers|cups|flags|beads|grapes|pebbles|buttons|coins|cards|cherries|crayons)\b/gi,labels[0])
     .replace(/one more shell/g,'one more '+(keys[0]==='melon'?'melon slice':keys[0])).replace(/the string/g,'the row').replace(/each dot/gi,'each picture');
   };
-  const pictures=rows.map(([,label,marks],i)=>({key:keys[i],label:data?cap(labels[i]):label,marks:marks.trim()}));
+  const pictures=rows.map(([,label,marks],i)=>({key:keys[i],vote,label:data?cap(labels[i]):label,marks:marks.trim()}));
   function option(s){
    return optionFromLabel(words(s));
   }
@@ -81,6 +198,11 @@ const MQPictures=(()=>{
   svg.setAttribute('width',w);svg.setAttribute('role','img');
   svg.setAttribute('style','max-width:100%;height:auto;display:block;margin:auto');
   const alt=[];
+  if(rows[0].vote){
+   svg.setAttribute('viewBox','0 0 '+w+' '+(lines.length*58+34));
+   add('text',{x:w/2,y:lines.length*58+23,'text-anchor':'middle','font-size':17,fill:'#123957'},svg,'1 picture = 1 vote');
+   alt.push('Each picture stands for one vote');
+  }
   lines.forEach(({key,label,line},i)=>{
    const y=i*58+3;
    add('rect',{x:1,y,width:w-2,height:54,rx:14,fill:i%2?'#fff5de':'#e6f8f5'});
@@ -101,7 +223,7 @@ const MQPictures=(()=>{
   svg.setAttribute('aria-label',alt.join('. '));
   host.append(svg);host.hidden=false;
  }
- return {prepare,draw};
+ return {prepare,draw,student:q=>prepare(infantQuestion(q),q.question)};
 })();
 "use strict";
 // Accessible SVG diagrams drawn from question data; no external images required.
