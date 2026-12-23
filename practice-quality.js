@@ -14,6 +14,11 @@ window.MQPractice = (() => {
     // Printed paper references to answer letters and diagrams must stay in order.
     if (/\b(?:option|choice|answer|diagram|figure)\s+[A-D]\b|\b(?:all|none) of (?:the )?above\b/i.test([q.question,...q.options,q.explanation].join(' ')))
       return {...q,original:indices};
+    // Formal questions have no client-side answer key. Shuffle all options without inventing one.
+    if (!Number.isInteger(q.answer) || !indices.includes(q.answer)) {
+      const order = shuffled(indices);
+      return {...q,options:order.map(i=>q.options[i]),original:order};
+    }
     const order = shuffled(indices.filter(i=>i!==q.answer));
     const answer = slot ?? Math.floor(Math.random()*indices.length);
     order.splice(answer,0,q.answer);
