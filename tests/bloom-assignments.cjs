@@ -22,6 +22,11 @@ const context={document:{createElement:t=>new Node(t)},Option:class extends Node
   if(req.op==='open')return {items:[item]};
   return true;
  }}};
+let verdicts=[];
+context.MQC_API.bloomReview=async req=>{
+ if(req.op==='set'){verdicts=[{num:req.num,status:req.status,mine:req.status,note:req.note}];return true}
+ return verdicts;
+};
 const saved=new Map();
 context.localStorage={getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)};
 context.window=context;
@@ -43,6 +48,11 @@ async function mount(role,id=1){
  t2.all().filter(n=>n.type==='checkbox').at(-1).checked=true;await publish.onclick();
  const fresh=calls.filter(x=>x.op==='publish').at(-1);
  assert.equal(fresh.standard,'New');assert.equal(fresh.nums.join(','),'21');assert.equal(fresh.reviewed,true);
+ const r=await mount('teacher');await r.find('Load questions').onclick();
+ const box=r.all().find(n=>n.type==='checkbox');
+ r.all().filter(n=>n.tag==='select').at(-1).value='rejected';await r.find('Save review').onclick();
+ assert(box.disabled);await r.find('Select all').onclick();assert(!box.checked);
+ assert(r.find('Teacher review: Rejected'));
  const guideLabel='Getting started • Assign your first questions';
  const guide=t2.find(guideLabel).parentElement;
  assert(guide.open);assert.equal(guide.all().filter(n=>n.tag==='li').length,5);

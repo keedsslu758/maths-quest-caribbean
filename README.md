@@ -43,3 +43,9 @@ Code reference from [OECS Mathematics Learning Standards K–6, 2018](https://ca
 ## Source and review scope
 
 [OECS K–6 mathematics standards](https://camdu.edu.lc/wp-content/uploads/2018/08/OECS-Learning-Standards-Mathematics.pdf) are the authoritative descriptors. The local catalogue contains identifiers, summaries and selected constraints. A broad skill label is marked with specific=false. The assessment report distinguishes automated findings from pending educator review. See [backend setup](supabase/README.md) and [CPEA rollout](docs/CPEA-PAID-ROLLOUT.md).
+
+## Question quality and teacher review
+- `node validation/quality-audit.cjs` audits the public banks and writes `quality-audit.csv`: duplicates, format mix, provisional difficulty (1–3 within each standard), Bloom wording cues and misconception distractor ideas for simple arithmetic.
+- To audit the private teacher bank, save the result of `select jsonb_agg(item || jsonb_build_object('grade',grade,'slot',num)) from mqc_private.bloom_items;` outside this repository (it contains answer keys), then run `node validation/quality-audit.cjs /path/to/export.json`. Do not commit the export or its CSV.
+- Apply `supabase/migrations/20261223220000_question_review.sql` to let approved teachers mark questions Approved, Needs changes or Rejected. Flagged questions cannot be newly assigned. Unreviewed questions behave as before.
+- Changing options or answers in the public banks also requires updating the matching server-side answer keys, or scoring will be wrong.

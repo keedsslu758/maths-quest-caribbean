@@ -76,6 +76,28 @@ window.mountBloom=function(root,owner){
   function sync(){nodes.forEach((el,i)=>el.setAttribute('aria-pressed',String(input.value===q.options[i])))}
   if(input){sync();input.parentElement.hidden=true;input.parentElement.setAttribute("style","display:none");input.focus=()=>nodes[0].focus()}
  }
+ const LABELS={approved:'Approved',changes:'Needs changes',rejected:'Rejected'};
+ function review(row,box,g,q,found){
+  const state=add(row,'p');
+  const show=status=>{
+   state.textContent='Teacher review: '+(LABELS[status]||'Not yet reviewed');
+   box.disabled=status==='changes'||status==='rejected';
+   if(box.disabled&&box.checked){box.checked=false;box.onchange?.()}
+  };
+  const verdict=field(row,'Your verdict on question '+q.num,'select');
+  verdict.add(new Option('Choose',''));
+  for(const [value,label] of Object.entries(LABELS))verdict.add(new Option(label,value));
+  const note=field(row,'Review note (optional)');note.maxLength=1000;
+  verdict.value=found?.mine||'';note.value=found?.note||'';
+  button(row,'Save review',async()=>{
+   if(!verdict.value)throw Error('Choose a verdict first.');
+   const num=Number(box.value);
+   await MQC_API.bloomReview({op:'set',grade:g,num,status:verdict.value,note:note.value});
+   const rows=await MQC_API.bloomReview({op:'list',grade:g});
+   show(rows.find(v=>v.num===num)?.status);
+  });
+  show(found?.status);
+ }
  function question(p,q,key){
   const s=q.picture||'';
   p.className='bq'+(/¢|\$|coin|money/i.test(s+q.stem)?' cash':/garden|triangle|Model:|Circle|angle|grid/i.test(s+q.stem)?' shape':'');
@@ -145,6 +167,9 @@ window.mountBloom=function(root,owner){
    const rev=++revision;
    choices.replaceChildren();
    const items=await call('preview',{grade:g,standard});
+   // Stays null until the review migration is applied; assigning then works as before.
+   const verdicts=await Promise.resolve(MQC_API.bloomReview?.({op:'list',grade:g}))
+    .then(rows=>Array.isArray(rows)?new Map(rows.map(v=>[v.num,v])):null,()=>null);
    if(!items?.length)throw Error('No questions found for this standard.');
    if(!active()||rev!==revision)return;
    choices.replaceChildren();
@@ -162,13 +187,14 @@ window.mountBloom=function(root,owner){
    const count=add(choices,'p');
    const selected=()=>checks.filter(c=>c.checked).map(c=>Number(c.value));
    const update=()=>{count.textContent=selected().length+' selected';if(reviewed)reviewed.checked=false};
-   for(const [name,on] of [['Select all',true],['Clear',false]])button(choices,name,()=>{checks.forEach(x=>x.checked=on);update()});
+   for(const [name,on] of [['Select all',true],['Clear',false]])button(choices,name,()=>{checks.forEach(x=>x.checked=on&&!x.disabled);update()});
    let level;
    for(const q of items){
     if(level!==q.bloom)add(choices,'h4',level=q.bloom);
     const row=add(choices,'article');
     const box=field(row,'Include question '+q.num);box.type='checkbox';box.value=q.slot??q.num;box.onchange=update;checks.push(box);
     question(row,q,true);
+    if(verdicts)review(row,box,g,q,verdicts.get(Number(box.value)));
    }
    const reviewed=draft?field(choices,'I checked the selected questions and answers against this standard.'):null;
    update();
