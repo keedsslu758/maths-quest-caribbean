@@ -478,7 +478,7 @@ function render() {
   $("points").textContent = String(score);
   updateProgress((pos / items.length) * 100);
   $("topic").textContent = question.topic;
-  $("question").textContent = question.model ? question.question.split('\n')[0] : question.question;
+  $("question").textContent = window.MQPictures.words(question, question.model ? question.question.split('\n')[0] : question.question);
   renderQuestionVisual(question);
   if(question.skill==='MW'&&question.grade!=='K'){
     const host=$('questionVisual');host.hidden=false;
@@ -497,9 +497,9 @@ function render() {
     button.type = "button";
     button.className = "answer";
     button.textContent = String.fromCharCode(65 + index) + ". " + option;
-    if(/^[■□]+$/.test(option)){
+    if([/^[■□]+$/,/^[● ]+$/].some(re=>question.options.every(o=>re.test(o)))){
       button.textContent=String.fromCharCode(65+index)+'. ';
-      const chart=document.createElement('span');button.append(chart);renderQuestionVisual({model:option},chart);
+      const chart=document.createElement('span');button.append(chart);renderQuestionVisual({grade:question.grade,question:question.question,model:option},chart);
     }
     button.addEventListener("click", () => answer(index));
     $("answers").appendChild(button);
@@ -535,7 +535,7 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
     ? (mode === "game" ? "Correct! You earned 10 stars." : "Correct. Well done!")
     : "Not quite. Review the explanation and try the next one.";
   $("feedback").classList.add(correct ? "good" : "try");
-  $("explain").textContent = question.explanation || "";
+  $("explain").textContent = window.MQPictures.words(question, question.explanation || "");
   $("next").disabled = false;
   updateProgress(((pos + 1) / items.length) * 100);
 }

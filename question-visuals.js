@@ -1,4 +1,76 @@
 "use strict";
+// Fruit and toy pictures replace counting dots, and the vote blocks in Grades K-2.
+// Only the display changes: question data and answer keys stay as they are.
+window.MQPictures=(()=>{
+  const FRUIT=['🍌','🍍','🥭','🍉','🥥'],TOY=['⚽','🚗','🎈','🧸'];
+  // Objects named in a question must match what is drawn.
+  const NAMED=[[/shells?\b/i,'🐚'],[/flags?\b/i,'🚩'],[/coconuts?\b/i,'🥥'],[/flowers?\b/i,'🌺'],[/cherr(y|ies)\b/i,'🍒'],
+    [/stars?\b/i,'⭐'],[/grapes?\b/i,'🍇'],[/mango(es)?\b/i,'🥭'],[/crayons?\b/i,'🖍️']];
+  // Named objects with no suitable picture keep their dots.
+  const KEEP=/\b(pebbles?|stickers?|cards?|beads?|buttons?|cups?|plums?)\b/i;
+  const ROW={fish:'🐠',birds:'🦜'};
+  const OTHER=/[◆★♥▲△▭]/; // shape patterns: a dot there is a shape, not a counter
+  const young=q=>['K','1','2'].includes(q.grade);
+  function parse(q,text){
+    if(!text||q.tiles||q.line||OTHER.test(text))return null;
+    const rows=[];
+    for(const line of text.split('\n')){
+      const m=line.match(/^([^●○■□]*?)\s*((?:[●○] *)+|[■□]+)\s*$/);
+      if(!m||/[■□]/.test(m[2])&&!young(q))return null;
+      rows.push({name:m[1].trim(),marks:m[2].trim()});
+    }
+    return rows;
+  }
+  function picture(q,rows){
+    const stem=q.question.split('\n')[0];
+    const pick=list=>list[[...stem+q.model].reduce((n,c)=>(n*31+c.codePointAt(0))>>>0,7)%list.length];
+    if(rows.some(r=>/[■□]/.test(r.marks))){
+      // Vote rows share one toy, never the thing a row is named after.
+      const names=rows.map(r=>r.name.toLowerCase());
+      return pick(TOY.filter(t=>!(t==='⚽'&&names.includes('ball'))&&!(t==='🚗'&&names.includes('car'))));
+    }
+    const named=NAMED.find(([re])=>re.test(stem));
+    if(named)return named[1];
+    return KEEP.test(stem)?null:pick(FRUIT.concat(TOY));
+  }
+  function draw(q,target,text){
+    const rows=parse(q,text);
+    if(!rows)return false;
+    const shared=picture({...q,model:q.model||text},rows);
+    if(!shared&&!rows.every(r=>ROW[r.name.toLowerCase()]))return false;
+    const card=document.createElement('div');
+    card.style='display:inline-block;text-align:left;background:#edfaf8;color:#064c51;border-radius:12px;padding:10px 12px;max-width:100%';
+    for(const {name,marks} of rows){
+      const row=document.createElement('div');
+      row.style='display:flex;align-items:center;flex-wrap:wrap;row-gap:4px;margin:4px 0';
+      const icon=ROW[name.toLowerCase()]||shared;
+      const marksList=[...marks.replace(/ {2,}/g,'|').replace(/ /g,'')];
+      const filled=marksList.filter(c=>c==='●'||c==='■').length;
+      row.setAttribute('role','img');
+      row.setAttribute('aria-label',(name?name+': ':'')+filled+' pictures'+(marksList.some(c=>c==='○'||c==='□')?' and some empty spaces':''));
+      if(name){const label=document.createElement('span');label.textContent=name;label.style='font-weight:700;min-width:3.8em';row.append(label);}
+      for(const mark of marksList){
+        const cell=document.createElement('span'),empty=mark==='○'||mark==='□';
+        const size='display:inline-block;width:1.45em;height:1.45em;line-height:1.45em;text-align:center;font-size:clamp(17px,5vw,28px)';
+        cell.style=mark==='|'?'display:inline-block;width:14px':size+(empty?';border:2px dashed #66a9a0;border-radius:50%;box-sizing:border-box':'');
+        if(!empty&&mark!=='|')cell.textContent=icon;
+        row.append(cell);
+      }
+      card.append(row);
+    }
+    target.append(card);target.hidden=false;return true;
+  }
+  // Keep the wording in step with what is on screen.
+  function words(q,text){
+    const rows=q&&text&&parse(q,q.model);
+    if(!rows)return text;
+    if(rows.some(r=>/[■□]/.test(r.marks)))
+      return text.replace(/■/g,'picture').replace(/\bblock(s?)\b/gi,'picture$1').replace(/\bbar(s?)\b/gi,'row$1');
+    if(!picture(q,rows)&&!rows.every(r=>ROW[r.name.toLowerCase()]))return text;
+    return text.replace(/\bdot(s?)\b/g,'picture$1');
+  }
+  return {draw,words};
+})();
 // Accessible SVG diagrams drawn from question data; no external images required.
 function renderQuestionVisual(question,target){
   const host=target||document.getElementById("questionVisual");
@@ -7,6 +79,7 @@ function renderQuestionVisual(question,target){
   host.hidden=true;
   if(!question)return;
   const q=question;
+  if(window.MQPictures.draw(q,host,q.model))return;
   if(q.coin){
     const img=document.createElement('img');img.src='ec/'+q.coin+'c.webp';img.alt='EC coin marked '+q.coin;img.width=100;host.append(img);host.hidden=false;return;
   }
