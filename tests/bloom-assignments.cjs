@@ -48,11 +48,6 @@ async function mount(role,id=1){
  t2.all().filter(n=>n.type==='checkbox').at(-1).checked=true;await publish.onclick();
  const fresh=calls.filter(x=>x.op==='publish').at(-1);
  assert.equal(fresh.standard,'New');assert.equal(fresh.nums.join(','),'21');assert.equal(fresh.reviewed,true);
- const r=await mount('teacher');await r.find('Load questions').onclick();
- const box=r.all().find(n=>n.type==='checkbox');
- r.all().filter(n=>n.tag==='select').at(-1).value='rejected';await r.find('Save review').onclick();
- assert(box.disabled);await r.find('Select all').onclick();assert(!box.checked);
- assert(r.find('Teacher review: Rejected'));
  const guideLabel='Getting started • Assign your first questions';
  const guide=t2.find(guideLabel).parentElement;
  assert(guide.open);assert.equal(guide.all().filter(n=>n.tag==='li').length,5);
@@ -64,5 +59,10 @@ async function mount(role,id=1){
  s.all().find(n=>n.tag==='select').value='B';
  await s.find('Save draft').onclick();assert.equal(calls.at(-1).responses[0],'B');
  await s.find('Submit to teacher').onclick();assert(calls.some(r=>r.op==='submit'));
+ const r=await mount('teacher');await r.find('Load questions').onclick();
+ const box=r.all().find(n=>n.type==='checkbox');
+ r.all().filter(n=>n.tag==='select').at(-1).value='rejected';await r.find('Save review').onclick();
+ assert(box.disabled);await r.find('Select all').onclick();assert(!box.checked);
+ assert(r.find('Teacher review: Rejected'));
  console.log('Teacher selection, pupil draft and submission passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
