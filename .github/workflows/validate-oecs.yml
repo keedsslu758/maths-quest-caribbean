@@ -14,8 +14,19 @@ jobs:
         with:
           node-version: '22'
       - run: node validation/core.test.cjs
-      - run: for file in tests/*.cjs; do node "$file" || exit 1; done
-      - run: node validation/run.cjs
+      - name: Run every regression suite
+        if: ${{ !cancelled() }}
+        run: |
+          status=0
+          for file in tests/*.cjs; do
+            echo "::group::$file"
+            node "$file" || { echo "::error file=$file::Regression suite failed"; status=1; }
+            echo "::endgroup::"
+          done
+          exit "$status"
+      - name: Generate curriculum report
+        if: ${{ !cancelled() }}
+        run: node validation/run.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
