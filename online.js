@@ -113,6 +113,7 @@ const MQC_API = (() => {
   }
   async function cpeaSubmit(strand,answers){return rpc("mqc_cpea_submit",{p_strand:strand,p_answers:answers});}
   return {
+    bloom:req=>rpc('mqc_bloom',{req}),
     classwork:task=>rpc('mqc_classwork',{task:task||null}),
     school:(change='',member=null)=>rpc('mqc_school_panel',{change,member}),
     clearActivity:confirmation=>rpc('mqc_clear_activity',{confirmation}),

@@ -32,7 +32,8 @@
   const list=await MQC_API.classwork(task);
   if(profile!==owner||epoch!==version)return;
   box.replaceChildren();add(box,'h3',teacher?'Published assignments':'My teacher assignments');
-  if(!list.length)add(box,'p','No assignments yet.');
+  if(list.length)box.dataset.regular='yes';else delete box.dataset.regular;
+  window.mountBloom(add(box,'section'),owner);
   for(const a of list){
    const row=add(box,'p',a.title+' · '+(a.grade==='K'?'K':'Grade '+a.grade)+' · '+strandNames[a.strand]+' '+a.substrand+' · '+(a.mode==='test'?'Formal':'Game')+(a.due?' · Due '+a.due:'')+' · ');
    add(row,'strong',teacher?a.completed+' completed':a.completed?'Completed':'Pending');
