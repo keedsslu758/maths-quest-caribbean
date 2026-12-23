@@ -7,7 +7,7 @@ class Node {
  replaceChildren(){this.children=[]}
  setAttribute(){} scrollIntoView(){} focus(){} querySelector(){return null}
  all(){return [this,...this.children.flatMap(n=>n.all())]}
- find(label){return this.all().find(n=>n.textContent===label)}
+ find(label){return this.all().find(n=>n.tag==='button'&&n.textContent===label)||this.all().find(n=>n.textContent===label)}
 }
 const item={num:1,stem:'Sample question',picture:'☆',options:['A','B'],standard:'Demo',bloom:'Apply'};
 const task={title:'Test',grade:'K',id:'example',total:1,count:0};
@@ -22,10 +22,12 @@ const context={document:{createElement:t=>new Node(t)},Option:class extends Node
   if(req.op==='open')return {items:[item]};
   return true;
  }}};
+const saved=new Map();
+context.localStorage={getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)};
 context.window=context;
 vm.runInNewContext(fs.readFileSync('bloom.js','utf8'),context);
-async function mount(role){
- const root=new Node('section');context.profile={role};context.mountBloom(root,context.profile);
+async function mount(role,id=1){
+ const root=new Node('section');context.profile={role,id};context.mountBloom(root,context.profile);
  await new Promise(resolve=>setImmediate(resolve));return root;
 }
 (async()=>{
@@ -41,7 +43,13 @@ async function mount(role){
  t2.all().filter(n=>n.type==='checkbox').at(-1).checked=true;await publish.onclick();
  const fresh=calls.filter(x=>x.op==='publish').at(-1);
  assert.equal(fresh.standard,'New');assert.equal(fresh.nums.join(','),'21');assert.equal(fresh.reviewed,true);
- const s=await mount('student');assert(!s.find('Load questions'));await s.find('Start or continue').onclick();
+ const guideLabel='Getting started • Assign your first questions';
+ const guide=t2.find(guideLabel).parentElement;
+ assert(guide.open);assert.equal(guide.all().filter(n=>n.tag==='li').length,5);
+ guide.open=false;guide.ontoggle();
+ assert.equal((await mount('teacher')).find(guideLabel).parentElement.open,false);
+ assert((await mount('teacher',2)).find(guideLabel).parentElement.open);
+ const s=await mount('student');assert(!s.find(guideLabel));assert(!s.find('Load questions'));await s.find('Start or continue').onclick();
  assert(!s.find('Teacher key'));assert(s.find('1. Sample question'));
  s.all().find(n=>n.tag==='select').value='B';
  await s.find('Save draft').onclick();assert.equal(calls.at(-1).responses[0],'B');

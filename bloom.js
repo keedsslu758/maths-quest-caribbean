@@ -32,6 +32,28 @@ window.mountBloom=function(root,owner){
  }
  const gradeName=g=>g==='K'?'Kindergarten':'Grade '+g;
  if(teacher){
+  const guide=add(root,'details');
+  guide.className='bloom-builder';
+  add(guide,'summary','Getting started • Assign your first questions');
+  const steps=add(guide,'ol');
+  function step(action,label,after='.'){
+   const line=add(steps,'li',action+' ');
+   add(line,'strong',label);
+   add(line,'span',after);
+  }
+  step('Open','Teacher Dashboard');
+  step('Expand','Assign from the OECS Bloom’s bank');
+  step('Select the grade, click','Load questions',', then choose the learning standard.');
+  step('Review and select questions. Open','Answer and marking note',' to check each answer.');
+  step('Confirm your review if prompted, then click','Assign selected questions to my class','.');
+  add(guide,'p','Students will find the work under My Teacher Assignments.');
+  const guideKey='mqc:bloom-guide:v1:'+owner.id;
+  guide.open=true;
+  try{if(owner.id&&localStorage.getItem(guideKey)==='closed')guide.open=false}catch{}
+  guide.ontoggle=()=>{
+   if(!active()||!owner.id)return;
+   try{localStorage.setItem(guideKey,guide.open?'open':'closed')}catch{}
+  };
   const builder=add(root,'details');builder.className='bloom-builder';add(builder,'summary','Assign from the OECS Bloom’s bank • K–6');
   add(builder,'p','Choose a grade and tick the questions you want. You mark the work after pupils submit it.');
   const grade=field(builder,'Grade','select');
