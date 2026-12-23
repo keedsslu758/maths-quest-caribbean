@@ -3,6 +3,7 @@
 // Without a file it audits the public practice banks. Difficulty, Bloom and format
 // results are screening aids for a teacher, not verification.
 const fs=require('fs'), path=require('path');
+const {review}=require('./curriculum-rules.cjs');
 const root=path.join(__dirname,'..');
 const LEVELS=['Remember','Understand','Apply','Analyse','Evaluate','Create'];
 const TARGET={'multiple choice':35,'short numerical':20,'interactive visual':15,'drag-and-drop / matching':10,'reasoning':10,'extended / investigative':10};
@@ -53,7 +54,8 @@ function distractors(q){
 function audit(items){
  const rows=items.map((q,i)=>({id:q.id??String(i),grade:String(q.grade),standard:q.standard??'',format:format(q),
   bloom:q.bloom??q.bloomLevel??'',cueBloom:cue(q),difficulty:'',exactDuplicateOf:'',nearDuplicateOf:'',sameTemplateCount:1,
-  distractorIdeas:distractors(q),stem:stem(q),picture:picture(q),answer:correct(q),q}));
+  distractorIdeas:distractors(q),
+  rangeFlags:review({...q,question:stem(q)+'\n'+picture(q)}).map(x=>x.code).join('; '),stem:stem(q),picture:picture(q),answer:correct(q),q}));
  const exact=new Map(), templates=new Map(), groups=new Map();
  for(const r of rows){
   // Same grade, wording, picture and set of choices = exact duplicate.
@@ -89,7 +91,7 @@ function load(file){
   .questions.map((q,i)=>({...q,id:name+':'+i})));
 }
 function csv(rows){
- const cols=['id','grade','standard','format','bloom','cueBloom','difficulty','exactDuplicateOf','nearDuplicateOf','sameTemplateCount','distractorIdeas','stem','picture','answer'];
+ const cols=['id','grade','standard','format','bloom','cueBloom','difficulty','exactDuplicateOf','nearDuplicateOf','sameTemplateCount','distractorIdeas','rangeFlags','stem','picture','answer'];
  const cell=v=>'"'+String(v).replace(/^[=+@-]/,m=>"'"+m).replaceAll('"','""')+'"';
  return '\ufeff'+[cols.map(cell),...rows.map(r=>cols.map(c=>cell(r[c])))].map(x=>x.join(',')).join('\n');
 }
