@@ -49,3 +49,6 @@ Code reference from [OECS Mathematics Learning Standards K–6, 2018](https://ca
 - To audit the private teacher bank, save the result of `select jsonb_agg(item || jsonb_build_object('grade',grade,'slot',num)) from mqc_private.bloom_items;` outside this repository (it contains answer keys), then run `node validation/quality-audit.cjs /path/to/export.json`. Do not commit the export or its CSV.
 - Apply `supabase/migrations/20261223220000_question_review.sql` to let approved teachers mark questions Approved, Needs changes or Rejected. Flagged questions cannot be newly assigned. Unreviewed questions behave as before.
 - Changing options or answers in the public banks also requires updating the matching server-side answer keys, or scoring will be wrong.
+
+## My Learning Path
+Class pupils see daily steps, a weekly round target, a starting check (one round per strand) and skill levels: below 40% Intervention, 40–59 Developing, 60–74 Progressing, 75–89 Proficient, 90+ Mastery. A level uses the last three saved rounds; Mastery needs all three, including one Formal Practice round. Missed questions are remembered only in the pupil's browser. Rules are in `learning-path.js`.

@@ -222,7 +222,7 @@ async function login(role){
   }finally{$('signIn').disabled=false;}
 }
 async function logout(){
-  window.mqPortal?.(null,[]);profile=null;locked=true;$('loginName').value='';$('loginEmail').value='';$('practiceHistory').replaceChildren();$('processBadges').textContent='';
+  window.mqPortal?.(null,[]);window.MQPath?.update(null,[]);profile=null;locked=true;$('loginName').value='';$('loginEmail').value='';$('practiceHistory').replaceChildren();$('processBadges').textContent='';
   if(window.MQC_CPEA)window.MQC_CPEA.reset();
   $('workspace').classList.add('hidden');$('loginView').classList.remove('hidden');
   $('studentView').classList.add('hidden');$('teacherView').classList.add('hidden');
@@ -299,6 +299,7 @@ async function dashboard(){
     }));
   }
   window.mqPortal?.(owner,data.results);
+  window.MQPath?.update(owner,data.results);
   data.results.push(...activities);
   data.results.sort((a,b)=>b.completed_at.localeCompare(a.completed_at));
   reportCache=data;
@@ -374,6 +375,7 @@ async function saveRound(){
     const result=await MQC_API.submit(gradeCode(grade),strand,sub,mode,answersSelected);
     if(owner!==profile||items!==round)return;
     const verified=mode==='test'?result.correct:result;
+    if(mode==='test')result.feedback.forEach((f,i)=>window.MQPath?.mark(round[i].qid,f.right));
     if(mode==='test'){
       const review=document.createElement('ol');
       result.feedback.forEach((f,i)=>{
@@ -524,6 +526,7 @@ function answer(selectedIndex) {
     $('next').disabled=false;updateProgress((pos+1)/items.length*100);return;
   }
   const correct = selectedIndex === question.answer;
+  window.MQPath?.mark(question.qid,correct);
 window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"correct":"incorrect",source:"app.js"}}));
   document.querySelectorAll("#answers .answer").forEach((button, index) => {
     button.disabled = true;
