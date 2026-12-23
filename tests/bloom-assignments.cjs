@@ -15,6 +15,8 @@ const calls=[];
 const context={document:{createElement:t=>new Node(t)},Option:class extends Node{constructor(t,v){super('option');this.value=v;this.textContent=t}},
  MQC_API:{bloom:async req=>{
   calls.push(req);
+  if(req.op==='catalogue')return [{code:'Demo'},{code:'New'}];
+  if(req.op==='preview'&&req.standard==='New')return [{...item,standard:'New',slot:21,description:'New standard',answer:'New key',rubric:'Review'}];
   if(req.op==='preview')return [{...item,answer:'Teacher key',rubric:'Teacher rubric'}];
   if(req.op==='list')return [task];
   if(req.op==='open')return {items:[item]};
@@ -31,6 +33,14 @@ async function mount(role){
  assert(t.find('Teacher key'));await t.find('Select all').onclick();
  await t.find('Assign selected questions to my class').onclick();
  const pub=calls.find(x=>x.op==='publish');assert.equal(pub.grade,'K');assert.equal(pub.nums.join(','),'1');
+ const t2=await mount('teacher');await t2.find('Load questions').onclick();
+ const select=t2.all().filter(n=>n.tag==='select')[1];select.value='New';await select.onchange();
+ assert(t2.find('New key'));await t2.find('Select all').onclick();
+ const publish=t2.find('Assign selected questions to my class');
+ await publish.onclick();assert.equal(calls.filter(x=>x.op==='publish').length,1);
+ t2.all().filter(n=>n.type==='checkbox').at(-1).checked=true;await publish.onclick();
+ const fresh=calls.filter(x=>x.op==='publish').at(-1);
+ assert.equal(fresh.standard,'New');assert.equal(fresh.nums.join(','),'21');assert.equal(fresh.reviewed,true);
  const s=await mount('student');assert(!s.find('Load questions'));await s.find('Start or continue').onclick();
  assert(!s.find('Teacher key'));assert(s.find('1. Sample question'));
  s.all().find(n=>n.tag==='select').value='B';

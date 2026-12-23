@@ -21,8 +21,9 @@ window.mountBloom=function(root,owner){
   const l=add(p,'label',label+' ');return add(l,tag);
  }
  function question(p,q,key){
+  if(q.slot&&q.picture)add(p,'div',q.picture).className='bloom-model';
   add(p,'strong',q.num+'. '+q.stem);
-  if(q.picture)add(p,'div',q.picture).className='bloom-model';
+  if(!q.slot&&q.picture)add(p,'div',q.picture).className='bloom-model';
   if(key){
    q.options.forEach(x=>add(p,'div',x));
    const details=add(p,'details');add(details,'summary','Answer and marking note');
@@ -35,38 +36,64 @@ window.mountBloom=function(root,owner){
   add(builder,'p','Choose a grade and tick the questions you want. You mark the work after pupils submit it.');
   const grade=field(builder,'Grade','select');
   for(const g of 'K123456')grade.add(new Option(gradeName(g),g));
+  const catalogue=add(builder,'div');
   const choices=add(builder,'div');
   let revision=0;
-  grade.onchange=()=>{revision++;choices.replaceChildren()};
+  grade.onchange=()=>{revision++;catalogue.replaceChildren();choices.replaceChildren()};
   button(builder,'Load questions',async()=>{
    const rev=++revision,g=grade.value;
-   const items=await call('preview',{grade:g});
+   const sets=await call('catalogue',{grade:g});
+   if(!active()||rev!==revision)return;
+   catalogue.replaceChildren();
+   const select=field(catalogue,'Learning standard','select');
+   for(const set of sets)select.add(new Option(set.code+' • '+(set.description||'Original set'),set.code));
+   select.onchange=()=>preview(g,select.value).catch(e=>{alert.textContent=e.message});
+   await preview(g,select.value);
+  });
+  async function preview(g,standard){
+   const rev=++revision;
+   choices.replaceChildren();
+   const items=await call('preview',{grade:g,standard});
+   if(!items?.length)throw Error('No questions found for this standard.');
    if(!active()||rev!==revision)return;
    choices.replaceChildren();
    add(choices,'h4',items[0].standard+' · '+gradeName(g));
-   const title=field(choices,'Title');title.maxLength=80;title.value=gradeName(g)+' maths assignment';
+   const draft=!!items[0].slot;
+   if(draft){
+    add(choices,'p',items[0].description);
+    add(choices,'p','Draft set. Check each selected question, answer, grade range and thinking level before assigning.');
+    if(['MT.K.UM.LM.3','MT.K.UM.UT.2','MT.K.UM.UT.3','MT.5.NS.OS.10','MT.5.NS.OS.11'].includes(standard))
+     add(choices,'p','This source code is missing from the local curriculum list. Confirm the standard before use.');
+   }
+   const title=field(choices,'Title');title.maxLength=80;title.value=gradeName(g)+' maths assignment'+(draft?' • '+standard:'');
    const due=field(choices,'Due date (optional)');due.type='date';
    const checks=[];
    const count=add(choices,'p');
    const selected=()=>checks.filter(c=>c.checked).map(c=>Number(c.value));
-   const update=()=>count.textContent=selected().length+' selected';
+   const update=()=>{count.textContent=selected().length+' selected';if(reviewed)reviewed.checked=false};
    for(const [name,on] of [['Select all',true],['Clear',false]])button(choices,name,()=>{checks.forEach(x=>x.checked=on);update()});
    let level;
    for(const q of items){
     if(level!==q.bloom)add(choices,'h4',level=q.bloom);
     const row=add(choices,'article');
-    const box=field(row,'Include question '+q.num);box.type='checkbox';box.value=q.num;box.onchange=update;checks.push(box);
+    const box=field(row,'Include question '+q.num);box.type='checkbox';box.value=q.slot??q.num;box.onchange=update;checks.push(box);
     question(row,q,true);
    }
+   const reviewed=draft?field(choices,'I checked the selected questions and answers against this standard.'):null;
    update();
+   if(reviewed){
+    reviewed.type='checkbox';
+   }
    button(choices,'Assign selected questions to my class',async()=>{
     if(!title.value.trim()||!selected().length)throw Error('Enter a title and select at least one question.');
-    await call('publish',{grade:g,title:title.value.trim(),nums:selected(),due:due.value||null});
+    if(rev!==revision||!active())return;
+    if(draft&&!reviewed.checked)throw Error('Please review your selection first.');
+    await call('publish',{grade:g,standard,reviewed:!!reviewed?.checked,title:title.value.trim(),nums:selected(),due:due.value||null});
     if(!active())return;
-    builder.open=false;choices.replaceChildren();alert.textContent='Published to My teacher assignments.';
+    builder.open=false;catalogue.replaceChildren();choices.replaceChildren();alert.textContent='Published to My teacher assignments.';
     await refresh();
    });
-  });
+  }
   builder.append(choices);
  }
  const list=add(root,'div');
