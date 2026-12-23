@@ -24,7 +24,8 @@ for(const type of ['question','substrand']){
   assert(Number.isInteger(q.answer)&&q.options[q.answer]&&q.explanation, `Missing practice key: ${key} #${i}`);
   assert(!('answer' in b[i])&&!('explanation' in b[i]), `Formal key exposed: ${key} #${i}`);
   for(const v of [q,b[i]]){
-   const prompt=v.grade+' '+v.question.trim().toLowerCase().replace(/\s+/g,' ');
+   // The same words with a different clock, coin or diagram make a different question.
+   const prompt=JSON.stringify([v.grade,v.question.trim().toLowerCase().replace(/\s+/g,' '),v.clock,v.coin,v.tiles,v.line,v.model,v.visual]);
    if(prompts.has(prompt))report('Repeated grade wording',key+' #'+i);
    prompts.add(prompt);
    const sig=JSON.stringify([key,v===q?'a':'b',identity(v)]);
