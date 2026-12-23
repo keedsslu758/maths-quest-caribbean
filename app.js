@@ -378,7 +378,9 @@ async function saveRound(){
       const review=document.createElement('ol');
       result.feedback.forEach((f,i)=>{
         const li=document.createElement('li');
-        li.textContent=(f.right?'Correct. ':'Review. ')+round[i].question+' — '+f.why;review.append(li);
+        li.textContent=(f.right?'Correct. ':'Review. ')+round[i].question+' — '+(round[i].pictureFeedback?.(f.why)??f.why);
+        if(round[i].pictures)MQPictures.draw(li,round[i].pictures);
+        review.append(li);
       });
       $('explain').replaceChildren(review);
     }
@@ -435,7 +437,7 @@ function selectRound() {
   items = (sub ? focused : bank).filter((question) => question.grade === code && question.strand === strand && (!sub || question.substrand === sub));
   items=MQPractice.shuffled(items).map(pair=>{
     const {alternate,...game}=pair;
-    const q=mode==='test'?alternate:game;
+    const q=MQPictures.prepare(mode==='test'?alternate:game);
     const original=MQPractice.shuffled(q.options.map((_,i)=>i));
     const copy={...q,original,options:original.map(i=>q.options[i])};
     if(mode!=='test')copy.answer=original.indexOf(q.answer);

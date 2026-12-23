@@ -1,3 +1,108 @@
+// Infant picture models. All artwork is local. The original item and scoring order stay intact.
+const MQPictures=(()=>{
+ const art={
+  mango:['mangoes',['#ffb521','M5 30C11 24 5 11 19 7C36 3 41 25 28 33Q12 42 5 30Z'],['#fa6835','M6 30Q24 35 33 16Q39 34 18 36Q10 36 6 30'],['#178858','M19 8Q16 0 4 4Q10 13 19 8Z'],['#fff7ad','M12 21Q12 10 21 11Q15 14 12 21']],
+  banana:['bananas',['#ffd440','M4 23Q29 31 29 5L34 4Q42 36 12 35Q4 33 4 23Z'],['#ed961d','M5 26Q19 41 35 19Q28 40 9 34Z'],['#735026','M28 3H35V7H28ZM2 22H7V27H2Z']],
+  pineapple:['pineapples',['#17885b','M15 18L6 6L16 10L19 1L24 10L34 5L25 19Z'],['#ffbf28','M8 25Q8 12 20 12Q32 12 32 25Q33 38 20 38Q7 38 8 25Z'],['#b87313','M11 21l4 -4 4 4 -4 4ZM21 21l4 -4 4 4 -4 4ZM16 29l4 -4 4 4 -4 4ZM10 29l4 4 -3 1ZM30 29l-4 4 3 1Z']],
+  melon:['melon slices',['#118b59','M2 27L20 3L38 27Q20 46 2 27Z'],['#d9f89e','M4 25L20 3L36 25Q20 42 4 25Z'],['#fa485b','M6 23L20 3L34 23Q20 38 6 23Z'],['#461f32','M13 22l2 -4 1 5ZM19 16l1 -5 2 5ZM24 23l1 -5 2 4ZM19 27l1 -4 2 4Z']],
+  kite:['kites',['#fd6a38','M3 13L19 2L35 13L19 31Z'],['#2e70c7','M3 13H19V31ZM19 2V13H35Z'],['#144772','M18 30Q19 42 34 34L33 32Q20 39 20 30Z'],['#ffb51d','M24 30L33 38L34 29L24 39Z']],
+  ball:['balls',['#f65353','M2 20a18 18 0 1 0 36 0a18 18 0 1 0 -36 0'],['#ffdf45','M4 12Q14 14 21 17Q11 24 12 36Q3 31 2 20Z M21 17Q29 16 35 10Q30 3 22 2Z'],['#1475bc','M21 17Q36 21 36 28Q30 39 18 38Q16 26 21 17Z'],['#fff','M16 17a5 5 0 1 0 10 0a5 5 0 1 0 -10 0']],
+  car:['cars',['#0877c2','M2 29V19L8 17L14 8H27L33 18L38 20V29Z'],['#b5f4ff','M10 18L15 11H19V18ZM22 11H26L30 18H22Z'],['#173655','M5 29a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M25 29a5 5 0 1 0 10 0a5 5 0 1 0 -10 0'],['#fff','M8 29a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M28 29a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'],['#ffe168','M33 21H38V25H33Z']],
+  bear:['bears',['#b76431','M2 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M24 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M4 22a16 15 0 1 0 32 0a16 15 0 1 0 -32 0'],['#ffdfa3','M10 27a10 8 0 1 0 20 0a10 8 0 1 0 -20 0'],['#302035','M11 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M25 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M16 22Q20 19 24 22Q20 30 16 22Z']]
+ };
+ const names=Object.keys(art);
+ function prepare(q){
+  if(!['K','1','2'].includes(q.grade)||!['UN','OS','DC','DR','DI'].includes(q.skill)||!/[●■]/.test(q.model||''))return q;
+  const data=['DC','DR','DI'].includes(q.skill);
+  const rows=q.model.trim().split('\n').map(s=>s.trim().match(/^([a-z]*)\s*([●○■□+ ]+)$/i));
+  if(!rows.every(Boolean))return q;
+  const vote=data&&rows.length===3;
+  const seed=Array.from(q.qid+q.question).reduce((h,c)=>Math.imul(31,h)+c.charCodeAt(0)|0,0)>>>0;
+  const first=seed%8;
+  const keys=rows.map((_,i)=>names[data?(first+i*(1+seed%3))%8:first]);
+  const labels=keys.map(k=>vote?k==='melon'?'melon slice':k:art[k][0]);
+  const map=new Map();
+  if(data)rows.forEach((r,i)=>map.set(r[1].toLowerCase(),labels[i]));
+  const cap=s=>s[0].toUpperCase()+s.slice(1);
+  const words=s=>{
+   if(!s)return s;
+   if(data)return s.replace('Which row has the longest bar?', 'Which row shows the most votes?').replace(/\b[a-z]+\b/gi,w=>{
+    const v=map.get(w.toLowerCase());return !v?w:/^[A-Z]/.test(w)?cap(v):v;
+   }).replace(/Each ■ stands for 1 vote\./,'Each picture stands for 1 vote.').replace(/\bbar(s?)\b/gi,'row$1').replace(/\bblock(s?)\b/gi,'picture$1').replace(/One dot stands for one animal\./,'Each picture shows one item.').replace(/\bdot(s?)\b/gi,'picture$1');
+   return s.replace(/\b(dots|shells|stars|coconuts|plums|flowers|stickers|cups|flags|beads|grapes|pebbles|buttons|coins|cards|cherries|crayons)\b/gi,labels[0])
+    .replace(/one more shell/g,'one more '+(keys[0]==='melon'?'melon slice':keys[0])).replace(/the string/g,'the row').replace(/each dot/gi,'each picture');
+  };
+  const pictures=rows.map(([,label,marks],i)=>({key:keys[i],label:data?cap(labels[i]):label,marks:marks.trim()}));
+  function option(s){
+   return optionFromLabel(words(s));
+  }
+  function optionFromLabel(v){
+   if(!data||vote||!v.startsWith('1 '))return v;
+   const i=labels.indexOf(v.slice(2).toLowerCase());
+   return i<0?v:'1 '+(keys[i]==='melon'?'melon slice':keys[i]);
+  }
+  const stem=words(q.question.slice(0,-q.model.length).trim()).replace(/“(1 [^”]+)”/g,(_,v)=>'“'+optionFromLabel(v)+'”').replace(/\b1 go in a box/g,'1 goes in a box');
+  const out={...q,pictures,question:stem,options:q.options.map(option),pictureFeedback:words};
+  if(q.explanation)out.explanation=words(q.explanation);
+  return out;
+ }
+ function draw(host,rows){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  function add(type,attrs,parent=svg,text){
+   const el=document.createElementNS('http://www.w3.org/2000/svg',type);
+   for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+   if(text!==undefined)el.textContent=text;
+   parent.append(el);return el;
+  }
+  const lines=[];
+  for(const {key,label,marks} of rows){
+   const grouped=marks.replace(/ {4,}/g,'+');
+   const parts=grouped.split(/(\s*\+\s*| +)/);
+   let line=[];
+   for(const part of parts){
+    if(!part)continue;
+    if(part.trim()==='+'){line.push('+');continue}
+    if(!part.trim()){if(line.length && marks.includes('●●'))line.push(' ');continue}
+    if(rows.length===1&&!label&&line.length>=10&&line.at(-1)===' '){
+     lines.push({key,label,line:line.slice(0,-1)});line=[];
+    }
+    for(const c of part){
+     if(rows.length===1 && !label && line.length===10 && !line.includes('+') && !line.includes(' ')){lines.push({key,label,line});line=[];}
+     line.push(c);
+    }
+   }
+   lines.push({key,label,line});
+  }
+  const left=rows.some(r=>r.label.length>1)?126:rows.some(r=>r.label)?42:10;
+  const step=c=>c===' '?14:45;
+  const width=l=>l.reduce((n,c)=>n+step(c),0);
+  const w=Math.max(240,left+Math.max(...lines.map(r=>width(r.line)))+10);
+  svg.setAttribute('viewBox','0 0 '+w+' '+(lines.length*58+6));
+  svg.setAttribute('width',w);svg.setAttribute('role','img');
+  svg.setAttribute('style','max-width:100%;height:auto;display:block;margin:auto');
+  const alt=[];
+  lines.forEach(({key,label,line},i)=>{
+   const y=i*58+3;
+   add('rect',{x:1,y,width:w-2,height:54,rx:14,fill:i%2?'#fff5de':'#e6f8f5'});
+   const text=(x,t)=>add('text',{x,y:y+33,'font-family':'system-ui','font-size':16,'font-weight':700,fill:'#123957','text-anchor':'middle'},svg,t);
+   if(label)text(left/2,label);
+   let x=label?left:Math.round((w-width(line))/2);
+   alt.push((label?label+': ':'')+line.filter(c=>c!==' ').map(c=>c==='+'?'plus':/[○□]/.test(c)?'empty':key==='melon'?'melon slice':key).join(', '));
+   for(const c of line){
+    if(c==='+')text(x+20,'+');
+    else if(/[○□]/.test(c))add('rect',{x:x+3,y:y+10,width:34,height:34,rx:8,fill:'white',stroke:'#42716c','stroke-width':2,'stroke-dasharray':'4 3'});
+    else if(c!==' '){
+     const g=add('g',{transform:'translate('+x+' '+(y+7)+')','data-picture':key});
+     for(const [fill,d] of art[key].slice(1))add('path',{fill,d},g);
+    }
+    x+=step(c);
+   }
+  });
+  svg.setAttribute('aria-label',alt.join('. '));
+  host.append(svg);host.hidden=false;
+ }
+ return {prepare,draw};
+})();
 "use strict";
 // Accessible SVG diagrams drawn from question data; no external images required.
 function renderQuestionVisual(question,target){
@@ -7,6 +112,7 @@ function renderQuestionVisual(question,target){
   host.hidden=true;
   if(!question)return;
   const q=question;
+  if(q.pictures)return MQPictures.draw(host,q.pictures);
   if(q.coin){
     const img=document.createElement('img');img.src='ec/'+q.coin+'c.webp';img.alt='EC coin marked '+q.coin;img.width=100;host.append(img);host.hidden=false;return;
   }
