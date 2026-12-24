@@ -56,7 +56,7 @@ async function mount(role,id=1){
  assert((await mount('teacher',2)).find(guideLabel).parentElement.open);
  const s=await mount('student');assert(!s.find(guideLabel));assert(!s.find('Load questions'));await s.find('Start or continue').onclick();
  assert(!s.find('Teacher key'));assert(s.find('1. Sample question'));
- s.all().find(n=>n.tag==='select').value='B';
+ s.all().filter(n=>n.tag==='button'&&n.className==='tile')[1].onclick();
  await s.find('Save draft').onclick();assert.equal(calls.at(-1).responses[0],'B');
  await s.find('Submit to teacher').onclick();assert(calls.some(r=>r.op==='submit'));
  const r=await mount('teacher');await r.find('Load questions').onclick();
@@ -64,5 +64,16 @@ async function mount(role,id=1){
  r.all().filter(n=>n.tag==='select').at(-1).value='rejected';await r.find('Save review').onclick();
  assert(box.disabled);await r.find('Select all').onclick();assert(!box.checked);
  assert(r.find('Teacher review: Rejected'));
+ await r.find('Choose varied questions').onclick();assert(!box.checked);
+ verdicts=[];
+ const api=context.MQC_API.bloom;
+ context.MQC_API.bloom=async req=>req.op==='preview'?[1,2,3].map(num=>({...item,num,stem:num===3?'Other question':'Add '+num,answer:'A',rubric:'key'})):api(req);
+ const v=await mount('teacher');await v.find('Load questions').onclick();
+ await v.find('Choose varied questions').onclick();
+ assert.deepEqual(v.all().filter(n=>n.type==='checkbox').map(n=>n.checked),[true,false,true]);
+ item.picture='Clock • 5:30';
+ const clock=await mount('student');await clock.find('Start or continue').onclick();
+ assert(!clock.find(item.picture));assert(clock.all().some(n=>n.innerHTML?.includes('<svg')));
  console.log('Teacher selection, pupil draft and submission passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
+

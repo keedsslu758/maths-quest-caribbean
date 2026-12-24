@@ -24,6 +24,11 @@ window.mountBloom=function(root,owner){
  .bloom-tasks article.bq{--wash:#e7f4ff;--ink:#145490;margin:18px 0;padding:clamp(12px,3vw,24px);background:white;color:#123350;border:1px solid #cee2ea;border-radius:20px;box-shadow:0 5px 18px #163c5510;text-align:left;font:1rem/1.5 Nunito,system-ui,sans-serif}
  .bloom-tasks .bq.cash{--wash:#fff3d8;--ink:#814907}
  .bloom-tasks .bq.shape{--wash:#e0f8ee;--ink:#08614e}
+ .bq-money{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+ .bq-money a{background:white;color:#163851;border-radius:12px;padding:6px;max-width:29%;font-size:1rem}
+ .bq-money img{display:block;width:100px;max-width:100%;height:110px;object-fit:contain}
+ .bq-money img[hidden]{display:none}
+ .bq .sr-model{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
  .bq strong{display:block;font-size:clamp(1.15rem,3vw,1.5rem);line-height:1.35;margin:12px 0;white-space:pre-line}
  .bq .bloom-model{background:var(--wash);font:600 clamp(1rem,3vw,1.28rem)/1.55 system-ui;padding:14px;white-space:pre-wrap;color:#14384c}
  .bq svg{display:block;margin:auto;width:100%;max-width:380px;max-height:200px}
@@ -35,7 +40,77 @@ window.mountBloom=function(root,owner){
  .bq textarea{box-sizing:border-box;border:2px solid #afc9d7;border-radius:12px}
  .bq .tile:focus-visible{outline:3px solid #f90}
  `);
+ function promptKey(q){
+  return q.stem.toLowerCase().replace(/\d+(?:\.\d+)?/g,'#').replace(/\s+/g,' ').trim();
+ }
+ function learningModel(panel,s){
+  const svg=(art,w=320,h=170)=>{
+   const node=add(panel,'div');
+   node.setAttribute('aria-hidden','true');
+   node.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" fill="#123350" font-size="13" text-anchor="middle">'+art+'</svg>';
+   return true;
+  };
+  const line=(x,y,a,b,c='#156d67',width=2)=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+width+'"/>';
+  const text=(x,y,v)=>'<text x="'+x+'" y="'+y+'">'+v+'</text>';
+  const files={'5¢':'5c.webp','10¢':'10c.webp','25¢':'25c.jpg','$1':'1.webp','$5':'5.webp','$10':'10.jpg','$20':'20.webp','$50':'50.jpg','$100':'100.webp'};
+  function money(values,letters=false){
+   const group=add(panel,'div');group.className='bq-money';
+   values.forEach((v,i)=>{
+    const card=add(group,'a');card.href='ec/'+files[v];card.target='_blank';card.rel='noopener';
+    const img=add(card,'img');img.loading='lazy';img.alt='';img.onerror=()=>{img.hidden=true};img.src=card.href;
+    add(card,'span',(letters?String.fromCharCode(65+i)+' · ':'')+(v.startsWith('$')?'EC':'')+v);
+   });
+   return true;
+  }
+  let m;
+  if((m=s.match(/^EC coins • A: (5¢|10¢|25¢)\s+B: (5¢|10¢|25¢)/)))return money(m.slice(1),true);
+  if(/^One each: /.test(s)){
+   const list=s.slice(10).split(/, | and /);
+   if(list.length<=6&&list.every(v=>Object.hasOwn(files,v)))return money(list);
+  }
+  if((m=s.match(/Change: ((?:\d+¢ \+ ){1,5}\d+¢)$/))){
+   const list=m[1].split(' + ');
+   if(list.every(v=>Object.hasOwn(files,v))){add(panel,'div','Change shown');return money(list)}
+  }
+  if((m=s.match(/^Clock • (\d{1,2}):(\d\d)$/))&&+m[1]<=23&&+m[2]<60){
+   let art='<circle cx="85" cy="85" r="81" fill="white" stroke="#156d67" stroke-width="4"/>';
+   for(let i=1;i<=12;i++)art+=text(85+64*Math.sin(i*Math.PI/6),90-64*Math.cos(i*Math.PI/6),i);
+   const hand=(deg,len,c,w)=>line(85,85,85+len*Math.sin(deg*Math.PI/180),85-len*Math.cos(deg*Math.PI/180),c,w);
+   return svg(art+hand(m[1]*30+m[2]*.5,37,'#123350',6)+hand(m[2]*6,53,'#c13f18',3)+'<circle cx="85" cy="85" r="4"/>',170);
+  }
+  if((m=s.match(/^Ribbon pieces • A = (\d+)\/(\d+) m, B = (\d+)\/(\d+) m$/))){
+   const pairs=[[+m[1],+m[2]],[+m[3],+m[4]]];
+   if(pairs.some(([n,d])=>!d||d>24||n>d))return false;
+   return svg(pairs.map(([n,d],i)=>text(15,30+i*44,i?'B':'A')+Array.from({length:d},(_,j)=>'<rect x="'+(32+j*280/d)+'" y="'+(10+i*44)+'" width="'+280/d+'" height="30" fill="'+(j<n?'#3ca89a':'white')+'" stroke="#123350"/>').join('')).join(''),320,100);
+  }
+  if((m=s.match(/^Use a unit grid\. A\((\d+), (\d+)\), B\((\d+), (\d+)\), C\((\d+), (\d+)\)/))){
+   const a=m.slice(1).map(Number),n=Math.max(...a,5)+1;
+   if(n>15)return false;
+   let art='';
+   for(let i=0;i<=n;i++){
+    const x=22+20*i,y=22+20*(n-i),end=22+20*n;
+    art+=line(x,22,x,end,i?'#acd1cd':'#123350',1)+line(22,y,end,y,i?'#acd1cd':'#123350',1)+text(x,end+16,i)+text(10,y+4,i);
+   }
+   for(let i=0;i<6;i+=2){
+    const x=22+20*a[i],y=22+20*(n-a[i+1]);
+    art+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="#b6360d"/>'+text(x+(i?10:-10),y-4,'ABC'[i/2]);
+   }
+   return svg(art,44+n*20,44+n*20);
+  }
+  if((m=s.match(/^Turn A = (\d+)° clockwise\. Turn B = (\d+)° clockwise\./))&&m.slice(1).every(v=>v>0&&v<360)){
+   return svg(m.slice(1).map((v,i)=>{
+    const x=80+160*i,r=v*Math.PI/180,a=x+48*Math.sin(r),b=77-48*Math.cos(r);
+    return line(x,77,x,16,'#456')+line(x,77,a,b)+'<path d="M'+x+' 29 A48 48 0 '+(v>180?1:0)+' 1 '+a+' '+b+'" fill="none" stroke="#c13f18" stroke-width="3"/><path transform="translate('+a+' '+b+') rotate('+v+')" d="M3 0L-6 -5V5Z" fill="#c13f18"/>'+text(x,150,i?'B':'A');
+   }).join(''));
+  }
+  if((m=s.match(/^Right triangle ABC • A = (\d+)°, C = 90°/))&&m[1]>=10&&m[1]<=80){
+   const t=Math.tan(m[1]*Math.PI/180),w=Math.min(220,115/t),h=t*w;
+   return svg(line(40,135,40+w,135)+line(40+w,135,40+w,135-h)+line(40,135,40+w,135-h)+text(28,150,'A')+text(50+w,150,'C')+text(50+w,135-h,'B')+line(30+w,125,40+w,125)+line(30+w,125,30+w,135));
+  }
+  return false;
+ }
  function diagram(p,s){
+  if(learningModel(p,s))return;
   // Only fixed drawings and numeric captures enter the SVG. Keep supplied text separate.
   let m,art='';
   const label=(x,y,v)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="17" fill="#133554">'+v+'</text>';
@@ -101,7 +176,9 @@ window.mountBloom=function(root,owner){
  function question(p,q,key){
   const s=q.picture||'';
   p.className='bq'+(/¢|\$|coin|money/i.test(s+q.stem)?' cash':/garden|triangle|Model:|Circle|angle|grid/i.test(s+q.stem)?' shape':'');
-  add(p,'strong',q.num+'. '+q.stem);
+  const splitParts=value=>value.replace(/\?\s+(?=[A-Z])/g,'?\n');
+  const inPicture=s.includes('?') && /^(Explain|Show) your answer\.$/.test(q.stem);
+  add(p,'strong',q.num+'. '+splitParts(inPicture?s:q.stem));
   if(s){
    const panel=add(p,'div');panel.className='bloom-model';
    diagram(panel,s);
@@ -112,13 +189,22 @@ window.mountBloom=function(root,owner){
      const line=add(panel,'div',names.map(n=>fruit[n]).join('   '));line.className='objects';line.setAttribute('aria-hidden','true');
     }
    }
-   const caption=add(panel,'div',s);
+   const caption=add(panel,'div',inPicture?q.stem:splitParts(s));
+   if(/^Clock • (?:[01]?\d|2[0-3]):[0-5]\d$/.test(s)){
+    const [hour,minute]=s.split('• ')[1].split(':').map(Number);
+    caption.className='sr-model';
+    caption.textContent='Clock. Short hand '+(minute?'past ':'on ')+(hour%12||12)+'. Long hand at minute mark '+minute+'.';
+   }
    if(/^[🥭⭐\s]+$/u.test(s))caption.className='objects';
   }
   if(key){
    if(q.options.length)tiles(p,q);
    const details=add(p,'details');add(details,'summary','Answer and marking note');
-   add(details,'p',q.answer);add(details,'p',q.rubric);
+   const answer=String(q.answer??'').replace(/^'(?=[+=])/,'');
+   const match=q.options.filter(v=>v===answer||v.replace(/^[A-Z][.)] +/,'').trim().toLowerCase()===answer.trim().toLowerCase());
+   add(details,'p',match.length===1?match[0]:answer);
+   if(q.options.length&&match.length!==1)add(details,'small','Check the explanation against the options before marking.');
+   add(details,'p',q.rubric);
   }
  }
  const gradeName=g=>g==='K'?'Kindergarten':'Grade '+g;
@@ -188,12 +274,33 @@ window.mountBloom=function(root,owner){
    const selected=()=>checks.filter(c=>c.checked).map(c=>Number(c.value));
    const update=()=>{count.textContent=selected().length+' selected';if(reviewed)reviewed.checked=false};
    for(const [name,on] of [['Select all',true],['Clear',false]])button(choices,name,()=>{checks.forEach(x=>x.checked=on&&!x.disabled);update()});
+   const firstPrompt=new Map();
+   const levels=new Map();
+   for(const q of items)levels.set(q.bloom,(levels.get(q.bloom)||0)+1);
+   add(choices,'p','Thinking levels • '+Array.from(levels,([k,n])=>k+' '+n).join(' · '));
+   if(items.length===20&&(levels.size!==5||Array.from(levels.values()).some(n=>n!==4)))
+    add(choices,'p','Check the distribution of thinking levels before assigning.');
+
+   button(choices,'Choose varied questions',()=>{
+    const seen=new Set();
+    checks.forEach((box,i)=>{
+     const key=promptKey(items[i]);
+     box.checked=!box.disabled&&!seen.has(key);
+     if(box.checked)seen.add(key);
+    });
+    update();
+   });
    let level;
    for(const q of items){
     if(level!==q.bloom)add(choices,'h4',level=q.bloom);
     const row=add(choices,'article');
     const box=field(row,'Include question '+q.num);box.type='checkbox';box.value=q.slot??q.num;box.onchange=update;checks.push(box);
     question(row,q,true);
+    const signature=promptKey(q);
+    if(firstPrompt.has(signature))add(row,'small','Similar wording to question '+firstPrompt.get(signature)+'. Compare the examples before assigning both.');
+    else firstPrompt.set(signature,q.num);
+    if(q.stem.includes('?')&&q.stem.indexOf('?')!==q.stem.lastIndexOf('?')||q.picture?.includes('?'))
+     add(row,'p','Review the separate parts and check that the marking note covers each one.');
     if(verdicts)review(row,box,g,q,verdicts.get(Number(box.value)));
    }
    const reviewed=draft?field(choices,'I checked the selected questions and answers against this standard.'):null;
@@ -272,4 +379,5 @@ window.mountBloom=function(root,owner){
  button(root,'Refresh teacher assignments',refresh);
  refresh().catch(e=>{if(active())alert.textContent=e.message});
 };
+
 
