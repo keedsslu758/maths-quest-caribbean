@@ -431,6 +431,64 @@ const shapes={
  cuboid:'<path d="M4 36L29 19H96V52L71 69H4Z"/><path d="M4 36L29 19H96L71 36Z" fill="#c0f4ec"/><path d="M71 36L96 19V52L71 69Z" fill="#198577"/>'
 };
 if(typeof document==='undefined'){module.exports={model,currency};return}
+// Preserve the stored answer strings and button handlers. Draw the fifth
+// stroke across the four uprights, including in quoted student responses.
+function markTallies(root){
+ if(!root?.textContent.includes('|'))return;
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ const nodes=[];
+ while(walker.nextNode()){
+  const node=walker.currentNode;
+  if(node.data.includes('|')&&!node.parentElement.closest('.mq-tally,svg'))nodes.push(node);
+ }
+ for(const node of nodes){
+  const parts=node.data.split(/(\|{4}╱(?: +\|{1,4}╱?)*|\|{1,4})/g);
+  const fragment=document.createDocumentFragment();
+  parts.forEach((part,i)=>{
+   if(i%2===0){fragment.append(part);return}
+   const wrap=add(fragment,'span','mq-tally');
+   wrap.style.cssText='display:inline-flex;gap:10px;vertical-align:middle;align-items:center;margin:3px 5px;color:#112f45;background:white;border-radius:6px;padding:4px';
+   wrap.setAttribute('role','img');
+   const raw=add(wrap,'span','',part);raw.hidden=true;
+   const labels=[];
+   for(const group of part.split(/ +/)){
+    const crossed=group.endsWith('╱'),n=crossed?4:group.length;
+    const width=crossed?54:n*11+2;
+    let d='';
+    for(let j=0;j<n;j++)d+='M'+((crossed?10:6)+11*j)+' 3V41';
+    if(crossed)d+='M3 35L51 9';
+    const box=add(wrap,'span');box.style.display='flex';
+    box.innerHTML='<svg aria-hidden="true" width="'+width+'" height="44" viewBox="0 0 '+width+' 44"><path d="'+d+'" fill="none" stroke="#102331" stroke-width="3.4" stroke-linecap="round"/></svg>';
+    labels.push(crossed?'four upright marks crossed by one diagonal':n+' upright '+(n===1?'mark':'marks'));
+   }
+   wrap.setAttribute('aria-label',labels.join(', then '));
+  });
+  node.replaceWith(fragment);
+ }
+}
+function dataBoxes(art,values,prompt){
+ const key=prompt.match(/Each ■ stands for (\d+) votes?/i);
+ const mixed=values[0][0]==='Blocks'&&values[1]?.[0]==='Votes';
+ const max=Math.max(...values.map(r=>r[1]));
+ const scale=mixed?Number(key?.[1]||1):
+  [1,2,5,10,20,25,50,100].find(k=>max/k<=24&&values.every(r=>r[1]%k===0))||1;
+ const counts=values.map(([name,n])=>mixed&&name==='Blocks'?n:n/scale);
+ if(counts.some(n=>!Number.isSafeInteger(n)||n<0||n>300))return false;
+ const longest=Math.max(...counts);
+ if(scale>1)add(art,'div','',mixed?'1 box = '+scale+' votes':'1 box = '+scale);
+ values.forEach(([name,n,unit],i)=>{
+  add(art,'strong','',[name,[n,unit].join(' ').trim()].filter(Boolean).join(' · '));
+  if(!counts[i])return;
+  const row=add(art,'div','mq-boxes');
+  row.setAttribute('aria-hidden','true');
+  row.style.cssText='display:grid;margin:5px auto 12px;height:29px;gap:2px;grid-template-columns:repeat('+longest+',minmax(0,1fr));max-width:'+(longest*36)+'px';
+  for(let j=0;j<counts[i];j++){
+   const cell=add(row,'i');
+   cell.style.cssText='border:1px solid #104e61;border-radius:2px;background:'+(Math.floor(j/5)%2?'#2069a1':'#128376');
+  }
+ });
+ return true;
+}
 function illustrateOptions(grid){
  const nodes=[...grid.children];
  const tokens=nodes.map(el=>el.textContent.replace(/^[A-Z][.)]\s*/,'').trim().toLowerCase());
@@ -458,7 +516,7 @@ function illustrateOptions(grid){
   else box.textContent='—';
  });
 }
-function draw(host,{kind,values}){
+function draw(host,{kind,values},dataPrompt){
  const art=add(host,'div','mq-art');art.dataset.model=kind;
  if(kind==='geometry'){
   const [ink,height,description]=values;
@@ -587,6 +645,7 @@ function draw(host,{kind,values}){
  }else if(kind==='sequence'){
   const row=add(art,'div','mq-row');for(const v of values)add(row,'b','',v);
  }else if(kind==='bars'){
+  if(dataPrompt&&dataBoxes(art,values,dataPrompt))return art;
   const max=Math.max(...values.map(r=>r[1]));
   for(const [name,n,u] of values){
    add(art,'strong','',name+' · '+n+' '+u);
@@ -707,6 +766,10 @@ function decorate(p){
  }
  const tools=add(card,'div','mq-tools');head.after(tools);
  const grid=by(answers)||teacher?.querySelector('.tiles')||(path?p.nextElementSibling?.nextElementSibling:null);
+ if(/tall(?:y|ies)/i.test(data)||grid?.textContent.includes('||||╱')){
+  markTallies(p);
+  if(grid)for(const choice of grid.children)markTallies(choice);
+ }
  if(!teacher&&grid?.querySelector('button')){
   grid.classList.add('mq-grid');
   if(!path&&!by(visual)?.querySelector('img[src^="ec/"]:not(details img)'))illustrateOptions(grid);
@@ -715,7 +778,8 @@ function decorate(p){
  const original=picture&&!picture.hidden&&picture.querySelector('svg:not(details svg),img:not(details img),canvas,.objects');
  const rule=!original&&(!teacher||!picture)&&model(data,p.dataset.model||'');
  if(rule){
-  const art=draw(card,rule);p.after(art);
+  const isData=/\bdata\b|\.DH\.|survey|statistics/i.test(name)||/\b(votes?|pupils were asked|responses)\b/i.test(data);
+  const art=draw(card,rule,isData?data:null);p.after(art);
   if(p.dataset.model&&picture&&!original&&picture.firstElementChild?.textContent===p.dataset.model)picture.firstElementChild.hidden=true;
   picture=art;
  }
