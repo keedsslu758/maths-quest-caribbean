@@ -4,6 +4,10 @@ const [index,admin]=['index.html','admin.html'].map(p=>fs.readFileSync(p,'utf8')
 const version=index.match(/Release (\d+\.\d+\.\d+\.\d+)/)?.[1];
 assert(version&&admin.includes('Release '+version),'Administration and pupil release numbers must match');
 const files=new Set(['index.html','admin.html']);
+for(const path of ['assets/island-fruit.webp','assets/island-wildlife.webp']){
+ assert.equal(fs.readFileSync(path).toString('ascii',8,12),'WEBP');
+ files.add(path);
+}
 for(const html of [index,admin]){
  for(const [,src] of html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)){
   if(/^(https?:)?\/\//.test(src))continue;
