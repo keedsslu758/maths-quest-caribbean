@@ -292,7 +292,20 @@ window.mountBloom=function(root,owner){
    if(!/^[A-Z][.)] /.test(value))add(el,'span',String.fromCharCode(65+i));
    const group=value.match(/^[A-Z]\. (\d+) coconuts, then (\d+) coconuts below them$/);
 
-   if(group&&group.slice(1).every(n=>Number(n)<=10)){
+   const shells=value.match(/^[A-Z]\. ([34]) shells (with 1 crossed out|and 1 more shell added)/);
+   if(shells&&typeof MQPictures!=='undefined'){
+    const minus=shells[2].startsWith('with');
+    add(el,'span',value[0]);
+    MQPictures.draw(el,[{key:'shell',label:'',marks:'●'.repeat(+shells[1])+(minus?'':'+●')}]);
+    const svg=el.querySelector('svg');
+    if(minus){
+     const last=Array.from(svg.querySelectorAll('g[data-picture]')).at(-1);
+     const cross=document.createElementNS(svg.namespaceURI,'path');
+     cross.setAttribute('d','M1 1L39 39M1 39L39 1');
+     cross.setAttribute('stroke','#aa1639');cross.setAttribute('stroke-width','4');last.append(cross);
+    }
+    svg.setAttribute('aria-label',value.slice(3));
+   }else if(group&&group.slice(1).every(n=>Number(n)<=10)){
     add(el,'span',value[0]);
     MQPictures.draw(el,group.slice(1).map(n=>({key:'coconut',label:'',marks:'●'.repeat(Number(n))})));
    }else add(el,'div',value);
