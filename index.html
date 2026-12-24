@@ -6,18 +6,18 @@
   <meta name="theme-color" content="#123d63">
   <meta name="description" content="Math Quest Caribbean: primary mathematics practice for Kindergarten to Grade 6.">
   <title>Math Quest Caribbean</title>
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=14">
   <script src="online.js?v=11" defer></script>
   <script src="number-display-format.js?v=6" defer></script>
-  <script src="question-visuals.js?v=island11" defer></script>
+  <script src="question-visuals.js?v=island12" defer></script>
   <script defer src="practice-quality.js?v=1"></script>
-  <script defer src="learning-path.js?v=2"></script><script src="app.js?v=island11" defer></script>
-  <script src="discovery-lab.js?v=island11" defer></script>
+  <script defer src="learning-path.js?v=2"></script><script src="app.js?v=island12" defer></script>
+  <script src="discovery-lab.js?v=island12" defer></script>
   <script src="cpea-diagrams.js?v=6" defer></script>
   <script defer src="cpea-codes.js"></script>
-  <script src="cpea-practice.js?v=island11" defer></script>
-  <script src="basic-math-skill.js?v=6" defer></script>
-  <script src="advanced-challenge.js?v=island11" defer></script>
+  <script src="cpea-practice.js?v=island12" defer></script>
+  <script src="basic-math-skill.js?v=7" defer></script>
+  <script src="advanced-challenge.js?v=island12" defer></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap');
 #loginView:not(.hidden){display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,4vw,44px);max-width:1200px;width:100%;box-sizing:border-box;margin:24px auto;padding:clamp(16px,3vw,36px);align-items:start;background:#f1fbf7;color:#183e46;font-family:Nunito,system-ui,sans-serif}
@@ -40,7 +40,7 @@
 </style>
 <script src="validation/arcade-validator.js?v=6" defer></script>
 <script src="arcade-art.js?v=6" defer></script>
-<script src="math-arcade.js?v=6" defer></script>
+<script src="math-arcade.js?v=7" defer></script>
 <script src="section-tabs.js?v=path1" defer></script>
 <script defer src="codes.js?v=6"></script><script defer src="missions.js?v=6"></script><script defer src="pilot.js?v=3"></script>
 <style>
@@ -56,7 +56,7 @@ body:has(#loginView:not(.hidden)) .site-header{display:none}
 #loginView.guest-open~#workspace :is(.session-bar,#testMode,#advMode,#advGradeHelp,.journey-panel,#teacherView,#advMode:checked){display:none!important}
 #loginView.guest-open~#workspace label:has(#advMode){display:none!important}
 #labModel svg,#answers svg,#questionVisual svg{max-width:100%;height:auto}
-.bloom-builder{background:#edf9f4;border:1px solid #93cdbd;border-radius:14px;padding:12px;margin:12px 0}.bloom-builder>summary{font-size:1.1rem}.bloom-tasks article{padding:12px 0;border-top:1px solid #b8d9d6;overflow-wrap:anywhere}.bloom-tasks summary{cursor:pointer;font-weight:700;padding:10px;color:#065e60}.bloom-tasks label{display:block;margin:10px 0}.bloom-tasks button{margin:5px}.bloom-tasks textarea,.bloom-tasks select{max-width:100%;font:inherit;padding:8px}.bloom-tasks textarea{width:100%;min-height:75px}.bloom-tasks fieldset{min-width:0}.bloom-model{white-space:pre-wrap;text-align:center;font-size:clamp(17px,4vw,24px);background:#edf9f4;border-radius:12px;padding:10px;margin:10px auto;overflow:auto}.bloom-tasks input[type=checkbox]{width:22px;height:22px;vertical-align:middle}</style><script defer src="bloom.js?v=island11"></script><script defer src="classroom.js?v=9"></script><style>#learningPath label{display:block}#learningPath button{margin:4px 8px 4px 0}#learningPath li{margin:8px 0}#learningPath li p{margin:2px 0}#learningPath progress{width:100%;max-width:360px;height:18px}</style></head>
+.bloom-builder{background:#edf9f4;border:1px solid #93cdbd;border-radius:14px;padding:12px;margin:12px 0}.bloom-builder>summary{font-size:1.1rem}.bloom-tasks article{padding:12px 0;border-top:1px solid #b8d9d6;overflow-wrap:anywhere}.bloom-tasks summary{cursor:pointer;font-weight:700;padding:10px;color:#065e60}.bloom-tasks label{display:block;margin:10px 0}.bloom-tasks button{margin:5px}.bloom-tasks textarea,.bloom-tasks select{max-width:100%;font:inherit;padding:8px}.bloom-tasks textarea{width:100%;min-height:75px}.bloom-tasks fieldset{min-width:0}.bloom-model{white-space:pre-wrap;text-align:center;font-size:clamp(17px,4vw,24px);background:#edf9f4;border-radius:12px;padding:10px;margin:10px auto;overflow:auto}.bloom-tasks input[type=checkbox]{width:22px;height:22px;vertical-align:middle}</style><script defer src="bloom.js?v=island12"></script><script defer src="classroom.js?v=9"></script><style>#learningPath label{display:block}#learningPath button{margin:4px 8px 4px 0}#learningPath li{margin:8px 0}#learningPath li p{margin:2px 0}#learningPath progress{width:100%;max-width:360px;height:18px}</style></head>
 <body>
   <header class="site-header">
     <div class="section-banner homepage-banner" role="img" aria-label="Math Quest Caribbean homepage banner"><img src="assets/banners/math-quest-caribbean.webp?v=2" alt="Math Quest Caribbean: tropical island mathematics learning across the Eastern Caribbean" width="2048" height="768" fetchpriority="high"></div>
@@ -284,7 +284,7 @@ body:has(#loginView:not(.hidden)) .site-header{display:none}
       <section class="local-report"><h3>Online class performance report</h3><button id="refreshReport" class="secondary-button" type="button">Refresh class results</button><p id="reportSummary"></p><div id="report"></div><h3>Student assessment records</h3><p id="studentCounts"></p><div class="report-scroll"><table class="assessment-table"><thead><tr><th>Student name</th><th>Grade</th><th>Assessment</th><th>Mode</th><th>Score</th><th>Percentage</th><th>Correct by provisional Bloom level</th><th>Date</th></tr></thead><tbody id="assessmentRows"></tbody></table></div><button id="exportReport" class="secondary-button" type="button">Download CSV report</button><section class="cpea-teacher-results"><h3>CPEA Practice results</h3><p id="cpeaReportSummary" aria-live="polite">Loading completed practice results…</p><div class="report-scroll"><table class="assessment-table"><thead><tr><th>Student</th><th>Strand</th><th>Correct</th><th>Percentage</th><th>Date</th></tr></thead><tbody id="cpeaAssessmentRows"></tbody></table></div><button id="cpeaExportReport" class="secondary-button" type="button">Download CPEA CSV</button></section></section><div class="notice"><strong>Prototype limitation</strong><p>Online results are stored in Supabase. Classroom students use a nickname, class code and private password. Teacher self-registration is available for pilot testing only. Do not enrol real children until school approval and privacy review.</p></div>
     </section>
   </div></main>
-  <footer><p>Math Quest Caribbean · OECS Mathematics · Kindergarten–Grade 6</p><p>Four content strands supported by five mathematical processes.</p><p>Release 2026.12.24.7</p></footer>
+  <footer><p>Math Quest Caribbean · OECS Mathematics · Kindergarten–Grade 6</p><p>Four content strands supported by five mathematical processes.</p><p>Release 2026.12.24.8</p></footer>
 <script src="avatar-builder.js?v=6" data-brand="Math Quest" data-storage="mqc-avatar-v1"></script>
 <script>document.getElementById('guestPractice').addEventListener('click',function(){document.getElementById('loginView').classList.add('guest-open');document.getElementById('workspace').classList.remove('hidden');document.getElementById('studentView').classList.remove('hidden');document.getElementById('gameMode').click();document.querySelector('.mq-tabs').scrollIntoView();});document.getElementById('logout').addEventListener('click',function(){document.getElementById('loginView').classList.remove('guest-open');});</script>
 </body>

@@ -40,10 +40,16 @@ function show(){
  active=true;locked=false;const q=qs[i];el("basicPrompt").textContent=window.MQC_formatNumberGroups(q.prompt);el("basicTopic").textContent=q.topic;el("basicFeedback").textContent="";el("basicFeedback").className="basic-feedback";
  el("basicInput").value="";el("basicInput").disabled=false;el("basicSubmit").disabled=false;el("basicTimer").textContent="10.0 s";el("basicTimerFill").style.width="100%";status();
  el('reasonChoices').replaceChildren();
+ const art=typeof MQPictures!=='undefined'?MQPictures:null;
+ if(art)art.banner(el('basicPrompt'),'', ['market','farm','beach','garden'][i%4]);
  if(['K','1','2','3'].includes(level)){
  const div=document.createElement('div');
  const numbers=q.prompt.match(/\d+/g).map(Number);
- div.textContent=numbers.slice(0,4).map(n=>n>100?String(n):('▮'.repeat(Math.floor(n/10))+'●'.repeat(n%10)||'0')).join('　·　')+'  (▮ = 10, ● = 1)';
+ if(art&&numbers.every(n=>n<=10)&&numbers.length<=2){
+  art.draw(div,numbers.map(n=>({key:['mango','banana','shell','flower'][i%4],label:String(n),marks:'●'.repeat(n)})));
+ }else{
+  div.textContent=numbers.map(n=>n<10?String(n):n+' = '+Math.floor(n/10)+' tens + '+n%10+' ones').join('   •   ');
+ }
  el('reasonChoices').append(div);
  }
  if(practice!=='Timed'){

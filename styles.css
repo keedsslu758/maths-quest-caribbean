@@ -432,3 +432,20 @@ main{max-width:1120px}
 #advChoices{margin:12px 0}
 #advGame[hidden],#advResults[hidden]{display:none!important}
 @media(max-width:650px){.advanced-actions label{min-width:100%}.advance-mode-choice label{width:100%}}
+
+/* Only the upper part of a scene is decorative. Keep prices and sets out of sight. */
+img.island-strip{display:block;width:min(100%,520px);aspect-ratio:5/1;object-fit:cover;object-position:50% 5%;border-radius:14px;margin:8px auto}
+#basicPrompt .island-strip{width:min(100%,340px)}
+#reasonChoices svg{max-height:134px}
+#maMenu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr))}
+#maMenu button{background-size:cover;background-repeat:no-repeat;background-position:center top;background-color:#effbf9;color:#123853;border:2px solid #8dd5c5;border-radius:16px;padding:102px 8px 10px;line-height:1.3;box-shadow:inset 0 -74px 0 #effbf9f5}
+#maMenu button:hover,#maMenu button:focus-visible{border-color:#007261;background-color:#fff3cb}
+#journeyStops{grid-template-columns:repeat(6,minmax(0,1fr))}
+#journeyStops .journey-island:before{content:"";display:block;aspect-ratio:3/2;background:var(--island) center/cover;border-radius:10px}
+#journeyStops [data-milestone="0"]{--island:url(assets/scenes/market.webp)}
+#journeyStops [data-milestone="1"]{--island:url(assets/scenes/farm.webp)}
+#journeyStops [data-milestone="3"]{--island:url(assets/scenes/marina.webp)}
+#journeyStops [data-milestone="5"]{--island:url(assets/scenes/fishing.webp)}
+#journeyStops [data-milestone="8"]{--island:url(assets/scenes/beach.webp)}
+#journeyStops [data-milestone="10"]{--island:url(assets/scenes/fair.webp)}
+@media(max-width:600px){#maMenu{grid-template-columns:1fr 1fr}#maMenu button{font-size:.88rem}}

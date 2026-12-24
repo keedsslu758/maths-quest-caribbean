@@ -280,9 +280,7 @@ window.mountBloom=function(root,owner){
   const names='beach fishing bus cricket bakery classroom farm fair kitchen marina market garden shop supermarket'.split(' ');
   // Use only scenery above the counted objects in older word problems.
   const story=q.stem+' '+(q.picture||'');
-  const backdrop=/\bgardens?\b/i.test(story)?'garden':
-   /\b(markets?|mangoes|mangos|vendors?)\b/i.test(story)&&!/\b(tree|poll|votes?|chart|survey)\b/i.test(story)?'market':
-   /\b(toy shop|toy car|toy store)\b/i.test(story)?'shop':null;
+  const backdrop=typeof MQPictures!=='undefined'?MQPictures.sceneFor(story)||'classroom':null;
   const scene=q.scene||backdrop;
   if(!names.includes(scene))return;
   const img=add(p,'img');

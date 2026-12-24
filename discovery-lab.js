@@ -224,7 +224,7 @@ function addDefs(s) {
    geoboard:g>=4&&["Plot a rectangle of area 12 square units.",()=>{const m=measure(state.pts);return m?.rectangle&&m.area===12}]
   };
   if(index===0&&tasks[tool]){
-   const [prompt,check]=tasks[tool];$("labModel").replaceChildren();$("discoveryQuestion").textContent=prompt;
+   const [prompt,check]=tasks[tool];$("labModel").replaceChildren();$("discoveryQuestion").textContent=prompt;MQPictures.banner($("labModel"),prompt,tool==="fractions"?"bakery":tool==="geoboard"?"garden":"classroom");
    holder.append(B("Check my model",()=>{
     if(answered)return;answered=true;const right=check();if(right)score++;
     marks.push({level:"Apply",right});holder.replaceChildren();
