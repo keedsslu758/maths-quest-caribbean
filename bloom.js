@@ -61,7 +61,7 @@ window.mountBloom=function(root,owner){
  function readSketch(value){
   if(!value.startsWith('✎1:'))return null;
   const [path,...rest]=value.slice(3).split('\n');
-  if(!/^[0-9a-f]{4}(?:[0-9a-f]{4}|;[0-9a-f]{4})*$/.test(path)||path.length>1997)return null;
+  if(path.length>1997||!path.split(';').every(p=>/^[RGB]?(?:[0-9a-f]{4})+$/.test(p)))return null;
   return {path,note:rest.join('\n')};
  }
  function board(card,value,editable){
@@ -72,12 +72,16 @@ window.mountBloom=function(root,owner){
   canvas.setAttribute('aria-label','Drawing grid. You may describe your drawing in the answer box instead.');
   canvas.style.cssText='display:block;width:100%;max-width:390px;height:auto;border:1px solid #87a9ba;background:white;'+(editable?'touch-action:none':'');
   const ctx=canvas.getContext('2d');
-  let strokes=saved?saved.path.split(';'):[],current='',pointer=null,tool='Pen',ink='#174562';
+  let strokes=saved?saved.path.split(';'):[],current='',pointer=null,tool='Pen',ink='';
+  const colours={'':'#174562',R:'#ba233b',G:'#00754b',B:'#5939cc'},past=[],future=[];
   const draw=()=>{
    ctx.clearRect(0,0,768,768);ctx.lineWidth=1;ctx.strokeStyle='#d6e4ea';
    for(let i=0;i<769;i+=48){ctx.beginPath();ctx.moveTo(0,i);ctx.lineTo(768,i);ctx.moveTo(i,0);ctx.lineTo(i,768);ctx.stroke()}
-   ctx.strokeStyle=ink;ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';
-   for(const path of [...strokes,current]){
+   ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';
+   for(const raw of [...strokes,current]){
+    const prefix=/^[RGB]/.test(raw)?raw[0]:'';
+    const path=raw.slice(prefix.length);
+    ctx.strokeStyle=colours[prefix];
     if(!path)continue;
     ctx.beginPath();
     for(let i=0;i<path.length;i+=4){
@@ -102,26 +106,70 @@ window.mountBloom=function(root,owner){
    const rect=canvas.getBoundingClientRect();
    return [(e.clientX-rect.left)/rect.width,(e.clientY-rect.top)/rect.height].map(x=>Math.max(0,Math.min(255,Math.round(x*255))).toString(16).padStart(2,'0')).join('');
   };
+  function change(next,from=past,to=future){
+   if(!fit(next.join(';')))return;
+   from.push(strokes);
+   if(from.length>80)from.shift();
+   if(to===future)future.length=0;
+   strokes=next;draw();
+  }
+  const xy=p=>[parseInt(p.slice(0,2),16),parseInt(p.slice(2,4),16)];
+  const hex=n=>Math.round(n).toString(16).padStart(2,'0');
+  function touches(raw,x,y){
+   const p=raw.replace(/^[RGB]/,'');
+   let [a,b]=xy(p);
+   for(let i=0;i<p.length;i+=4){
+    const [c,d]=xy(p.slice(i)),u=c-a,v=d-b;
+    const t=Math.max(0,Math.min(1,((x-a)*u+(y-b)*v)/(u*u+v*v||1)));
+    if(Math.hypot(x-a-u*t,y-b-v*t)<7)return true;
+    a=c;b=d;
+   }
+   return false;
+  }
+  let start;
   canvas.onpointerdown=e=>{
    if(pointer!==null||editable.matches(':disabled'))return;
-   pointer=e.pointerId;canvas.setPointerCapture(pointer);current=point(e);draw();
+   start=point(e);
+   if(tool==='Eraser'){
+    const i=strokes.findLastIndex(p=>touches(p,...xy(start)));
+    if(i>=0)change(strokes.filter((_,j)=>j!==i));
+    return;
+   }
+   pointer=e.pointerId;canvas.setPointerCapture(pointer);current=ink+start;draw();
   };
   canvas.onpointermove=e=>{
    if(e.pointerId!==pointer)return;
-   const next=point(e);
-   if(next===current.slice(-4))return;
-   const proposed=(tool==='Line'?current.slice(0,4):current)+next;
-   if(fit([...strokes,proposed].join(';')))current=proposed;
+   const end=point(e),[x,y]=xy(start),[u,v]=xy(end);
+   let p=start+end;
+   if(tool==='Pen'){
+    if(current.endsWith(end))return;
+    p=current.slice(ink.length)+end;
+   }
+   if(tool==='Rectangle')p=start+hex(u)+hex(y)+end+hex(x)+hex(v)+start;
+   if(tool==='Triangle')p=hex((x+u)/2)+hex(y)+hex(x)+hex(v)+end+hex((x+u)/2)+hex(y);
+   if(tool==='Oval')p=Array.from({length:33},(_,i)=>{
+    const a=i*Math.PI/16;
+    return hex((x+u+(u-x)*Math.cos(a))/2)+hex((y+v+(v-y)*Math.sin(a))/2)
+   }).join('');
+   if(fit([...strokes,ink+p].join(';')))current=ink+p;
    draw();
   };
   canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
    if(e.pointerId!==pointer)return;
-   if(fit([...strokes,current].join(';')))strokes.push(current);
-   current='';pointer=null;draw();
+   const done=current;current='';pointer=null;
+   if(e.type!=='pointercancel')change([...strokes,done]);
+   fit(strokes.join(';'));draw();
   };
-  for(const mode of ['Pen','Line'])button(area,mode,()=>{tool=mode;info.textContent=mode+' selected.'});
-  button(area,'Undo',()=>{strokes.pop();fit(strokes.join(';'));draw()});
-  button(area,'Clear grid',()=>{if(confirm('Clear this drawing?')){strokes=[];fit('');draw()}});
+  for(const mode of ['Pen','Line','Rectangle','Triangle','Oval','Eraser'])
+   button(area,mode,()=>{if(pointer===null){tool=mode;info.textContent=mode==='Eraser'?'Tap a stroke or shape to erase it.':mode+' selected. Drag on the grid.'}});
+  for(const [name,key] of Object.entries({Navy:'',Red:'R',Green:'G',Purple:'B'}))
+   button(area,name,()=>{if(pointer===null){ink=key;if(tool==='Eraser')tool='Pen';info.textContent=name+' '+tool}});
+  function restore(src,dest){
+   if(pointer===null&&src.length&&fit(src.at(-1).join(';'))){dest.push(strokes);strokes=src.pop();draw()}
+  }
+  button(area,'Undo',()=>restore(past,future));
+  button(area,'Redo',()=>restore(future,past));
+  button(area,'Clear grid',()=>{if(pointer===null&&confirm('Clear this drawing?'))change([])});
  }
  function promptKey(q){
   return q.stem.toLowerCase().replace(/\d+(?:\.\d+)?/g,'#').replace(/\s+/g,' ').trim();
@@ -295,6 +343,75 @@ window.mountBloom=function(root,owner){
   img.onerror=()=>essential?img.replaceWith(document.createTextNode(img.alt)):side.remove();
   img.src='assets/scenes/'+scene+'.webp';
  }
+ function workbench(card){
+  const box=add(card,'details');
+  add(box,'summary','Explore with maths tools');
+  box.ontoggle=()=>{
+   if(!box.open||box.dataset.ready)return;
+   box.dataset.ready='yes';
+   add(box,'p','Try your own numbers here. Only your answer and drawing are saved.');
+   const menu=field(box,'Model','select'),panel=add(box,'div');
+   const models={
+    Clock:[['Hour',0,23,3],['Minute',0,59,15]],
+    Fractions:[['Equal parts',1,16,4],['Shade',0,16,1]],
+    Sharing:[['Mangoes',1,40,12],['Groups',1,10,3]],
+    Array:[['Rows',1,10,3],['Columns',1,10,4]],
+    Graph:[['Mangoes',0,10,4],['Bananas',0,10,6],['Pears',0,10,2]],
+    Measurement:[['Length in cm',0,10,5],['Mass in kg',0,10,3],['Volume in mL',0,1000,400]],
+    'Base ten':[['Number',0,999,123]],
+    Geometry:[['Width',1,12,6],['Height',1,10,4]]
+   };
+   for(const name of Object.keys(models))add(menu,'option',name).value=name;
+   menu.value='Clock';
+   menu.onchange=()=>{
+    panel.replaceChildren();
+    const controls=models[menu.value].map(([name,min,max,value])=>{
+     const el=field(panel,name);Object.assign(el,{type:'range',min,max,value});
+     el.style.width='100%';return el;
+    });
+    const view=add(panel,'div');
+    const render=()=>{
+     view.replaceChildren();
+     if(menu.value==='Fractions')controls[1].max=controls[0].value;
+     const values=controls.map(el=>Number(el.value)),[a,b]=values;
+     const bar=(name,n,max,unit='')=>{
+      const line=add(view,'div',name+' '+n+unit);
+      const fill=add(line,'div');
+      fill.style.cssText='height:18px;background:#117567;border-radius:4px;width:'+100*n/max+'%';
+     };
+     switch(menu.value){
+      case 'Clock':{
+       const time='Clock • '+values.map(v=>String(v).padStart(2,'0')).join(':');
+       learningModel(view,time);add(view,'strong',time);break;
+      }
+      case 'Sharing':
+       for(let i=0;i<b;i++)add(view,'div','Group '+(i+1)+'  '+'🥭'.repeat(Math.floor(a/b)));
+       add(view,'div','Left over  '+'🥭'.repeat(a%b));break;
+      case 'Array':
+       for(let i=0;i<a;i++)add(view,'div','🥭'.repeat(b)).style.fontSize='min(4vw,18px)';
+       add(view,'p',a+' rows of '+b);break;
+      case 'Fractions':
+       add(view,'strong',b+' of '+a+' parts');
+       for(let i=0;i<a;i++)add(view,'span').style.cssText='display:inline-block;height:40px;box-sizing:border-box;border:1px solid navy;width:'+100/a+'%;background:'+(i<b?'#14a998':'white');
+       break;
+      case 'Graph':
+       values.forEach((n,i)=>bar(models.Graph[i][0],n,10));break;
+      case 'Measurement':
+       bar('Length',a,10,' cm');bar('Mass',b,10,' kg');bar('Volume',values[2],1000,' mL');
+       add(view,'small','Full bars represent 10 cm, 10 kg and 1 000 mL respectively.');break;
+      case 'Base ten':
+       add(view,'strong',String(a));
+       ['Hundreds','Tens','Ones'].forEach((label,i)=>add(view,'div',label+'  '+String(a).padStart(3,'0')[i]+'  '+['▦','▮','▪'][i].repeat(+String(a).padStart(3,'0')[i])));break;
+      case 'Geometry':
+       add(view,'div','Width '+a+' units × height '+b+' units');
+       add(view,'div').style.cssText='border:2px solid #12665c;background:#c9f3ef;width:'+a*8+'%;aspect-ratio:'+a+'/'+b;
+     }
+    };
+    controls.forEach(el=>el.oninput=render);render();
+   };
+   menu.onchange();
+  };
+ }
  function question(p,q,key){
   const s=q.picture||'';
   p.className='bq'+(/¢|\$|coin|money/i.test(s+q.stem)?' cash':/garden|triangle|Model:|Circle|angle|grid/i.test(s+q.stem)?' shape':'');
@@ -332,6 +449,7 @@ window.mountBloom=function(root,owner){
    }
    if(/^[🥭⭐\s]+$/u.test(s))caption.className='objects';
   }
+  if(typeof p.replaceChildren==='function')workbench(p);
   if(key){
    if(q.options.length)tiles(p,q);
    showScene(p,q,false);
@@ -609,5 +727,3 @@ window.mountBloom=function(root,owner){
  button(root,'Refresh teacher assignments',refresh);
  refresh().catch(e=>{if(active())alert.textContent=e.message});
 };
-
-
