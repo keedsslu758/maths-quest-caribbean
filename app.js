@@ -208,6 +208,7 @@ async function login(role){
     $('signedIn').textContent=profile.name+' · '+role+(role==='teacher'?' · Class '+profile.classCode:'');
     $('classCodeDisplay').textContent=role==='teacher'?profile.classCode:'';
     showView(role);
+    coachSeries.clear();coachAwards.clear();coachControls(profile);
     if(p.standalone){
       $('studentView').classList.add('hidden');
       $('signedIn').textContent=profile.name+' · Individual CPEA Practice account';
@@ -222,6 +223,7 @@ async function login(role){
   }finally{$('signIn').disabled=false;}
 }
 async function logout(){
+  coachSeries.clear();coachAwards.clear();formalReminder=false;coachSpeak('reset');
   window.mqPortal?.(null,[]);window.MQPath?.update(null,[]);profile=null;locked=true;$('loginName').value='';$('loginEmail').value='';$('practiceHistory').replaceChildren();$('processBadges').textContent='';
   if(window.MQC_CPEA)window.MQC_CPEA.reset();
   $('workspace').classList.add('hidden');$('loginView').classList.remove('hidden');
@@ -433,6 +435,14 @@ function gradeCode(value) {
 }
 
 function selectRound() {
+  coachSpeak('reset');
+  if(mode==='test'&&profile?.role==='student'){
+    const owner=profile;
+    formalReminder=false;
+    if(owner.classId&&MQC_API.coachSettings)MQC_API.coachSettings().then(v=>{
+      if(profile===owner&&mode==='test')formalReminder=v===true;
+    }).catch(()=>{});
+  }
   applyGameBackground();
   if (!bank.length) return;
   const code = gradeCode(grade);
@@ -471,6 +481,7 @@ function updateProgress(value) {
 }
 
 function render() {
+  coachMisses=0;coachSpeak('dismiss');
   const question = items[pos];
   if (!question) return;
   locked = false;
@@ -515,6 +526,116 @@ function render() {
   });
 }
 
+// Coach keeps first-attempt scoring independent of practice retries.
+const coachLessons={
+ UN:['Look at each digit or count each object once.','🍌 🍌 🍌  →  3','Start with counting and place value.'],
+ OS:['What changes? Choose the operation before calculating.','🥭🥭 + 🥭 → 🥭🥭🥭','Practise adding and taking away small groups.'],
+ NP:['Compare neighbours. What repeats or changes?','2 → 4 → 6 → 8   (+2 each time)','Try counting in twos.'],
+ LM:['Check both end marks and the unit.','2 cm → 3 cm → 4 cm   ·   2 spaces','Measure a pencil from zero.'],
+ MC:['Check how much the container holds and read its unit.','½ cup + ½ cup → 1 cup','Compare full, half-full and empty cups.'],
+ MM:['Use the same unit before comparing masses.','500 g + 500 g → 1 kg','Practise comparing heavier and lighter objects.'],
+ UT:['Check the hours and minutes separately.','🕒 3:00 → 🕞 3:30   ·   30 minutes','Practise whole and half hours.'],
+ MW:['Separate dollars and cents. Check whether you need a total or change.','25¢ + 25¢ + 25¢ + 25¢ → EC$1','Practise making one dollar with coins.'],
+ PS:['Trace the outline. Count straight sides and corners.','△   3 sides     □   4 sides','Sort shapes by their sides.'],
+ SS:['Imagine turning the solid. Look for flat faces and curved surfaces.','🎲 → a cube with 6 square faces','Compare a ball, a box and a tin.'],
+ DS:['Find the starting point and the direction you face.','↑ → ↓   ·   two quarter turns right','Try a quarter turn with a pencil.'],
+ DC:['Decide what to record. Each response needs one mark.','🥭 🥭 🍌 → Mango Ⅱ   Banana Ⅰ','Sort objects and tally each group.'],
+ DR:['Read the labels and key. What does one symbol represent?','🍎 = 2 votes    🍎🍎🍎 = 6 votes','Make a picture chart with one vote per symbol.'],
+ DI:['Check the scale and decide whether to compare or combine.','A ●●●   B ●   ·   A has 2 more','Compare two short rows of counters.'],
+ PR:['Find one equal share first, then build the number of shares you need.','●● | ●● | ●● | ○○   ·   ¾ of 8 is 6','Start by halving even numbers.'],
+ PL:['Look at the endpoints and whether the lines meet.','•────•   two endpoints make a segment','Draw a point, a segment and a ray.'],
+ UA:['Compare the opening with a square corner.','∟ 90°    ·    two right angles make 180°','Find right angles on a book.'],
+ MA:['For area count square units. For perimeter trace the edge.','□□□\n□□□\n2 rows × 3 squares = 6 square units','Cover a rectangle with equal squares.']
+};
+let coachMisses=0,coachSeries=new Map(),coachAwards=new Set(),formalReminder=false;
+function coachSpeak(type,message){
+ window.dispatchEvent(new CustomEvent('mq:avatar-react',{detail:{source:'app.js',type,message}}));
+}
+function coachHint(q){
+ const s=q.question+' '+(q.model||'');
+ if(/\b\d+\s*\/\s*\d+\s+of\s+\d+/i.test(s))return ['Divide into as many equal groups as the bottom number. Then count the groups named by the top number.',...coachLessons.PR.slice(1)];
+ if(/\bHCF\b|common factor/i.test(s))return ['List the factors for each number. Circle the ones on both lists.','6 → 1, 2, 3, 6\n8 → 1, 2, 4, 8\nLargest shared factor → 2','Practise finding factor pairs.'];
+ if(/\bLCM\b|common multiple/i.test(s))return ['Skip-count with each number until the lists meet.','3 → 3, 6, 9, 12\n4 → 4, 8, 12\nFirst shared multiple → 12','Practise counting in threes and fours.'];
+ if(/%|per cent|percent/i.test(s))return ['Percent means out of 100. Can you use a familiar fraction?','25% = 25/100 = ¼\n¼ of 12 → 12 ÷ 4 = 3','Compare half, a quarter and a whole.'];
+ if(/mixed number/i.test(s))return ['How many whole groups of the denominator fit in the numerator?','7/3 → 3/3 + 3/3 + 1/3 → 2⅓','Make whole groups from thirds.'];
+ if(/\d+\/\d+/.test(s)&&['OS','UN'].includes(q.skill))return ['Check the size of the parts. Equal denominators mean equal-sized pieces.','¼ = ■□□□\n½ = ■■□□ = 2/4','Shade equal parts of a rectangle.'];
+ if(/decimal|hundredths|tenths|\d+\.\d+/.test(s)&&['OS','UN'].includes(q.skill))return ['Check the place value of each digit before calculating.','2.35 → 2 ones + 3 tenths + 5 hundredths','Read a decimal one place at a time.'];
+ if(/L-shaped/i.test(s)&&q.skill==='MA')return ['Find the area of the full rectangle. Which part is missing?','■■□□\n■■■■\n■■■■\n4 × 3 − 2 = 10 square units','Find areas of rectangles first.'];
+ if(/triangle/i.test(s)&&q.skill==='MA')return ['Find the perpendicular height. How much of a matching rectangle does the triangle cover?','◩   Half a rectangle\nBase 4 × height 3 ÷ 2 = 6 square units','Compare a rectangle with two matching triangles.'];
+ if(q.skill==='OS'){
+  if(/×|multiply|times/i.test(s))return ['Use equal rows. Count how many are in each row.','●●●   ●●●   ·   2 groups of 3 make 6','Practise skip-counting in equal steps.'];
+  if(/÷|divide|share equally/i.test(s))return ['Share one at a time into equal groups.','●● | ●● | ●●   ·   6 shared among 3 gives 2 each','Try sharing six counters equally.'];
+  if(/−|subtract|take away/i.test(s))return ['Count back or find the gap.','●●●● → ●●●   ·   4 − 1 = 3','Try taking one away from small groups.'];
+ }
+ return coachLessons[q.skill]||['Look for the information you need.','Read → draw → solve → check','Try a simpler question on this topic.'];
+}
+function coachResult(q,right){
+ const key=q.grade+'-'+q.skill;
+ if(!right){coachSeries.delete(key);return ''}
+ const series=coachSeries.get(key)||new Set();
+ series.add(q.qid||q.question);coachSeries.set(key,series);
+ if(series.size<3||coachAwards.has(key))return '';
+ coachAwards.add(key);
+ return '🏅 '+q.topic+' badge! Three different first-try successes. Challenge yourself to explain another way to solve the next question.';
+}
+function coachTry(q,index){
+ const [hint,example,foundation]=coachHint(q);
+ coachMisses++;
+ const step=coachMisses;
+ const message=step===1?hint:step===2?'Look at this example, then try again.':'Let’s work through it. '+foundation;
+ coachSpeak('incorrect',message);
+ $('feedback').textContent='Coach · '+message;
+ $('feedback').className='feedback try';
+ const host=$('explain');host.textContent='';
+ if(step===2){
+  const visual=document.createElement('span');
+  visual.style.cssText='display:block;background:#e8f7f2;color:#144843;border-radius:14px;padding:14px;white-space:pre-line;font-size:1.2rem';
+  visual.textContent='Example\n'+example;host.append(visual);
+ }
+ if(step<3){
+  const show=document.createElement('button');show.type='button';show.className='secondary-button';
+  show.textContent='Show me the solution';
+  show.onclick=()=>{if(mode==='game'&&items[pos]===q&&!locked){locked=true;$('feedback').textContent='Worked example · Your first answer still counts.';coachSolve(q);}};
+  host.append(document.createElement('br'),show);
+  $('answers').children[index].classList.add('wrong');
+  $('feedback').textContent+=' Only your first answer counts.';
+  locked=false;
+ }else coachSolve(q);
+}
+function coachSolve(q){
+ locked=true;
+ [...$('answers').children].forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add('correct')});
+ $('explain').textContent=q.explanation||'';
+ window.MQBook?.solution($('explain'),q);
+ $('next').disabled=false;
+ updateProgress((pos+1)/items.length*100);
+}
+async function coachControls(owner){
+ formalReminder=false;
+ if(!owner?.classId||!MQC_API.coachSettings)return;
+ const teacher=owner.role==='teacher';
+ let input,note;
+ if(teacher){
+  document.getElementById('mq-coach-settings')?.remove();
+  const panel=document.createElement('section');panel.id='mq-coach-settings';panel.className='panel';
+  panel.innerHTML='<h3>Avatar Coach · Formal Practice</h3><label><input type="checkbox" disabled> Allow a reminder to check work</label><p>Off keeps the coach quiet during formal rounds. Answers and hints stay hidden until submission. Math Adventure keeps its guided retries.</p><p role="status"></p>';
+  $('classCodeDisplay').parentElement.after(panel);
+  input=panel.querySelector('input');note=panel.querySelector('[role=status]');
+ }
+ try{
+  const enabled=await MQC_API.coachSettings();
+  if(profile!==owner)return;
+  if(!teacher){formalReminder=enabled===true;return}
+  input.checked=enabled===true;input.disabled=false;
+  input.onchange=async()=>{
+   input.disabled=true;note.textContent='Saving…';
+   try{input.checked=await MQC_API.coachSettings(input.checked);note.textContent='Saved for your class. Changes apply on the next formal round.'}
+   catch{input.checked=!input.checked;note.textContent='Unable to confirm the change. Please sign in again.'}
+   finally{input.disabled=false}
+  };
+ }catch{if(note)note.textContent='Class settings unavailable. Sign in again to retry.'}
+}
+
 function canPractise(){
  return profile?.role==='student'&&!profile.standalone||(!profile&&mode==='game'&&$('loginView').classList.contains('guest-open'));
 }
@@ -524,29 +645,29 @@ function answer(selectedIndex) {
   if (!question || !Array.isArray(question.options) || selectedIndex < 0 || selectedIndex >= question.options.length) return;
   locked = true;
 
-  answersSelected[pos]={id:question.qid,choice:question.original[selectedIndex]};
+  if(!coachMisses)answersSelected[pos]={id:question.qid,choice:question.original[selectedIndex]};
   if(mode==='test'){
     [...$('answers').children].forEach((b,i)=>{b.disabled=true;b.setAttribute('aria-pressed',String(i===selectedIndex));if(i===selectedIndex)b.style.outline='3px solid #087e75'});
+    if(formalReminder&&pos===0)coachSpeak('reminder','Take your time. Check your work before choosing your next answer.');
     $('feedback').textContent='Answer recorded. Feedback follows the full round.';
     $('next').disabled=false;updateProgress((pos+1)/items.length*100);return;
   }
   const correct = selectedIndex === question.answer;
-  window.MQPath?.mark(question.qid,correct);
-window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"correct":"incorrect",source:"app.js"}}));
-  document.querySelectorAll("#answers .answer").forEach((button, index) => {
-    button.disabled = true;
-    if (index === question.answer) button.classList.add("correct");
-    if (index === selectedIndex && !correct) button.classList.add("wrong");
+  const first=coachMisses===0;
+  if(first)window.MQPath?.mark(question.qid,correct);
+  const award=first?coachResult(question,correct):'';
+  if(!correct){coachTry(question,selectedIndex);return}
+  if(first){correctCount++;score+=10}
+  const message=award||(first?'Correct! You earned 10 stars.':'You solved it on a retry! Your first score stays the same.');
+  coachSpeak(first?'correct':'retry',message);
+  document.querySelectorAll('#answers .answer').forEach((button,index)=>{
+    button.disabled=true;
+    if(index===question.answer)button.classList.add('correct');
   });
-  if(correct)correctCount++;
-  if (correct) score += mode === "game" ? 10 : 1;
-  $("points").textContent = String(score);
-  $("feedback").textContent = correct
-    ? (mode === "game" ? "Correct! You earned 10 stars." : "Correct. Well done!")
-    : "Not quite. Review the explanation and try the next one.";
-  $("feedback").classList.add(correct ? "good" : "try");
-  $("explain").textContent = question.explanation || "";
-  if(!correct)window.MQBook?.solution($('explain'),question);
+  $('points').textContent=String(score);
+  $('feedback').textContent=message;
+  $('feedback').className='feedback good';
+  $('explain').textContent=question.explanation||'';
   $("next").disabled = false;
   updateProgress(((pos + 1) / items.length) * 100);
 }
@@ -556,7 +677,7 @@ function next() {
   if(finished){if(!saved)saveRound();return;}
   if(!locked)return;
   if(pos < items.length-1){pos+=1;render();return;}
-  finished=true;
+  finished=true;coachSpeak('reset');
   $('topic').textContent='Round complete!';
   $('question').textContent='You have completed all '+items.length+' questions in '+roundTitle()+'.';
   $('answers').replaceChildren();
