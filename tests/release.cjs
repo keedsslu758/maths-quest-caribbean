@@ -4,6 +4,9 @@ const [index,admin]=['index.html','admin.html'].map(p=>fs.readFileSync(p,'utf8')
 const version=index.match(/Release (\d+\.\d+\.\d+\.\d+)/)?.[1];
 assert(version&&admin.includes('Release '+version),'Administration and pupil release numbers must match');
 const files=new Set(['index.html','admin.html']);
+const activityStyle=index.match(/href="(activity-book\.css\?v=[a-z0-9.-]+)"/i)?.[1];
+assert(activityStyle&&fs.statSync('activity-book.css').size>0,'Activity book styles must ship with the release');
+files.add(activityStyle);
 for(const path of ['assets/island-fruit.webp','assets/island-wildlife.webp']){
  assert.equal(fs.readFileSync(path).toString('ascii',8,12),'WEBP');
  files.add(path);
