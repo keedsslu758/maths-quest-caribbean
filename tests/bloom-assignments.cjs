@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 class Node {
- constructor(tag){this.tag=tag;this.children=[];this.value='';this.isConnected=true}
+ constructor(tag){this.tag=tag;this.style={};this.children=[];this.value='';this.isConnected=true}
  get childNodes(){return this.children}
  append(n){this.children=this.children.filter(x=>x!==n);this.children.push(n);n.parentElement=this}
  add(o){if(!this.children.length)this.value=o.value;this.append(o)}
@@ -77,6 +77,12 @@ async function mount(role,id=1){
  item.picture='Clock • 5:30';
  const clock=await mount('student');await clock.find('Start or continue').onclick();
  assert(!clock.find(item.picture));assert(clock.all().some(n=>n.innerHTML?.includes('<svg')));
+ Object.assign(item,{scene:'market',sceneAlt:'Two trays',picture:''});
+ for(const role of ['student','teacher']){
+  const page=await mount(role);await page.find(role==='student'?'Start or continue':'Load questions').onclick();
+  const img=page.all().find(n=>n.tag==='img');assert.equal(img.src,'assets/scenes/market.webp');assert.equal(img.alt,'Two trays');
+ }
+ item.scene='../invalid';const bad=await mount('student');await bad.find('Start or continue').onclick();assert(!bad.all().some(n=>n.tag==='img'));
  console.log('Teacher selection, pupil draft and submission passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
 

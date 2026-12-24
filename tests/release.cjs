@@ -16,6 +16,10 @@ for(const f of ['5c.webp','10c.webp','25c.jpg','1.webp','5.webp','10.jpg','20.we
  assert(fs.statSync('ec/'+f).size>0);files.add('ec/'+f);
 }
 for(const f of ['bloom.js','learning-path.js','section-tabs.js','admin-console.js','online.js'])assert([...files].some(s=>s.split('?')[0]===f),f);
+for(const name of "beach fishing bus cricket bakery classroom farm fair kitchen marina market garden shop supermarket".split(" ")){
+ const path="assets/scenes/"+name+".webp";
+ assert.equal(fs.readFileSync(path).toString("ascii",8,12),"WEBP");files.add(path);
+}
 console.log('Release',version,'references',files.size,'files');
 const digest=b=>createHash('sha256').update(b).digest('hex');
 async function verify(){

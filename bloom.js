@@ -256,12 +256,31 @@ window.mountBloom=function(root,owner){
   });
   show(found?.status);
  }
+ function showScene(p,q){
+  const names='beach fishing bus cricket bakery classroom farm fair kitchen marina market garden shop supermarket'.split(' ');
+  // Use only scenery above the counted objects in older word problems.
+  const story=q.stem+' '+(q.picture||'');
+  const backdrop=/\bgardens?\b/i.test(story)?'garden':
+   /\b(markets?|mangoes|mangos|vendors?)\b/i.test(story)&&!/\b(tree|poll|votes?|chart|survey)\b/i.test(story)?'market':
+   /\b(toy shop|toy car|toy store)\b/i.test(story)?'shop':null;
+  const scene=q.scene||backdrop;
+  if(!names.includes(scene))return;
+  const img=add(p,'img');
+  img.alt=q.sceneAlt||'';
+  img.loading='lazy';
+  img.decoding='async';
+  img.style.cssText='display:block;width:min(100%, 440px);height:auto;margin:12px auto;border-radius:16px';
+  if(!q.scene)img.style.cssText+=";aspect-ratio:5/1;object-fit:cover;object-position:top";
+  img.onerror=()=>img.replaceWith(document.createTextNode(img.alt));
+  img.src='assets/scenes/'+scene+'.webp';
+ }
  function question(p,q,key){
   const s=q.picture||'';
   p.className='bq'+(/¢|\$|coin|money/i.test(s+q.stem)?' cash':/garden|triangle|Model:|Circle|angle|grid/i.test(s+q.stem)?' shape':'');
   const splitParts=value=>value.replace(/\?\s+(?=[A-Z])/g,'?\n');
   const inPicture=s.includes('?') && /^(Explain|Show) your answer\.$/.test(q.stem);
   add(p,'strong',q.num+'. '+splitParts(inPicture?s:q.stem));
+  showScene(p,q);
   if(s){
    const panel=add(p,'div');panel.className='bloom-model';
    diagram(panel,s);
@@ -315,7 +334,7 @@ window.mountBloom=function(root,owner){
    try{localStorage.setItem(guideKey,guide.open?'open':'closed')}catch{}
   };
   const builder=add(root,'details');builder.className='bloom-builder';add(builder,'summary','Assign from the OECS Bloom’s bank • K–6');
-  add(builder,'p','Choose a grade and tick the questions you want. You mark the work after pupils submit it.');
+  add(builder,'p','Choose a grade and load questions. Select Island Stories for illustrated mixed practice, or choose a learning standard. Tick the questions you want. You mark the work after pupils submit it.');
   const grade=field(builder,'Grade','select');
   for(const g of 'K123456')grade.add(new Option(gradeName(g),g));
   const catalogue=add(builder,'div');
@@ -327,8 +346,10 @@ window.mountBloom=function(root,owner){
    const sets=await call('catalogue',{grade:g});
    if(!active()||rev!==revision)return;
    catalogue.replaceChildren();
-   const select=field(catalogue,'Learning standard','select');
-   for(const set of sets)select.add(new Option(set.code+' • '+(set.description||'Original set'),set.code));
+   const select=field(catalogue,'Learning standard or illustrated set','select');
+   for(const set of sets)select.add(new Option(set.code.startsWith("Island Stories")?set.code:set.code+' • '+(set.description||'Original set'),set.code));
+   const stories=sets.find(set=>set.code.startsWith('Island Stories'));
+   if(stories)button(catalogue,'View Island Stories',async()=>{select.value=stories.code;await preview(g,stories.code)});
    select.onchange=()=>preview(g,select.value).catch(e=>{alert.textContent=e.message});
    await preview(g,select.value);
   });
@@ -386,7 +407,7 @@ window.mountBloom=function(root,owner){
      add(row,'p','Review the separate parts and check that the marking note covers each one.');
     if(verdicts)review(row,box,g,q,verdicts.get(Number(box.value)));
    }
-   const reviewed=draft?field(choices,'I checked the selected questions and answers against this standard.'):null;
+   const reviewed=draft?field(choices,items[0].scene?'I checked the illustrated questions and answers for my class.':'I checked the selected questions and answers against this standard.'):null;
    update();
    if(reviewed){
     reviewed.type='checkbox';
@@ -405,7 +426,7 @@ window.mountBloom=function(root,owner){
  }
  const list=add(root,'div');
  function summarise(catalogue,records){
-  const standards=new Map(catalogue.map(c=>[c.code,{code:c.code,description:c.description,tasks:0,questions:0,submitted:0,marked:0,points:0,possible:0,mixed:0}]));
+  const standards=new Map(catalogue.filter(c=>!c.code.startsWith("Island Stories")).map(c=>[c.code,{code:c.code,description:c.description,tasks:0,questions:0,submitted:0,marked:0,points:0,possible:0,mixed:0}]));
   const totals={tasks:0,submitted:0,marked:0},gaps=[];
   for(const {items,work} of records){
    const codes=new Set(items.map(q=>q.standard)),marked=work.filter(w=>Number.isInteger(w.score));
@@ -452,7 +473,7 @@ window.mountBloom=function(root,owner){
    const {standards,totals,gaps}=summarise(catalogue,records);
    const covered=standards.filter(s=>s.tasks);
    message.textContent=gradeName(grade)+' · '+covered.length+' of '+standards.length+' bank standards assigned · '+totals.tasks+' assignments · '+totals.submitted+' submissions · '+totals.marked+' marked · '+(totals.submitted-totals.marked)+' awaiting marking.';
-   add(report,'p','Assignment coverage does not establish mastery. Scores use only marked, single-standard assignments. Refresh teacher assignments after publishing or marking.');
+   add(report,'p','Island Stories counts towards assignment totals only. Assignment coverage does not establish mastery. Scores use only marked, single-standard assignments. Refresh teacher assignments after publishing or marking.');
    const weak=add(report,'details');
    add(weak,'summary','Questions to revisit ('+gaps.length+')');
    for(const q of gaps)add(weak,'p',q.code+' · Question '+q.num+' · '+q.stem+' — '+q.differences+' of '+q.checked+' automatically checked responses differed from the key.');
