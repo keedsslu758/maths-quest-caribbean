@@ -6,11 +6,88 @@
  const $=id=>document.getElementById(id);
  const set=(id,value)=>{$(id).textContent=window.MQC_formatNumberGroups(value);};
  const shuffle=values=>{const a=values.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
- const controlIds=["cpeaStrand","cpeaYear","cpeaPaper","cpeaLength","cpeaSearch","cpeaStart"];
- function controls(active){controlIds.forEach(id=>{$(id).disabled=!active;});}
+ let timer,deadline,mode,completed,key,record;
+ const code=q=>window.cpeaCandidates?.[q.topic]||"Unassigned";
+ function historyText(){
+   set("examHistory",record.marks.length+" bookmarks · Revisit: "+(record.weak.join(", ")||"none yet")+" · Latest first: "+(record.scores.join(" | ")||"no completed rounds"));
+   try{(MQC_API.hasSession()?localStorage:sessionStorage).setItem(key,JSON.stringify(record));}catch{}
+ }
+ function prepare(){
+   key="mqc-exam-"+(MQC_API.hasSession()?MQC_API.accountId()||crypto.randomUUID():"guest");
+   record={marks:[],weak:[],scores:[]};
+   try{record=JSON.parse((MQC_API.hasSession()?localStorage:sessionStorage).getItem(key))||record;}catch{}
+   historyText();
+   for(const [id,values] of [["examTopic",state.questions.map(q=>q.topic)],["examCode",state.questions.map(code)]]){
+     $(id).replaceChildren(new Option("All",""));
+     for(const v of [...new Set(values)].sort())$(id).add(new Option(v,v));
+   }
+ }
+ function selected(q){
+   const list=$("examList").value;
+   return (!$("examTopic").value||q.topic===$("examTopic").value)&&
+    (!$("examCode").value||code(q)===$("examCode").value)&&
+    (!list||(list==="marks"?record.marks.includes(q.id):record.weak.includes(q.topic)));
+ }
+ function markLabel(){
+   set("examMark",record.marks.includes(state.items[state.pos].id)?"Remove bookmark":"Bookmark");
+ }
+ function tick(){
+   const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+   set("examClock",Math.floor(left/60)+":"+String(left%60).padStart(2,"0")+" remaining ");
+   if(!left&&!completed){
+     for(const q of state.items.slice(state.answers.length))state.answers.push({id:q.id,choice:-1});
+     finish();
+   }
+ }
+ function review(){
+   const topics=new Map(), panel=$("examReview");
+   panel.replaceChildren();
+   function add(parent,tag,text){
+     const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;
+   }
+   add(panel,"h3","Review your answers");
+   state.items.forEach((q,i)=>{
+     const pick=q.original.indexOf(state.answers[i].choice),ok=pick===q.answer;
+     topics.set(q.topic,ok&&(topics.get(q.topic)??true));
+     const row=add(panel,"details","");
+     add(row,"summary",(i+1)+". "+q.topic+" · "+(ok?"Correct":pick<0?"Blank":"Review"));
+     add(row,"p",q.question);
+     if(q.illustration)renderCpeaIllustration(q.illustration,add(row,"div",""));
+     add(row,"p","Your answer: "+(q.options[pick]??"Blank"));
+     add(row,"p","Working: "+q.explanation);
+     add(row,"strong","Answer: "+q.options[q.answer]);
+   });
+   record.weak=[...new Set([...record.weak,...topics.keys()])].filter(t=>!topics.get(t));
+   record.scores.unshift(new Date().toLocaleDateString()+" "+mode+" "+state.correct+"/"+state.items.length+" ("+Math.round(100*state.correct/state.items.length)+"%)");
+   record.scores.length=Math.min(record.scores.length,12);
+   historyText();
+ }
+ function examInit(){
+   $("examMode").onchange=()=>controls(state.paid&&!state.submitting);
+   $("examMark").onclick=()=>{
+     const id=state.items[state.pos].id;
+     record.marks=record.marks.includes(id)?record.marks.filter(x=>x!==id):[...record.marks,id];
+     markLabel();historyText();
+   };
+   $("examPrint").onclick=()=>{
+     const page=window.open("","_blank");
+     if(!page){set("cpeaStatus","Allow pop-ups to print your answer sheet.");return;}
+     const doc=page.document;
+     doc.title="Math Quest Caribbean · CPEA answer sheet";
+     doc.body.innerHTML="<h2>Math Quest Caribbean · CPEA</h2><p>Name ______________________ Date __________</p><div style='columns:2;font:16px/2 monospace'></div>";
+     state.items.forEach((q,i)=>{
+       const row=doc.createElement("div");
+       row.textContent=(i+1)+".   "+["A","B","C","D"].slice(0,q.options.length).join("    ");
+       doc.querySelector("div").append(row);
+     });
+     page.print();
+   };
+ }
+ const controlIds=["examMode","examTopic","examCode","examList","cpeaStrand","cpeaYear","cpeaPaper","cpeaLength","cpeaSearch","cpeaStart"];
+ function controls(active){controlIds.forEach(id=>{$(id).disabled=!active;});$("examMinutes").disabled=!active||$("examMode").value==="practice";}
  function matching(){
   const strand=$("cpeaStrand").value,year=$("cpeaYear").value,paper=$("cpeaPaper").value,keyword=$("cpeaSearch").value.trim().toLocaleLowerCase();
-  return state.questions.filter(q=>(strand==="all"||q.strand===strand)&&(year==="all"||String(q.sourceYear)===year)&&(paper==="all"||q.sourceTitle===paper)&&(!keyword||(q.question+" "+q.topic+" "+q.sourceTitle).toLocaleLowerCase().includes(keyword)));
+  return state.questions.filter(q=>selected(q)&&(strand==="all"||q.strand===strand)&&(year==="all"||String(q.sourceYear)===year)&&(paper==="all"||q.sourceTitle===paper)&&(!keyword||(q.question+" "+q.topic+" "+q.sourceTitle).toLocaleLowerCase().includes(keyword)));
  }
  function progress(n,total){
   $("cpeaProgress").style.width=(100*n/total)+"%";
@@ -18,13 +95,13 @@
  }
  function render(){
   const q=state.items[state.pos];if(!q){finish();return;}
-  state.answered=false;
+  state.answered=false;markLabel();
   $("cpeaQuiz").hidden=false;$("cpeaNext").hidden=true;
   set("cpeaQuestionMeta","Question "+(state.pos+1)+" of "+state.items.length+" · "+labels[q.strand]+" · "+q.topic+(window.cpeaCandidates?.[q.topic]?" · Topic candidate "+window.cpeaCandidates[q.topic]:" · Standard pending review"));
   set("cpeaPrompt",q.question);window.MQBook?.bind($("cpeaPrompt"),q);MQPictures.banner($("cpeaPrompt"),q.question);
   set("cpeaSource",q.sourceTitle+" · Original question "+q.sourceQuestion+(q.adapted?" · Adapted for online practice":""));
   set("cpeaAdaptation",q.adapted?"Adapted question: the source paper used written working, a diagram or a different response format.":"");
-  set("cpeaScore",state.correct+" / "+state.pos+" correct");
+  set("cpeaScore",deadline?state.pos+" answered":state.correct+" / "+state.pos+" correct");
   progress(state.pos,state.items.length);
   $("cpeaFeedback").replaceChildren();
   if(typeof renderCpeaIllustration==="function")renderCpeaIllustration(q.illustration,$("cpeaFigure"));
@@ -37,10 +114,17 @@
   });
  }
  function choose(choice){
+  if(completed)return;
+  if(deadline&&Date.now()>=deadline){tick();return;}
   if(state.answered||state.submitting||!state.paid)return;
   const q=state.items[state.pos],correct=choice===q.answer;
   state.answered=true;state.answers.push({id:q.id,choice:q.original[choice]});
   if(correct)state.correct++;
+  if(deadline){
+    for(const b of $("cpeaChoices").children)b.disabled=true;
+    if(state.answers.length===state.items.length)finish();else{state.pos++;render();}
+    return;
+  }
 window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"correct":"incorrect",source:"cpea-practice.js"}}));
   for(const [i,b] of [...$("cpeaChoices").children].entries()){
    b.disabled=true;
@@ -58,6 +142,9 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
  }
  async function finish(){
   if(state.submitting||!state.answers.length)return;
+  clearInterval(timer);deadline=0;completed=true;
+  $("examTools").hidden=true;progress(state.items.length,state.items.length);
+  state.answers[0].mode=mode;
   state.submitting=true;$("cpeaNext").hidden=true;controls(false);
   if(!MQC_API.hasSession()){
    // Free guest pilot: feedback and results remain local to this browser session.
@@ -69,7 +156,7 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
    set("cpeaAdaptation","");
    set("cpeaScore",state.correct+" / "+state.items.length+" correct · "+Math.round(state.correct*100/state.items.length)+"%");
    set("cpeaStatus","Free guest pilot round complete. The score was not saved; start another round to continue.");
-   state.submitting=false;controls(state.paid);
+   review();state.submitting=false;controls(state.paid);
    return;
   }
   set("cpeaStatus","Verifying and saving your CPEA Practice score securely…");
@@ -83,7 +170,8 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
    set("cpeaAdaptation","");
    set("cpeaScore",result.correct+" / "+result.total+" correct · "+result.percent+"%");
    set("cpeaStatus","Saved successfully. Select Start new practice round to continue.");
-   if(window.MQC_CPEA.onSaved)await window.MQC_CPEA.onSaved();
+   review();
+   window.MQC_CPEA.onSaved?.().catch(console.warn);
   }catch(error){
    set("cpeaStatus","Could not save your results: "+error.message+". Select Retry save.");
    $("cpeaNext").hidden=false;$("cpeaNext").textContent="Retry save";
@@ -91,14 +179,31 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
  }
  function start(){
   if(!state.paid){set("cpeaStatus","CPEA Practice is unavailable until pilot or paid access is enabled.");return;}
-  const list=matching();
+  mode=$("examMode").value;
+  const minutes=$("examMinutes").valueAsNumber;
+  if(mode!=="practice"&&(!Number.isInteger(minutes)||minutes<1||minutes>180)){set("cpeaStatus","Choose 1 to 180 whole minutes.");return;}
+  const list=mode==="mock"?state.questions:matching();
+  if(mode==="mock"&&(list.length<50||Object.keys(labels).some(k=>!list.some(q=>q.strand===k)))){set("cpeaStatus","A mixed mock is unavailable.");return;}
+  $("examReview").replaceChildren();$("examTools").hidden=true;
   if(!list.length){$("cpeaQuiz").hidden=true;set("cpeaStatus","No questions match these filters. Choose another strand or year.");return;}
   const count=$("cpeaLength").value==="all"?list.length:Number($("cpeaLength").value)||20;
   const previous=new Set(state.items.map(q=>q.id));
   const pool=shuffle(list).sort((a,b)=>Number(previous.has(a.id))-Number(previous.has(b.id)));
-  state.items=pool.slice(0,count).map(q=>q.illustration||q.diagram||q.figure||q.image||q.visual?
+  let chosen=pool.slice(0,count);
+  if(mode==="mock"){
+    const groups=Object.keys(labels).map(k=>pool.filter(q=>q.strand===k));
+    chosen=[];
+    while(chosen.length<50)for(const group of groups)if(group.length&&chosen.length<50)chosen.push(group.pop());
+    chosen=shuffle(chosen);
+  }
+  state.items=chosen.map(q=>q.illustration||q.diagram||q.figure||q.image||q.visual?
     {...q,original:q.options.map((_,i)=>i)}:MQPractice.options(q));state.pos=0;state.correct=0;state.answers=[];state.answered=false;
-  state.strand=$("cpeaStrand").value;
+  completed=false;$("examTools").hidden=false;
+  set("examClock","");
+  if(mode!=="practice"){
+    controls(false);deadline=Date.now()+minutes*60000;timer=setInterval(tick,500);tick();
+  }
+  state.strand=mode==="mock"?"all":$("cpeaStrand").value;
   set("cpeaStatus",list.length+" matching questions · "+state.items.length+" selected for this round.");
   render();
  }
@@ -117,6 +222,9 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
    : "CPEA Practice requires a verified subscription. Scores from completed signed-in assessments are saved for the student's teacher. Each teacher account is limited to 35 enrolled students.";
  }
  function reset(){
+  clearInterval(timer);deadline=0;completed=true;
+  $("examTools").hidden=true;$("examReview").replaceChildren();set("examHistory","");
+  $("examMode").value="practice";$("examList").value="";
   state.questions=[];state.items=[];state.answers=[];state.paid=false;state.submitting=false;
   controls(false);$("cpeaQuiz").hidden=true;
   if($("cpeaFigure"))$("cpeaFigure").hidden=true;
@@ -145,18 +253,18 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
    [...new Set(questions.map(q=>q.sourceYear))].sort((a,b)=>b-a).forEach(y=>{
     const o=document.createElement("option");o.value=String(y);o.textContent=Number(y)===0?"Undated paper":String(y);$("cpeaYear").append(o);
    });
-   controls(true);start();
+   prepare();controls(true);start();
   }catch(error){set("cpeaStatus","CPEA Practice is unavailable: "+error.message);}
   finally{state.loading=false;}
  }
  function init(){
   if(!$("cpeaPractice"))return;
-  window.MQC_CPEA={refresh,reset,onSaved:async()=>{if(typeof dashboard==="function"&&typeof profile!=="undefined"&&profile)await dashboard();}};
+  examInit();window.MQC_CPEA={refresh,reset,onSaved:async()=>{if(typeof dashboard==="function"&&typeof profile!=="undefined"&&profile)await dashboard();}};
   $("cpeaStart").addEventListener("click",start);
-  $("cpeaNext").addEventListener("click",()=>{if(!state.answered)return;if(state.pos===state.items.length-1)finish();else{state.pos++;render();}});
-  for(const id of ["cpeaStrand","cpeaYear","cpeaPaper","cpeaLength","cpeaSearch"]){
+  $("cpeaNext").addEventListener("click",()=>{if(completed){if(!$("cpeaNext").hidden)finish();return;}if(!state.answered)return;if(state.pos===state.items.length-1)finish();else{state.pos++;render();}});
+  for(const id of ["examTopic","examCode","examList","cpeaStrand","cpeaYear","cpeaPaper","cpeaLength","cpeaSearch"]){
    $(id).addEventListener(id==="cpeaSearch"?"input":"change",()=>{
-    if(state.paid)set("cpeaStatus",matching().length+" matching questions. Select Start new practice round.");
+    if(state.paid)set("cpeaStatus",$("examMode").value==="mock"?"Full mock uses all four strands.":matching().length+" matching questions. Select Start new practice round.");
    });
   }
   reset();refresh();

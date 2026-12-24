@@ -7,15 +7,15 @@
   <meta name="description" content="Math Quest Caribbean: primary mathematics practice for Kindergarten to Grade 6.">
   <title>Math Quest Caribbean</title>
   <link rel="stylesheet" href="styles.css?v=17">
-  <script src="online.js?v=diag1" defer></script>
+  <script src="online.js?v=exam15" defer></script>
   <script src="number-display-format.js?v=6" defer></script>
   <script src="question-visuals.js?v=book1" defer></script>
   <script defer src="practice-quality.js?v=1"></script>
-  <script defer src="learning-path.js?v=diag1"></script><script src="app.js?v=coach1" defer></script>
+  <script defer src="learning-path.js?v=diag1"></script><script src="app.js?v=exam15" defer></script>
   <script src="discovery-lab.js?v=book1" defer></script>
   <script src="cpea-diagrams.js?v=6" defer></script>
   <script defer src="cpea-codes.js"></script>
-  <script src="cpea-practice.js?v=book1" defer></script>
+  <script src="cpea-practice.js?v=exam15" defer></script>
   <script src="basic-math-skill.js?v=book1" defer></script>
   <script src="advanced-challenge.js?v=book1" defer></script>
 <style>
@@ -81,7 +81,14 @@ body:has(#loginView:not(.hidden)) .site-header{display:none}
     <p class="cpea-origin"><strong>352 questions from 25 assessment papers, with 67 illustrated questions.</strong> Source-paper, strand and year filters help students focus their revision.</p>
     <p class="cpea-origin">Questions are selected from the uploaded Saint Lucia CPEA mock papers (including 2022 and 2026), Grade 5 annual assessments (2023–2024), and Guyana National Grade Six assessments (2008–2019). They are labelled by source paper; undated mock papers are identified as such. Some written-response and visual questions are adapted. <strong>This is revision practice, not an official CPEA examination.</strong></p>
   </div>
+  <h3>Examination Preparation Centre</h3>
+  <p>Choose a full mixed mock (50 questions across four strands), or build a shorter set. Timed rounds submit automatically. Keep this page open. Blank answers score zero.</p>
   <div class="cpea-controls">
+    <label>Round<select id="examMode"><option value="practice">Untimed practice</option><option value="timed">Timed selection</option><option value="mock">Full mixed mock · ignores filters</option></select></label>
+    <label>Time limit (minutes)<input type="number" id="examMinutes" min="1" max="180" value="75" disabled></label>
+    <label>Topic<select id="examTopic"></select></label>
+    <label>OECS standard (provisional)<select id="examCode"></select></label>
+    <label>Revision list<select id="examList"><option value="">All questions</option><option value="marks">Bookmarks</option><option value="weak">Topics to revisit</option></select></label>
     <label for="cpeaStrand">Mathematics strand
       <select id="cpeaStrand"><option value="all">All strands</option><option value="number">Number Sense</option><option value="measurement">Understanding Measurement</option><option value="geometry">Geometric Thinking</option><option value="data">Data Handling</option></select>
     </label>
@@ -99,6 +106,10 @@ body:has(#loginView:not(.hidden)) .site-header{display:none}
     </label>
   </div>
   <div class="cpea-action-row"><button id="cpeaStart" class="primary-button" type="button">Start new practice round</button><p id="cpeaStatus" role="status" aria-live="polite">Loading questions…</p></div>
+  <details><summary>My revision and recent scores on this device</summary><p id="examHistory"></p></details>
+  <div id="examTools" hidden><strong id="examClock" role="timer"></strong>
+  <button id="examMark" type="button">Bookmark</button>
+  <button id="examPrint" type="button">Print answer sheet</button></div>
   <div id="cpeaQuiz" class="cpea-quiz" hidden>
     <div class="cpea-quiz-top">
       <p id="cpeaQuestionMeta" class="question-meta"></p>
@@ -116,6 +127,7 @@ body:has(#loginView:not(.hidden)) .site-header{display:none}
     <div id="cpeaFeedback" class="cpea-feedback" aria-live="polite"></div>
     <button id="cpeaNext" class="primary-button" type="button" hidden>Next question</button>
   </div>
+  <div id="examReview"></div>
   <p id="cpeaAccessFootnote" class="cpea-footnote">During the free pilot, visitors can practise without registering; guest results appear only in the current session. Signed-in students’ completed scores are verified and saved online, and their enrolled teachers can view them in the class dashboard. Each teacher account supports a maximum of 35 students.</p>
 </section>
 <section id="basicMathSkill" class="panel basic-math-skill" aria-labelledby="basicMathHeading">
@@ -298,7 +310,7 @@ body:has(#loginView:not(.hidden)) .site-header{display:none}
       <section class="local-report"><h3>Online class performance report</h3><button id="refreshReport" class="secondary-button" type="button">Refresh class results</button><p id="reportSummary"></p><div id="report"></div><h3>Student assessment records</h3><p id="studentCounts"></p><div class="report-scroll"><table class="assessment-table"><thead><tr><th>Student name</th><th>Grade</th><th>Assessment</th><th>Mode</th><th>Score</th><th>Percentage</th><th>Correct by provisional Bloom level</th><th>Date</th></tr></thead><tbody id="assessmentRows"></tbody></table></div><button id="exportReport" class="secondary-button" type="button">Download CSV report</button><section class="cpea-teacher-results"><h3>CPEA Practice results</h3><p id="cpeaReportSummary" aria-live="polite">Loading completed practice results…</p><div class="report-scroll"><table class="assessment-table"><thead><tr><th>Student</th><th>Strand</th><th>Correct</th><th>Percentage</th><th>Date</th></tr></thead><tbody id="cpeaAssessmentRows"></tbody></table></div><button id="cpeaExportReport" class="secondary-button" type="button">Download CPEA CSV</button></section></section><div class="notice"><strong>Prototype limitation</strong><p>Online results are stored in Supabase. Classroom students use a nickname, class code and private password. Teacher self-registration is available for pilot testing only. Do not enrol real children until school approval and privacy review.</p></div>
     </section>
   </div></main>
-  <footer><p>Math Quest Caribbean · OECS Mathematics · Kindergarten–Grade 6</p><p>Four content strands supported by five mathematical processes.</p><p>Release 2026.12.24.14</p></footer>
+  <footer><p>Math Quest Caribbean · OECS Mathematics · Kindergarten–Grade 6</p><p>Four content strands supported by five mathematical processes.</p><p>Release 2026.12.24.15</p></footer>
 <script src="avatar-builder.js?v=coach1" data-brand="Math Quest" data-storage="mqc-avatar-v1"></script>
 <script>document.getElementById('guestPractice').addEventListener('click',function(){document.getElementById('loginView').classList.add('guest-open');document.getElementById('workspace').classList.remove('hidden');document.getElementById('studentView').classList.remove('hidden');document.getElementById('gameMode').click();document.querySelector('.mq-tabs').scrollIntoView();});document.getElementById('logout').addEventListener('click',function(){document.getElementById('loginView').classList.remove('guest-open');});</script>
 </body>

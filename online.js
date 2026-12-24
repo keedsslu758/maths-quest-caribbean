@@ -90,11 +90,11 @@ const MQC_API = (() => {
     if (role === "teacher") {
       const students = await get("mqc_students?select=id,display_name&class_id=eq." + encodeURIComponent(id));
       const results = await get("mqc_results?select=id,student_id,grade,strand,substrand,topic,mode,correct,total,bloom_scores,completed_at&order=completed_at.desc&limit=1000");
-      const cpeaResults = await get("mqc_cpea_results?select=id,student_id,class_id,strand,correct,total,completed_at&order=completed_at.desc&limit=1000");
+      const cpeaResults = await get("mqc_cpea_results?select=id,student_id,class_id,strand,correct,total,completed_at,practice_mode,revision_topics&order=completed_at.desc&limit=1000");
       return { students, results: results.filter(x => students.some(s => s.id === x.student_id)), cpeaResults: cpeaResults.filter(x => students.some(s => s.id === x.student_id)) };
     }
     const results = await get("mqc_results?select=id,student_id,grade,strand,substrand,topic,mode,correct,total,bloom_scores,completed_at&order=completed_at.desc&limit=1000");
-    const cpeaResults = await get("mqc_cpea_results?select=id,student_id,class_id,strand,correct,total,completed_at&order=completed_at.desc&limit=1000");
+    const cpeaResults = await get("mqc_cpea_results?select=id,student_id,class_id,strand,correct,total,completed_at,practice_mode,revision_topics&order=completed_at.desc&limit=1000");
     return { students: [], results, cpeaResults };
   }
   async function submit(grade, strand, sub, mode, answers) {
@@ -136,5 +136,5 @@ const MQC_API = (() => {
     activity: body=>request('/rest/v1/mqc_activity',{auth:true,method:'POST',body}),
     history: ()=>get('mqc_activity?select=*&order=completed_at.desc&limit=1000'),
     cpeaPilotEnabled,cpeaEntitled,cpeaQuestions,cpeaSubmit, register, signIn, signOut, user, profile, enroll, report, submit,
-    verifyStudentCode, hasSession: () => !!session?.access_token };
+    verifyStudentCode, accountId: () => session?.user?.id, hasSession: () => !!session?.access_token };
 })();

@@ -336,7 +336,7 @@ async function dashboard(){
     const names=new Map((data.students||[]).map(x=>[x.id,x.display_name]));
     for(const x of cpea){
       const tr=document.createElement('tr');
-      const fields=[profile.role==='teacher'?(names.get(x.student_id)||'Student'):'My score',strandNames[x.strand]||'All strands',x.correct+'/'+x.total,Math.round(x.correct*100/x.total)+'%',new Date(x.completed_at).toLocaleDateString()];
+      const fields=[profile.role==='teacher'?(names.get(x.student_id)||'Student'):'My score',[x.practice_mode,strandNames[x.strand]||'All strands',x.revision_topics?.length?'Review: '+x.revision_topics.join(', '):''].filter(Boolean).join(' · '),x.correct+'/'+x.total,Math.round(x.correct*100/x.total)+'%',new Date(x.completed_at).toLocaleDateString()];
       fields.forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.append(td);});
       cpeaBody.append(tr);
     }
