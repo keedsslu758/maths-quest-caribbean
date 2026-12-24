@@ -483,6 +483,7 @@ function render() {
   updateProgress((pos / items.length) * 100);
   $("topic").textContent = question.topic;
   $("question").textContent = question.model ? question.question.split('\n')[0] : question.question;
+  window.MQBook?.bind($('question'),question);
   renderQuestionVisual(question);
   if(question.skill==='MW'&&question.grade!=='K'){
     const host=$('questionVisual');host.hidden=false;
@@ -545,6 +546,7 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
     : "Not quite. Review the explanation and try the next one.";
   $("feedback").classList.add(correct ? "good" : "try");
   $("explain").textContent = question.explanation || "";
+  if(!correct)window.MQBook?.solution($('explain'),question);
   $("next").disabled = false;
   updateProgress(((pos + 1) / items.length) * 100);
 }

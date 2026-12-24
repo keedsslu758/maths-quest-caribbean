@@ -21,7 +21,7 @@
   state.answered=false;
   $("cpeaQuiz").hidden=false;$("cpeaNext").hidden=true;
   set("cpeaQuestionMeta","Question "+(state.pos+1)+" of "+state.items.length+" · "+labels[q.strand]+" · "+q.topic+(window.cpeaCandidates?.[q.topic]?" · Topic candidate "+window.cpeaCandidates[q.topic]:" · Standard pending review"));
-  set("cpeaPrompt",q.question);MQPictures.context(document.getElementById("cpeaPrompt"),q.question);
+  set("cpeaPrompt",q.question);window.MQBook?.bind($("cpeaPrompt"),q);MQPictures.banner($("cpeaPrompt"),q.question);
   set("cpeaSource",q.sourceTitle+" · Original question "+q.sourceQuestion+(q.adapted?" · Adapted for online practice":""));
   set("cpeaAdaptation",q.adapted?"Adapted question: the source paper used written working, a diagram or a different response format.":"");
   set("cpeaScore",state.correct+" / "+state.pos+" correct");

@@ -302,7 +302,11 @@ window.mountBloom=function(root,owner){
   const inPicture=s.includes('?') && /^(Explain|Show) your answer\.$/.test(q.stem);
   const pair=add(p,'div');pair.className='question-pair';
   const copy=add(pair,'div');copy.className='question-copy';
-  add(copy,'strong',q.num+'. '+splitParts(inPicture?s:q.stem));
+  const prompt=add(copy,'strong',q.num+'. '+splitParts(inPicture?s:q.stem));
+  if(prompt.dataset){
+   prompt.dataset.strand=q.standard||'';
+   prompt.dataset.topic=q.topic||'';
+  }
   showScene(pair,q,true);
   const rows=typeof MQPictures!=="undefined"&&s&&teacherRows(s);
   if(rows){
@@ -572,6 +576,8 @@ window.mountBloom=function(root,owner){
     add(form,'p','Type your answers. Use the drawing grid when offered. For spoken answers, tell your teacher and type “Done”.');
     const fields=items.map((q,i)=>{
      const card=add(form,'article');question(card,q,false);
+     const prompt=card.querySelector?.('.question-copy>strong');
+     if(prompt?.dataset)prompt.dataset.position=(i+1)+' of '+items.length;
      const input=field(card,'Answer '+q.num,q.options.length?'select':'textarea');
      if(q.options.length){input.add(new Option('Choose an answer',''));q.options.forEach(x=>input.add(new Option(x,x)))}
      else input.maxLength=2000;

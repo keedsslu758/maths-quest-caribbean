@@ -42,7 +42,7 @@ function show(){
  el('reasonChoices').replaceChildren();
  const art=typeof MQPictures!=='undefined'?MQPictures:null;
 
- if(['K','1','2','3'].includes(level)){
+ if(['K','1','2','3'].includes(level)&&!/[×÷−□]/.test(q.prompt)&&!window.MQBook?.model(q.prompt)){
  const div=document.createElement('div');
  const numbers=q.prompt.match(/\d+/g).map(Number);
  if(art&&numbers.every(n=>n<=10)&&numbers.length<=2){

@@ -149,7 +149,7 @@ const MQPictures=(()=>{
   const data=['DC','DR','DI'].includes(q.skill);
   const rows=q.model.trim().split('\n').map(s=>s.trim().match(/^([a-z]*)\s*([●○■□+ ]+)$/i));
   if(!rows.every(Boolean))return q;
-  const subject=originalPrompt.split('\n')[0].match(/\b(shells?|stars?|coconuts?|plums?|flowers?|stickers?|cups?|flags?|beads?|grapes?|pebbles?|buttons?|coins?|cards?|cherries|crayons?)\b/i);
+  const subject=originalPrompt.split('\n')[0].match(/\b(mango(?:es|s)?|bananas?|pineapples?|oranges?|apples?|pears?|guavas?|balls?|toys?|shells?|stars?|coconuts?|plums?|flowers?|stickers?|cups?|flags?|beads?|grapes?|pebbles?|buttons?|coins?|cards?|cherries|crayons?)\b/i);
   const unit=Number(originalPrompt.match(/stands for (\d+) votes?/i)?.[1]||1);
   const vote=data&&rows.length===3?unit:0;
   const pictures=rows.map(([,label,marks])=>({
@@ -312,12 +312,21 @@ function renderQuestionVisual(question,target){
   host.hidden=true;
   if(!question){MQPictures.banner(host,'');return;}
   const q=question;
+  if(host.previousElementSibling?.classList.contains('path-prompt'))window.MQBook?.bind(host.previousElementSibling,q);
   if(q.question&&(q.pictures||q.coin||q.clock||q.tiles||q.line||q.options?.some(v=>/^[●■ ]+$/.test(v))))
     MQPictures.banner(host,'');
   if(q.pictures)return MQPictures.draw(host,q.pictures);
-  if(!q.coin&&!q.clock&&!q.tiles&&!q.line&&q.question&&!q.options?.some(v=>/^[●■ ]+$/.test(v)))MQPictures.context(host,q.pictureSource||q.question);
+  if(!q.coin&&!q.clock&&!q.tiles&&!q.line&&q.question&&!q.options?.some(v=>/^[●■ ]+$/.test(v))){
+    if(window.MQBook?.model(q.question,q.model))MQPictures.banner(host,q.question);
+    else MQPictures.context(host,q.pictureSource||q.question);
+  }
   if(q.coin){
-    const img=document.createElement('img');img.src=q.coin==25?'ec/25c.jpg':'ec/'+q.coin+'c.webp';img.alt='EC coin marked '+q.coin;img.width=100;host.append(img);host.hidden=false;return;
+    const pair=/on the right|worth (?:less|more)|wants (?:five|ten) cents|belongs with/i.test(q.question);
+    for(const cents of pair?[q.coin,q.coin==5?10:5]:[q.coin]){
+      const img=document.createElement('img');img.src=cents==25?'ec/25c.jpg':'ec/'+cents+'c.webp';
+      img.alt='EC coin marked '+cents+' cents';img.width=100;host.append(img);
+    }
+    host.hidden=false;return;
   }
   const bars=q.model?.includes('■')&&q.model.split('\n').map(row=>row.match(/^([^■□]*?)([■□]+)\s*$/));
   if(q.clock||q.tiles||q.line||bars&&bars.every(Boolean)){

@@ -213,7 +213,7 @@ function addDefs(s) {
  function nextQuestion(){
   const q=questions()[index];if(!q){finish();return;}answered=false;
   $("discoveryTaxonomy").textContent="Question "+(index+1)+" of 10";
-  $("discoveryQuestion").textContent=window.MQC_formatNumberGroups(q.question.split("\n")[0]);renderQuestionVisual(MQPictures.prepare(q),$("labModel"));$("discoveryScore").textContent=score+" / "+index+" correct";
+  $("discoveryQuestion").textContent=window.MQC_formatNumberGroups(q.question.split("\n")[0]);window.MQBook?.bind($("discoveryQuestion"),q);renderQuestionVisual(MQPictures.prepare(q),$("labModel"));$("discoveryScore").textContent=score+" / "+index+" correct";
   $("discoveryNext").hidden=true;$("discoveryFeedback").replaceChildren();
   const holder=$("discoveryAnswers");holder.replaceChildren();
   const g=+gradeNow()||0;
@@ -224,7 +224,7 @@ function addDefs(s) {
    geoboard:g>=4&&["Plot a rectangle of area 12 square units.",()=>{const m=measure(state.pts);return m?.rectangle&&m.area===12}]
   };
   if(index===0&&tasks[tool]){
-   const [prompt,check]=tasks[tool];$("labModel").replaceChildren();$("discoveryQuestion").textContent=prompt;MQPictures.banner($("labModel"),prompt);
+   const [prompt,check]=tasks[tool];$("labModel").replaceChildren();$("discoveryQuestion").textContent=prompt;window.MQBook?.bind($("discoveryQuestion"),{});MQPictures.banner($("labModel"),prompt);
    holder.append(B("Check my model",()=>{
     if(answered)return;answered=true;const right=check();if(right)score++;
     marks.push({level:"Apply",right});holder.replaceChildren();
