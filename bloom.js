@@ -404,10 +404,81 @@ window.mountBloom=function(root,owner){
   builder.append(choices);
  }
  const list=add(root,'div');
+ function summarise(catalogue,records){
+  const standards=new Map(catalogue.map(c=>[c.code,{code:c.code,description:c.description,tasks:0,questions:0,submitted:0,marked:0,points:0,possible:0,mixed:0}]));
+  const totals={tasks:0,submitted:0,marked:0},gaps=[];
+  for(const {items,work} of records){
+   const codes=new Set(items.map(q=>q.standard)),marked=work.filter(w=>Number.isInteger(w.score));
+   totals.tasks++;totals.submitted+=work.length;totals.marked+=marked.length;
+   for(const code of codes){
+    if(!standards.has(code))continue;
+    const row=standards.get(code);
+    row.tasks++;row.questions+=items.filter(q=>q.standard===code).length;
+    row.submitted+=work.length;row.marked+=marked.length;
+    if(codes.size===1){
+     row.points+=marked.reduce((n,w)=>n+w.score,0);
+     row.possible+=marked.length*items.length;
+    }else row.mixed++;
+   }
+   items.forEach((q,i)=>{
+    const checks=work.map(w=>assess(q,w.responses[i]));
+    const differences=checks.filter(x=>x===false).length;
+    if(differences)gaps.push({code:q.standard,num:q.num,stem:q.stem,differences,checked:checks.filter(x=>x!==null).length});
+   });
+  }
+  return {standards:[...standards.values()],totals,gaps:gaps.sort((a,b)=>b.differences-a.differences)};
+ }
+ function coverage(tasks){
+  const box=add(list,'details');
+  add(box,'summary','Curriculum coverage and marking report');
+  const gradePick=field(box,'Report grade','select');
+  for(const g of ['K','1','2','3','4','5','6'])gradePick.add(new Option(gradeName(g),g));
+  const report=add(box,'div');
+  let revision=0;
+  gradePick.onchange=()=>{revision++;report.replaceChildren()};
+  button(box,'Load class report',async()=>{
+   const grade=gradePick.value,current=++revision;
+   const valid=()=>active()&&report.isConnected&&current===revision;
+   report.replaceChildren();
+   const message=add(report,'p','Loading standards…');
+   const catalogue=await call('catalogue',{grade});
+   const selected=tasks.filter(t=>t.grade===grade),records=[];
+   for(const task of selected){
+    if(!valid())return;
+    message.textContent='Checking assignment '+(records.length+1)+' of '+selected.length;
+    records.push(await call('open',{id:task.id}));
+   }
+   if(!valid())return;
+   const {standards,totals,gaps}=summarise(catalogue,records);
+   const covered=standards.filter(s=>s.tasks);
+   message.textContent=gradeName(grade)+' · '+covered.length+' of '+standards.length+' bank standards assigned · '+totals.tasks+' assignments · '+totals.submitted+' submissions · '+totals.marked+' marked · '+(totals.submitted-totals.marked)+' awaiting marking.';
+   add(report,'p','Assignment coverage does not establish mastery. Scores use only marked, single-standard assignments. Refresh teacher assignments after publishing or marking.');
+   const weak=add(report,'details');
+   add(weak,'summary','Questions to revisit ('+gaps.length+')');
+   for(const q of gaps)add(weak,'p',q.code+' · Question '+q.num+' · '+q.stem+' — '+q.differences+' of '+q.checked+' automatically checked responses differed from the key.');
+   const used=add(report,'details'),unused=add(report,'details');
+   add(used,'summary','Assigned standards ('+covered.length+')');
+   add(unused,'summary','Standards still to assign ('+(standards.length-covered.length)+')');
+   for(const s of standards){
+    const title=s.code+' · '+(s.description||'');
+    if(!s.tasks){add(unused,'p',title);continue}
+    add(used,'strong',title);
+    add(used,'p',s.tasks+' assigned activities · '+s.questions+' questions · '+s.submitted+' submitted · '+s.marked+' marked · '+(s.possible?Math.round(s.points*100/s.possible)+'% ('+s.points+'/'+s.possible+')':'No separate mark yet'));
+   }
+   button(report,'Download coverage CSV',()=>{
+    const cell=x=>'"'+String(x).replace(/^[\s]*[=+@-]/,m=>"'"+m).replace(/"/g,'""')+'"';
+    const rows=[['Grade','Standard','Assignments','Questions','Submissions','Marked','Single-standard points','Possible points'],...standards.map(s=>[grade,s.code,s.tasks,s.questions,s.submitted,s.marked,s.points,s.possible])];
+    const a=document.createElement('a');a.download='coverage-'+grade+'.csv';
+    a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+   });
+  });
+ }
  async function refresh(){
   const tasks=await call('list');
   if(!active())return;
   list.replaceChildren();
+  if(teacher)coverage(tasks);
   if(!tasks.length&&!teacher&&!root.parentElement.querySelector('[data-regular]'))add(list,'p','No assignments yet.');
   for(const a of tasks){
    const row=add(list,'article');

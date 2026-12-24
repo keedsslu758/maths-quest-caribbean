@@ -19,7 +19,7 @@ const context={document:{createElement:t=>new Node(t)},Option:class extends Node
   if(req.op==='preview'&&req.standard==='New')return [{...item,standard:'New',slot:21,description:'New standard',answer:'New key',rubric:'Review'}];
   if(req.op==='preview')return [{...item,answer:'Teacher key',rubric:'Teacher rubric'}];
   if(req.op==='list')return [task];
-  if(req.op==='open')return {items:[item]};
+  if(req.op==='open')return {items:[item],work:context.profile.role==="teacher"?[]:null};
   return true;
  }}};
 let verdicts=[];
@@ -61,9 +61,12 @@ async function mount(role,id=1){
  await s.find('Submit to teacher').onclick();assert(calls.some(r=>r.op==='submit'));
  const r=await mount('teacher');await r.find('Load questions').onclick();
  const box=r.all().find(n=>n.type==='checkbox');
- r.all().filter(n=>n.tag==='select').at(-1).value='rejected';await r.find('Save review').onclick();
+ r.all().find(n=>n.tag==='select'&&n.parentElement.textContent.startsWith('Your verdict')).value='rejected';await r.find('Save review').onclick();
  assert(box.disabled);await r.find('Select all').onclick();assert(!box.checked);
  assert(r.find('Teacher review: Rejected'));
+ assert(!s.find('Load class report'));
+ await r.find('Load class report').onclick();
+ assert(r.all().some(n=>n.textContent?.includes('bank standards assigned')));
  await r.find('Choose varied questions').onclick();assert(!box.checked);
  verdicts=[];
  const api=context.MQC_API.bloom;
