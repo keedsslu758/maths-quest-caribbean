@@ -3,8 +3,190 @@
 'use strict';
 const currency={5:'5c.webp',10:'10c.webp',25:'25c.jpg',100:'1.webp',500:'5.webp',1000:'10.jpg',2000:'20.webp',5000:'50.jpg',10000:'100.webp'};
 const label=n=>n<100?n+'¢':'EC$'+n/100;
+// Draw from explicit givens only. Text interpolated below is limited to
+// single Latin letters, numeric captures, and fixed strings.
+function geometry(s){
+ let m,ink='',height=174;
+ const teal='#00766c',orange='#b64112';
+ const path=(d,c='#124568',w=3,fill='none')=>ink+='<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+fill+'"/>';
+ const dot=(x,y)=>ink+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+orange+'"/>';
+ const tag=(x,y,t,size=17)=>ink+='<text x="'+x+'" y="'+y+'" fill="#103650" font-size="'+size+'" font-weight="700" text-anchor="middle">'+t+'</text>';
+ const rad=d=>d*Math.PI/180;
+ const polar=(d,r,x=160,y=134)=>[x+r*Math.cos(rad(d)),y-r*Math.sin(rad(d))];
+ function arrow(x,y,d,c){
+  path('M'+polar(d+155,12,x,y)+'L'+[x,y]+'L'+polar(d-155,12,x,y),c);
+ }
+ function line(x,y,u,v,c){
+  const d=Math.atan2(y-v,u-x)*180/Math.PI;
+  path('M'+[x,y]+'L'+[u,v],c);arrow(x,y,d+180,c);arrow(u,v,d,c);
+ }
+ function point(x,t,y=80){dot(x,y);if(t)tag(x,y+25,t)}
+ function angle(d,split,label){
+  path('M160 134H206 A46 46 0 '+(d>180?1:0)+' 0 '+polar(d,46)+'Z','none',0,'#c1f2e7');
+  path('M280 134H160L'+polar(d,120));
+  path(d===90?'M184 134v-24h-24':'M206 134A46 46 0 0 0 '+polar(d,46),orange);
+  if(split)path('M160 134L'+polar(d/2,108),teal);
+  dot(160,134);
+  if(label)tag(160,162,d+'°');
+ }
+ if((m=s.match(/([A-Z]) lies between ([A-Z]) and ([A-Z])\. [A-Z]{2} = (\d+) cm and [A-Z]{2} = (\d+) cm/))){
+  const x=24+272*m[4]/(+m[4]+ +m[5]);
+  path('M24 80H296');path('M24 80H'+x,teal);
+  point(24,m[2]);point(x,m[1]);point(296,m[3]);
+  tag(Math.max(32,(24+x)/2),58,m[4]+' cm');tag(Math.min(288,(296+x)/2),58,m[5]+' cm');
+ }else if((m=s.match(/both segments ([A-Z])([A-Z]) and ([A-Z])([A-Z])/))){
+  const common=[m[1],m[2]].find(t=>m[3]===t||m[4]===t);
+  if(!common)return null;
+  path('M52 108L160 40L268 108');point(52,m[1]===common?m[2]:m[1],108);point(160,common,40);point(268,m[3]===common?m[4]:m[3],108);
+ }else if((m=s.match(/marks (\d+) points on a line/))&&+m[1]>1&&+m[1]<=40){
+  path("M12 80H308","#124568",1.5);arrow(12,80,180);arrow(308,80,0);for(let i=0;i<m[1];i++)ink+='<circle cx="'+(36+i*248/(m[1]-1))+'" cy="80" r="'+Math.min(5,85/m[1])+'" fill="#b64112"/>';
+ }else if((m=s.match(/(?:has endpoints |straight segment between )([A-Z]) and ([A-Z])|same segment as ([A-Z])([A-Z])|dimensions (?:of |does )a line segment/))){
+  path('M50 80H270');point(50,m[1]||m[3]);point(270,m[2]||m[4]);
+ }else if((m=s.match(/starts at ([A-Z]) and (?:continues forever|passes) through ([A-Z])|dimensions (?:of |does )a ray/))){
+  path('M45 80H290');arrow(290,80,0);point(45,m[1]);point(194,m[2]);
+ }else if((m=s.match(/both directions through ([A-Z]) and ([A-Z])|dimensions (?:of |does )a straight line/))){
+  line(20,80,300,80);if(m[1]){point(90,m[1]);point(230,m[2])}
+ }else if((m=s.match(/exact location of ([A-Z])|dimensions (?:of |does )a point/))){
+  point(160,m[1]);
+ }else if(/dimensions (?:of |does )a plane/.test(s)){
+  path('M40 126L108 38H280L212 126Z',teal,3,'#c1f2e7');
+ }else if(/(?:lines|roads|paths) .*?(?:stay the same distance apart|cross at (?:90°|one point)|meet at a right angle|run straight from)/i.test(s)){
+  m=s.match(/(?:Roads|Paths) ([A-Z]) and ([A-Z])/);
+  if(/top to bottom/.test(s)){line(114,18,114,150);line(206,18,206,150,teal)}
+  else if(/90°|right angle/.test(s)){
+   line(34,86,286,86);line(160,14,160,158,teal);path('M180 86V66H160',orange);
+   if(m){tag(50,68,m[1]);tag(185,32,m[2])}
+  }else if(/cross/.test(s)){line(35,134,285,38);line(35,38,285,134,teal)}
+  else{
+   const dy=/left to right/.test(s)?0:30;
+   line(34,60,286,60-dy);line(34,136,286,136-dy,teal);
+   if(m){tag(50,40,m[1]);tag(50,116,m[2])}
+  }
+ }else if((m=s.match(/Two triangle angles are (\d+)° and (\d+)°/))){
+  const a=Math.tan(rad(m[1])),b=Math.tan(rad(m[2])),w=Math.min(246,110*(1/a+1/b)),x=160-w/2,y=160+w/2;
+  path('M'+[x,136]+'H'+y+'L'+[x+w*b/(a+b),136-w*a*b/(a+b)]+'Z',teal,3,'#def7ef');
+  tag(x,158,m[1]+'°');tag(y,158,m[2]+'°');tag(x+w*b/(a+b),126-w*a*b/(a+b),'?');
+ }else if((m=s.match(/Two equal angles and a (\d+)° angle form a straight line/))){
+  path('M26 134H294M'+polar(90-m[1]/2,105)+'L160 134L'+polar(90+m[1]/2,105));
+  tag(160,22,m[1]+'°');tag(101,100,'x');tag(219,100,'x');
+ }else if((m=s.match(/\b(?:measures |splits an? )(\d+)°/))&&+m[1]<=180&&+m[1]>0){
+  angle(+m[1],/splits/.test(s),true);
+ }else if(/common endpoint of the rays|smaller than a right angle/.test(s)){
+  angle(55,false,false);arrow(280,134,0);arrow(...polar(55,120),55);
+ }else if(/degrees make a right angle/.test(s)){
+  angle(90,false,false);
+ }else if((m=s.match(/turns (\d+)°.*complete a full turn|how many degrees are in a quarter turn|half a turn in degrees|right angles make a full turn|size of one full turn/i))){
+  const d=m[1]?+m[1]:/half/i.test(s)?180:/quarter/i.test(s)?90:360;
+  ink+='<circle cx="160" cy="86" r="59" fill="#e4faf6" stroke="#799baa" stroke-dasharray="4 4"/>';
+  const end=polar(90-d,59,160,86);
+  path('M160 27V86L'+end);dot(160,86);
+  if(d===360)path('M160 27A59 59 0 1 1 159.9 27',orange);
+  else path('M160 27A59 59 0 '+(d>180?1:0)+' 1 '+end,orange);
+  arrow(...end,-d,orange);if(m[1])tag(250,90,d+'°');
+ }else if((m=s.match(/\((\d+),\s*(\d+)\)/))&&/reflects|move |move\b|directly above|along grid lines|coordinate of/i.test(s)){
+  const points=[...s.matchAll(/\((\d+),\s*(\d+)\)/g)];
+  const n=Math.max(10,...s.match(/\d+/g).map(Number),+m[1]+ +(s.match(/right (\d+)/)?.[1]||0),+m[2]+ +(s.match(/up (\d+)|(\d+) up/)?.slice(1).find(Boolean)||0));
+  if(n>30)return null;
+  height=306;
+  const k=250/n;
+  for(let i=0;i<=n;i++){
+   const x=36+i*k,y=270-i*k;
+   path('M36 '+y+'H286M'+x+' 270V20','#b5d1d9',1);
+   if(i%(n>14?2:1)===0){tag(x,289,i,13);if(i)tag(16,y+5,i,13)}
+  }
+  path('M36 15V270H296');tag(308,275,'x');tag(35,14,'y');
+  if(/y = x/.test(s)){path('M36 270L286 20',teal,2);tag(77,36,'y = x',14)}
+  for(const p of points)dot(36+k*p[1],270-k*p[2]);
+ }else if((m=s.match(/(\d+) (?:identical squares are placed|equal squares are joined)|joins two equal squares/))&&+(m[1]||2)<=16){
+  const n=+(m[1]||2),a=Math.min(100,280/n);
+  for(let i=0;i<n;i++)path('M'+[160+(i-n/2)*a,84-a/2]+'h'+a+'v'+a+'h-'+a+'Z',teal,2,'#d1f4ed');
+ }else if((m=s.match(/rectangle has perimeter (\d+) m and width (\d+) m/))){
+  path('M50 44H244V140H50Z',teal,3,'#d1f4ed');tag(147,32,'?');tag(278,98,m[2]+' m');tag(160,163,'Perimeter = '+m[1]+' m');
+ }else if((m=s.match(/(\d+) cm by (\d+) cm rectangle, a (\d+) cm by (\d+) cm square is cut out/))){
+  const k=Math.min(210/m[1],115/m[2]),w=m[1]*k,h=m[2]*k,a=m[3]*k;
+  path('M52 34h'+(w-a)+'v'+a+'h'+a+'v'+(h-a)+'h-'+w+'Z',teal,3,'#d1f4ed');
+  tag(52+w/2,22,m[1]+' cm',15);tag(25,40+h/2,m[2]+' cm',15);tag(80+w,43+a/2,m[3]+' cm',15);
+ }else if((m=s.match(/solid block (\d+) cubes long, (\d+) wide and (\d+) high/))){
+  const k=Math.min(218/(+m[1]+m[2]*.65),118/(+m[3]+m[2]*.45));
+  const w=k*m[1],h=k*m[3],a=k*m[2]*.65,b=k*m[2]*.45;
+  path('M40 138v-'+h+'l'+a+' -'+b+'h'+w+'v'+h+'l-'+a+' '+b+'Z',teal,2,'#a7e8df');
+  path('M40 '+(138-h)+'h'+w+'l'+a+' -'+b+'v'+h+'l-'+a+' '+b+'Z',teal,2,'#47b2ae');
+  path('M40 '+(138-h)+'h'+w+'v'+h+'H40Z',teal,2,'#d4f8ec');
+  tag(40+w/2,160,m[1]);tag(20,143-h/2,m[3]);tag(60+w+a/2,146-b/2,m[2]);
+ }else if(/cuts a cube parallel to a face/.test(s)){
+  path('M76 152V46L138 14H244V120L182 152Z',teal,3,'#d4f8ec');
+  path('M76 46H182L244 14M182 46V152',teal);
+  path('M76 99L138 67H244L182 99Z',orange,2,'#ffd2a8');
+ }else if(/groups a cone and cylinder/.test(s)){
+  for(const [i,t] of ['cone','cylinder'].entries())ink+='<g transform="translate('+(16+i*156)+' 30) scale(1.3)" fill="#88e1ce" stroke="#164866" stroke-width="2">'+shapes[t]+'</g>';
+ }else if(/rhombus that is not a square/.test(s)){
+  path('M44 86L160 24L276 86L160 148Z',teal,3,'#d4f8ec');
+ }else if(/triangle with three equal sides/.test(s)){
+  path('M80 158L160 19.436L240 158Z',teal,3,'#d4f8ec');
+ }else if((m=s.match(/(?:describes a |every |test proves that a |separate |has a |face of a |vertex on a |makes a |builds a )(square pyramid|triangular pyramid|triangular prism|cube|cuboid|sphere|cone|cylinder|rectangle)s?\b/i))){
+  return {kind:'solid',values:[m[1].toLowerCase().replace('square pyramid','pyramid'),1]};
+ }else if((m=s.match(/corner of an? (pentagon|hexagon|octagon).*already (\d+) dots?/i))){
+  const n={pentagon:5,hexagon:6,octagon:8}[m[1].toLowerCase()];
+  const pts=Array.from({length:n},(_,i)=>polar(90-i*360/n,72,160,87));
+  path('M'+pts.join('L')+'Z',teal,3,'#d4f8ec');
+  pts.slice(0,+m[2]).forEach(p=>dot(...p));
+ }else if((m=s.match(/(\d+) tiles?\. Each is an? (pentagon|hexagon|octagon)/))){
+  return {kind:'solid',values:[m[2],1]};
+ }else if((m=s.match(/square picture of side (\d+) cm|square has four sides of (\d+) m/i))){
+  const a=+(m[1]||m[2]);return {kind:'rectangle',values:[a,a,m[1]?'cm':'m']};
+ }else if(/regular hexagonal garden/.test(s)){
+  const pts=Array.from({length:6},(_,i)=>polar(i*60,84,160,87));
+  path('M'+pts.join('L')+'Z',teal,3,'#d4f8ec');
+ }else if(/Which order puts .* first and keeps .* in the middle/.test(s)){
+  for(let i=0;i<3;i++){path("M"+(14+i*100)+" 54h92v66h-92Z",teal,2,"#d4f8ec");tag(60+i*100,93,["First","Middle","Last"][i])}
+ }else if(/two axes meet|coordinate stays fixed in a horizontal move|axis runs (?:horizontally|vertically)|direction increases the [xy]-coordinate|coordinate is written first/.test(s)){
+  for(let i=0;i<7;i++)path('M100 '+(24+20*i)+'h120M'+(100+20*i)+' 24v120','#acd1cf',1);
+  path('M100 12V144H234');arrow(100,12,90);arrow(234,144,0);dot(100,144);
+  if(/horizontal move/.test(s)){path('M120 84H200',orange);arrow(200,84,0,orange)}
+ }else if((m=s.match(/solid (\d+) × \1 × \1 array of unit cubes/))&&+m[1]<=8){
+  const n=+m[1];
+  path('M90 54L134 20H238V124L194 158H90Z',teal,2,'#cdf5e7');
+  path('M194 158V54L238 20V124Z',teal,2,'#5fc1b6');
+  for(let i=0;i<=n;i++){
+   const k=i/n;
+   path('M90 '+(54+k*104)+'h104l44 -34M'+(90+104*k)+' 158v-104l44 -34M'+(90+44*k)+' '+(54-34*k)+'h104v104','#154d65',1.6);
+  }
+ }else if((m=s.match(/prism has two (\d+)-sided bases/))&&+m[1]>=3&&+m[1]<=16){
+  const n=+m[1],base=y=>Array.from({length:n},(_,i)=>[160+96*Math.cos(rad(360*i/n)),y+30*Math.sin(rad(360*i/n))]);
+  const top=base(44),bottom=base(130);
+  path('M'+bottom.join('L')+'Z',teal,2);
+  for(let i=0;i<n;i++){
+   const j=(i+1)%n;
+   if(bottom[i][0]>bottom[j][0])path('M'+[top[i],bottom[i],bottom[j],top[j]].join('L')+'Z',teal,2,i%2?'#a5ded6':'#7ac7be');
+  }
+  path('M'+top.join('L')+'Z',teal,2,'#d4f8ec');
+ }else if((m=s.match(/regular polygon has (\d+) sides.*exterior angles/))&&+m[1]<=20){
+  const pts=Array.from({length:+m[1]},(_,i)=>polar(i*360/m[1],66,160,87));
+  path('M'+pts.join('L')+'Z',teal,2,'#d4f8ec');
+  const [x,y]=pts[1];path('M'+pts[1]+'L'+[2*x-226,2*y-87],orange);
+ }else if((m=s.match(/Two sides of a triangle are (\d+) cm and (\d+) cm/))){
+  const k=215/Math.max(m[1],m[2]);
+  path('M'+[52+k*m[1],139]+'H52L'+[52+k*m[2]*.5,139-k*m[2]*.866]);
+  tag(52+k*m[1]/2,162,m[1]+' cm');tag(38,139-k*m[2]*.45,m[2]+' cm');
+ }else if(/separate closed cubes are made from paper/.test(s)){
+  return {kind:'solid',values:['cube',+s.match(/\d+/)[0]]};
+ }else if((m=s.match(/rectangular court has perimeter (\d+) m.*length is (\d+) m more than twice/))){
+  path('M42 44H256V136H42Z',teal,3,'#d4f8ec');tag(149,30,'2 × w + '+m[2]+' m');tag(276,93,'w');tag(149,160,'Perimeter = '+m[1]+' m');
+ }else if((m=s.match(/robot turns right (\d+) quarter turns/))&&+m[1]<=20){
+  return {kind:'sequence',values:Array(+m[1]).fill('↻')};
+ }else if(/path makes three quarter turns right and one half turn left/.test(s)){
+  tag(160,64,'3 × ¼   ↻',24);tag(160,120,'1 × ½   ↺',24);
+ }else return null;
+ return {kind:'geometry',values:[ink,height,s]};
+}
+
 function model(source,raw=''){
  const s=source.split(/\n| Compare “| Check \w+’s answer/)[0].replace(/^\d+\. /,'').trim();
+ if(/shape looks like this object/i.test(s)){
+  const object={'a door':'M106 160V12H214V160Z M186 88h7','a round plate':'M88 87a72 72 0 1 0 144 0a72 72 0 1 0 -144 0M104 87a56 56 0 1 0 112 0a56 56 0 1 0 -112 0','a square tile':'M90 17h140v140H90Z M100 27h120v120H100Z','a triangular flag':'M96 162V12L242 62L96 111'};
+  if(Object.hasOwn(object,raw))return {kind:'geometry',values:['<path d="'+object[raw]+'" stroke="#134668" stroke-width="5" fill="#8de5d2"/>',174,raw]};
+ }
+ const figure=geometry(s);if(figure)return figure;
  const rows=raw.trim().split(/\n|\s+\|\s+/).map(v=>v.match(/^([A-Za-z ]+?)\s+(?:·\s*)?(\d+)\s+(blocks?|cubes?|cups?|cm|m|kg|g|ml|l|cents?)$/i));
  if(rows.length>=2&&rows.length<=6&&rows.every(Boolean)){
   const values=rows.map(m=>[m[1],+m[2],m[3]]);
@@ -231,6 +413,10 @@ function coin(parent,n){
  const img=add(parent,'img');img.alt=label(n);img.src='ec/'+currency[n];img.loading='lazy';
 }
 const shapes={
+ 'square pyramid':'<path d="M50 5L6 63L62 82L94 59Z"/><path d="M50 5L62 82L94 59Z" fill="#198577"/>',
+ 'triangular prism':'<path d="M5 78L26 24L69 8L94 62L49 78Z"/><path d="M26 24L49 78L94 62L69 8Z" fill="#33ad9c"/>',
+ 'triangular pyramid':'<path d="M7 62L43 7L94 55L57 82Z"/><path d="M43 7L94 55L57 82Z" fill="#33ad9c"/>',
+ rhombus:'<path d="M5 44L50 13L95 44L50 75Z"/>',
  octagon:'<path d="M32 4H68L92 28V60L68 84H32L8 60V28Z"/>',
  circle:'<circle cx="50" cy="44" r="35"/>',
  triangle:'<path d="M50 6L94 78H6Z"/>',
@@ -248,7 +434,18 @@ const shapes={
 function illustrateOptions(grid){
  const nodes=[...grid.children];
  const tokens=nodes.map(el=>el.textContent.replace(/^[A-Z][.)]\s*/,'').trim().toLowerCase());
- const allShapes=tokens.every(t=>Object.hasOwn(shapes,t));
+ if(tokens.length&&tokens.every(t=>/^(?:[34] equal sticks|2 long and 2 short sticks)$/.test(t))){
+  nodes.forEach((el,i)=>{
+   if(el.querySelector('svg'))return;
+   const box=add(el,'span','mq-sample');box.setAttribute('aria-hidden','true');
+   const lengths=tokens[i].startsWith('2')?[78,78,44,44]:Array(+tokens[i][0]).fill(78);
+   box.innerHTML='<svg viewBox="0 0 100 88">'+lengths.map((w,j)=>'<path d="M10 '+(12+j*21)+'h'+w+'" stroke="#95510c" stroke-width="8" stroke-linecap="round"/>').join('')+'</svg>';
+  });
+  return;
+ }
+ const symbols={'△':'triangle','▭':'rectangle','○':'circle','◯':'circle','□':'square'};
+ const sets=tokens.map(t=>t.split(' and ').map(v=>Object.hasOwn(symbols,v)?symbols[v]:v));
+ const allShapes=sets.length>0&&sets.every(group=>group.length<=2&&group.every(t=>Object.hasOwn(shapes,t)));
  const denominations=Object.keys(currency).map(Number);
  const amounts=tokens.map(t=>denominations.find(n=>label(n).toLowerCase()===t));
  const cash=amounts.filter(Boolean).length>=2&&tokens.every((t,i)=>amounts[i]||t==='neither');
@@ -256,13 +453,19 @@ function illustrateOptions(grid){
  nodes.forEach((el,i)=>{
   if(el.querySelector('img,svg'))return;
   const box=add(el,'span','mq-sample');box.setAttribute('aria-hidden','true');
-  if(allShapes)box.innerHTML='<svg viewBox="0 0 100 88" fill="#5fd7b7" stroke="#064e51" stroke-width="3">'+shapes[tokens[i]]+'</svg>';
+  if(allShapes)box.innerHTML=sets[i].map(t=>'<svg viewBox="0 0 100 88" fill="#5fd7b7" stroke="#064e51" stroke-width="3">'+shapes[t]+'</svg>').join('');
   else if(amounts[i])coin(box,amounts[i]);
   else box.textContent='—';
  });
 }
 function draw(host,{kind,values}){
  const art=add(host,'div','mq-art');art.dataset.model=kind;
+ if(kind==='geometry'){
+  const [ink,height,description]=values;
+  art.innerHTML='<svg style="display:block;width:100%;max-width:420px;height:auto;margin:auto" viewBox="0 0 320 '+height+'" role="img" stroke-linejoin="round" stroke-linecap="round">'+ink+'</svg>';
+  art.firstChild.setAttribute('aria-label',description);
+  return art;
+ }
  function diagram(content,desc){
   const box=add(art,'span','mq-diagram');
   box.innerHTML='<svg viewBox="0 0 200 160" role="img">'+content+'</svg>';
