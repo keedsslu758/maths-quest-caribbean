@@ -7,11 +7,11 @@
   <meta name="description" content="Math Quest Caribbean: primary mathematics practice for Kindergarten to Grade 6.">
   <title>Math Quest Caribbean</title>
   <link rel="stylesheet" href="styles.css?v=17">
-  <script src="online.js?v=coach1" defer></script>
+  <script src="online.js?v=diag1" defer></script>
   <script src="number-display-format.js?v=6" defer></script>
   <script src="question-visuals.js?v=book1" defer></script>
   <script defer src="practice-quality.js?v=1"></script>
-  <script defer src="learning-path.js?v=3"></script><script src="app.js?v=coach1" defer></script>
+  <script defer src="learning-path.js?v=diag1"></script><script src="app.js?v=coach1" defer></script>
   <script src="discovery-lab.js?v=book1" defer></script>
   <script src="cpea-diagrams.js?v=6" defer></script>
   <script defer src="cpea-codes.js"></script>
@@ -298,7 +298,7 @@ body:has(#loginView:not(.hidden)) .site-header{display:none}
       <section class="local-report"><h3>Online class performance report</h3><button id="refreshReport" class="secondary-button" type="button">Refresh class results</button><p id="reportSummary"></p><div id="report"></div><h3>Student assessment records</h3><p id="studentCounts"></p><div class="report-scroll"><table class="assessment-table"><thead><tr><th>Student name</th><th>Grade</th><th>Assessment</th><th>Mode</th><th>Score</th><th>Percentage</th><th>Correct by provisional Bloom level</th><th>Date</th></tr></thead><tbody id="assessmentRows"></tbody></table></div><button id="exportReport" class="secondary-button" type="button">Download CSV report</button><section class="cpea-teacher-results"><h3>CPEA Practice results</h3><p id="cpeaReportSummary" aria-live="polite">Loading completed practice results…</p><div class="report-scroll"><table class="assessment-table"><thead><tr><th>Student</th><th>Strand</th><th>Correct</th><th>Percentage</th><th>Date</th></tr></thead><tbody id="cpeaAssessmentRows"></tbody></table></div><button id="cpeaExportReport" class="secondary-button" type="button">Download CPEA CSV</button></section></section><div class="notice"><strong>Prototype limitation</strong><p>Online results are stored in Supabase. Classroom students use a nickname, class code and private password. Teacher self-registration is available for pilot testing only. Do not enrol real children until school approval and privacy review.</p></div>
     </section>
   </div></main>
-  <footer><p>Math Quest Caribbean · OECS Mathematics · Kindergarten–Grade 6</p><p>Four content strands supported by five mathematical processes.</p><p>Release 2026.12.24.13</p></footer>
+  <footer><p>Math Quest Caribbean · OECS Mathematics · Kindergarten–Grade 6</p><p>Four content strands supported by five mathematical processes.</p><p>Release 2026.12.24.14</p></footer>
 <script src="avatar-builder.js?v=coach1" data-brand="Math Quest" data-storage="mqc-avatar-v1"></script>
 <script>document.getElementById('guestPractice').addEventListener('click',function(){document.getElementById('loginView').classList.add('guest-open');document.getElementById('workspace').classList.remove('hidden');document.getElementById('studentView').classList.remove('hidden');document.getElementById('gameMode').click();document.querySelector('.mq-tabs').scrollIntoView();});document.getElementById('logout').addEventListener('click',function(){document.getElementById('loginView').classList.remove('guest-open');});</script>
 </body>
