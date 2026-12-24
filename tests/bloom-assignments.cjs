@@ -81,6 +81,7 @@ async function mount(role,id=1){
  for(const role of ['student','teacher']){
   const page=await mount(role);await page.find(role==='student'?'Start or continue':'Load questions').onclick();
   const img=page.all().find(n=>n.tag==='img');assert.equal(img.src,'assets/scenes/market.webp');assert.equal(img.alt,'Two trays');
+  assert.equal(img.parentElement.className,'scene-side picture-data');
  }
  item.scene='../invalid';const bad=await mount('student');await bad.find('Start or continue').onclick();assert(!bad.all().some(n=>n.tag==='img'));
  console.log('Teacher selection, pupil draft and submission passed');

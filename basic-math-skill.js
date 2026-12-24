@@ -41,7 +41,7 @@ function show(){
  el("basicInput").value="";el("basicInput").disabled=false;el("basicSubmit").disabled=false;el("basicTimer").textContent="10.0 s";el("basicTimerFill").style.width="100%";status();
  el('reasonChoices').replaceChildren();
  const art=typeof MQPictures!=='undefined'?MQPictures:null;
- if(art)art.banner(el('basicPrompt'),'', ['market','farm','beach','garden'][i%4]);
+
  if(['K','1','2','3'].includes(level)){
  const div=document.createElement('div');
  const numbers=q.prompt.match(/\d+/g).map(Number);

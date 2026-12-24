@@ -185,38 +185,40 @@ const MQPictures=(()=>{
   else for(const [fill,d] of art[key].slice(1))add('path',{fill,d},g);
  }
  // A labelled subject key is separate from the quantities in the problem.
+ // Decorative scenes need an explicit setting. Price cards are reserved for
+ // authored picture questions so they cannot contradict a problem's prices.
  const settings=[
-  ['supermarket',/\b(supermarkets?|groceries|checkout|juice cartons?)\b/i],
-  ['cricket',/\b(cricket|batsman|innings|wickets?)\b/i],
-  ['bus',/\b((mini)?bus(es)?|passengers?|bus stop)\b/i],
-  ['fair',/\b(fairs?|festivals?|raffle|tickets?|carnival)\b/i],
-  ['bakery',/\b(baker(y|ies|s)?|loaves|buns?|bread|cakes?|rolls?)\b/i],
-  ['kitchen',/\b(kitchen|cook(s|ing)?|recipes?|flour|eggs?|ingredients?|sugar|milk|pizza)\b/i],
-  ['fishing',/\b(fish|fishing|fisher(man|men)|fishers?|crabs?)\b/i],
-  ['marina',/\b(marina|harbou?r|yachts?|boats?|ships?|dock|ferries|ferry)\b/i],
-  ['beach',/\b(beach(es)?|seashore|sand|shells?|sea|turtles?|waves?)\b/i],
-  ['garden',/\b(gardens?|gardener|plants?|flowers?|flowerbeds?|lettuce|seeds?)\b/i],
-  ['shop',/\b(shops?|stores?|bookshop|shopkeeper|toys?|toy cars?|change|prices?)\b/i],
-  ['market',/\b(markets?|vendors?|stalls?|mango(es|s)?|coconuts?|pineapples?|oranges?|limes?|guavas?|fruit|yams?|vegetables?)\b/i],
-  ['farm',/\b(farms?|farmers?|bananas?|plantations?|trees?|goats?|chickens?|crops?)\b/i],
-  ['classroom',/\b(class(room)?|schools?|teachers?|books?|students?|children|pupils?|pencils?|crayons?|desks?)\b/i]
+  ['cricket',/\bcricket\b/i],
+  ['bus',/\b(?:mini)?bus(?:es)?\b/i],
+  ['fair',/\b(?:school|village|community) fair\b/i],
+  ['bakery',/\b(?:bakery|bakeries|baker)\b/i],
+  ['kitchen',/\bkitchen\b/i],
+  ['fishing',/\b(?:fishing|fisherman|fishermen|fish market)\b/i],
+  ['marina',/\b(?:marina|harbou?r|dock)\b/i],
+  ['beach',/\b(?:beach|seashore)\b/i],
+  ['garden',/\bgardens?\b/i],
+  ['market',/\b(?:market|fruit stall)\b/i],
+  ['farm',/\b(?:banana farm|banana plantation)\b/i],
+  ['classroom',/\bclassroom\b/i]
  ];
  function sceneFor(story){
   return settings.find(([,pattern])=>pattern.test(story))?.[0];
  }
- function banner(host,story,fallback='classroom'){
-  const scene=sceneFor(story)||fallback;
-  if(!settings.some(([name])=>scene===name))return;
+ function banner(host,story){
+  const side=host.closest?.('.question-copy')?.nextElementSibling;
+  if(!side)return;
+  side.replaceChildren();
+  const scene=sceneFor(story);
+  if(!scene)return;
   const img=document.createElement('img');
   img.alt='';img.loading='lazy';img.decoding='async';
-  img.className='island-strip';
   img.onerror=()=>img.remove();
   img.src='assets/scenes/'+scene+'.webp';
-  host.append(img);host.hidden=false;
+  side.append(img);
  }
- function context(host,story){
+ function context(host,story,decorate=true){
   const nouns=String(story).toLowerCase().match(/\b(?:coconuts?|mango(?:es|s)?|bananas?|pineapples?|shells?|flowers?|plums?|limes?|oranges?|guavas?|melons?|apples?|pears?|cherr(?:y|ies)|grapes?|papayas?|yams?|fish|crabs?|turtles?|parrots?|whales?|sharks?|birds?|dogs?|cats?|lizards?|peas?|flutes?|kites?|balls?|bears?|cups?|flags?|crayons?|beads?|buttons?|tickets?|chairs?|ribbons?|stones?|pebbles?|stickers?|pens?|plants?|notebooks?|pencils?|marbles?|books?|rice|beans?|baskets?|boats?|buses|bottles?|cakes?|seeds?|carrots?|tomatoes|pumpkins?|pizzas?|pigs?|goats?|chickens?|rabbits?|butterflies|trees?|bicycles?|cars?)\b/g);
-  if(!host.classList?.contains('bq'))banner(host,story);
+  if(decorate)banner(host,story);
   if(!nouns)return;
   const subjects=[...new Set(nouns)];
   const box=document.createElement('span');
@@ -308,10 +310,10 @@ function renderQuestionVisual(question,target){
   if(!host)return;
   host.replaceChildren();
   host.hidden=true;
-  if(!question)return;
+  if(!question){MQPictures.banner(host,'');return;}
   const q=question;
   if(q.question&&(q.pictures||q.coin||q.clock||q.tiles||q.line||q.options?.some(v=>/^[●■ ]+$/.test(v))))
-    MQPictures.banner(host,q.pictureSource||q.question);
+    MQPictures.banner(host,'');
   if(q.pictures)return MQPictures.draw(host,q.pictures);
   if(!q.coin&&!q.clock&&!q.tiles&&!q.line&&q.question&&!q.options?.some(v=>/^[●■ ]+$/.test(v)))MQPictures.context(host,q.pictureSource||q.question);
   if(q.coin){

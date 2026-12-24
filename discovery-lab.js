@@ -224,7 +224,7 @@ function addDefs(s) {
    geoboard:g>=4&&["Plot a rectangle of area 12 square units.",()=>{const m=measure(state.pts);return m?.rectangle&&m.area===12}]
   };
   if(index===0&&tasks[tool]){
-   const [prompt,check]=tasks[tool];$("labModel").replaceChildren();$("discoveryQuestion").textContent=prompt;MQPictures.banner($("labModel"),prompt,tool==="fractions"?"bakery":tool==="geoboard"?"garden":"classroom");
+   const [prompt,check]=tasks[tool];$("labModel").replaceChildren();$("discoveryQuestion").textContent=prompt;MQPictures.banner($("labModel"),prompt);
    holder.append(B("Check my model",()=>{
     if(answered)return;answered=true;const right=check();if(right)score++;
     marks.push({level:"Apply",right});holder.replaceChildren();
@@ -252,7 +252,7 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:right?"corr
   });
  }
  function finish(){
-  mqSave('Lab',names[tool],score,marks.length,{grade:gradeNow()});$('labModel').replaceChildren();
+  mqSave('Lab',names[tool],score,marks.length,{grade:gradeNow()});renderQuestionVisual(null,$('labModel'));
   $("discoveryAnswers").replaceChildren();$("discoveryNext").hidden=true;
   $("discoveryTaxonomy").textContent="Practice results";
   $("discoveryQuestion").textContent="Mission complete: "+score+"/10 ("+(score*10)+"%).";

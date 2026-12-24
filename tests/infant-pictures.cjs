@@ -27,7 +27,7 @@ for(const bank of ['question','substrand'])for(const form of ['','-b']){
   assert(!/●|■|\bdots?\b|\bblocks?\b|\bbars?\b/i.test(shown.question));
   if(form)assert(!('answer' in shown||'explanation' in shown));
   const host=new Element('div');ctx.renderQuestionVisual(shown,host);
-  assert.equal(host.children[0].className,"island-strip");const svg=host.children[1];
+  assert.equal(host.children.length,1);const svg=host.children[0];
   assert(svg.attrs['aria-label']);
   const icons=svg.children.filter(c=>c.attrs['data-picture']);
   assert.equal(icons.length,q.model.match(/[●■]/g).length);

@@ -278,18 +278,18 @@ window.mountBloom=function(root,owner){
  }
  function showScene(p,q){
   const names='beach fishing bus cricket bakery classroom farm fair kitchen marina market garden shop supermarket'.split(' ');
-  // Use only scenery above the counted objects in older word problems.
+  // Only authored illustrations supply quantities or price tags.
   const story=q.stem+' '+(q.picture||'');
-  const backdrop=typeof MQPictures!=='undefined'?MQPictures.sceneFor(story)||'classroom':null;
+  const backdrop=typeof MQPictures!=='undefined'?MQPictures.sceneFor(story):null;
   const scene=q.scene||backdrop;
   if(!names.includes(scene))return;
-  const img=add(p,'img');
-  img.alt=q.sceneAlt||'';
-  img.loading='lazy';
-  img.decoding='async';
-  img.style.cssText='display:block;width:min(100%, 440px);height:auto;margin:12px auto;border-radius:16px';
-  if(!q.scene)img.style.cssText+=";aspect-ratio:5/1;object-fit:cover;object-position:top";
-  img.onerror=()=>img.replaceWith(document.createTextNode(img.alt));
+  const essential=q.scene&&['market','garden','shop','supermarket'].includes(scene);
+  if(!essential&&q.scene&&!backdrop)return;
+  const side=add(p,'div');side.className=essential?'scene-side picture-data':'scene-side';
+  const img=add(side,'img');
+  img.alt=essential?q.sceneAlt||'':'';
+  img.loading='lazy';img.decoding='async';
+  img.onerror=()=>essential?img.replaceWith(document.createTextNode(img.alt)):side.remove();
   img.src='assets/scenes/'+scene+'.webp';
  }
  function question(p,q,key){
@@ -297,16 +297,18 @@ window.mountBloom=function(root,owner){
   p.className='bq'+(/¢|\$|coin|money/i.test(s+q.stem)?' cash':/garden|triangle|Model:|Circle|angle|grid/i.test(s+q.stem)?' shape':'');
   const splitParts=value=>value.replace(/\?\s+(?=[A-Z])/g,'?\n');
   const inPicture=s.includes('?') && /^(Explain|Show) your answer\.$/.test(q.stem);
-  add(p,'strong',q.num+'. '+splitParts(inPicture?s:q.stem));
-  showScene(p,q);
+  const pair=add(p,'div');pair.className='question-pair';
+  const copy=add(pair,'div');copy.className='question-copy';
+  add(copy,'strong',q.num+'. '+splitParts(inPicture?s:q.stem));
+  showScene(pair,q);
   const rows=typeof MQPictures!=="undefined"&&s&&teacherRows(s);
   if(rows){
-   MQPictures.draw(add(p,'div'),rows);
+   MQPictures.draw(add(copy,'div'),rows);
   }else if(typeof MQPictures!=="undefined"&&!q.scene&&!s.startsWith('Class poll')&&!/with counters/i.test(q.stem)&&!q.options?.some(o=>/coconuts, then/.test(o))){
-   MQPictures.context(p,q.stem+' '+s);
+   MQPictures.context(copy,q.stem+' '+s,false);
   }
   if(s&&!rows){
-   const panel=add(p,'div');panel.className='bloom-model';
+   const panel=add(copy,'div');panel.className='bloom-model';
    diagram(panel,s);
    if(s.startsWith('Class poll • Choose one fruit:')){
     const fruit={banana:'🍌',mango:'🥭',melon:'🍈',orange:'🍊',pear:'🍐',lime:'🍋‍🟩'};

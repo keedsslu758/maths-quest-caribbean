@@ -64,7 +64,7 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
    $("cpeaChoices").replaceChildren();$("cpeaFeedback").replaceChildren();
    if(typeof renderCpeaIllustration==="function")renderCpeaIllustration(null,$("cpeaFigure"));
    set("cpeaQuestionMeta","CPEA Practice · Pilot round complete");
-   set("cpeaPrompt","Practice round complete!");
+   MQPictures.banner($("cpeaPrompt"),"");set("cpeaPrompt","Practice round complete!");
    set("cpeaSource","Sign in as a student to save future CPEA Practice scores for teacher reporting.");
    set("cpeaAdaptation","");
    set("cpeaScore",state.correct+" / "+state.items.length+" correct · "+Math.round(state.correct*100/state.items.length)+"%");
@@ -78,7 +78,7 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
    $("cpeaChoices").replaceChildren();$("cpeaFeedback").replaceChildren();
    if(typeof renderCpeaIllustration==="function")renderCpeaIllustration(null,$("cpeaFigure"));
    set("cpeaQuestionMeta","CPEA Practice · Round complete");
-   set("cpeaPrompt","Practice round complete!");
+   MQPictures.banner($("cpeaPrompt"),"");set("cpeaPrompt","Practice round complete!");
    set("cpeaSource","Your results have been securely saved. Your teacher can view them in the class dashboard.");
    set("cpeaAdaptation","");
    set("cpeaScore",result.correct+" / "+result.total+" correct · "+result.percent+"%");
