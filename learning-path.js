@@ -62,72 +62,220 @@ function plan({grade,skills,results,missed=0,now=Date.now()}){
   lab:[...new Set(weak.map(s=>s.strand))].map(strand=>STRANDS[strand]+': '+LAB[strand]),
   extension:mastered.map(s=>s.name)};
 }
-function diagnosticSet(pool,code,shuffle){
+function diagnosticSet(pool,code,shuffle,n=5){
  const strands=Object.keys(STRANDS),sets=[],used=new Set();
  for(const strand of strands){
   const candidates=shuffle(pool.filter(q=>q.grade===code&&q.strand===strand&&q.qid&&Number.isInteger(q.answer)&&q.options?.[q.answer]!=null));
   const picked=[],skills=new Set();
   for(const diverse of [true,false]){
    for(const q of candidates){
-    if(picked.length===5)break;
+    if(picked.length===n)break;
     const id=q.substrand||q.skill||q.topic;
     if(used.has(q.qid)||(diverse&&skills.has(id)))continue;
     used.add(q.qid);skills.add(id);picked.push(q);
    }
   }
-  if(picked.length!==5)return [];
+  if(picked.length!==n)return [];
   sets.push(picked);
  }
- return Array.from({length:5},(_,i)=>sets.map(s=>s[i])).flat();
+ return Array.from({length:n},(_,i)=>sets.map(s=>s[i])).flat();
 }
+const stages=['Beginning','Middle','End'];
+const sizeFor=g=>['K','1','2'].includes(g)?5:['3','4'].includes(g)?6:8;
+const foundations={
+ UN:'Match objects to numbers and compare place values.',OS:'Model joining and separating small groups before writing equations.',
+ PR:'Share objects into equal groups and name each part.',NP:'Find the repeating unit or count the change between neighbours.',
+ LM:'Line up equal units at zero and count the intervals.',MA:'Cover a rectangle with unit squares, then count rows and columns.',
+ MC:'Compare containers using the same measuring cup.',MM:'Compare objects on a balance and read the scale.',
+ UT:'Practise hour and minute hands separately.',MW:'Match EC coins to values and make one dollar.',
+ PL:'Trace lines and mark endpoints.',UA:'Compare openings with a right angle.',PS:'Trace outlines and count sides and corners.',
+ SS:'Sort real objects by flat faces and curved surfaces.',DS:'Use turns and arrows to follow a short path.',
+ DC:'Sort objects and record one tally per object.',DR:'Match each picture to its value using the key.',
+ DI:'Read the scale and compare two categories before combining values.'
+};
+function totalOf(skills){
+ return Object.values(skills).reduce(([a,b],[x,y])=>[a+x,b+y],[0,0]);
+}
+function approach([right,count]){
+ if(!count)return 'Not assessed';
+ if(count===1)return right?'Confirm with another example':'Check the prerequisite together';
+ return BANDS.find(b=>right*100>=b.min*count).action;
+}
+function termPicker(host,reload){
+ const now=new Date(),year=now.getFullYear()-(now.getMonth()<8?1:0);
+ function choose(label,entries,current){
+  const select=add(add(host,'label',label+' '),'select');
+  for(const [value,name] of entries)add(select,'option',name).value=value;
+  select.value=current;select.onchange=reload;return select;
+ }
+ const y=choose('School year',Array.from({length:6},(_,i)=>[String(year+1-i),(year+1-i)+'–'+(year+2-i)]),String(year));
+ const t=choose('Term',['1','2','3'].map(v=>[v,v]),now.getMonth()>=8?'1':now.getMonth()<3?'2':'3');
+ return ()=>y.value+'-'+t.value;
+}
+function prerequisitePlan(list){
+ const before={OS:'UN',PR:'OS',NP:'UN',LM:'UN',MA:'LM',MM:'UN',MC:'UN',UT:'NP',MW:'OS',SS:'PS',UA:'PL',DR:'DC',DI:'DR'};
+ const missed=list.filter(x=>x.pair&&x.pair[0]<x.pair[1]);
+ for(const target of missed){
+  const base=missed.find(x=>x.id===before[target.id]);
+  if(base)return {base,target};
+ }
+ return {base:missed[0]};
+}
+function compare(host,records,pupil=false){
+ if(!records.length){add(host,'p','No saved checks for this grade and term.');return}
+ const cells=stages.map(stage=>records.find(x=>x.stage===stage));
+ const latest=cells.filter(Boolean).at(-1);
+ const wrap=add(host,'div');wrap.style.overflowX='auto';
+ const table=add(wrap,'table');table.style.cssText='width:100%;text-align:left;border-spacing:8px';
+ const header=add(table,'tr');
+ for(const title of ['Area',...stages])add(header,'th',title).scope='col';
+ function row(name,get){
+  const tr=add(table,'tr');add(tr,'th',name).scope='row';
+  for(const rec of cells){
+   const pair=rec&&get(rec.skills);
+   add(tr,'td',pair?pair.join('/'):'—');
+  }
+ }
+ row('Total',s=>totalOf(Object.values(s).map(totalOf)));
+ for(const [strand,label] of Object.entries(STRANDS))row(label,s=>totalOf(s[strand]));
+ add(host,'p',records.map(r=>r.stage+' · '+new Date(r.recorded).toLocaleDateString()).join('   '));
+ const [first,last]=[cells.find(Boolean),latest];
+ if(first!==last){
+  const score=r=>totalOf(Object.values(r.skills).map(totalOf))[0];
+  const diff=score(last)-score(first);
+  add(host,'strong',first.stage+' to '+last.stage+' · '+(diff>0?'+':'')+diff+' correct answers');
+ }
+ const details=add(host,'details');add(details,'summary','Skill results and next steps · '+latest.stage);
+ const list=[];
+ for(const [strand,label] of Object.entries(STRANDS)){
+  for(const [id,name] of groups[strand]||[]){
+   if(!records.some(r=>r.skills[strand]?.[id]))continue;
+   const pair=latest.skills[strand][id];
+   const item={id,name,strand,pair};
+   list.push(item);
+  }
+ }
+ list.sort((a,b)=>(a.pair?a.pair[0]/a.pair[1]:2)-(b.pair?b.pair[0]/b.pair[1]:2));
+ for(const {id,name,strand,pair} of list){
+  const container=add(details,'div');
+  add(container,'strong',name);
+  add(container,'p',stages.map((x,i)=>x+' '+(cells[i]?.skills[strand]?.[id]?.join('/')||'—')).join(' · '));
+  if(!pair)continue;
+  const weak=pair[0]<pair[1];
+  add(container,'p',approach(pair)+'. '+(weak?foundations[id]:'Explain your method and solve a different example.'));
+  if(pupil&&weak)button(container,'Practise '+name,()=>start({strand,sub:id,mode:'game'}));
+ }
+ const {base:priority,target}=prerequisitePlan(list);
+ if(priority)add(host,'p','Start with '+priority.name+'. '+foundations[priority.id]+(target?' Then revisit '+target.name+'.':''));
+ else add(host,'p','Try a more challenging question and explain the steps.');
+}
+function teacherDiagnostics(who){
+ $('classDiagnostics')?.remove();
+ if(who?.role!=='teacher')return;
+ const panel=document.createElement('section');panel.id='classDiagnostics';panel.className='panel';
+ $('classCodeDisplay').parentElement.after(panel);
+ add(panel,'h3','Diagnostic Assessment Centre');
+ add(panel,'p','Compare the latest check at each stage. Use short skill samples to plan follow-up, not to assign a grade.');
+ const select=add(add(panel,'label','Grade '),'select');
+ for(const g of ['K','1','2','3','4','5','6'])add(select,'option',g==='K'?'Kindergarten':'Grade '+g).value=g;
+ const term=termPicker(panel,reload);select.onchange=reload;
+ button(panel,'View class report',reload);
+ const host=add(panel,'div');let seq=0;
+ async function reload(){
+  const ticket=++seq;
+  host.textContent='Loading…';
+  try{
+   const records=await MQC_API.diagnostic({op:'list',grade:select.value,term:term()});
+   if(ticket!==seq||!panel.isConnected||profile!==who)return;
+   host.replaceChildren();
+   const people=new Map();
+   for(const r of records){if(!people.has(r.pupil))people.set(r.pupil,[]);people.get(r.pupil).push(r)}
+   add(host,'p',people.size+' pupils with saved checks for this selection.');
+   const absent=(reportCache.students||[]).filter(s=>!people.has(s.id));
+   if(absent.length)add(host,'p','No result for this selection · '+absent.map(s=>s.display_name).join(', '));
+   for(const rows of people.values()){
+    const section=add(host,'details');
+    add(section,'summary',rows[0].name+' · '+rows.length+' of 3 checkpoints');
+    compare(section,rows);
+   }
+  }catch{if(ticket===seq)host.textContent='Unable to load this class report. Try again.'}
+ }
+}
+
 function diagnosticPanel(panel){
  const code=gradeOf(grade),person=owner.id,key='mqc:check:v1:'+person+':'+code;
- const box=add(panel,'details');add(box,'summary','20-question diagnostic · '+grade);
+ const count=sizeFor(code);
+ const box=add(panel,'details');add(box,'summary','Diagnostic Assessment Centre · '+grade+' · '+(4*count)+' questions');
  const host=add(box,'div');
  const valid=()=>owner?.id===person&&gradeOf(grade)===code&&box.isConnected;
- let history=[];
- try{const h=JSON.parse(localStorage.getItem(key));if(Array.isArray(h))history=h.filter(x=>x&&typeof x.date==='string'&&Object.keys(STRANDS).every(s=>Number.isInteger(x[s])&&x[s]>=0&&x[s]<=5)).slice(-6)}catch{}
+ let version=0,term,stage;
  function intro(){
   host.replaceChildren();
-  add(host,'p','Five questions per strand. Finish in one sitting. Only the last six summaries are kept on this device. This check does not change formal scores or mastery.');
-  if(history.length){
-   for(const h of history)add(host,'p',h.date+' · '+Object.keys(STRANDS).map(s=>STRANDS[s]+' '+h[s]+'/5').join(' · '));
-   const last=history.at(-1);
-   for(const s of Object.keys(STRANDS).sort((a,b)=>last[a]-last[b])){
-    if(last[s]>=4)continue;
-    add(host,'p','Practise '+STRANDS[s]+' with '+LAB[s]+'.');
-    button(host,'Start '+STRANDS[s],()=>start({strand:s,sub:'',mode:'game'}));
+  add(host,'p',count+' questions per strand. Choose your school year, term and checkpoint. Finish in one sitting. Results save to your class account separately from formal scores.');
+  term=termPicker(host,reload);
+  stage=add(add(host,'label','Checkpoint '),'select');
+  for(const name of stages)add(stage,'option',name);
+  const launch=button(host,'Start diagnostic',begin);
+  const report=add(host,'div');
+  add(host,'p','Comparisons use your latest result for each checkpoint. Questions vary between checks.');
+  const archive=add(host,'details');add(archive,'summary','Earlier device-only summaries');
+  try{
+   const old=JSON.parse(localStorage.getItem(key)||'[]');
+   if(!Array.isArray(old)||!old.length)archive.remove();
+   else {
+    for(const h of old.slice(-6))add(archive,'p',h.date+' · '+Object.keys(STRANDS).map(k=>STRANDS[k]+' '+h[k]+'/5').join(' · '));
+    button(archive,'Clear earlier device summaries',()=>{if(confirm('Clear only older summaries on this device?')){localStorage.removeItem(key);archive.remove()}});
    }
-   button(host,'Clear these summaries',()=>{if(confirm('Clear diagnostic summaries for this grade on this device?')){try{localStorage.removeItem(key)}catch{}history=[];intro()}});
+  }catch{archive.remove()}
+  async function reload(){
+   const id=++version;report.textContent='Loading…';launch.disabled=true;
+   try{
+    const data=await MQC_API.diagnostic({op:'list',grade:code,term:term()});
+    if(!valid()||id!==version)return;
+    report.replaceChildren();compare(report,data,true);
+    stage.value=stages.find(x=>!data.some(r=>r.stage===x))||'End';
+   }catch{if(id===version)report.textContent='Could not load previous results. Check your connection.'}
+   finally{if(id===version)launch.disabled=false}
   }
-  button(host,'Start diagnostic',begin);
+  reload();
  }
  function begin(){
   if(!valid())return;
-  const set=diagnosticSet([...focused,...bank],code,a=>MQPractice.shuffled(a));
+  const set=diagnosticSet(focused,code,a=>MQPractice.shuffled(a),count);
   if(!set.length){add(host,'p','The full set is unavailable. Try again after the questions load.');return}
-  const totals={date:new Date().toLocaleDateString(),number:0,measurement:0,geometry:0,data:0},miss=[];
+  const miss=[],payload={id:crypto.randomUUID(),op:'save',stage:stage.value,grade:code,term:term(),responses:[]};
+  async function save(){
+   const id=++version;
+   host.textContent='Saving your check…';
+   try{
+    const data=await MQC_API.diagnostic(payload);
+    if(!valid()||id!==version)return;
+    host.replaceChildren();
+    add(host,'h3','Saved · '+payload.stage+' · '+(set.length-miss.length)+'/'+set.length);
+    button(host,'Back to checkpoints',intro);
+    compare(host,data,true);
+   }catch{
+    if(valid()&&id===version){
+     host.textContent='Save not confirmed. Stay on this page and retry when connected.';
+     button(host,'Retry saving',save);
+    }
+    return;
+   }
+   for(const item of miss){
+    const q=item.q;
+    add(host,'h4',q.model?q.question.split('\n')[0]:q.question).className='path-prompt';
+    renderQuestionVisual(q,add(host,'div'));
+    add(host,'p','Your answer · '+q.options[item.choice]+' · Correct answer · '+q.options[q.answer]);
+    if(q.explanation)add(host,'p',q.explanation);
+   }
+   host.scrollIntoView({block:'start'});
+  }
   function show(i){
    if(!valid())return;
    host.replaceChildren();
-   if(i===set.length){
-    history=[...history,totals].slice(-6);
-    let stored=true;try{localStorage.setItem(key,JSON.stringify(history))}catch{stored=false}
-    intro();
-    if(!stored)add(host,'p','This summary could not be saved on this device.');
-    add(host,'h3','Your check · '+(20-miss.length)+'/20');
-    if(!miss.length)add(host,'p','All correct! Try another skill or challenge.');
-    for(const item of miss){
-     const q=item.q;
-     add(host,'h4',q.model?q.question.split('\n')[0]:q.question).className='path-prompt';
-     renderQuestionVisual(q,add(host,'div'));
-     add(host,'p','Your answer · '+q.options[item.choice]+' · Correct answer · '+q.options[q.answer]);
-     if(q.explanation)add(host,'p',q.explanation);
-    }
-    host.scrollIntoView({block:'center'});return;
-   }
+   if(i===set.length){save();return}
    const {alternate,...plain}=set[i],q=MQPractice.options(MQPictures.student(plain));
-   add(host,'p',(i+1)+' of 20 · '+STRANDS[q.strand]);
+   add(host,'p',(i+1)+' of '+set.length+' · '+STRANDS[q.strand]);
    const title=add(host,'h3',q.model?q.question.split('\n')[0]:q.question);
    title.className='path-prompt';title.tabIndex=-1;title.style.whiteSpace='pre-line';
    renderQuestionVisual(q,add(host,'div'));
@@ -137,10 +285,11 @@ function diagnosticPanel(panel){
     selected=j;next.disabled=false;
     buttons.forEach((b,k)=>{b.setAttribute('aria-pressed',String(j===k));b.textContent=(j===k?'✓ ':'')+q.options[k]});
    }));
-   const next=button(host,i===19?'See my results':'Next question',()=>{
+   const next=button(host,i===set.length-1?'Save and see results':'Next question',()=>{
     if(!valid()||selected<0||!next.isConnected)return;
     const right=selected===q.answer;
-    if(right)totals[q.strand]++;else miss.push({q,choice:selected});
+    payload.responses.push({id:q.qid,choice:q.original[selected]});
+    if(!right)miss.push({q,choice:selected});
     show(i+1);
    });next.disabled=true;
    button(host,'Exit check',()=>{if(confirm('Leave without saving this check?'))intro()});
@@ -150,7 +299,7 @@ function diagnosticPanel(panel){
  }
  intro();
 }
-const core={diagnosticSet,classify,plan,weekStart,BANDS};
+const core={prerequisitePlan,sizeFor,totalOf,approach,foundations,diagnosticSet,classify,plan,weekStart,BANDS};
 if(typeof module!=='undefined'){module.exports=core;return;}
 
 // Missed questions stay in this browser only: {questionId: true}.
@@ -250,6 +399,7 @@ function render(){
 window.MQPath={
  ...core,mark,render,
  update(who,results){
+  teacherDiagnostics(who);
   owner=who?.role==='student'&&!who.standalone?who:null;
   rows=owner?results.slice():[];
   render();
