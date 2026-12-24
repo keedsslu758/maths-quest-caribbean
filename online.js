@@ -62,6 +62,7 @@ const MQC_API = (() => {
   }
   async function profile() {
     const me = await user();
+    if(await rpc("mqc_teacher_paused",{}))throw Error("Teacher access is suspended. Contact the administrator.");
     const teachers = await get("mqc_teachers?select=id,display_name&id=eq." + encodeURIComponent(me.id));
     if (teachers.length) {
       const classes = await get("mqc_classes?select=id,code&teacher_id=eq." + encodeURIComponent(me.id));
@@ -76,7 +77,11 @@ const MQC_API = (() => {
   }
   async function verifyStudentCode(code) { return rpc('mqc_verify_student_class', { p_code: code }); }
   async function enroll(role, name, code) {
-    if (role === "teacher") await rpc("mqc_setup_teacher", { p_name: name });
+    if (role === "teacher") {
+      const state=await rpc("mqc_request_teacher",{});
+      if(state!=="approved")throw Error(state==="pending"?"Your request is awaiting administrator approval. After approval, sign in again with your display name.":"Teacher access is "+state+". Contact the administrator.");
+      await rpc("mqc_setup_teacher", { p_name: name });
+    }
     else if(code)await rpc("mqc_join_student", { p_name: name, p_code: code.toUpperCase().trim() });
     else await rpc("mqc_register_individual_student", { p_name: name });
     return profile();
