@@ -276,7 +276,7 @@ window.mountBloom=function(root,owner){
   });
   show(found?.status);
  }
- function showScene(p,q){
+ function showScene(p,q,required){
   const names='beach fishing bus cricket bakery classroom farm fair kitchen marina market garden shop supermarket'.split(' ');
   // Only authored illustrations supply quantities or price tags.
   const story=q.stem+' '+(q.picture||'');
@@ -284,8 +284,11 @@ window.mountBloom=function(root,owner){
   const scene=q.scene||backdrop;
   if(!names.includes(scene))return;
   const essential=q.scene&&['market','garden','shop','supermarket'].includes(scene);
-  if(!essential&&q.scene&&!backdrop)return;
-  const side=add(p,'div');side.className=essential?'scene-side picture-data':'scene-side';
+  if(Boolean(essential)!==required)return;
+  if(!essential&&q.scene&&backdrop!==scene)return;
+  if(essential)p.className+=' with-picture';
+  else{p=add(p,'div');p.className='scene-frame'}
+  const side=add(p,'div');side.className=essential?'scene-side picture-data':'scene-after';
   const img=add(side,'img');
   img.alt=essential?q.sceneAlt||'':'';
   img.loading='lazy';img.decoding='async';
@@ -300,7 +303,7 @@ window.mountBloom=function(root,owner){
   const pair=add(p,'div');pair.className='question-pair';
   const copy=add(pair,'div');copy.className='question-copy';
   add(copy,'strong',q.num+'. '+splitParts(inPicture?s:q.stem));
-  showScene(pair,q);
+  showScene(pair,q,true);
   const rows=typeof MQPictures!=="undefined"&&s&&teacherRows(s);
   if(rows){
    MQPictures.draw(add(copy,'div'),rows);
@@ -327,6 +330,7 @@ window.mountBloom=function(root,owner){
   }
   if(key){
    if(q.options.length)tiles(p,q);
+   showScene(p,q,false);
    const details=add(p,'details');add(details,'summary','Answer and marking note');
    const answer=String(q.answer??'').replace(/^'(?=[+=])/,'');
    const match=q.options.filter(v=>v===answer||v.replace(/^[A-Z][.)] +/,'').trim().toLowerCase()===answer.trim().toLowerCase());
@@ -578,6 +582,7 @@ window.mountBloom=function(root,owner){
       if(work?.submitted)board(card,val,null);
       else board(card,val,input);
      }
+     showScene(card,q,false);
      return input;
     });
     if(work?.submitted){form.disabled=true;return}

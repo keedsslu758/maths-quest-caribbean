@@ -433,16 +433,20 @@ main{max-width:1120px}
 #advGame[hidden],#advResults[hidden]{display:none!important}
 @media(max-width:650px){.advanced-actions label{min-width:100%}.advance-mode-choice label{width:100%}}
 
-/* The question column stays full width until there is room for a separate picture. */
-.question-pair{container-type:inline-size;display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-block:10px}
-.question-copy{flex:1 1 100%;min-width:0;overflow-wrap:anywhere}
-.scene-side{display:none}
-.scene-side img{display:block;width:100%;height:auto;object-fit:contain;border-radius:14px}
-.scene-side.picture-data{display:block;flex:0 0 100%;max-width:440px;margin-inline:auto}
+/* Keep the prompt and answers together. Only required picture data stays visible on small screens. */
+.question-pair,.scene-frame{container-type:inline-size;min-width:0}
+.question-copy{min-width:0;overflow-wrap:anywhere;margin-block:10px}
+.scene-after{display:none}
+.scene-after img,.picture-data img{display:block;width:100%;height:auto;object-fit:contain;border-radius:14px}
 @container (min-width:650px){
- .question-pair>.question-copy{flex-basis:0}
- .question-pair>.scene-side:not(:empty){display:block;flex:0 0 min(33%,310px)}
- .question-pair>.scene-side.picture-data{flex-basis:min(43%,440px)}
+ .scene-after:not(:empty){display:block;width:min(36%,300px);margin:18px auto 4px}
+}
+.question-pair.with-picture{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.with-picture>.question-copy{flex:1 1 100%}
+.picture-data{flex:0 0 100%;max-width:440px;margin-inline:auto}
+@container (min-width:650px){
+ .with-picture>.question-copy{flex-basis:0}
+ .with-picture>.picture-data{flex-basis:min(43%,440px)}
 }
 #reasonChoices svg{max-height:134px}
 #maMenu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr))}

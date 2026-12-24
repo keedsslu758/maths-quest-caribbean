@@ -205,7 +205,7 @@ const MQPictures=(()=>{
   return settings.find(([,pattern])=>pattern.test(story))?.[0];
  }
  function banner(host,story){
-  const side=host.closest?.('.question-copy')?.nextElementSibling;
+  const side=host.closest?.('.question-pair')?.querySelector(':scope > .scene-after');
   if(!side)return;
   side.replaceChildren();
   const scene=sceneFor(story);
