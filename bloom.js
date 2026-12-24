@@ -40,6 +40,89 @@ window.mountBloom=function(root,owner){
  .bq textarea{box-sizing:border-box;border:2px solid #afc9d7;border-radius:12px}
  .bq .tile:focus-visible{outline:3px solid #f90}
  `);
+ // Only the teacher review path receives answer keys. Ambiguous cases stay unmarked.
+ function assess(q,value){
+  const key=String(q.answer??'').trim().replace(/^'(?=[+=])/,'');
+  if(!key||!value||value.startsWith('✎1:'))return null;
+  if(q.options.length){
+   const choices=q.options.filter(v=>v===key||v.replace(/^[A-Z][.)] +/,'').trim().toLowerCase()===key.toLowerCase());
+   return choices.length===1&&q.options.includes(value)?choices[0]===value:null;
+  }
+  if(/explain|draw|show|why|sketch|estimate|justify|simplest|in words|round|decimal places|as a fraction|write a|prove|or more/i.test(q.stem)||q.stem.split('?').length>2||q.picture?.includes('?'))return null;
+  const rational=s=>{
+   const m=s.trim().replace(/−/g,'-').replace(/(?<=\d)[ \u00a0](?=\d{3}\b)/g,'').match(/^(-?\d{1,10})(?:\.(\d{1,8})|\s*\/\s*([1-9]\d{0,7}))?$/);
+   if(!m)return null;
+   return [BigInt(m[1]+(m[2]||'')),BigInt(m[3]||'1'+'0'.repeat((m[2]||'').length))];
+  };
+  const a=rational(key),b=rational(value);
+  if(!a||!b)return null;
+  return a[0]*b[1]===a[1]*b[0];
+ }
+ function readSketch(value){
+  if(!value.startsWith('✎1:'))return null;
+  const [path,...rest]=value.slice(3).split('\n');
+  if(!/^[0-9a-f]{4}(?:[0-9a-f]{4}|;[0-9a-f]{4})*$/.test(path)||path.length>1997)return null;
+  return {path,note:rest.join('\n')};
+ }
+ function board(card,value,editable){
+  const saved=readSketch(value);
+  if(!editable&&!saved)return;
+  const area=add(card,'div'),canvas=add(area,'canvas');
+  canvas.width=768;canvas.height=768;
+  canvas.setAttribute('aria-label','Drawing grid. You may describe your drawing in the answer box instead.');
+  canvas.style.cssText='display:block;width:100%;max-width:390px;height:auto;border:1px solid #87a9ba;background:white;'+(editable?'touch-action:none':'');
+  const ctx=canvas.getContext('2d');
+  let strokes=saved?saved.path.split(';'):[],current='',pointer=null,tool='Pen',ink='#174562';
+  const draw=()=>{
+   ctx.clearRect(0,0,768,768);ctx.lineWidth=1;ctx.strokeStyle='#d6e4ea';
+   for(let i=0;i<769;i+=48){ctx.beginPath();ctx.moveTo(0,i);ctx.lineTo(768,i);ctx.moveTo(i,0);ctx.lineTo(i,768);ctx.stroke()}
+   ctx.strokeStyle=ink;ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';
+   for(const path of [...strokes,current]){
+    if(!path)continue;
+    ctx.beginPath();
+    for(let i=0;i<path.length;i+=4){
+     const x=parseInt(path.slice(i,i+2),16)*3,y=parseInt(path.slice(i+2,i+4),16)*3;
+     if(!i)ctx.moveTo(x,y);ctx.lineTo(x+.1,y);
+    }
+    ctx.stroke();
+   }
+  };
+  draw();
+  if(!editable)return;
+  const info=add(area,'p','Use the grid or type a description. Save your draft to keep the drawing.');
+  const encode=path=>path?'✎1:'+path+'\n'+editable.value:editable.value;
+  editable.response=()=>encode(strokes.join(';'));
+  function fit(path){
+   if(encode(path).length>2000){info.textContent='Drawing or note too long. Undo a stroke or shorten your note.';return false}
+   editable.maxLength=path?2000-path.length-4:2000;
+   return true;
+  }
+  fit(strokes.join(';'));
+  const point=e=>{
+   const rect=canvas.getBoundingClientRect();
+   return [(e.clientX-rect.left)/rect.width,(e.clientY-rect.top)/rect.height].map(x=>Math.max(0,Math.min(255,Math.round(x*255))).toString(16).padStart(2,'0')).join('');
+  };
+  canvas.onpointerdown=e=>{
+   if(pointer!==null||editable.matches(':disabled'))return;
+   pointer=e.pointerId;canvas.setPointerCapture(pointer);current=point(e);draw();
+  };
+  canvas.onpointermove=e=>{
+   if(e.pointerId!==pointer)return;
+   const next=point(e);
+   if(next===current.slice(-4))return;
+   const proposed=(tool==='Line'?current.slice(0,4):current)+next;
+   if(fit([...strokes,proposed].join(';')))current=proposed;
+   draw();
+  };
+  canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+   if(e.pointerId!==pointer)return;
+   if(fit([...strokes,current].join(';')))strokes.push(current);
+   current='';pointer=null;draw();
+  };
+  for(const mode of ['Pen','Line'])button(area,mode,()=>{tool=mode;info.textContent=mode+' selected.'});
+  button(area,'Undo',()=>{strokes.pop();fit(strokes.join(';'));draw()});
+  button(area,'Clear grid',()=>{if(confirm('Clear this drawing?')){strokes=[];fit('');draw()}});
+ }
  function promptKey(q){
   return q.stem.toLowerCase().replace(/\d+(?:\.\d+)?/g,'#').replace(/\s+/g,' ').trim();
  }
@@ -340,8 +423,19 @@ window.mountBloom=function(root,owner){
      if(!work.length)add(body,'p','No submissions yet.');
      for(const w of work){
       const review=add(body,'details');const summary=add(review,'summary',w.name+' · '+(w.score??'Unmarked'));
-      items.forEach((q,i)=>{const card=add(review,'article');question(card,q,true);add(card,'p','Pupil answer — '+w.responses[i])});
-      const mark=field(review,'Score out of '+items.length);mark.type='number';mark.min=0;mark.max=items.length;mark.value=w.score??'';
+      let correct=0,checked=0;
+      items.forEach((q,i)=>{
+       const card=add(review,'article');question(card,q,true);
+       const value=w.responses[i]||'',sketch=readSketch(value);
+       add(card,'p','Pupil answer — '+(sketch?sketch.note||'Drawing':value));
+       if(sketch)board(card,value,null);
+       const result=assess(q,value);
+       if(result!==null)checked++;
+       if(result)correct++;
+       add(card,'strong',result===null?'Teacher review needed':result?'Matches key':'Check difference from key');
+      });
+      add(review,'p',correct+' matched · '+(checked-correct)+' differences · '+(items.length-checked)+' for manual marking. Confirm the final mark before saving.');
+      const mark=field(review,'Score out of '+items.length);mark.type='number';mark.min=0;mark.max=items.length;mark.value=w.score??(checked===items.length?correct:'');
       const note=field(review,'Feedback','textarea');note.maxLength=2000;note.value=w.feedback||'';
       button(review,'Save mark',async()=>{
        if(mark.value===''||!mark.checkValidity())throw Error('Enter a whole-number score within the range.');
@@ -353,18 +447,25 @@ window.mountBloom=function(root,owner){
     }
     const form=add(body,'fieldset');
     add(form,'legend','Your work');
-    add(form,'p','Type your answers. For drawings or spoken answers, show your teacher and type “Done”.');
+    add(form,'p','Type your answers. Use the drawing grid when offered. For spoken answers, tell your teacher and type “Done”.');
     const fields=items.map((q,i)=>{
      const card=add(form,'article');question(card,q,false);
      const input=field(card,'Answer '+q.num,q.options.length?'select':'textarea');
      if(q.options.length){input.add(new Option('Choose an answer',''));q.options.forEach(x=>input.add(new Option(x,x)))}
      else input.maxLength=2000;
-     input.value=work?.responses[i]||'';if(q.options.length)tiles(card,q,input);return input;
+     const val=work?.responses[i]||'',sketch=readSketch(val);
+     input.value=sketch?sketch.note:val;
+     if(q.options.length)tiles(card,q,input);
+     else if(sketch||/\b(draw|sketch|plot|illustrate)\b/i.test(q.stem+' '+(q.picture||''))){
+      if(work?.submitted)board(card,val,null);
+      else board(card,val,input);
+     }
+     return input;
     });
     if(work?.submitted){form.disabled=true;return}
     const status=add(form,'p');status.setAttribute('role','status');
     for(const [label,op] of [['Save draft','save'],['Submit to teacher','submit']])button(form,label,async()=>{
-     const responses=fields.map(x=>x.value.trim());
+     const responses=fields.map(x=>(x.response?x.response():x.value).trim());
      if(op==='submit'&&responses.includes('')){status.textContent='Answer every question first.';fields[responses.indexOf('')].focus();return}
      form.disabled=true;
      try{
