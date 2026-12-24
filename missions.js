@@ -5,7 +5,7 @@ function mqMoney(g){
  ['5c.webp','10c.webp','25c.jpg','1.webp','5.webp','10.jpg','20.webp','50.jpg','100.webp'].map((f,i)=>{
  if(g==="K"&&i>1||g==="1"&&(i===2||i>5)||g==="2"&&i>6)return "";
  const label=i<3?f.split('c')[0]+'¢':'EC$'+f.split('.')[0];
- return '<a href="ec/'+f+'" target="_blank" rel="noopener"><img style="display:block;width:auto;height:'+(i<4?54:112)+'px" alt="'+label+'" src="ec/'+f+'">'+label+'</a>'
+ return '<a href="ec/'+f+'" target="_blank" rel="noopener"><img loading="lazy" style="display:block;width:auto;height:'+(i<4?54:112)+'px" alt="'+label+'" src="ec/'+f+'">'+label+'</a>'
  }).join('')+'</div>';
 }
 async function mqSave(mode,topic,correct,total,extra={}){

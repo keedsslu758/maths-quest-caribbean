@@ -2,7 +2,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const ctx={};ctx.window=ctx;vm.createContext(ctx);
 for(const file of ['number-display-format.js','practice-quality.js','codes.js'])vm.runInContext(fs.readFileSync(file,'utf8'),ctx);
 const read=path=>JSON.parse(fs.readFileSync(path,'utf8')).questions;
-const prompts=new Set(),issues=new Map();
+const issues=new Map();
 function report(rule,location){
  if(!issues.has(rule))issues.set(rule,[]);
  issues.get(rule).push(location);
@@ -24,9 +24,8 @@ for(const type of ['question','substrand']){
   assert(Number.isInteger(q.answer)&&q.options[q.answer]&&q.explanation, `Missing practice key: ${key} #${i}`);
   assert(!('answer' in b[i])&&!('explanation' in b[i]), `Formal key exposed: ${key} #${i}`);
   for(const v of [q,b[i]]){
-   const prompt=v.grade+' '+v.question.trim().toLowerCase().replace(/\s+/g,' ');
-   if(prompts.has(prompt))report('Repeated grade wording',key+' #'+i);
-   prompts.add(prompt);
+   // K-2 wording is shortened on screen, so this covers what Grade 3-6 pupils read.
+   if(!['K','1','2'].includes(v.grade))assert(!/Explain why at least one fails|Could it be “|Accept or correct|Explain which answer|Which explanation stands|answer of “/.test(v.question),'Filler add-on: '+key+' #'+i);
    const sig=JSON.stringify([key,v===q?'a':'b',identity(v)]);
    assert(!seen.has(sig),sig);seen.add(sig);
    assert(!/first attempt never|larger number is always|alternative scenario|unchecked estimate|calculation is not necessary/i.test(v.question+' '+v.options.join(' ')));

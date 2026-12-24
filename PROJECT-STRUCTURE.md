@@ -1,13 +1,11 @@
-# Planned production structure
+# Project structure
 
-- src/app: application routing and page layouts
-- src/components/student: learner interface
-- src/components/teacher: class dashboard and assessment builder
-- src/components/games: interactive practice activities
-- src/curriculum: OECS strands, grade standards and question bank
-- src/services: authentication and data access
-- database: schema, migrations and seed data
-- tests: unit, accessibility and end-to-end tests
-- docs: curriculum mapping and teacher guidance
+A static site served by GitHub Pages with a Supabase back end. There is no build step.
 
-Recommended next step: migrate to React + TypeScript and add secure authentication and database storage with strict teacher/class access controls.
+- `index.html`, `admin.html`: pupil/teacher site and owner console
+- `*.js`, `*.css` (root): one file per feature
+- `data/`: public question banks
+- `assets/`, `ec/`: artwork and EC currency images
+- `supabase/`: schema, migrations, rollback scripts and edge functions
+- `tests/`, `validation/`: run with `node <file>`
+- `docs/`, `teacher-bank/`: curriculum notes and teacher question tools

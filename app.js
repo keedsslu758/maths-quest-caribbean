@@ -403,7 +403,7 @@ async function saveRound(){
 async function init() {
   try {
     const load=async name=>{
-      const res=await fetch('data/'+name+'.json?v=review3',{cache:'no-cache'});
+      const res=await fetch('data/'+name+'.json?v=review4',{cache:'no-cache'});
       if(!res.ok)throw Error('Could not load '+name);
       return res.json();
     };
