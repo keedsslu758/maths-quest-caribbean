@@ -441,13 +441,29 @@ main{max-width:1120px}
 @container (min-width:650px){
  .scene-after:not(:empty){display:block;width:min(36%,300px);margin:18px auto 4px}
 }
-.question-pair.with-picture{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
-.with-picture>.question-copy{flex:1 1 100%}
-.picture-data{flex:0 0 100%;max-width:440px;margin-inline:auto}
-@container (min-width:650px){
- .with-picture>.question-copy{flex-basis:0}
- .with-picture>.picture-data{flex-basis:min(43%,440px)}
+.picture-data{width:min(100%,440px);margin:12px auto}
+#question,#cpeaPrompt,#advQuestion,#discoveryQuestion,#basicPrompt,
+.bloom-tasks .bq .question-copy>strong,.path-prompt,
+#islandLab details>p:first-of-type,#cash,#sorted{
+ display:block;
+ max-width:52ch;
+ margin-inline:auto!important;
+ text-align:center;
+ font-size:clamp(1.4rem,1.12rem + 1.1vw,1.875rem)!important;
+ font-weight:700;
+ line-height:1.45;
+ overflow-wrap:anywhere;
+ text-wrap:pretty;
 }
+.path-prompt{white-space:pre-line}
+#basicPrompt{font-size:clamp(2rem,1.5rem + 2.6vw,3rem)!important}
+.bloom-tasks .bq .question-copy .bloom-model{
+ font-size:clamp(1.3rem,1.1rem + .9vw,1.6rem);
+ text-align:center;
+ overflow-wrap:anywhere;
+}
+#questionVisual,#labModel,#cpeaFigure,#reasonChoices,#trail{margin-inline:auto}
+#reasonChoices,#labModel,#questionVisual{text-align:center}
 #reasonChoices svg{max-height:134px}
 #maMenu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr))}
 #maMenu button{background-size:cover;background-repeat:no-repeat;background-position:center top;background-color:#effbf9;color:#123853;border:2px solid #8dd5c5;border-radius:16px;padding:102px 8px 10px;line-height:1.3;box-shadow:inset 0 -74px 0 #effbf9f5}
