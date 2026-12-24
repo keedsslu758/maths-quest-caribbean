@@ -119,6 +119,7 @@ const MQC_API = (() => {
   }
   async function cpeaSubmit(strand,answers){return rpc("mqc_cpea_submit",{p_strand:strand,p_answers:answers});}
   return {
+    diagnostic:req=>rpc('mqc_diagnostic',{req}),
     coachSettings:(enabled=null)=>rpc('mqc_coach_settings',{enabled}),
     bloom:req=>rpc('mqc_bloom',{req}),
     bloomReview:req=>rpc('mqc_bloom_review',{req}),
