@@ -401,7 +401,6 @@ function model(source,raw=''){
  m=s.match(/(?:two packets at|two items at) (EC\$\d+(?:\.\d{1,2})?) each/);
  if(m)return {kind:'prices',values:[m[1],m[1]]};
 }
-if(typeof document==='undefined'){module.exports={model,currency};return}
 const by=id=>document.getElementById(id);
 function add(parent,tag,cls='',text=''){
  const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;
@@ -431,6 +430,7 @@ const shapes={
  cube:'<path d="M12 25L39 8H89V60L62 77H12Z"/><path d="M12 25L39 8H89L62 25Z" fill="#c0f4ec"/><path d="M62 25L89 8V60L62 77Z" fill="#198577"/>',
  cuboid:'<path d="M4 36L29 19H96V52L71 69H4Z"/><path d="M4 36L29 19H96L71 36Z" fill="#c0f4ec"/><path d="M71 36L96 19V52L71 69Z" fill="#198577"/>'
 };
+if(typeof document==='undefined'){module.exports={model,currency};return}
 function illustrateOptions(grid){
  const nodes=[...grid.children];
  const tokens=nodes.map(el=>el.textContent.replace(/^[A-Z][.)]\s*/,'').trim().toLowerCase());
