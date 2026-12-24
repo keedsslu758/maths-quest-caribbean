@@ -101,7 +101,7 @@ window.mountBloom=function(root,owner){
  function question(p,q,key){
   const s=q.picture||'';
   p.className='bq'+(/¢|\$|coin|money/i.test(s+q.stem)?' cash':/garden|triangle|Model:|Circle|angle|grid/i.test(s+q.stem)?' shape':'');
-  add(p,'strong',q.num+'. '+q.stem);
+  add(p,'strong',q.num+'. '+q.stem+(q.marks>1?' ('+q.marks+' marks)':''));
   if(s){
    const panel=add(p,'div');panel.className='bloom-model';
    diagram(panel,s);
@@ -118,10 +118,27 @@ window.mountBloom=function(root,owner){
   if(key){
    if(q.options.length)tiles(p,q);
    const details=add(p,'details');add(details,'summary','Answer and marking note');
-   add(details,'p',q.answer);add(details,'p',q.rubric);
+   if(q.parts)q.parts.forEach((x,j)=>add(details,'p','Step '+(j+1)+': '+x.prompt+' → '+x.answer+' ('+x.marks+')'));
+   else add(details,'p',q.answer);
+   add(details,'p',q.rubric);
   }
  }
  const gradeName=g=>g==='K'?'Kindergarten':'Grade '+g;
+ const when=t=>new Date(t).toLocaleString([], {dateStyle:'medium',timeStyle:'short'});
+ const lines=v=>v.split('\n').map(x=>x.trim()).filter(Boolean);
+ // Delivery settings are shared by bank questions and the teacher's own questions.
+ let delivery=()=>({}), custom=[], groupList=[], fillGroups=()=>{};
+ function printSheet(title,items){
+  window.MQPrint(sheet=>{
+   add(sheet,'h2',title);add(sheet,'p','Name: ______________________    Date: ______________');
+   items.forEach((q,i)=>{
+    const card=add(sheet,'article');card.className='bq';question(card,{...q,num:i+1},false);
+    if(q.parts)q.parts.forEach((part,j)=>add(card,'p','Step '+(j+1)+': '+part.prompt+'   ______________'));
+    else{if(q.options.length)tiles(card,q);add(card,'p',q.marking==='manual'?'Working and answer:\n\n\n______________________________':'Answer: ______________')}
+   });
+  });
+ }
+
  if(teacher){
   const guide=add(root,'details');
   guide.className='bloom-builder';
@@ -146,7 +163,7 @@ window.mountBloom=function(root,owner){
    try{localStorage.setItem(guideKey,guide.open?'open':'closed')}catch{}
   };
   const builder=add(root,'details');builder.className='bloom-builder';add(builder,'summary','Assign from the OECS Bloom’s bank • K–6');
-  add(builder,'p','Choose a grade and tick the questions you want. You mark the work after pupils submit it.');
+  add(builder,'p','Choose a grade, tick questions or write your own, set how pupils receive them, then assign.');
   const grade=field(builder,'Grade','select');
   for(const g of 'K123456')grade.add(new Option(gradeName(g),g));
   const catalogue=add(builder,'div');
@@ -163,14 +180,78 @@ window.mountBloom=function(root,owner){
    select.onchange=()=>preview(g,select.value).catch(e=>{alert.textContent=e.message});
    await preview(g,select.value);
   });
+
+  // Own questions
+  const own=add(builder,'details');add(own,'summary','Write your own questions');
+  const kind=field(own,'Question type','select');
+  for(const [v,l] of [['number','Short answer (marked automatically)'],['choice','Multiple choice (marked automatically)'],['steps','Multi-step with part marks'],['written','Explanation or investigation (you mark it)']])kind.add(new Option(l,v));
+  kind.value='number';
+  const stem=field(own,'Question','textarea');stem.maxLength=500;
+  const choiceBox=field(own,'Choices, one per line (2 to 6)','textarea');
+  const answer=field(own,'Correct answer');
+  const accept=field(own,'Other accepted answers, one per line (optional)','textarea');
+  const stepBox=field(own,'Steps, one per line as: prompt | answer | marks','textarea');
+  const marks=field(own,'Marks');marks.type='number';marks.min=1;marks.max=10;marks.value=1;
+  const rubric=field(own,'Marking guide (rubric)','textarea');rubric.maxLength=1000;
+  const showKind=()=>{const k=kind.value;
+   for(const [node,on] of [[choiceBox,k==='choice'],[answer,k==='number'||k==='choice'],[accept,k==='number'],[stepBox,k==='steps'],[marks,k!=='steps']])node.parentElement.hidden=!on;
+  };
+  kind.onchange=showKind;showKind();
+  const mine=add(own,'ol');
+  function listCustom(){
+   mine.replaceChildren();
+   custom.forEach((q,i)=>{const li=add(mine,'li',q.stem+' ('+(q.parts?q.parts.reduce((n,p)=>n+p.marks,0):q.marks)+' marks) ');button(li,'Remove',()=>{custom.splice(i,1);listCustom()})});
+  }
+  button(own,'Add question',()=>{
+   const k=kind.value,q={stem:stem.value.trim(),marks:Number(marks.value)||1,rubric:rubric.value.trim(),marking:k==='written'?'manual':'auto',options:[]};
+   if(!q.stem)throw Error('Type the question first.');
+   if(k==='choice'){q.options=lines(choiceBox.value);q.answer=answer.value.trim();if(q.options.length<2||q.options.length>6||!q.options.includes(q.answer))throw Error('Give 2 to 6 choices and type the correct one exactly.')}
+   if(k==='number'){q.answer=answer.value.trim();q.accept=lines(accept.value);if(!q.answer)throw Error('Add the correct answer.')}
+   if(k==='steps'){
+    q.parts=lines(stepBox.value).map(line=>{const [prompt,ans,m]=line.split('|').map(x=>x.trim());return {prompt,answer:ans,marks:Number(m||1)}});
+    if(q.parts.length<2||q.parts.length>5||q.parts.some(p=>!p.prompt||!p.answer||!Number.isInteger(p.marks)||p.marks<1||p.marks>10))throw Error('Give 2 to 5 steps as: prompt | answer | marks');
+   }
+   if(k==='written'&&!q.rubric)throw Error('Add a marking guide so you can mark it fairly.');
+   custom.push(q);listCustom();
+   for(const x of [stem,choiceBox,answer,accept,stepBox,rubric])x.value='';
+  });
+  button(own,'Assign only my own questions',async()=>{
+   if(!custom.length)throw Error('Add at least one question first.');
+   await send({grade:grade.value,nums:[]});
+  });
+
+  const setup=add(builder,'details');add(setup,'summary','Delivery settings: title, group, dates and limits');
+  const title=field(setup,'Title');title.maxLength=80;title.value='Maths assignment';
+  const group=field(setup,'Pupils','select');
+  const opens=field(setup,'Opens on (optional, to schedule ahead)');opens.type='datetime-local';
+  const due=field(setup,'Due date (optional)');due.type='date';
+  const limit=field(setup,'Time limit in minutes (optional)');limit.type='number';limit.min=1;limit.max=180;
+  const tries=field(setup,'Attempts allowed');tries.type='number';tries.min=1;tries.max=5;tries.value=1;
+  fillGroups=()=>{const was=group.value;group.replaceChildren();group.add(new Option('Whole class',''));for(const x of groupList)group.add(new Option(x.name,x.id));group.value=groupList.some(x=>x.id===was)?was:''};
+  fillGroups();
+  window.addEventListener?.('mq:groups',event=>{groupList=event.detail;fillGroups()});
+  Promise.resolve(call('groups')).then(x=>{if(active()&&Array.isArray(x)){groupList=x.filter(g=>g.pupils);fillGroups()}}).catch(()=>{});
+  delivery=()=>({title:title.value.trim(),group:group.value||null,opens_at:opens.value?new Date(opens.value).toISOString():null,
+   due:due.value||null,time_limit:limit.value?Number(limit.value):null,attempts:Number(tries.value)||1});
+  async function send(extra){
+   const settingsNow=delivery();
+   if(!settingsNow.title){setup.open=true;throw Error('Enter a title in Delivery settings.')}
+   await call('publish',{...settingsNow,...extra,custom});
+   if(!active())return;
+   custom=[];listCustom();builder.open=false;catalogue.replaceChildren();choices.replaceChildren();
+   alert.textContent=settingsNow.opens_at?'Scheduled. Pupils will see it from '+when(settingsNow.opens_at)+'.':'Published to My teacher assignments.';
+   await refresh();
+  }
+
   async function preview(g,standard){
    const rev=++revision;
    choices.replaceChildren();
    const items=await call('preview',{grade:g,standard});
+   if(!items?.length)throw Error('No questions found for this standard.');
+   if(!active()||rev!==revision)return;
    // Stays null until the review migration is applied; assigning then works as before.
    const verdicts=await Promise.resolve(MQC_API.bloomReview?.({op:'list',grade:g}))
     .then(rows=>Array.isArray(rows)?new Map(rows.map(v=>[v.num,v])):null,()=>null);
-   if(!items?.length)throw Error('No questions found for this standard.');
    if(!active()||rev!==revision)return;
    choices.replaceChildren();
    add(choices,'h4',items[0].standard+' · '+gradeName(g));
@@ -181,38 +262,127 @@ window.mountBloom=function(root,owner){
     if(['MT.K.UM.LM.3','MT.K.UM.UT.2','MT.K.UM.UT.3','MT.5.NS.OS.10','MT.5.NS.OS.11'].includes(standard))
      add(choices,'p','This source code is missing from the local curriculum list. Confirm the standard before use.');
    }
-   const title=field(choices,'Title');title.maxLength=80;title.value=gradeName(g)+' maths assignment'+(draft?' • '+standard:'');
-   const due=field(choices,'Due date (optional)');due.type='date';
-   const checks=[];
+   title.value=gradeName(g)+' maths assignment'+(draft?' • '+standard:'');
+   const checks=[],settings={},byBox=new Map();
    const count=add(choices,'p');
    const selected=()=>checks.filter(c=>c.checked).map(c=>Number(c.value));
    const update=()=>{count.textContent=selected().length+' selected';if(reviewed)reviewed.checked=false};
    for(const [name,on] of [['Select all',true],['Clear',false]])button(choices,name,()=>{checks.forEach(x=>x.checked=on&&!x.disabled);update()});
+   button(choices,'Print selected as a worksheet',()=>{
+    if(!selected().length)throw Error('Tick the questions to print.');
+    printSheet(title.value,checks.filter(c=>c.checked).map(c=>byBox.get(c)));
+   });
    let level;
    for(const q of items){
     if(level!==q.bloom)add(choices,'h4',level=q.bloom);
     const row=add(choices,'article');
-    const box=field(row,'Include question '+q.num);box.type='checkbox';box.value=q.slot??q.num;box.onchange=update;checks.push(box);
+    const box=field(row,'Include question '+q.num);box.type='checkbox';box.value=q.slot??q.num;box.onchange=update;checks.push(box);byBox.set(box,q);
     question(row,q,true);
+    const how=field(row,'Marking for question '+q.num,'select');how.add(new Option('Automatic','auto'));how.add(new Option('I will mark it','manual'));how.value=q.marking||'manual';
+    const worth=field(row,'Marks for question '+q.num);worth.type='number';worth.min=1;worth.max=10;worth.value=q.marks||1;
+    const keep=()=>{settings[box.value]={marking:how.value,marks:Number(worth.value)||1}};
+    how.onchange=keep;worth.onchange=keep;
     if(verdicts)review(row,box,g,q,verdicts.get(Number(box.value)));
    }
    const reviewed=draft?field(choices,'I checked the selected questions and answers against this standard.'):null;
    update();
-   if(reviewed){
-    reviewed.type='checkbox';
-   }
+   if(reviewed)reviewed.type='checkbox';
    button(choices,'Assign selected questions to my class',async()=>{
-    if(!title.value.trim()||!selected().length)throw Error('Enter a title and select at least one question.');
+    if(!selected().length)throw Error('Select at least one question.');
     if(rev!==revision||!active())return;
     if(draft&&!reviewed.checked)throw Error('Please review your selection first.');
-    await call('publish',{grade:g,standard,reviewed:!!reviewed?.checked,title:title.value.trim(),nums:selected(),due:due.value||null});
-    if(!active())return;
-    builder.open=false;catalogue.replaceChildren();choices.replaceChildren();alert.textContent='Published to My teacher assignments.';
-    await refresh();
+    await send({grade:g,standard,reviewed:!!reviewed?.checked,nums:selected(),settings});
    });
   }
-  builder.append(choices);
+  builder.append(own);builder.append(setup);
  }
+
+ function reviewWork(body,a,items,work){
+  button(body,'Print worksheet',()=>printSheet(a.title,items));
+  button(body,'Question analysis',async()=>{
+   const rows=(await call('report')).filter(r=>r.task===a.id);
+   const out=add(body,'div');add(out,'h4','Question analysis');
+   if(!rows.some(r=>r.mark!=null))add(out,'p','No marked answers yet.');
+   items.forEach((q,i)=>{
+    const got=rows.filter(r=>r.stem===q.stem&&r.answer===q.answer&&r.mark!=null);
+    if(!got.length)return;
+    const full=got.filter(r=>r.mark===r.marks).length,wrong=new Map();
+    for(const r of got)if(r.mark<r.marks){const text=[].concat(r.response).join(', ')||'(blank)';wrong.set(text,(wrong.get(text)||0)+1)}
+    const common=[...wrong].sort((x,y)=>y[1]-x[1]).slice(0,3).map(([t,n])=>'“'+t+'” × '+n).join(', ');
+    add(out,'p',(i+1)+'. '+q.stem+' — '+Math.round(100*full/got.length)+'% fully correct ('+full+'/'+got.length+')'+(common?'. Common errors: '+common:''));
+   });
+  });
+  if(!work.length)add(body,'p','No submissions yet.');
+  for(const w of work){
+   const total=items.reduce((n,q)=>n+(q.marks||1),0);
+   const review=add(body,'details');const summary=add(review,'summary',w.name+' · '+(w.score??'Needs marking'));
+   const inputs=items.map((q,i)=>{
+    const card=add(review,'article');question(card,q,true);
+    add(card,'p','Pupil answer — '+([].concat(w.responses[i]).join(', ')||'(blank)'));
+    const mark=field(card,'Mark for question '+(i+1)+' (out of '+(q.marks||1)+')');mark.type='number';mark.min=0;mark.max=q.marks||1;mark.value=w.marks?.[i]??'';
+    return mark;
+   });
+   const note=field(review,'Feedback','textarea');note.maxLength=2000;note.value=w.feedback||'';
+   button(review,'Save mark',async()=>{
+    if(inputs.some(x=>x.value===''||!x.checkValidity()))throw Error('Give every question a whole-number mark within its range.');
+    const marks=inputs.map(x=>Number(x.value)),score=marks.reduce((n,x)=>n+x,0);
+    await call('mark',{id:a.id,pupil:w.pupil,marks,score,feedback:note.value});
+    summary.textContent=w.name+' · '+score+'/'+total+' saved';review.open=false;
+   });
+  }
+ }
+
+ function answerForm(body,a,{items,work,seconds_left}){
+  const form=add(body,'fieldset');
+  add(form,'legend','Your work');
+  add(form,'p','Type your answers. For drawings or spoken answers, show your teacher and type “Done”.');
+  const clock=seconds_left!=null?add(form,'p'):null;if(clock)clock.setAttribute('role','timer');
+  const fields=items.map((q,i)=>{
+   const card=add(form,'article');question(card,q,false);
+   const saved=work?.responses[i];
+   if(q.parts){
+    const boxes=q.parts.map((part,j)=>{const x=field(card,'Step '+(j+1)+': '+part.prompt);x.maxLength=200;x.value=Array.isArray(saved)?saved[j]||'':'';return x});
+    return {read:()=>boxes.map(x=>x.value.trim()),focus:()=>boxes[0].focus()};
+   }
+   const input=field(card,'Answer '+q.num,q.options.length?'select':'textarea');
+   if(q.options.length){input.add(new Option('Choose an answer',''));q.options.forEach(x=>input.add(new Option(x,x)))}
+   else input.maxLength=2000;
+   input.value=typeof saved==='string'?saved:'';if(q.options.length)tiles(card,q,input);
+   return {read:()=>input.value.trim(),focus:()=>input.focus()};
+  });
+  if(work?.submitted){form.disabled=true;return}
+  const status=add(form,'p');status.setAttribute('role','status');
+  const responses=()=>fields.map(x=>x.read());
+  let done=false;
+  async function finish(){
+   form.disabled=true;
+   try{
+    const result=await call('submit',{id:a.id,responses:responses()});
+    done=true;
+    alert.textContent=result?.score!=null?'Work submitted and marked: '+result.score+' marks.':'Work submitted.';
+    await refresh();
+   }finally{form.disabled=done}
+  }
+  button(form,'Save draft',async()=>{await call('save',{id:a.id,responses:responses()});status.textContent='Draft saved.'});
+  button(form,'Submit to teacher',async()=>{
+   const list=responses(),empty=list.findIndex(x=>Array.isArray(x)?x.includes(''):x==='');
+   if(empty>=0){status.textContent='Answer every question first.';fields[empty].focus();return}
+   await finish();
+  });
+  if(clock){
+   const end=Date.now()+seconds_left*1000;let ticks=0;
+   const tick=()=>{
+    if(done||!active()||!body.isConnected)return;
+    const left=Math.max(0,Math.ceil((end-Date.now())/1000));
+    clock.textContent='Time left: '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+    if(!left){status.textContent='Time is up. Sending your answers.';finish().catch(e=>{status.textContent=e.message});return}
+    if(++ticks%15===0)call('save',{id:a.id,responses:responses()}).catch(()=>{});
+    setTimeout(tick,1000);
+   };
+   tick();
+  }
+ }
+
  const list=add(root,'div');
  async function refresh(){
   const tasks=await call('list');
@@ -220,51 +390,36 @@ window.mountBloom=function(root,owner){
   list.replaceChildren();
   if(!tasks.length&&!teacher&&!root.parentElement.querySelector('[data-regular]'))add(list,'p','No assignments yet.');
   for(const a of tasks){
-   const row=add(list,'article');
+   const row=add(list,'article'),marks=a.marks??a.total;
    add(row,'strong',a.title+' · '+gradeName(a.grade)+' · '+a.total+' question'+(a.total===1?'':'s')+(a.due?' · Due '+a.due:''));
-   add(row,'p',teacher?a.count+' submitted':a.score!=null?'Marked · '+a.score+'/'+a.total:a.submitted?'Submitted for marking':a.submitted===false?'Draft saved':'Pending');
+   const facts=[a.opens_at&&new Date(a.opens_at)>new Date()?'Scheduled for '+when(a.opens_at):'',a.time_limit?a.time_limit+' minute limit':'',a.attempts>1?a.attempts+' attempts':'',teacher&&a.group_size?'Group of '+a.group_size:''].filter(Boolean);
+   if(facts.length)add(row,'p',facts.join(' · '));
+   add(row,'p',teacher?a.count+' submitted':a.score!=null?'Marked · '+a.score+'/'+marks:a.submitted?'Submitted for marking':a.submitted===false?'Draft saved':'Pending');
    if(!teacher&&a.feedback)add(row,'p','Teacher feedback — '+a.feedback);
    const body=add(row,'div');
-   button(row,teacher?'Review work':a.submitted?'View my work':'Start or continue',async()=>{
-    if(body.childNodes.length){body.hidden=!body.hidden;return}
-    const {items,work}=await call('open',{id:a.id});
+   async function show(){
+    const data=await call('open',{id:a.id});
     if(!active())return;
-    if(teacher){
-     if(!work.length)add(body,'p','No submissions yet.');
-     for(const w of work){
-      const review=add(body,'details');const summary=add(review,'summary',w.name+' · '+(w.score??'Unmarked'));
-      items.forEach((q,i)=>{const card=add(review,'article');question(card,q,true);add(card,'p','Pupil answer — '+w.responses[i])});
-      const mark=field(review,'Score out of '+items.length);mark.type='number';mark.min=0;mark.max=items.length;mark.value=w.score??'';
-      const note=field(review,'Feedback','textarea');note.maxLength=2000;note.value=w.feedback||'';
-      button(review,'Save mark',async()=>{
-       if(mark.value===''||!mark.checkValidity())throw Error('Enter a whole-number score within the range.');
-       await call('mark',{id:a.id,pupil:w.pupil,score:Number(mark.value),feedback:note.value});
-       summary.textContent=w.name+' · '+mark.value+'/'+items.length+' saved';review.open=false;
-      });
-     }
+    body.replaceChildren();body.hidden=false;
+    if(teacher)return reviewWork(body,a,data.items,data.work);
+    if(data.needs_start){
+     add(body,'p','This assignment has '+data.total+' questions and a '+data.time_limit+' minute limit. The clock keeps running once you start.');
+     button(body,'Start the timer',async()=>{await call('start',{id:a.id});await show()});
      return;
     }
-    const form=add(body,'fieldset');
-    add(form,'legend','Your work');
-    add(form,'p','Type your answers. For drawings or spoken answers, show your teacher and type “Done”.');
-    const fields=items.map((q,i)=>{
-     const card=add(form,'article');question(card,q,false);
-     const input=field(card,'Answer '+q.num,q.options.length?'select':'textarea');
-     if(q.options.length){input.add(new Option('Choose an answer',''));q.options.forEach(x=>input.add(new Option(x,x)))}
-     else input.maxLength=2000;
-     input.value=work?.responses[i]||'';if(q.options.length)tiles(card,q,input);return input;
-    });
-    if(work?.submitted){form.disabled=true;return}
-    const status=add(form,'p');status.setAttribute('role','status');
-    for(const [label,op] of [['Save draft','save'],['Submit to teacher','submit']])button(form,label,async()=>{
-     const responses=fields.map(x=>x.value.trim());
-     if(op==='submit'&&responses.includes('')){status.textContent='Answer every question first.';fields[responses.indexOf('')].focus();return}
-     form.disabled=true;
-     try{
-      await call(op,{id:a.id,responses});
-      if(op==='submit'){alert.textContent='Work submitted.';await refresh()}else status.textContent='Draft saved.';
-     }finally{form.disabled=false}
-    });
+    answerForm(body,a,data);
+   }
+   button(row,teacher?'Review work':a.submitted?'View my work':'Start or continue',async()=>{
+    if(body.childNodes.length){body.hidden=!body.hidden;return}
+    await show();
+   });
+   if(!teacher&&a.submitted&&a.attempt<a.attempts)button(row,'Try again ('+(a.attempts-a.attempt)+' left)',async()=>{
+    await call('retry',{id:a.id});await refresh();
+   });
+   if(teacher)button(row,'Reuse this assignment',async()=>{
+    const s=delivery();
+    await call('duplicate',{id:a.id,title:'',group:s.group,opens_at:s.opens_at,due:s.due});
+    alert.textContent='Copy created using the group and dates in Delivery settings.';await refresh();
    });
    row.append(body);
   }
@@ -272,4 +427,9 @@ window.mountBloom=function(root,owner){
  button(root,'Refresh teacher assignments',refresh);
  refresh().catch(e=>{if(active())alert.textContent=e.message});
 };
-
+// Prints only the sheet or report that was asked for.
+window.MQPrint=fill=>{
+ document.getElementById('mqPrint')?.remove();
+ const sheet=document.createElement('div');sheet.id='mqPrint';sheet.className='bloom-tasks';document.body.append(sheet);
+ fill(sheet);window.print();
+};

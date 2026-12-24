@@ -222,7 +222,7 @@ async function login(role){
   }finally{$('signIn').disabled=false;}
 }
 async function logout(){
-  window.mqPortal?.(null,[]);window.MQPath?.update(null,[]);profile=null;locked=true;$('loginName').value='';$('loginEmail').value='';$('practiceHistory').replaceChildren();$('processBadges').textContent='';
+  window.mqPortal?.(null,[]);window.MQPath?.update(null,[]);window.MQDash?.update(null);profile=null;locked=true;$('loginName').value='';$('loginEmail').value='';$('practiceHistory').replaceChildren();$('processBadges').textContent='';
   if(window.MQC_CPEA)window.MQC_CPEA.reset();
   $('workspace').classList.add('hidden');$('loginView').classList.remove('hidden');
   $('studentView').classList.add('hidden');$('teacherView').classList.add('hidden');
@@ -300,6 +300,7 @@ async function dashboard(){
   }
   window.mqPortal?.(owner,data.results);
   window.MQPath?.update(owner,data.results);
+  window.MQDash?.update(owner,data);
   data.results.push(...activities);
   data.results.sort((a,b)=>b.completed_at.localeCompare(a.completed_at));
   reportCache=data;

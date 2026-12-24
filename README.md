@@ -52,3 +52,9 @@ Code reference from [OECS Mathematics Learning Standards K–6, 2018](https://ca
 
 ## My Learning Path
 Class pupils see daily steps, a weekly round target, a starting check (one round per strand) and skill levels: below 40% Intervention, 40–59 Developing, 60–74 Progressing, 75–89 Proficient, 90+ Mastery. A level uses the last three saved rounds; Mastery needs all three, including one Formal Practice round. Missed questions are remembered only in the pupil's browser. Rules are in `learning-path.js`.
+
+## Teacher tools
+Apply `supabase/migrations/20261224000000_teacher_tools.sql` (after the question review migration) before publishing this version of the site. It adds scheduling, groups, time and attempt limits, teacher-written questions, automatic marking and the class dashboard. Database checks: `psql -f tests/teacher-tools.sql` on an empty scratch database, from the repository root.
+- Automatic marking covers multiple choice and single number, fraction, percentage, money or measure answers. Everything else waits for the teacher, who can change the choice per question.
+- Part marks are automatic for teacher-written multi-step questions.
+- A timed attempt the pupil never returns to stays as a draft.

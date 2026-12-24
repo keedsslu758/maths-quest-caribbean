@@ -61,7 +61,7 @@ async function mount(role,id=1){
  await s.find('Submit to teacher').onclick();assert(calls.some(r=>r.op==='submit'));
  const r=await mount('teacher');await r.find('Load questions').onclick();
  const box=r.all().find(n=>n.type==='checkbox');
- r.all().filter(n=>n.tag==='select').at(-1).value='rejected';await r.find('Save review').onclick();
+ r.all().find(n=>n.tag==='label'&&n.textContent?.startsWith('Your verdict')).children[0].value='rejected';await r.find('Save review').onclick();
  assert(box.disabled);await r.find('Select all').onclick();assert(!box.checked);
  assert(r.find('Teacher review: Rejected'));
  console.log('Teacher selection, pupil draft and submission passed');
