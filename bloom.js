@@ -301,10 +301,10 @@ window.mountBloom=function(root,owner){
   const inPicture=s.includes('?') && /^(Explain|Show) your answer\.$/.test(q.stem);
   add(p,'strong',q.num+'. '+splitParts(inPicture?s:q.stem));
   showScene(p,q);
-  const rows=s&&teacherRows(s);
+  const rows=typeof MQPictures!=="undefined"&&s&&teacherRows(s);
   if(rows){
    MQPictures.draw(add(p,'div'),rows);
-  }else if(!q.scene&&!s.startsWith('Class poll')&&!/with counters/i.test(q.stem)&&!q.options?.some(o=>/coconuts, then/.test(o))){
+  }else if(typeof MQPictures!=="undefined"&&!q.scene&&!s.startsWith('Class poll')&&!/with counters/i.test(q.stem)&&!q.options?.some(o=>/coconuts, then/.test(o))){
    MQPictures.context(p,q.stem+' '+s);
   }
   if(s&&!rows){

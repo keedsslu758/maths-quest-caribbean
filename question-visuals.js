@@ -218,9 +218,9 @@ const MQPictures=(()=>{
     parent.append(el);return el;
    };
    paint(add,add('svg',{width:54,height:54,viewBox:'0 0 40 40',style:'width:54px;height:54px'}),key);
-   item.append(noun);box.append(item);
+   const caption=document.createElement("span");caption.textContent=noun;item.append(caption);box.append(item);
   }
-  if(box.childElementCount){host.prepend(box);host.hidden=false;}
+  if(box.childElementCount){host.append(box);host.hidden=false;}
  }
  function draw(host,rows){
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -283,7 +283,7 @@ const MQPictures=(()=>{
   svg.setAttribute('aria-label',alt.join('. '));
   host.append(svg);host.hidden=false;
  }
- return {identify,prepare,draw,choice,context,student:q=>prepare({...infantQuestion(q),pictureSource:q.question},q.question)};
+ return {identify,prepare,draw,choice,context,student:q=>prepare(['K','1','2'].includes(q.grade)?{...infantQuestion(q),pictureSource:q.question}:q,q.question)};
 })();
 "use strict";
 // Accessible SVG diagrams drawn from question data; no external images required.

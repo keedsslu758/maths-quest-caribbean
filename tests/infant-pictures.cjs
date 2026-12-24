@@ -16,7 +16,8 @@ for(const bank of ['question','substrand'])for(const form of ['','-b']){
   const q={...raw,qid:group+':'+(ids[group]??0)};
   ids[group]=(ids[group]??0)+1;
   const shown=pictures.prepare(q);
-  if(!['K','1','2'].includes(q.grade)||!['UN','OS','DC','DR','DI'].includes(q.skill)||!/[●■]/.test(q.model||'')){
+  if(q.skill==='UN'&&q.options.some(v=>/^[● ]+$/.test(v))){assert.deepEqual(shown.options,q.options);continue;}
+  if(!['UN','OS','DC','DR','DI'].includes(q.skill)||!/[●■]/.test(q.model||'')){
    assert.equal(shown,q);continue;
   }
   count++;
@@ -35,5 +36,5 @@ for(const bank of ['question','substrand'])for(const form of ['','-b']){
   if(q.skill==='OS'&&/\d+ \+ \d+/.test(q.question))assert(svg.children.some(c=>c.textContent==='+'));
  }
 }
-assert(count>=379);assert.equal(designs.size,8);
+assert(count>=379);assert(designs.size>=60);assert(designs.has('coconut'));
 console.log(count,'infant picture models checked across both forms');

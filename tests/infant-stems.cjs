@@ -8,7 +8,7 @@ for(const type of ['question','substrand'])for(const suffix of ['','-b']){
   const q={...row,qid:key+':'+(counters[key]??0)};
   counters[key]=(counters[key]??0)+1;
   const original=api.prepare(q),shown=api.student(q);
-  if(!['K','1','2'].includes(q.grade)){assert.equal(shown,q);continue}
+  if(!['K','1','2'].includes(q.grade)){if(original.pictures)assert.deepEqual(shown.pictures,original.pictures);else assert.equal(shown,q);continue}
   for(const field of ['qid','options','answer','explanation','standard','bloomLevel','pictures','model','clock','tiles','coin'])
    assert.deepEqual(shown[field],original[field],q.qid+' '+field);
   const stem=shown.question.split('\n')[0].trim();
