@@ -62,7 +62,95 @@ function plan({grade,skills,results,missed=0,now=Date.now()}){
   lab:[...new Set(weak.map(s=>s.strand))].map(strand=>STRANDS[strand]+': '+LAB[strand]),
   extension:mastered.map(s=>s.name)};
 }
-const core={classify,plan,weekStart,BANDS};
+function diagnosticSet(pool,code,shuffle){
+ const strands=Object.keys(STRANDS),sets=[],used=new Set();
+ for(const strand of strands){
+  const candidates=shuffle(pool.filter(q=>q.grade===code&&q.strand===strand&&q.qid&&Number.isInteger(q.answer)&&q.options?.[q.answer]!=null));
+  const picked=[],skills=new Set();
+  for(const diverse of [true,false]){
+   for(const q of candidates){
+    if(picked.length===5)break;
+    const id=q.substrand||q.skill||q.topic;
+    if(used.has(q.qid)||(diverse&&skills.has(id)))continue;
+    used.add(q.qid);skills.add(id);picked.push(q);
+   }
+  }
+  if(picked.length!==5)return [];
+  sets.push(picked);
+ }
+ return Array.from({length:5},(_,i)=>sets.map(s=>s[i])).flat();
+}
+function diagnosticPanel(panel){
+ const code=gradeOf(grade),person=owner.id,key='mqc:check:v1:'+person+':'+code;
+ const box=add(panel,'details');add(box,'summary','20-question diagnostic · '+grade);
+ const host=add(box,'div');
+ const valid=()=>owner?.id===person&&gradeOf(grade)===code&&box.isConnected;
+ let history=[];
+ try{const h=JSON.parse(localStorage.getItem(key));if(Array.isArray(h))history=h.filter(x=>x&&typeof x.date==='string'&&Object.keys(STRANDS).every(s=>Number.isInteger(x[s])&&x[s]>=0&&x[s]<=5)).slice(-6)}catch{}
+ function intro(){
+  host.replaceChildren();
+  add(host,'p','Five questions per strand. Finish in one sitting. Only the last six summaries are kept on this device. This check does not change formal scores or mastery.');
+  if(history.length){
+   for(const h of history)add(host,'p',h.date+' · '+Object.keys(STRANDS).map(s=>STRANDS[s]+' '+h[s]+'/5').join(' · '));
+   const last=history.at(-1);
+   for(const s of Object.keys(STRANDS).sort((a,b)=>last[a]-last[b])){
+    if(last[s]>=4)continue;
+    add(host,'p','Practise '+STRANDS[s]+' with '+LAB[s]+'.');
+    button(host,'Start '+STRANDS[s],()=>start({strand:s,sub:'',mode:'game'}));
+   }
+   button(host,'Clear these summaries',()=>{if(confirm('Clear diagnostic summaries for this grade on this device?')){try{localStorage.removeItem(key)}catch{}history=[];intro()}});
+  }
+  button(host,'Start diagnostic',begin);
+ }
+ function begin(){
+  if(!valid())return;
+  const set=diagnosticSet([...focused,...bank],code,a=>MQPractice.shuffled(a));
+  if(!set.length){add(host,'p','The full set is unavailable. Try again after the questions load.');return}
+  const totals={date:new Date().toLocaleDateString(),number:0,measurement:0,geometry:0,data:0},miss=[];
+  function show(i){
+   if(!valid())return;
+   host.replaceChildren();
+   if(i===set.length){
+    history=[...history,totals].slice(-6);
+    let stored=true;try{localStorage.setItem(key,JSON.stringify(history))}catch{stored=false}
+    intro();
+    if(!stored)add(host,'p','This summary could not be saved on this device.');
+    add(host,'h3','Your check · '+(20-miss.length)+'/20');
+    if(!miss.length)add(host,'p','All correct! Try another skill or challenge.');
+    for(const item of miss){
+     const q=item.q;
+     add(host,'h4',q.model?q.question.split('\n')[0]:q.question);
+     renderQuestionVisual(q,add(host,'div'));
+     add(host,'p','Your answer · '+q.options[item.choice]+' · Correct answer · '+q.options[q.answer]);
+     if(q.explanation)add(host,'p',q.explanation);
+    }
+    host.scrollIntoView({block:'center'});return;
+   }
+   const {alternate,...plain}=set[i],q=MQPractice.options(MQPictures.student(plain));
+   add(host,'p',(i+1)+' of 20 · '+STRANDS[q.strand]);
+   const title=add(host,'h3',q.model?q.question.split('\n')[0]:q.question);
+   title.tabIndex=-1;title.style.whiteSpace='pre-line';
+   renderQuestionVisual(q,add(host,'div'));
+   const actions=add(host,'div');actions.style.cssText='display:grid;gap:10px';
+   let selected=-1;
+   const buttons=q.options.map((v,j)=>button(actions,v,()=>{
+    selected=j;next.disabled=false;
+    buttons.forEach((b,k)=>{b.setAttribute('aria-pressed',String(j===k));b.textContent=(j===k?'✓ ':'')+q.options[k]});
+   }));
+   const next=button(host,i===19?'See my results':'Next question',()=>{
+    if(!valid()||selected<0||!next.isConnected)return;
+    const right=selected===q.answer;
+    if(right)totals[q.strand]++;else miss.push({q,choice:selected});
+    show(i+1);
+   });next.disabled=true;
+   button(host,'Exit check',()=>{if(confirm('Leave without saving this check?'))intro()});
+   title.focus();
+  }
+  show(0);
+ }
+ intro();
+}
+const core={diagnosticSet,classify,plan,weekStart,BANDS};
 if(typeof module!=='undefined'){module.exports=core;return;}
 
 // Missed questions stay in this browser only: {questionId: true}.
@@ -128,6 +216,7 @@ function render(){
  pick.onchange=()=>{$('grade').value=pick.value;$('grade').dispatchEvent(new Event('change',{bubbles:true}));render();};
  const ids=new Set(gradeQuestions().map(q=>q.qid)),missed=Object.keys(readMissed()).filter(id=>ids.has(id)).length;
  const p=plan({grade:gradeOf(grade),skills:skillList(),results:rows,missed});
+ diagnosticPanel(panel);
  add(panel,'h3','Today');
  const today=add(panel,'ol');
  const host=document.createElement('div');
@@ -141,7 +230,7 @@ function render(){
  add(panel,'h3','This week');
  add(panel,'p',Math.min(p.week,p.target)+' of '+p.target+' rounds done'+(p.week>=p.target?'. Target reached! ⭐':''));
  const meter=add(panel,'progress');meter.max=p.target;meter.value=Math.min(p.week,p.target);meter.setAttribute('aria-label','Weekly rounds');
- add(panel,'h3','Starting check');
+ add(panel,'h3','Strands practised');
  add(panel,'p',p.diagnostic.map(d=>(d.done?'✅ ':'⬜ ')+d.name).join(' · '));
  add(panel,'h3','My skills');
  if(!p.tried.length)add(panel,'p','Finish a round to see your levels.');
@@ -168,3 +257,4 @@ window.MQPath={
 };
 document.addEventListener('mq:section-change',render);
 })();
+
