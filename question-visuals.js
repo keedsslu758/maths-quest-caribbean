@@ -127,41 +127,100 @@ const MQPictures=(()=>{
   car:['cars',['#0877c2','M2 29V19L8 17L14 8H27L33 18L38 20V29Z'],['#b5f4ff','M10 18L15 11H19V18ZM22 11H26L30 18H22Z'],['#173655','M5 29a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M25 29a5 5 0 1 0 10 0a5 5 0 1 0 -10 0'],['#fff','M8 29a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M28 29a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'],['#ffe168','M33 21H38V25H33Z']],
   bear:['bears',['#b76431','M2 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M24 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M4 22a16 15 0 1 0 32 0a16 15 0 1 0 -32 0'],['#ffdfa3','M10 27a10 8 0 1 0 20 0a10 8 0 1 0 -20 0'],['#302035','M11 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M25 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M16 22Q20 19 24 22Q20 30 16 22Z']]
  };
- const names=Object.keys(art);
+ const atlas='coconut mango banana pineapple shell star flower plum lime orange guava melon apple pear cherry grape turtle fish crab eel whale shark gull parrot dog cat bird lizard papaya yam pea flute'.split(' ');
+ const icons={
+  ticket:'🎟️',chair:'🪑',ribbon:'🎀',stone:'🪨',pen:'🖊️',plant:'🪴',notebook:'📓',pencil:'✏️',marble:'🔮',book:'📘',rice:'🍚',bean:'🫘',basket:'🧺',boat:'⛵',bottle:'🍼',cake:'🎂',seed:'🌱',carrot:'🥕',tomato:'🍅',pumpkin:'🎃',pizza:'🍕',chicken:'🐓',butterfly:'🦋',tree:'🌴',bicycle:'🚲',
+  pebble:'🪨',card:'🃏',crayon:'🖍️',cup:'🥤',flag:'🚩',sticker:'🌟',coin:'🪙',
+  fish:'🐠',bird:'🐦',dog:'🐕',cow:'🐄',lizard:'🦎',whale:'🐋',owl:'🦉',rabbit:'🐇',dove:'🕊️',cat:'🐈',geese:'🪿',seal:'🦭',shark:'🦈',hen:'🐔',pig:'🐖',duck:'🦆',turtle:'🐢',bee:'🐝',snail:'🐌',crab:'🦀',gull:'🐦',frog:'🐸',bat:'🦇',goat:'🐐',horse:'🐎',mice:'🐁',lamb:'🐑',eel:'🌊',parrot:'🦜',sheep:'🐑',chick:'🐥',ant:'🐜',
+  jump:'🤸',run:'🏃',swim:'🏊',sun:'☀️',cloud:'☁️',rain:'🌧️',blue:'🟦',red:'🟥',green:'🟩',bike:'🚲',bus:'🚌',flute:'🪈',bell:'🔔',drum:'🥁',corn:'🌽',pea:'🫛',yam:'🍠',doll:'🪆',milk:'🥛',tea:'🍵',cocoa:'☕',juice:'🧃',water:'💧',peach:'🍑',papaya:'🍈'
+ };
+ function identify(word){
+  const name=word.toLowerCase();
+  const key=({buses:'bus',butterflies:'butterfly',tomatoes:'tomato',mangoes:'mango',cherries:'cherry',bananas:'banana'})[name]||
+    (['geese','mice','bus','grass'].includes(name)?name:name.replace(/s$/,''));
+  return atlas.includes(key)||Object.hasOwn(icons,key)||Object.hasOwn(art,key)||['button','bead'].includes(key)?key:null;
+ }
  function prepare(q,originalPrompt=q.question){
-  if(!['K','1','2'].includes(q.grade)||!['UN','OS','DC','DR','DI'].includes(q.skill)||!/[●■]/.test(q.model||''))return q;
+  if(q.skill==='UN'&&q.options?.some(v=>/^[● ]+$/.test(v))){
+   const words=s=>s.replace(/extra dots/gi,'extra pictures');
+   return {...q,pictureFeedback:words,...(q.explanation?{explanation:words(q.explanation)}:{})};
+  }
+  if(!['UN','OS','DC','DR','DI'].includes(q.skill)||!/[●■]/.test(q.model||''))return q;
   const data=['DC','DR','DI'].includes(q.skill);
   const rows=q.model.trim().split('\n').map(s=>s.trim().match(/^([a-z]*)\s*([●○■□+ ]+)$/i));
   if(!rows.every(Boolean))return q;
-  const vote=data&&rows.length===3;
-  const seed=Array.from(q.qid+originalPrompt).reduce((h,c)=>Math.imul(31,h)+c.charCodeAt(0)|0,0)>>>0;
-  const first=seed%8;
-  const keys=rows.map((_,i)=>names[data?(first+i*(1+seed%3))%8:first]);
-  const labels=keys.map(k=>vote?k==='melon'?'melon slice':k:art[k][0]);
-  const map=new Map();
-  if(data)rows.forEach((r,i)=>map.set(r[1].toLowerCase(),labels[i]));
-  const cap=s=>s[0].toUpperCase()+s.slice(1);
-  const words=s=>{
-   if(!s)return s;
-   if(data)return s.replace('Which row has the longest bar?', 'Which row shows the most votes?').replace(/\b[a-z]+\b/gi,w=>{
-    const v=map.get(w.toLowerCase());return !v?w:/^[A-Z]/.test(w)?cap(v):v;
-   }).replace(/Each ■ stands for 1 vote\./,'Each picture stands for 1 vote.').replace(/\bbar(s?)\b/gi,'row$1').replace(/\bblock(s?)\b/gi,'picture$1').replace(/One dot stands for one animal\./,'Each picture shows one item.').replace(/\bdot(s?)\b/gi,'picture$1');
-   return s.replace(/\b(dots|shells|stars|coconuts|plums|flowers|stickers|cups|flags|beads|grapes|pebbles|buttons|coins|cards|cherries|crayons)\b/gi,labels[0])
-    .replace(/one more shell/g,'one more '+(keys[0]==='melon'?'melon slice':keys[0])).replace(/the string/g,'the row').replace(/each dot/gi,'each picture');
-  };
-  const pictures=rows.map(([,label,marks],i)=>({key:keys[i],vote,label:data?cap(labels[i]):label,marks:marks.trim()}));
-  function option(s){
-   return optionFromLabel(words(s));
-  }
-  function optionFromLabel(v){
-   if(!data||vote||!v.startsWith('1 '))return v;
-   const i=labels.indexOf(v.slice(2).toLowerCase());
-   return i<0?v:'1 '+(keys[i]==='melon'?'melon slice':keys[i]);
-  }
-  const stem=words(q.question.slice(0,-q.model.length).trim()).replace(/“(1 [^”]+)”/g,(_,v)=>'“'+optionFromLabel(v)+'”').replace(/\b1 go in a box/g,'1 goes in a box');
-  const out={...q,pictures,question:stem,options:q.options.map(option),pictureFeedback:words};
+  const subject=originalPrompt.split('\n')[0].match(/\b(shells?|stars?|coconuts?|plums?|flowers?|stickers?|cups?|flags?|beads?|grapes?|pebbles?|buttons?|coins?|cards?|cherries|crayons?)\b/i);
+  const unit=Number(originalPrompt.match(/stands for (\d+) votes?/i)?.[1]||1);
+  const vote=data&&rows.length===3?unit:0;
+  const pictures=rows.map(([,label,marks])=>({
+   key:data?identify(label):subject?identify(subject[0]):'mango',label,vote,marks:marks.trim()
+  }));
+  if(pictures.some(row=>!row.key))return q;
+  const words=s=>data?s.replace(/Each ■ stands for \d+ votes?\.\s*/i,'')
+   .replace(/longest bar/gi,'most pictures').replace(/\bbar(s?)\b/gi,'row$1')
+   .replace(/\b(?:block|dot)(s?)\b/gi,'picture$1'):
+   s.replace(/\bdots\b/gi,'mangoes').replace(/each dot/gi,'each mango');
+  const stem=q.question.endsWith(q.model)?q.question.slice(0,-q.model.length).trim():q.question;
+  const out={...q,pictures,question:words(stem),pictureFeedback:words};
   if(q.explanation)out.explanation=words(q.explanation);
   return out;
+ }
+ function choice(q,option){
+  const match=q.skill==='UN'&&/^[● ]+$/.test(option)?q.question.match(/shows \d+ (\w+)/i):
+   q.skill==='DR'&&/^■+$/.test(option)?q.question.match(/votes? for (\w+)/i):null;
+  const key=match&&identify(match[1]);
+  return key?[{key,label:'',marks:option}]:null;
+ }
+ function paint(add,g,key){
+  const index=atlas.indexOf(key);
+  if(index>=0){
+   const n=index%16;
+   const cell=add('svg',{width:40,height:40,overflow:'hidden',viewBox:(n%4*100)+' '+(Math.floor(n/4)*100)+' 100 100'},g);
+   add('image',{width:400,height:400,href:'assets/island-'+(index<16?'fruit':'wildlife')+'.webp'},cell);
+  }else if(key==='button'||key==='bead'){
+   add('circle',{cx:20,cy:20,r:17,fill:'#e53e62',stroke:'#982052','stroke-width':2},g);
+   add('path',{d:'M8 17Q12 6 22 8',fill:'none',stroke:'#ffb6ae','stroke-width':4,'stroke-linecap':'round'},g);
+   for(const x of key==='button'?[15,25]:[20])add('circle',{cx:x,cy:21,r:4,fill:'white',stroke:'#ae1640'},g);
+  }else if(icons[key])add('text',{x:20,y:31,'font-size':30,'text-anchor':'middle'},g,icons[key]);
+  else for(const [fill,d] of art[key].slice(1))add('path',{fill,d},g);
+ }
+ // A labelled subject key is separate from the quantities in the problem.
+ function context(host,story){
+  const nouns=String(story).toLowerCase().match(/\b(?:coconuts?|mango(?:es|s)?|bananas?|pineapples?|shells?|flowers?|plums?|limes?|oranges?|guavas?|melons?|apples?|pears?|cherr(?:y|ies)|grapes?|papayas?|yams?|fish|crabs?|turtles?|parrots?|whales?|sharks?|birds?|dogs?|cats?|lizards?|peas?|flutes?|kites?|balls?|bears?|cups?|flags?|crayons?|beads?|buttons?|tickets?|chairs?|ribbons?|stones?|pebbles?|stickers?|pens?|plants?|notebooks?|pencils?|marbles?|books?|rice|beans?|baskets?|boats?|buses|bottles?|cakes?|seeds?|carrots?|tomatoes|pumpkins?|pizzas?|pigs?|goats?|chickens?|rabbits?|butterflies|trees?|bicycles?|cars?)\b/g);
+  const scene=/\bsupermarket\b/i.test(story)?'supermarket':
+   /\b(?:garden|gardener|plants|flowerbed)\b/i.test(story)?'garden':
+   /\b(?:market|vendor|stall|bag of (?:mangoes|limes|coconuts|oranges))\b/i.test(story)?'market':
+   /\b(?:toy shop|bookshop|shopkeeper)\b/i.test(story)?'shop':
+   /\b(?:fisherman|fishing|fishermen)\b/i.test(story)?'fishing':
+   /\b(?:beach|seashore)\b/i.test(story)?'beach':null;
+  if(scene&&!host.classList?.contains('bq')){
+   const banner=document.createElement('img');
+   banner.alt='';banner.loading='lazy';
+   banner.style.cssText='display:block;width:min(100%,520px);aspect-ratio:6/1;object-fit:cover;object-position:top;border-radius:14px;margin:6px auto';
+   banner.onerror=()=>banner.remove();
+   banner.src='assets/scenes/'+scene+'.webp';
+   host.append(banner);host.hidden=false;
+  }
+  if(!nouns)return;
+  const subjects=[...new Set(nouns)];
+  const box=document.createElement('span');
+  box.setAttribute('aria-hidden','true');
+  box.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:8px auto;padding:8px;border-radius:18px;background:linear-gradient(105deg,#cff5ed,#fff1c7);max-width:520px';
+  for(const noun of subjects){
+   const item=document.createElement('span');
+   item.style.cssText='display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:16px;background:white;color:#124c58;font:700 16px system-ui';
+   const key=identify(noun);
+   if(!key)continue;
+   const add=(type,attrs,parent=item,value)=>{
+    const el=document.createElementNS('http://www.w3.org/2000/svg',type);
+    for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+    if(value)el.textContent=value;
+    parent.append(el);return el;
+   };
+   paint(add,add('svg',{width:54,height:54,viewBox:'0 0 40 40',style:'width:54px;height:54px'}),key);
+   item.append(noun);box.append(item);
+  }
+  if(box.childElementCount){host.prepend(box);host.hidden=false;}
  }
  function draw(host,rows){
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -199,13 +258,14 @@ const MQPictures=(()=>{
   svg.setAttribute('style','max-width:100%;height:auto;display:block;margin:auto');
   const alt=[];
   if(rows[0].vote){
+   const legend='1 picture = '+rows[0].vote+(rows[0].vote===1?' vote':' votes');
    svg.setAttribute('viewBox','0 0 '+w+' '+(lines.length*58+34));
-   add('text',{x:w/2,y:lines.length*58+23,'text-anchor':'middle','font-size':17,fill:'#123957'},svg,'1 picture = 1 vote');
-   alt.push('Each picture stands for one vote');
+   add('text',{x:w/2,y:lines.length*58+23,'text-anchor':'middle','font-size':17,fill:'#123957'},svg,legend);
+   alt.push(legend);
   }
   lines.forEach(({key,label,line},i)=>{
    const y=i*58+3;
-   add('rect',{x:1,y,width:w-2,height:54,rx:14,fill:i%2?'#fff5de':'#e6f8f5'});
+   add('rect',{x:1,y,width:w-2,height:54,rx:14,fill:'white',stroke:i%2?'#f5be53':'#68c7bb','stroke-width':2});
    const text=(x,t)=>add('text',{x,y:y+33,'font-family':'system-ui','font-size':16,'font-weight':700,fill:'#123957','text-anchor':'middle'},svg,t);
    if(label)text(left/2,label);
    let x=label?left:Math.round((w-width(line))/2);
@@ -215,7 +275,7 @@ const MQPictures=(()=>{
     else if(/[○□]/.test(c))add('rect',{x:x+3,y:y+10,width:34,height:34,rx:8,fill:'white',stroke:'#42716c','stroke-width':2,'stroke-dasharray':'4 3'});
     else if(c!==' '){
      const g=add('g',{transform:'translate('+x+' '+(y+7)+')','data-picture':key});
-     for(const [fill,d] of art[key].slice(1))add('path',{fill,d},g);
+     paint(add,g,key);
     }
     x+=step(c);
    }
@@ -223,7 +283,7 @@ const MQPictures=(()=>{
   svg.setAttribute('aria-label',alt.join('. '));
   host.append(svg);host.hidden=false;
  }
- return {prepare,draw,student:q=>prepare(infantQuestion(q),q.question)};
+ return {identify,prepare,draw,choice,context,student:q=>prepare({...infantQuestion(q),pictureSource:q.question},q.question)};
 })();
 "use strict";
 // Accessible SVG diagrams drawn from question data; no external images required.
@@ -235,6 +295,7 @@ function renderQuestionVisual(question,target){
   if(!question)return;
   const q=question;
   if(q.pictures)return MQPictures.draw(host,q.pictures);
+  if(!q.coin&&!q.clock&&!q.tiles&&!q.line&&q.question&&!q.options?.some(v=>/^[●■ ]+$/.test(v)))MQPictures.context(host,q.pictureSource||q.question);
   if(q.coin){
     const img=document.createElement('img');img.src='ec/'+q.coin+'c.webp';img.alt='EC coin marked '+q.coin;img.width=100;host.append(img);host.hidden=false;return;
   }

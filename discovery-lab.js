@@ -213,7 +213,7 @@ function addDefs(s) {
  function nextQuestion(){
   const q=questions()[index];if(!q){finish();return;}answered=false;
   $("discoveryTaxonomy").textContent="Question "+(index+1)+" of 10";
-  $("discoveryQuestion").textContent=window.MQC_formatNumberGroups(q.question.split("\n")[0]);renderQuestionVisual(q,$("labModel"));$("discoveryScore").textContent=score+" / "+index+" correct";
+  $("discoveryQuestion").textContent=window.MQC_formatNumberGroups(q.question.split("\n")[0]);renderQuestionVisual(MQPictures.prepare(q),$("labModel"));$("discoveryScore").textContent=score+" / "+index+" correct";
   $("discoveryNext").hidden=true;$("discoveryFeedback").replaceChildren();
   const holder=$("discoveryAnswers");holder.replaceChildren();
   const g=+gradeNow()||0;

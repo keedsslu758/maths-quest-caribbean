@@ -501,7 +501,11 @@ function render() {
     button.type = "button";
     button.className = "answer";
     button.textContent = String.fromCharCode(65 + index) + ". " + option;
-    if(/^[■□]+$/.test(option)){
+    const row=MQPictures.choice(question,option);
+    if(row){
+      button.textContent=String.fromCharCode(65+index)+'. ';
+      MQPictures.draw(button,row);
+    }else if(/^[■□]+$/.test(option)){
       button.textContent=String.fromCharCode(65+index)+'. ';
       const chart=document.createElement('span');button.append(chart);renderQuestionVisual({model:option},chart);
     }

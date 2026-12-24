@@ -222,12 +222,32 @@ window.mountBloom=function(root,owner){
    el.innerHTML='<svg viewBox="0 0 320 140">'+art+'</svg>';
   }
  }
+ function teacherRows(s){
+  const lines=s.trim().split('\n');
+  const chart=lines.map(line=>line.match(/^([a-z]+) +([■●★]+)$/i));
+  if(chart.every(m=>m&&MQPictures.identify(m[1])))return chart.map(([,label,marks])=>({label,key:MQPictures.identify(label),marks:marks.replaceAll('★','●')}));
+  const icons={'🥭':'mango','⭐':'star','🥥':'coconut','🍌':'banana','🟢':'lime','🔴':'cherry'};
+  if(!/^[🥭⭐🥥🍌\s]+$/u.test(s)&&!/^Bananas\n[🍌\s]+Limes\n[🟢\s]+Cherries\n[🔴\s]+$/u.test(s))return;
+  const rows=[];
+  for(const line of lines){
+   const marks=Array.from(line.replace(/\s/g,''));
+   if(!marks.length||!icons[marks[0]])continue;
+   if(!marks.every(c=>c===marks[0]))return;
+   rows.push({key:icons[marks[0]],label:'',marks:'●'.repeat(marks.length)});
+  }
+  if(rows.length)return rows;
+ }
  function tiles(p,q,input){
   const grid=add(p,'div');grid.className='tiles';
   const nodes=q.options.map((value,i)=>{
    const el=add(grid,input?'button':'div');el.className='tile';
    if(!/^[A-Z][.)] /.test(value))add(el,'span',String.fromCharCode(65+i));
-   add(el,'div',value);
+   const group=value.match(/^[A-Z]\. (\d+) coconuts, then (\d+) coconuts below them$/);
+
+   if(group&&group.slice(1).every(n=>Number(n)<=10)){
+    add(el,'span',value[0]);
+    MQPictures.draw(el,group.slice(1).map(n=>({key:'coconut',label:'',marks:'●'.repeat(Number(n))})));
+   }else add(el,'div',value);
    if(input){el.type='button';el.onclick=()=>{input.value=value;sync()}}
    return el;
   });
@@ -281,7 +301,13 @@ window.mountBloom=function(root,owner){
   const inPicture=s.includes('?') && /^(Explain|Show) your answer\.$/.test(q.stem);
   add(p,'strong',q.num+'. '+splitParts(inPicture?s:q.stem));
   showScene(p,q);
-  if(s){
+  const rows=s&&teacherRows(s);
+  if(rows){
+   MQPictures.draw(add(p,'div'),rows);
+  }else if(!q.scene&&!s.startsWith('Class poll')&&!/with counters/i.test(q.stem)&&!q.options?.some(o=>/coconuts, then/.test(o))){
+   MQPictures.context(p,q.stem+' '+s);
+  }
+  if(s&&!rows){
    const panel=add(p,'div');panel.className='bloom-model';
    diagram(panel,s);
    if(s.startsWith('Class poll • Choose one fruit:')){
