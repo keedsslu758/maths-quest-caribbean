@@ -28,10 +28,13 @@ function element(parent,tag,text){
  parent.append(node);
  return node;
 }
-const panel=document.createElement('section');
-$('dashboard').firstElementChild.after(panel);
+const panel=$('teacher-approvals')||document.createElement('section');
+if(!panel.id){
+ panel.id='teacher-approvals';
+ $('dashboard').prepend(panel);
+}else panel.querySelector('[data-loading]')?.remove();
 panel.style.overflowWrap='anywhere';
-element(panel,'h2','Teacher approval management');
+if(!panel.querySelector('h2'))element(panel,'h2','Teacher approval management');
 element(panel,'p','Pending requests appear first. Find an older registration by its full email address. Confirm the applicant is a teacher before approving access.');
 const search=element(panel,'form');
 const teacherEmail=element(element(search,'label','Registered email '),'input');
