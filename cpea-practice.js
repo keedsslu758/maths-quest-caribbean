@@ -90,6 +90,7 @@
   return state.questions.filter(q=>selected(q)&&(strand==="all"||q.strand===strand)&&(year==="all"||String(q.sourceYear)===year)&&(paper==="all"||q.sourceTitle===paper)&&(!keyword||(q.question+" "+q.topic+" "+q.sourceTitle).toLocaleLowerCase().includes(keyword)));
  }
  function progress(n,total){
+  set("cpeaCompletion",n+" completed · "+(total-n)+" remaining · "+Math.round(100*n/total)+"%");
   $("cpeaProgress").style.width=(100*n/total)+"%";
   $("cpeaProgressBar").setAttribute("aria-valuenow",String(Math.round(100*n/total)));
  }
@@ -97,7 +98,7 @@
   const q=state.items[state.pos];if(!q){finish();return;}
   state.answered=false;markLabel();
   $("cpeaQuiz").hidden=false;$("cpeaNext").hidden=true;
-  set("cpeaQuestionMeta","Question "+(state.pos+1)+" of "+state.items.length+" · "+labels[q.strand]+" · "+q.topic+(window.cpeaCandidates?.[q.topic]?" · Topic candidate "+window.cpeaCandidates[q.topic]:" · Standard pending review"));
+  set("cpeaQuestionMeta","Question "+(state.pos+1)+" of "+state.items.length+" · "+labels[q.strand]+" · "+q.topic);
   set("cpeaPrompt",q.question);window.MQBook?.bind($("cpeaPrompt"),q);MQPictures.banner($("cpeaPrompt"),q.question);
   set("cpeaSource",q.sourceTitle+" · Original question "+q.sourceQuestion+(q.adapted?" · Adapted for online practice":""));
   set("cpeaAdaptation",q.adapted?"Adapted question: the source paper used written working, a diagram or a different response format.":"");
