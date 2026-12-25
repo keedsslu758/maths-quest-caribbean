@@ -475,6 +475,12 @@ function selectRound() {
   render();
 }
 
+// On phones, bring the question card to the top so the answers are on screen.
+function showQuestionOnPhone() {
+  if(!window.matchMedia?.('(max-width:540px)').matches)return;
+  requestAnimationFrame(()=>($('question').closest('.question-pair')||$('question')).scrollIntoView({block:'start'}));
+}
+
 function updateProgress(value) {
   $("meterFill").style.width = value + "%";
   $("progressBar").setAttribute("aria-valuenow", String(Math.min(20, Math.max(0, Math.round(value / 5)))));
@@ -676,7 +682,7 @@ function next() {
   if(!canPractise())return;
   if(finished){if(!saved)saveRound();return;}
   if(!locked)return;
-  if(pos < items.length-1){pos+=1;render();return;}
+  if(pos < items.length-1){pos+=1;render();showQuestionOnPhone();return;}
   finished=true;coachSpeak('reset');
   $('topic').textContent='Round complete!';
   $('question').textContent='You have completed all '+items.length+' questions in '+roundTitle()+'.';
@@ -716,7 +722,7 @@ function bindEvents() {
   $('signIn').addEventListener('click',()=>login($('accountRole').value==='teacher'?'teacher':'student'));$('logout').addEventListener('click',logout);$('toolChoice').addEventListener('change',visualTools);$('exportReport').addEventListener('click',exportReport);$('cpeaExportReport').addEventListener('click',exportCpeaReport);visualTools();
   $("substrand").addEventListener("change",event=>{sub=event.target.value;selectRound();});
   $("next").addEventListener("click", next);
-  $("restart").addEventListener("click", selectRound);
+  $("restart").addEventListener("click", ()=>{selectRound();showQuestionOnPhone();});
   $("grade").addEventListener("change", (event) => {
     grade = event.target.value; sub=""; refreshTopics();
     selectRound();
@@ -728,6 +734,7 @@ function bindEvents() {
       button.classList.add("active");
       strand = button.dataset.strand; sub=""; refreshTopics();
       selectRound();
+      showQuestionOnPhone();
     });
   });
   $("gameMode").addEventListener("click", () => setMode("game"));

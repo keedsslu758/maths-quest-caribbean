@@ -80,3 +80,17 @@ body:has(.mq-card) .mq-avatar-coach{position:static!important;justify-content:fl
 .mq-tags b{background:#fff0be;border-color:#9f5409;padding:12px 10px}
 .mq-zoom .mq-hundred{width:min(100%,500px)}
 .mq-zoom .mq-diagram svg{max-height:65vh!important}
+body .mq-card .mq-tools .mq-more{display:none}
+@media(max-width:540px){
+ body .mq-tabs{position:static}
+ .question-pair.mq-card{padding:8px;scroll-margin-top:4px}
+ .mq-card .mq-head{margin-bottom:4px;gap:2px 8px;font-size:.9rem}
+ .mq-card .mq-head progress{height:6px}
+ .mq-card .mq-tools{margin:4px 0}
+ body .mq-card .mq-tools .mq-more{display:inline-block}
+ .mq-card .mq-tools:not(.mq-open) .mq-extra{display:none}
+ body .mq-card .mq-stem:is(#question,#basicPrompt,#cpeaPrompt,#advQuestion,#discoveryQuestion,.mq-stem){margin:4px auto!important;line-height:1.3}
+ .mq-card .mq-hint{margin:4px 0}
+ .mq-card .mq-grid:not([hidden]){gap:8px;margin:6px auto}
+ body .mq-card .mq-grid button{min-height:52px;padding:8px 12px}
+}

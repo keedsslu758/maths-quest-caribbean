@@ -794,6 +794,13 @@ function decorate(p){
   b.setAttribute('aria-label',symbol==='A+'?'Larger text':'Smaller text');
  }
  pad(card,tools);
+ // Phones show only Read aloud; the other tools open from "More".
+ const read=[...tools.children].find(b=>b.textContent.includes('Read aloud'));
+ if(read){
+  for(const b of tools.children)if(b!==read)b.classList.add('mq-extra');
+  const more=button(tools,'More',()=>{const open=tools.classList.toggle('mq-open');more.setAttribute('aria-expanded',String(open));more.textContent=open?'Less':'More'});
+  more.className='mq-more';more.setAttribute('aria-expanded','false');
+ }
  if((answers||teacher)&&grid?.children.length&&grid.parentElement===card){const hint=add(card,'p','mq-hint','Choose the correct answer.');grid.before(hint)}
 }
 function refresh(p){
