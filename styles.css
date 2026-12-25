@@ -477,3 +477,17 @@ main{max-width:1120px}
 #journeyStops [data-milestone="8"]{--island:url(assets/scenes/beach.webp)}
 #journeyStops [data-milestone="10"]{--island:url(assets/scenes/fair.webp)}
 @media(max-width:600px){#maMenu{grid-template-columns:1fr 1fr}#maMenu button{font-size:.88rem}}
+
+/* Island adventure maps */
+.strand .strand-picture{height:auto;aspect-ratio:1;background-size:cover;background-position:center}
+.strand .strand-emblem{display:none}
+.strand .strand-picture.picture-number{background-image:url(assets/islands/st-lucia.webp);background-position:center}
+.strand .strand-picture.picture-measurement{background-image:url(assets/islands/dominica.webp);background-position:center}
+.strand .strand-picture.picture-geometry{background-image:url(assets/islands/st-vincent.webp);background-position:center}
+.strand .strand-picture.picture-data{background-image:url(assets/islands/grenada.webp);background-position:center}
+#journeyStops .journey-island:before{aspect-ratio:1}
+#journeyStops [data-milestone="0"]{--island:url(assets/islands/st-lucia.webp)}
+#journeyStops [data-milestone="1"]{--island:url(assets/islands/dominica.webp)}
+#journeyStops [data-milestone="3"]{--island:url(assets/islands/grenada.webp)}
+#journeyStops [data-milestone="5"]{--island:url(assets/islands/st-vincent.webp)}
+.strand .strand-picture{width:100%;margin:0 0 4px}
