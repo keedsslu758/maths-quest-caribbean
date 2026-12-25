@@ -1,10 +1,13 @@
 const env=(s:string)=>Deno.env.get(s)||''
 const base=env('SUPABASE_URL'),key=env('SUPABASE_SERVICE_ROLE_KEY')
-const origin='https://keedsslu758.github.io'
-const headers={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Vary':'Origin','Access-Control-Allow-Headers':'authorization, apikey, content-type'}
+// Extra site addresses come from the MQC_SITE_ORIGINS secret (comma-separated, no trailing slash).
+const origins=['https://keedsslu758.github.io',...(Deno.env.get('MQC_SITE_ORIGINS')||'').split(',').map(s=>s.trim()).filter(Boolean)]
+const cors={'Access-Control-Allow-Methods':'POST, OPTIONS','Vary':'Origin','Access-Control-Allow-Headers':'authorization, apikey, content-type'}
 Deno.serve(async req=>{
+ const from=req.headers.get('origin')
+ const headers={...cors,'Access-Control-Allow-Origin':from&&origins.includes(from)?from:origins[0]}
  const reply=(message:string,status=400)=>Response.json({message},{status,headers})
- if(req.headers.has('origin')&&req.headers.get('origin')!==origin)return reply('Origin unavailable.',403)
+ if(from!==null&&!origins.includes(from))return reply('Origin unavailable.',403)
  if(req.method==='OPTIONS')return new Response('ok',{headers})
  if(req.method!=='POST')return reply('POST required',405)
  try{
