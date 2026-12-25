@@ -73,6 +73,7 @@
   }
   const totals=new Map();
   for(const item of [...bank,...focused])for(const [mode,q] of [['game',item],['test',item.alternate]]){
+   if(!q)continue;
    const k=[mode,q.grade,q.strand,q.substrand||'',q.bloomLevel].join('/');
    totals.set(k,(totals.get(k)||0)+1)
   }

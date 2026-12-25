@@ -236,9 +236,11 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
   state.loading=true;set("cpeaStatus","Checking CPEA Practice access…");
   try{
    const pilot=await MQC_API.cpeaPilotEnabled();
+   if(typeof pilot!=='boolean')throw Error('Access status unavailable.');
    showAccessMode(pilot);
+   set('pilotNotice',pilot?'Free CPEA practice ends 1 January 2027 at midnight, Saint Lucia time. Use test accounts and made-up names.':'CPEA Practice requires membership.');
    const entitled=await MQC_API.cpeaEntitled();
-   if(!entitled){set("cpeaStatus","The free pilot has ended. Sign in with a verified active subscription to continue.");return;}
+   if(!entitled){set("cpeaStatus","Access is unavailable for this account. Check your membership or contact your teacher.");return;}
    const questions=await MQC_API.cpeaQuestions();
    if(!Array.isArray(questions)||!questions.length)throw Error("No questions available.");
    if(!questions.every(q=>labels[q.strand]&&Array.isArray(q.options)&&(q.options.length===3||q.options.length===4)&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length))throw Error("Invalid question data.");
@@ -254,7 +256,11 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
     const o=document.createElement("option");o.value=String(y);o.textContent=Number(y)===0?"Undated paper":String(y);$("cpeaYear").append(o);
    });
    prepare();controls(true);start();
-  }catch(error){set("cpeaStatus","CPEA Practice is unavailable: "+error.message);}
+   }catch(error){
+   set('cpeaStatus','Could not load CPEA Practice. Check your connection. ');
+   const retry=document.createElement('button');retry.textContent='Retry access';retry.onclick=refresh;
+   $('cpeaStatus').append(retry);
+  }
   finally{state.loading=false;}
  }
  function init(){

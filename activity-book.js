@@ -748,9 +748,9 @@ function decorate(p){
  const head=add(card,'div','mq-head');card.prepend(head);
  add(head,'span','',formal?'Formal assessment':p.dataset.topic||({question:by('topic')?.textContent,basicPrompt:'Basic Math Skills',advQuestion:by('advTopic')?.textContent,cpeaPrompt:'CPEA Practice',discoveryQuestion:'Discovery Lab'})[p.id]||(teacher?'Teacher assignment':'Learning journey'));
  const count=(p.dataset.position||info).match(/(\d+)\s*(?:of|\/)\s*(\d+)/i);
- if(count&&+count[2]){
-  const percent=Math.round(100*count[1]/count[2]);
-  add(head,'span','',count[1]+' of '+count[2]+' · '+percent+'%');
+ if(p.id!=='question'&&count&&+count[2]){
+
+  add(head,'span','',count[1]+' of '+count[2]);
   const meter=add(head,'progress');meter.max=+count[2];meter.value=+count[1];meter.setAttribute('aria-label','Question position');
  }
  if(data.length>72&&p.childElementCount===0){
@@ -801,7 +801,8 @@ function decorate(p){
   const more=button(tools,'More',()=>{const open=tools.classList.toggle('mq-open');more.setAttribute('aria-expanded',String(open));more.textContent=open?'Less':'More'});
   more.className='mq-more';more.setAttribute('aria-expanded','false');
  }
- if((answers||teacher)&&grid?.children.length&&grid.parentElement===card){const hint=add(card,'p','mq-hint','Choose the correct answer.');grid.before(hint)}
+ if((answers||teacher)&&grid?.children.length&&grid.parentElement===card){const band=p.closest('[data-band]')?.dataset.band;
+  const hint=add(card,'p','mq-hint',p.id!=='question'?'Choose the correct answer.':band==='early'?'Tap your answer.':band==='middle'?'Choose an answer. Check your work.':'Check your reasoning before choosing.');grid.before(hint)}
 }
 function refresh(p){
  const card=p.closest('.question-pair')||p.parentElement;

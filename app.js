@@ -317,7 +317,7 @@ async function dashboard(){
         if(tr.children.length===2){
           const group=x.grade+':'+x.strand+':'+(x.substrand||'all');
           const note=document.createElement('small');note.style.display='block';
-          note.textContent=x.standard||window.mqCodes?.[group]||(x.points!=null?x.points+' points':'');
+          note.textContent=x.standard ? "Curriculum reference (pending review) · "+x.standard : window.mqCodes?.[group]||(x.points!=null?x.points+' points':'');
           td.append(note);
         }tr.append(td);
       }tbody.append(tr);
@@ -400,36 +400,48 @@ async function saveRound(){
   }finally{saving=false;}
 }
 
-async function init() {
-  try {
-    const load=async name=>{
-      const res=await fetch('data/'+name+'.json?v=review4',{cache:'no-cache'});
-      if(!res.ok)throw Error('Could not load '+name);
-      return res.json();
-    };
-    const [whole,parts,wholeB,partsB]=await Promise.all(
-      ['question-bank','substrand-bank','question-bank-b','substrand-bank-b'].map(load));
-    function pair(a,b){
-      const base=decorateQuestions(a.questions),alt=decorateQuestions(b.questions);
-      if(base.length!==alt.length)throw Error('Incomplete second form');
-      return base.map((q,i)=>{
-        const next=alt[i];
-        if(q.qid!==next.qid||'answer' in next||'explanation' in b.questions[i])
-          throw Error('Mismatched forms at '+q.qid);
-        return {...q,alternate:next};
-      });
-    }
-    bank=pair(whole,wholeB);focused=pair(parts,partsB);
-    groups=parts.groups;refreshTopics();
-    selectRound();
-  } catch (error) {
-    $("question").textContent = "We could not load the question bank. Please check your connection and refresh the page.";
-    $("feedback").textContent = "Loading error: " + error.message;
-    $("next").disabled = true;
-    console.error(error);
-  }
+const loadedBanks=new Map();
+let loadingBanks=false;
+async function init(){
+ if(loadingBanks)return;
+ loadingBanks=true;
+ const status=$('bankStatus');
+ status.textContent='Loading practice…';
+ async function load(name){
+  if(loadedBanks.has(name))return loadedBanks.get(name);
+  const response=await fetch('data/'+name+'.json?v=review4',{cache:'no-cache',signal:AbortSignal.timeout?.(18000)});
+  if(!response.ok)throw Error(name);
+  const data=await response.json();
+  if(!Array.isArray(data.questions)||!data.questions.length||data.questions.length!==data.questionCount)throw Error(name);
+  if(name==='substrand-bank'&&!data.groups)throw Error(name);
+  const questions=decorateQuestions(data.questions);
+  const formal=name.endsWith('-b');
+  if(questions.some(q=>!q.question||!Array.isArray(q.options)||!q.options.length||
+    (formal?('answer' in q||'explanation' in q):!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.options.length)))throw Error(name);
+  const result={questions,groups:data.groups};
+  loadedBanks.set(name,result);
+  return result;
+ }
+ async function pair(name){
+  const [a,b]=await Promise.allSettled([load(name),load(name+'-b')]);
+  if(a.status==='rejected')throw a.reason;
+  const base=a.value.questions,alt=b.value?.questions;
+  const paired=alt&&base.length===alt.length&&base.every((q,i)=>q.qid===alt[i].qid&&q.standard===alt[i].standard&&q.bloomLevel===alt[i].bloomLevel);
+  const rows=paired?base.map((q,i)=>({...q,alternate:alt[i]})):base;
+  if(name==='question-bank')bank=rows;
+  else{focused=rows;groups=a.value.groups;refreshTopics()}
+  if(!items.length&&Boolean(sub)===(name==='substrand-bank'))selectRound();
+  if(!paired){loadedBanks.delete(name+'-b');throw Error(name+'-b')}
+ }
+ const results=await Promise.allSettled([pair('question-bank'),pair('substrand-bank')]);
+ loadingBanks=false;
+ const missing=['whole strand','sub-strands'].filter((_,i)=>results[i].status==='rejected');
+ status.replaceChildren();
+ if(missing.length){
+  status.textContent='Some rounds unavailable ('+missing.join(', ')+'). ';
+  const retry=document.createElement('button');retry.textContent='Retry loading';retry.onclick=init;status.append(retry);
+ }
 }
-
 function gradeCode(value) {
   return value === "Kindergarten" ? "K" : value.replace("Grade ", "");
 }
@@ -444,7 +456,13 @@ function selectRound() {
     }).catch(()=>{});
   }
   applyGameBackground();
-  if (!bank.length) return;
+  const source=sub?focused:bank;
+  if(!source.length||(mode==='test'&&!source[0].alternate)){
+    items=[];locked=true;
+    $('question').textContent=mode==='test'?'Formal practice is not ready.':'Waiting for practice questions…';
+    for(const id of ['answers','questionVisual','feedback','explain','qMeta','topic','standardCode'])$(id).replaceChildren();
+    $('next').disabled=true;updateProgress(0);return;
+  }
   const code = gradeCode(grade);
   items = (sub ? focused : bank).filter((question) => question.grade === code && question.strand === strand && (!sub || question.substrand === sub));
   items=MQPractice.shuffled(items).map(pair=>{
@@ -457,6 +475,7 @@ function selectRound() {
   });
   pos = 0;
   score = 0;
+  reviewTopics.clear();
   correctCount=0;answersSelected=[];saved=false;saving=false;
   finished = false;
   $("scoreUnit").textContent = mode === "game" ? "stars" : "points";
@@ -483,7 +502,10 @@ function showQuestionOnPhone() {
 
 function updateProgress(value) {
   $("meterFill").style.width = value + "%";
-  $("progressBar").setAttribute("aria-valuenow", String(Math.min(20, Math.max(0, Math.round(value / 5)))));
+  const total=items.length,done=Math.round(total*value/100);
+  $('progressBar').setAttribute('aria-valuemax',String(total||1));
+  $('progressBar').setAttribute('aria-valuenow',String(done));
+  $('roundSummary').textContent=total?done+' completed · '+(total-done)+' remaining · '+Math.round(value)+'%':'';
 }
 
 function render() {
@@ -492,6 +514,8 @@ function render() {
   if (!question) return;
   locked = false;
   finished = false;
+  const level=Number(gradeCode(grade))||0;
+  document.querySelector('.practice-panel').dataset.band=level<=2?'early':level<=4?'middle':'upper';
   $("strandTitle").textContent = roundTitle();
   $("modeKicker").textContent = mode === "game" ? "GAME PRACTICE" : "FORMAL PRACTICE";
   applyGameBackground();
@@ -510,7 +534,7 @@ function render() {
   $("feedback").textContent = "";
   $("feedback").className = "feedback";
   $("explain").textContent = "";
-  $("standardCode").textContent = question.standard + " · " + question.standardText;
+  $("standardCode").textContent = "";
   $("next").disabled = true;
   $("next").textContent = pos === items.length - 1 ? "Finish round →" : "Next question →";
 
@@ -553,6 +577,7 @@ const coachLessons={
  UA:['Compare the opening with a square corner.','∟ 90°    ·    two right angles make 180°','Find right angles on a book.'],
  MA:['For area count square units. For perimeter trace the edge.','□□□\n□□□\n2 rows × 3 squares = 6 square units','Cover a rectangle with equal squares.']
 };
+const reviewTopics=new Map();
 let coachMisses=0,coachSeries=new Map(),coachAwards=new Set(),formalReminder=false;
 function coachSpeak(type,message){
  window.dispatchEvent(new CustomEvent('mq:avatar-react',{detail:{source:'app.js',type,message}}));
@@ -584,8 +609,50 @@ function coachResult(q,right){
  coachAwards.add(key);
  return '🏅 '+q.topic+' badge! Three different first-try successes. Challenge yourself to explain another way to solve the next question.';
 }
+function hundredths(q){
+ const m=q.question.match(/^Which decimal means (\d+) hundredths\?/);
+ if(!m||+m[1]>=100||Number(q.options[q.answer])!==+m[1]/100)return null;
+ return +m[1];
+}
+function workedSteps(q){
+ const h=hundredths(q);
+ if(h!==null)return h+' hundredths = '+h+'/100 = '+(h/100).toFixed(2)+'. The first digit after the decimal point shows '+Math.floor(h/10)+' tenths. The next shows '+h%10+' hundredths.';
+ const trip=q.question.match(/morning bus timetable shows (\d+):(\d+) to (\d+):(\d+)/);
+ if(trip){
+  const first=60-Number(trip[2]),last=Number(trip[4]);
+  if(+trip[3]===+trip[1]+1&&first+last===Number(q.options[q.answer]))
+   return 'Count '+first+' minutes to '+trip[3]+':00, then '+last+' more minutes. '+first+' + '+last+' = '+(first+last)+' minutes.';
+ }
+
+ const fallback=q.explanation||'';
+ const num=s=>Number(String(s).replaceAll(' ',''));
+ const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+ if(/breaks the equal-step rule/i.test(q.question)){
+  const a=String(q.model||'').trim().split(/\s{2,}/).map(num);
+  const step=a[1]-a[0],target=a[1]+step;
+  if(a.length===5&&step>0&&a[2]===num(q.options[q.answer])&&a[2]!==target&&a[3]===target+step&&a[4]===target+2*step){
+   return 'Add '+fmt(step)+' each time. '+fmt(a[1])+' + '+fmt(step)+' = '+fmt(target)+', so replace '+fmt(a[2])+' with '+fmt(target)+'. Check the pattern: '+a.map((v,i)=>fmt(i===2?target:v)).join(' → ')+'.';
+  }
+ }
+ const m=q.question.match(/^(\d+)\s*\+\s*(\d+)\s*=\s*\?/);
+ if(m){
+  const a=+m[1],b=+m[2],ones=a%10+b%10;
+  if(ones>=10&&a+b===num(q.options[q.answer])&&a<100&&b<100)
+   return 'Add the ones: '+a%10+' + '+b%10+' = '+ones+'. Exchange 10 ones for 1 ten. Add the tens: '+Math.floor(a/10)+' + '+Math.floor(b/10)+' + 1 = '+Math.floor((a+b)/10)+'. The sum is '+(a+b)+'.';
+ }
+ return fallback;
+}
 function coachTry(q,index){
- const [hint,example,foundation]=coachHint(q);
+ let [hint,example,foundation]=coachHint(q);
+ const h=hundredths(q);
+ if(h!==null){
+  hint=Number(q.options[index])===h/10?'Check the place value. Are you counting tenths or hundredths?':'Check both digits after the decimal point. Count the hundredths again.';
+  example='7 hundredths = 7/100 = 0.07. One tenth is 0.10.';
+ }
+ if(/breaks the equal-step rule/i.test(q.question)){
+  hint='Find the change from the first number to the second. Use that same change for the next number.';
+  example='In 2, 5, 9, 11 the step is +3. Replace 9 with 8 because 5 + 3 = 8.';
+ }
  coachMisses++;
  const step=coachMisses;
  const message=step===1?hint:step===2?'Look at this example, then try again.':'Let’s work through it. '+foundation;
@@ -611,7 +678,7 @@ function coachTry(q,index){
 function coachSolve(q){
  locked=true;
  [...$('answers').children].forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add('correct')});
- $('explain').textContent=q.explanation||'';
+ $('explain').textContent=workedSteps(q);
  window.MQBook?.solution($('explain'),q);
  $('next').disabled=false;
  updateProgress((pos+1)/items.length*100);
@@ -660,6 +727,10 @@ function answer(selectedIndex) {
   }
   const correct = selectedIndex === question.answer;
   const first=coachMisses===0;
+  if(first&&!correct){
+    const topic=question.topic;
+    reviewTopics.set(topic,(reviewTopics.get(topic)||0)+1);
+  }
   if(first)window.MQPath?.mark(question.qid,correct);
   const award=first?coachResult(question,correct):'';
   if(!correct){coachTry(question,selectedIndex);return}
@@ -673,7 +744,7 @@ function answer(selectedIndex) {
   $('points').textContent=String(score);
   $('feedback').textContent=message;
   $('feedback').className='feedback good';
-  $('explain').textContent=question.explanation||'';
+  $('explain').textContent=workedSteps(question);
   $("next").disabled = false;
   updateProgress(((pos + 1) / items.length) * 100);
 }
@@ -694,6 +765,10 @@ function next() {
   $('standardCode').textContent='Preparing submission...';
   $('next').disabled=true;$('next').textContent='Round completed';
   updateProgress(100);
+  if(mode==='game'){
+    const review=[...reviewTopics].filter(([,misses])=>misses>=2).sort((a,b)=>b[1]-a[1]);
+    if(review.length)$('roundSummary').textContent+=' · Try more practice in '+review[0][0]+' ('+review[0][1]+' first answers to revisit).';
+  }
   if(!profile){$('feedback').textContent=correctCount+' of '+items.length+' correct.';$('explain').textContent='Guest round complete.';$('standardCode').textContent='Guest scores stay on this page.';return}
   saveRound();
 }
