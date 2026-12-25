@@ -10,12 +10,12 @@
  const code=q=>window.cpeaCandidates?.[q.topic]||"Unassigned";
  function historyText(){
    set("examHistory",record.marks.length+" bookmarks · Revisit: "+(record.weak.join(", ")||"none yet")+" · Latest first: "+(record.scores.join(" | ")||"no completed rounds"));
-   try{(MQC_API.hasSession()?localStorage:sessionStorage).setItem(key,JSON.stringify(record));}catch{}
+   try{((profile&&MQC_API.hasSession())?localStorage:sessionStorage).setItem(key,JSON.stringify(record));}catch{}
  }
  function prepare(){
-   key="mqc-exam-"+(MQC_API.hasSession()?MQC_API.accountId()||crypto.randomUUID():"guest");
+   key="mqc-exam-"+((profile&&MQC_API.hasSession())?MQC_API.accountId()||crypto.randomUUID():"guest");
    record={marks:[],weak:[],scores:[]};
-   try{record=JSON.parse((MQC_API.hasSession()?localStorage:sessionStorage).getItem(key))||record;}catch{}
+   try{record=JSON.parse(((profile&&MQC_API.hasSession())?localStorage:sessionStorage).getItem(key))||record;}catch{}
    historyText();
    for(const [id,values] of [["examTopic",state.questions.map(q=>q.topic)],["examCode",state.questions.map(code)]]){
      $(id).replaceChildren(new Option("All",""));
@@ -116,6 +116,7 @@
  }
  function choose(choice){
   if(completed)return;
+  if(Date.now()>=validUntil){recheck(false);return;}
   if(deadline&&Date.now()>=deadline){tick();return;}
   if(state.answered||state.submitting||!state.paid)return;
   const q=state.items[state.pos],correct=choice===q.answer;
@@ -139,7 +140,7 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
   box.append(verdict,explanation);
   set("cpeaScore",state.correct+" / "+(state.pos+1)+" correct");
   progress(state.pos+1,state.items.length);
-  $("cpeaNext").hidden=false;$("cpeaNext").textContent=state.pos===state.items.length-1?"Save and view results":"Next question";
+  $("cpeaNext").hidden=false;$("cpeaNext").textContent=state.pos===state.items.length-1?(profile?"Save and view results":"View results"):"Next question";
  }
  async function finish(){
   if(state.submitting||!state.answers.length)return;
@@ -147,7 +148,7 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
   $("examTools").hidden=true;progress(state.items.length,state.items.length);
   state.answers[0].mode=mode;
   state.submitting=true;$("cpeaNext").hidden=true;controls(false);
-  if(!MQC_API.hasSession()){
+  if(!(profile&&MQC_API.hasSession())){
    // Free guest pilot: feedback and results remain local to this browser session.
    $("cpeaChoices").replaceChildren();$("cpeaFeedback").replaceChildren();
    if(typeof renderCpeaIllustration==="function")renderCpeaIllustration(null,$("cpeaFigure"));
@@ -160,23 +161,26 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
    review();state.submitting=false;controls(state.paid);
    return;
   }
+  const savingGeneration=generation;
   set("cpeaStatus","Verifying and saving your CPEA Practice score securely…");
   try{
    const result=await MQC_API.cpeaSubmit(state.strand,state.answers);
+   if(generation!==savingGeneration)return;
    $("cpeaChoices").replaceChildren();$("cpeaFeedback").replaceChildren();
    if(typeof renderCpeaIllustration==="function")renderCpeaIllustration(null,$("cpeaFigure"));
    set("cpeaQuestionMeta","CPEA Practice · Round complete");
    MQPictures.banner($("cpeaPrompt"),"");set("cpeaPrompt","Practice round complete!");
-   set("cpeaSource","Your results have been securely saved. Your teacher can view them in the class dashboard.");
+   set("cpeaSource","Your results have been saved.");
    set("cpeaAdaptation","");
    set("cpeaScore",result.correct+" / "+result.total+" correct · "+result.percent+"%");
    set("cpeaStatus","Saved successfully. Select Start new practice round to continue.");
    review();
    window.MQC_CPEA.onSaved?.().catch(console.warn);
   }catch(error){
+   if(generation!==savingGeneration)return;
    set("cpeaStatus","Could not save your results: "+error.message+". Select Retry save.");
    $("cpeaNext").hidden=false;$("cpeaNext").textContent="Retry save";
-  }finally{state.submitting=false;controls(state.paid);}
+  }finally{if(generation===savingGeneration){state.submitting=false;controls(state.paid);if(Date.now()>=validUntil)recheck(false)}}
  }
  function start(){
   if(!state.paid){set("cpeaStatus","CPEA Practice is unavailable until pilot or paid access is enabled.");return;}
@@ -208,21 +212,30 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
   set("cpeaStatus",list.length+" matching questions · "+state.items.length+" selected for this round.");
   render();
  }
- function showAccessMode(isPilot){
-  const price=$("annualPricing");
-  if(price)price.hidden=isPilot;
+ function showAccessMode(info){
+  const isPilot=info.pilot;
+  renderMembership(info);
+  const message=isPilot?(info.cutoff?'Free CPEA practice ends '+membershipDate(info.cutoff)+'.':'Free CPEA pilot access is available.'):'CPEA Practice requires membership. Guest Math Adventure and Basic Math Skills remain free.';
+  set('pilotNotice',message);
+  set('membershipNotice',message);
   const badge=$("cpeaAccessBadge");
-  if(badge)badge.textContent=isPilot?"Free pilot access":"Paid membership";
+  if(badge)badge.textContent=isPilot?"Free pilot access":info.allowed?"Membership active":"Membership required";
   const intro=$("cpeaAccessIntro");
   if(intro)intro.textContent=isPilot
    ? "CPEA Practice is open to everyone free of charge during the pilot test. No payment or sign-in is required to practise. Sign in to save completed scores and allow teachers to monitor progress. Questions are grouped by the four OECS math strands. Click A–C or A–D to answer."
    : "CPEA Practice requires an active, verified Student, Teacher or School subscription. Sign in to access the questions and save results; click A–C or A–D to answer.";
   const foot=$("cpeaAccessFootnote");
   if(foot)foot.textContent=isPilot
-   ? "Visitors can practise without registering; guest scores are not saved. Signed-in students’ scores are saved and visible to their class teacher. Every teacher account is limited to 35 enrolled students."
+   ? "Visitors can practise without registering; guest scores are not saved. Class students can share saved scores with their teacher. Every teacher account is limited to 35 enrolled students."
    : "CPEA Practice requires a verified subscription. Scores from completed signed-in assessments are saved for the student's teacher. Each teacher account is limited to 35 enrolled students.";
  }
+ let generation=0,alarm,validUntil=0,lastCheck=0;
  function reset(){
+  generation++;clearTimeout(alarm);state.loading=false;
+  $('annualPricing').hidden=true;
+  $('plans').replaceChildren();$('paymentButtons').replaceChildren();
+  set('paymentStatus','');set('pilotNotice','');set('membershipNotice','');
+  set('cpeaAccessBadge','Checking access…');set('cpeaAccessIntro','');set('cpeaAccessFootnote','');
   clearInterval(timer);deadline=0;completed=true;
   $("examTools").hidden=true;$("examReview").replaceChildren();set("examHistory","");
   $("examMode").value="practice";$("examList").value="";
@@ -231,18 +244,56 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
   if($("cpeaFigure"))$("cpeaFigure").hidden=true;
   set("cpeaStatus","Checking CPEA Practice availability…");
  }
- async function refresh(){
-  if(state.loading)return;
+ async function snapshot(){
+  const info=await MQC_API.membershipSnapshot(Boolean(profile));
+  if(typeof info?.pilot!=='boolean'||typeof info.allowed!=='boolean'||!Array.isArray(info.plans)||
+     !Number.isFinite(Date.parse(info.now))||(info.pilot&&!info.allowed))throw Error('Invalid access response');
+  return info;
+ }
+ function schedule(info){
+  clearTimeout(alarm);
+  lastCheck=Date.now();
+  const end=info.pilot?info.cutoff:info.directUntil;
+  validUntil=end?lastCheck+Date.parse(end)-Date.parse(info.now):Infinity;
+  alarm=setTimeout(()=>recheck(false),Math.max(250,Math.min(300000,validUntil-lastCheck)));
+ }
+ async function recheck(begin){
+  if(state.loading||state.submitting){
+   clearTimeout(alarm);alarm=setTimeout(()=>recheck(false),1000);return;
+  }
+  const id=generation;
+  state.loading=true;
+  if(begin)$('cpeaStart').disabled=true;
+  try{
+   const info=await snapshot();
+   if(id!==generation)return;
+   if(!info.allowed||!state.paid)return refresh(info);
+   schedule(info);showAccessMode(info);
+   if(begin)start();
+   else if($('cpeaStatus').textContent.startsWith('Access check interrupted'))set('cpeaStatus','Access confirmed. Continue your round.');
+  }catch{
+   if(id!==generation)return;
+   if(Date.now()>=validUntil)return refresh();
+   set('cpeaStatus','Access check interrupted. Reconnect and retry.');
+   clearTimeout(alarm);alarm=setTimeout(()=>recheck(false),30000);
+  }finally{
+   if(id===generation){state.loading=false;if(begin)$('cpeaStart').disabled=!state.paid;}
+  }
+ }
+ async function refresh(known){
   reset();
+  const id=generation;
   state.loading=true;set("cpeaStatus","Checking CPEA Practice access…");
   try{
-   const pilot=await MQC_API.cpeaPilotEnabled();
-   if(typeof pilot!=='boolean')throw Error('Access status unavailable.');
-   showAccessMode(pilot);
-   set('pilotNotice',pilot?'Free CPEA practice ends 1 January 2027 at midnight, Saint Lucia time. Use test accounts and made-up names.':'CPEA Practice requires membership.');
-   const entitled=await MQC_API.cpeaEntitled();
-   if(!entitled){set("cpeaStatus","Access is unavailable for this account. Check your membership or contact your teacher.");return;}
-   const questions=await MQC_API.cpeaQuestions();
+   const info=Array.isArray(known?.plans)?known:await snapshot();
+   if(id!==generation)return;
+   showAccessMode(info);schedule(info);
+   if(!info.allowed){
+    set('cpeaStatus',!profile?'Sign in with an active membership to start CPEA Practice.':profile.role==='student'&&!profile.standalone?'Ask your teacher to check class membership.':'Choose a membership to start or renew CPEA Practice.');
+    return;
+   }
+   const questions=await MQC_API.cpeaQuestions(Boolean(profile));
+   if(id!==generation)return;
    if(!Array.isArray(questions)||!questions.length)throw Error("No questions available.");
    if(!questions.every(q=>labels[q.strand]&&Array.isArray(q.options)&&(q.options.length===3||q.options.length===4)&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length))throw Error("Invalid question data.");
    state.questions=questions.map(window.MQC_formatQuestion);state.paid=true;
@@ -258,16 +309,23 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
    });
    prepare();controls(true);start();
    }catch(error){
+   if(id!==generation)return;
+   state.paid=false;controls(false);
+   set('cpeaAccessBadge','Access check unavailable');
    set('cpeaStatus','Could not load CPEA Practice. Check your connection. ');
    const retry=document.createElement('button');retry.textContent='Retry access';retry.onclick=refresh;
    $('cpeaStatus').append(retry);
   }
-  finally{state.loading=false;}
+  finally{if(id===generation)state.loading=false;}
  }
  function init(){
   if(!$("cpeaPractice"))return;
   examInit();window.MQC_CPEA={refresh,reset,onSaved:async()=>{if(typeof dashboard==="function"&&typeof profile!=="undefined"&&profile)await dashboard();}};
-  $("cpeaStart").addEventListener("click",start);
+  $("cpeaStart").addEventListener("click",()=>recheck(true));
+  document.addEventListener('visibilitychange',()=>{
+   if(!document.hidden&&(Date.now()>=validUntil||Date.now()-lastCheck>60000))recheck(false);
+  });
+  window.addEventListener('online',()=>recheck(false));
   $("cpeaNext").addEventListener("click",()=>{if(completed){if(!$("cpeaNext").hidden)finish();return;}if(!state.answered)return;if(state.pos===state.items.length-1)finish();else{state.pos++;render();}});
   for(const id of ["examTopic","examCode","examList","cpeaStrand","cpeaYear","cpeaPaper","cpeaLength","cpeaSearch"]){
    $(id).addEventListener(id==="cpeaSearch"?"input":"change",()=>{

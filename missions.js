@@ -103,15 +103,21 @@ async function checkout(plan){
  const owner=profile,status=node('paymentStatus'),box=node('paymentButtons');
  box.replaceChildren();
  if(!owner){status.textContent='Sign in first.';return}
+ try{
+  const access=await MQC_API.membershipSnapshot(true);
+  if(profile!==owner)return;
+  if(access.pilot||access.allowed||access.directUntil){await window.MQC_CPEA.refresh();return}
+ }catch{status.textContent='Could not verify membership. Please try again.';return}
  const key='mqc-order-'+owner.id+'-'+plan;
  const call=(action,order)=>{if(profile!==owner)throw Error('Please sign in again.');return MQC_API.checkout({action,order,plan})};
  async function verify(order){
  localStorage.setItem(key,order);
  try{
  const result=await call('capture',order);
+ if(profile!==owner)return;
  localStorage.removeItem(key);box.replaceChildren();status.textContent=result.message;
  await window.MQC_CPEA?.refresh()
- }catch(e){status.textContent=e.message+' · Order '+order;box.replaceChildren();button('paymentButtons','Retry verification',()=>verify(order))}
+ }catch(e){if(profile!==owner)return;status.textContent=e.message+' · Order '+order;box.replaceChildren();button('paymentButtons','Retry verification',()=>verify(order))}
  }
  const pending=localStorage.getItem(key);
  if(pending){button('paymentButtons','Verify previous order',()=>verify(pending));return}
@@ -127,7 +133,34 @@ async function checkout(plan){
  await window.paypal.Buttons({createOrder:async()=>(await call('create')).id,onApprove:data=>verify(data.orderID),onError:()=>{status.textContent='Check your PayPal activity before retrying.'}}).render(box)
  }catch(e){status.textContent=e.message}
 }
-for(const [plan,label] of [['student','Student · US$10 / 9 months'],['teacher','Teacher · US$56 / year · 35 students'],['school','School · US$185 / year · 400 students']]){
- button('plans',label,()=>checkout(plan)).className='primary-button';
+function renderMembership(info){
+ const plans=node('plans'),owner=profile;
+ plans.replaceChildren();
+ node('annualPricing').hidden=info.pilot||Boolean(owner?.classId&&owner.role==='student');
+ if(node('annualPricing').hidden||info.directUntil||info.allowed){
+  node('paymentButtons').replaceChildren();
+  node('paymentStatus').textContent='';
+ }
+ if(node('annualPricing').hidden)return;
+ if(info.directUntil){
+  node('pricingHeading').textContent='Your membership';
+  plans.textContent=(info.allowed?'Membership ends ':'Scheduled membership ends ')+membershipDate(info.directUntil)+'. You can renew after it ends.';
+  return;
+ }
+ node('pricingHeading').textContent=info.allowed?'Access through your school':'CPEA membership';
+ if(info.allowed){plans.textContent='Your school provides access. No additional payment is needed.';return}
+ const names={student:'Student',teacher:'Teacher',school:'School'};
+ for(const {code,cents,months} of info.plans){
+  if(!Object.hasOwn(names,code)||!Number.isInteger(cents)||cents<=0||!Number.isInteger(months)||months<=0)continue;
+  if(owner&&(code==='student'?!owner.standalone:owner.role!=='teacher'))continue;
+  const seats=code==='teacher'?' · 35 students':code==='school'?' · 400 students':'';
+  const label=names[code]+' · US$'+(cents/100)+' / '+(months===12?'year':months+' months')+seats;
+  if(owner)button('plans',label,()=>checkout(code)).className='primary-button';
+  else{const row=document.createElement('p');row.textContent=label;plans.append(row)}
+ }
+ if(!plans.children.length)plans.textContent='No checkout options available for this account.';
+}
+function membershipDate(value){
+ return new Date(value).toLocaleString('en-GB',{timeZone:'America/St_Lucia',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})+' Saint Lucia time';
 }
 node('logout').addEventListener('click',()=>{node('paymentButtons').replaceChildren();node('paymentStatus').textContent=''});

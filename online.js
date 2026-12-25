@@ -112,9 +112,9 @@ const MQC_API = (() => {
       method:"POST",body:{},auth:!!session?.access_token
     });
   }
-  async function cpeaQuestions(){
+  async function cpeaQuestions(auth=!!session?.access_token){
     return request("/rest/v1/rpc/mqc_cpea_questions",{
-      method:"POST",body:{},auth:!!session?.access_token
+      method:"POST",body:{},auth
     });
   }
   async function cpeaSubmit(strand,answers){return rpc("mqc_cpea_submit",{p_strand:strand,p_answers:answers});}
@@ -135,6 +135,7 @@ const MQC_API = (() => {
     createPupil: body=>request('/functions/v1/mqc-class-student',{auth:true,method:'POST',body}),
     activity: body=>request('/rest/v1/mqc_activity',{auth:true,method:'POST',body}),
     history: ()=>get('mqc_activity?select=*&order=completed_at.desc&limit=1000'),
+    membershipSnapshot:auth=>request("/rest/v1/rpc/mqc_membership_snapshot",{method:"POST",body:{},auth}),
     cpeaPilotEnabled,cpeaEntitled,cpeaQuestions,cpeaSubmit, register, signIn, signOut, user, profile, enroll, report, submit,
     verifyStudentCode, accountId: () => session?.user?.id, hasSession: () => !!session?.access_token };
 })();

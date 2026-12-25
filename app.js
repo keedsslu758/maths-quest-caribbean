@@ -202,6 +202,7 @@ async function login(role){
     if(role==='student' && !p.standalone && !(await MQC_API.verifyStudentCode(code))){
       throw Error('This class code does not match your student account.');
     }
+    window.MQC_CPEA?.reset();
     profile=p;$('loginView').classList.remove('guest-open');
     $('loginView').classList.add('hidden');
     $('workspace').classList.remove('hidden');
@@ -219,6 +220,7 @@ async function login(role){
   }catch(error){
     notice.textContent=error.message;
     profile=null;
+    window.MQC_CPEA?.refresh();
     $('workspace').classList.add('hidden');$('loginView').classList.remove('hidden');
   }finally{$('signIn').disabled=false;}
 }
