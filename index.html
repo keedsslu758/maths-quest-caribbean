@@ -62,8 +62,58 @@ body:has(#loginView:not(.hidden)) .site-header{display:none}
 .strand .strand-picture .strand-emblem{position:static;font-size:2.8rem;width:auto;height:auto;background:none;box-shadow:none}
 .picture-number{background-color:#bfead9!important}.picture-measurement{background-color:#ffe9a8!important}.picture-geometry{background-color:#cfe3ff!important}.picture-data{background-color:#ffd6c2!important}</style>
 <script defer src="activity-book.js?v=phone1"></script>
+<style>
+#mqWelcome::backdrop,#mqWelcome{background:#062d2c}
+#mqWelcome{padding:0;border:0;margin:auto;width:100%;max-width:none;max-height:none}
+#mqWelcome[open]{display:grid;justify-items:center;gap:12px}
+#mqWelcome video{width:100%;max-height:calc(100dvh - 86px);aspect-ratio:16/9;object-fit:contain}
+#mqWelcome div{display:flex;gap:12px;padding-bottom:10px}
+#mqWelcome button{background:#ffdf62;color:#123d63;border-radius:24px;min-height:44px;padding:8px 16px}
+#mqWelcome button[hidden]{display:none}
+html:has(#mqWelcome[open]){overflow:hidden}
+</style>
 </head>
 <body>
+  <dialog id="mqWelcome" aria-label="Welcome to Math Quest Caribbean">
+    <video playsinline preload="auto" aria-label="A parrot lands and says Welcome to Math Quest Caribbean" src="assets/welcome.mp4"></video>
+    <div><button type="button" hidden>Turn on sound</button><button type="button">Skip intro</button></div>
+  </dialog>
+  <script>
+  (() => {
+    const intro = document.getElementById('mqWelcome');
+    const video = intro.querySelector('video');
+    const [sound, skip] = intro.querySelectorAll('button');
+    if (!intro.showModal || /access_token=|type=recovery|[?&]code=/.test(location.href)) {
+      intro.remove();
+      return;
+    }
+    intro.showModal();
+    const timeout = setTimeout(finish, 15000);
+    function finish() {
+      clearTimeout(timeout);
+      video.pause();
+      intro.close();
+      intro.remove();
+    }
+    skip.onclick = finish;
+    intro.oncancel = finish;
+    video.onended = video.onerror = finish;
+    sound.onclick = () => {
+      video.muted = false;
+      sound.hidden = true;
+      video.play().catch(finish);
+    };
+    video.play().catch(async error => {
+      if (!intro.open || error.name !== 'NotAllowedError') return finish();
+      video.muted = true;
+      sound.hidden = false;
+      try { await video.play(); }
+      catch {
+        sound.textContent = 'Play welcome';
+      }
+    });
+  })();
+  </script>
   <header class="site-header">
     <div class="section-banner homepage-banner" role="img" aria-label="Math Quest Caribbean homepage banner"><img src="assets/banners/math-quest-caribbean.webp?v=2" alt="Math Quest Caribbean: tropical island mathematics learning across the Eastern Caribbean" width="2048" height="768" fetchpriority="high"></div>
   </header>
