@@ -30,7 +30,7 @@ for(const name of "beach fishing bus cricket bakery classroom farm fair kitchen 
 console.log('Release',version,'references',files.size,'files');
 const digest=b=>createHash('sha256').update(b).digest('hex');
 async function verify(){
- const base='https://keedsslu758.github.io/maths-quest-caribbean/';
+ const base=process.env.SITE_URL||'https://keedsslu758.github.io/maths-quest-caribbean/';
  let pending=[...files];
  for(let pass=1;pass<=5&&pending.length;pass++){
   const failed=[];
@@ -38,7 +38,7 @@ async function verify(){
    try{
     const url=new URL(path,base);
     url.searchParams.set('release',version+'-'+pass);
-    const res=await fetch(url,{signal:AbortSignal.timeout(12000),redirect:'error'});
+    const res=await fetch(url,{signal:AbortSignal.timeout(12000),redirect:process.env.SITE_URL?'follow':'error'});
     assert.equal(res.status,200);
     assert.equal(digest(Buffer.from(await res.arrayBuffer())),digest(fs.readFileSync(path.split('?')[0])),'file differs');
    }catch(e){failed.push(path);console.log(path,e.message)}
