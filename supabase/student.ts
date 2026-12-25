@@ -1,7 +1,7 @@
 // A signed-in teacher creates a confirmed alias for a pupil in their own class.
 const base=Deno.env.get('SUPABASE_URL')!, secret=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 // Extra site addresses come from the MQC_SITE_ORIGINS secret (comma-separated, no trailing slash).
-const origins=['https://keedsslu758.github.io',...(Deno.env.get('MQC_SITE_ORIGINS')||'').split(',').map(s=>s.trim()).filter(Boolean)]
+const origins=['https://keedsslu758.github.io','https://maths-quest-caribbean.keedsslu.workers.dev',...(Deno.env.get('MQC_SITE_ORIGINS')||'').split(',').map(s=>s.trim()).filter(Boolean)]
 const cors={'Access-Control-Allow-Methods':'POST, OPTIONS','Vary':'Origin','Access-Control-Allow-Headers':'authorization, apikey, content-type'}
 Deno.serve(async req=>{
  const from=req.headers.get('origin')
