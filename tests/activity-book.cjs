@@ -15,6 +15,8 @@ assert.deepEqual(model('Add 1/4 and 1/4.').values,[[1,4],[1,4]]);
 assert.equal(model('Which is greater, 4/0 or 2/0?'),undefined);
 assert.equal(model('Which part?', '△  ▭  △').values.length,3);
 assert.deepEqual(model('What is the total?', 'Lace   2 blocks\nBelt   3 blocks').values,[['Lace',2,'blocks'],['Belt',3,'blocks']]);
+// A number-word question must show the word itself, not a counting picture.
+assert.equal(model('Which number matches the word?\none','one'),undefined);
 let total=0,visuals=0;
 for(const family of ['question','substrand']){
  const a=require('../data/'+family+'-bank.json').questions;

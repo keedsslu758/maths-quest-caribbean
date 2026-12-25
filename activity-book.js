@@ -210,9 +210,6 @@ function model(source,raw=''){
  if(turn)return {kind:'turn',values:turn.slice(1)};
  const minute=s.match(/minute hand moves clockwise from (\d+) for (\d+) min/i);
  if(minute&&+minute[1]<=12)return {kind:'minute',values:minute.slice(1)};
- if(/^(one|two|three|four|five|six|seven|eight|nine|ten)$/i.test(raw.trim())&&/matches the word/i.test(s)){
-  return {kind:'frame',values:[['zero','one','two','three','four','five','six','seven','eight','nine','ten'].indexOf(raw.trim().toLowerCase())]};
- }
  if(/^\d+(?: {2,}(?:\d+|\?))+$/.test(raw.trim()))return {kind:'sequence',values:raw.trim().split(/ {2,}/)};
  if(raw.trim()==='◩')return {kind:'diagonal',values:['◩']};
  if(raw)return;
@@ -552,10 +549,6 @@ function draw(host,{kind,values},dataPrompt){
   add(art,'strong','','Whole group · '+values[0]);
   const strip=add(art,'div','mq-strip');
   for(let i=0;i<values[1];i++)add(strip,'i',i===0?'on':'');
- }else if(kind==='frame'){
-  const frame=add(art,'div','mq-hundred');frame.style.gridTemplateColumns='repeat(5,1fr)';
-  frame.setAttribute('aria-label','Ten frame with '+values[0]+' counters');frame.setAttribute('role','img');
-  for(let i=0;i<10;i++)add(frame,'i',i<values[0]?'on':'');
  }else if(kind==='share'){
   const n=values[0];
   diagram('<circle cx="100" cy="80" r="70" fill="#ffd076" stroke="#794218" stroke-width="3"/>'+Array.from({length:n},(_,i)=>'<path transform="rotate('+i*360/n+' 100 80)" d="M100 80V10" stroke="#794218" stroke-width="2"/>').join(''),n+' equal shares');
