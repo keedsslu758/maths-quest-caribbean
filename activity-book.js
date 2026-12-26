@@ -750,8 +750,8 @@ function decorate(p){
  const count=(p.dataset.position||info).match(/(\d+)\s*(?:of|\/)\s*(\d+)/i);
  if(p.id!=='question'&&count&&+count[2]){
 
-  add(head,'span','',count[1]+' of '+count[2]);
-  const meter=add(head,'progress');meter.max=+count[2];meter.value=+count[1];meter.setAttribute('aria-label','Question position');
+  add(head,'span','','Question '+count[1]+' of '+count[2]);
+
  }
  if(data.length>72&&p.childElementCount===0){
   const split=data.match(/^([\s\S]+?[.!?])\s+((?:How|What|Which|Find|Calculate|Explain|Choose|Is |Can |Does |Who )[\s\S]+)$/);
