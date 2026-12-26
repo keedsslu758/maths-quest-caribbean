@@ -14,10 +14,10 @@
   for(const [id,label,min] of groups[key()]||[])if(pickGrade.selectedIndex>=min)focus.add(new Option(label,id))
  }
  pickGrade.onchange=pickStrand.onchange=refresh;
- const panel=document.createElement('section');panel.className='panel';
+ const panel=document.createElement('section');panel.id='teacherWork';panel.className='panel';
  el('signedIn').parentElement.after(panel);
  const classroom=document.createElement('section');notice.after(classroom);
- const school=document.createElement('section');classroom.after(school);
+ const school=document.createElement('section');school.id='schoolSeats';classroom.after(school);
  function open(a){
   el('grade').value=a.grade==='K'?'Kindergarten':'Grade '+a.grade;
   el('grade').dispatchEvent(new Event('change',{bubbles:true}));
@@ -58,7 +58,7 @@
    for(const id of result.teachers||[])button(school,'Unlink '+id,()=>{if(confirm('Unlink this teacher?'))membership(owner,'unlink',id)})
   }catch(e){notice.textContent=e.message}
  }
- const mastery=document.createElement('details');mastery.className='panel';
+ const mastery=document.createElement('details');mastery.id='myMastery';mastery.className='panel';
  window.mqPortal=(owner,rows)=>{
   for(const node of [panel,mastery,classroom,school])node.replaceChildren();
   panel.hidden=!owner||owner.role==='teacher'||owner.standalone;mastery.hidden=!owner;
