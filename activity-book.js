@@ -515,8 +515,72 @@ function illustrateOptions(grid){
   else box.textContent='—';
  });
 }
-function draw(host,{kind,values},dataPrompt,story=''){
+// Small quantities are counted in tens. Label each place-value disc explicitly.
+function drawCounters(art,kind,values){
+ function row(label,n,places=false,filled=n,square=false,remove=false){
+  const caption=add(art,'div','mq-count-label',label);
+  const grid=add(art,'div','mq-count-grid'+(places?' mq-places':''));
+  grid.setAttribute('role','img');
+  const weights=[];
+  let remaining=n;
+  for(const weight of places?[1000,100,10,1]:[1]){
+   while(remaining>=weight){
+    weights.push(weight);
+    remaining-=weight;
+   }
+  }
+  const columns=Math.max(1,Math.min(places?5:10,weights.length));
+  grid.style.gridTemplateColumns='repeat('+columns+',minmax(0,1fr))';
+  grid.style.maxWidth=columns*(places?48:30)+'px';
+  weights.forEach((weight,i)=>{
+   const disc=add(grid,'span','mq-count-disc'+(square?' mq-square':'')+(i>=filled?(remove?' mq-cross':' mq-open'):''),places?String(weight):'');
+   disc.dataset.weight=weight;
+   disc.setAttribute('aria-hidden','true');
+  });
+  const desc=remove?n+' counters, '+(n-filled)+' crossed out':places?weights.join(' + '):filled<n?filled+' filled out of '+n:n+' counters';
+  grid.setAttribute('aria-label',caption.textContent+' · '+desc);
+ }
+ if(kind==='bars'&&values.every(([,n,u])=>!u&&Number.isSafeInteger(n)&&n>=0&&n<10000)){
+  const places=values.some(([,n])=>n>100);
+  const first=values[0][1],second=values[1]?.[1];
+  if(!places&&values.length===2&&/^(Remove|Take away)$/.test(values[1][0])&&second<=first){
+   row('Start · '+first,first,false,first-second,false,true);
+   add(art,'strong','','Take away · '+second);
+  }else for(const [label,n] of values)row((label||'Amount')+' · '+n,n,places);
+ }else if(kind==='missing'){
+  const [a,op,c]=values,total=op==='+'?c:a,known=op==='+'?a:c;
+  if(total<1||total>9999||known>total)return false;
+  if(total>100){
+   row('Whole · '+total,total,true);
+   row('Known part · '+known,known,true);
+  }else row('Whole · '+total,total,false,known);
+  add(art,'strong','',known+' and ?');
+ }else if(kind==='equalSquares'){
+  row('Equal parts',values[0],false,values[0],true);
+ }else if(kind==='part'&&values[0]===1){
+  row('One whole',values[1],false,1,true);
+ }else if(kind==='fractions'&&values.every(([a,b])=>a<=b&&b<=12)){
+  // Equal-sized wholes are essential when comparing unlike denominators.
+  const compare=new Set(values.map(v=>v[1])).size>1;
+  if(!compare)for(const [a,b] of values)row(a+'/'+b,b,false,a,true);
+  else{
+   const pair=add(art,'div','mq-fraction-pair');
+   for(const [a,b] of values){
+    const cell=add(pair,'div');
+    add(cell,'strong','',a+'/'+b);
+    const circle=add(cell,'div','mq-fraction-disc');
+    circle.style.background='repeating-conic-gradient(#153c52 0deg 1.5deg,transparent 1.5deg '+360/b+'deg),conic-gradient(#087c77 '+360*a/b+'deg,white 0)';
+    circle.setAttribute('role','img');
+    circle.setAttribute('aria-label',a+' of '+b+' equal parts shaded');
+   }
+  }
+ }else return false;
+ art.dataset.model='counters';
+ return true;
+}
+function draw(host,{kind,values},dataPrompt,story='',earlyNumber=false){
  const art=add(host,'div','mq-art');art.dataset.model=kind;
+ if(earlyNumber&&drawCounters(art,kind,values))return art;
  if(kind==='collection'){MQPictures.collection(art,values);return art;}
  if(kind==='geometry'){
   const [ink,height,description]=values;
@@ -559,6 +623,7 @@ function draw(host,{kind,values},dataPrompt,story=''){
    MQPictures.draw(unit,[{key,label:'',marks:'●'}]);
    add(art,'strong','','1 '+noun+' · '+n+' equal parts');
    if(['sheet','loaf','banana','waffle'].includes(key)){
+    if(earlyNumber){drawCounters(art,'equalSquares',[n]);return art}
     const strip=add(art,'div','mq-strip');
     for(let i=0;i<n;i++)add(strip,'i','on');
     return art;
@@ -730,6 +795,7 @@ window.MQBook={model,bind(p,q){
  p.dataset.model=q.model||'';
  p.dataset.topic=q.topic||'';
  p.dataset.strand=q.strand||'';
+ p.dataset.grade=q.grade??'';
 },solution(host,q){
  const box=add(host,'span','mq-solution');
  const spec=model(q.question,q.model);
@@ -794,7 +860,8 @@ function decorate(p){
  const rule=!original&&(!teacher||!picture)&&model(data,p.dataset.model||'');
  if(rule){
   const isData=/\bdata\b|\.DH\.|survey|statistics/i.test(name)||/\b(votes?|pupils were asked|responses)\b/i.test(data);
-  const art=draw(card,rule,isData?data:null,data);p.after(art);
+  const earlyNumber=/^(K|[123])$/.test(p.dataset.grade)&&p.dataset.strand==='number';
+  const art=draw(card,rule,isData?data:null,data,earlyNumber);p.after(art);
   if(p.dataset.model&&picture&&!original&&picture.firstElementChild?.textContent===p.dataset.model)picture.firstElementChild.hidden=true;
   picture=art;
  }
