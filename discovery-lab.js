@@ -301,5 +301,5 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:right?"corr
   openLab();
 
  }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+ if(["interactive","complete"].includes(document.readyState))init();else document.addEventListener("DOMContentLoaded",init);
 })();
