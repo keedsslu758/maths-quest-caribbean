@@ -385,6 +385,10 @@ async function saveRound(){
       result.feedback.forEach((f,i)=>{
         const li=document.createElement('li');
         li.textContent=(f.right?'Correct. ':'Review. ')+round[i].question+' — '+(round[i].pictureFeedback?.(f.why)??f.why);
+        if(!f.right&&window.MQTeaching){
+          const why=round[i].pictureFeedback?.(f.why)??f.why;
+          li.textContent=round[i].question+'\n'+window.MQTeaching.explain(round[i],why,null,true);
+        }
         if(round[i].pictures)MQPictures.draw(li,round[i].pictures);
         review.append(li);
       });
@@ -516,7 +520,7 @@ function updateProgress(done) {
 }
 
 function render() {
-  coachMisses=0;coachSpeak('dismiss');
+  firstCoachChoice=null;coachMisses=0;coachSpeak('dismiss');
   const question = items[pos];
   if (!question) return;
   locked = false;
@@ -585,6 +589,7 @@ const coachLessons={
  MA:['For area count square units. For perimeter trace the edge.','□□□\n□□□\n2 rows × 3 squares = 6 square units','Cover a rectangle with equal squares.']
 };
 const reviewTopics=new Map();
+let firstCoachChoice=null;
 let coachMisses=0,coachSeries=new Map(),coachAwards=new Set(),formalReminder=false;
 function coachSpeak(type,message){
  window.dispatchEvent(new CustomEvent('mq:avatar-react',{detail:{source:'app.js',type,message}}));
@@ -705,6 +710,10 @@ function workedSteps(q){
 }
 function coachTry(q,index){
  let [hint,example,foundation]=coachHint(q);
+ if(window.MQTeaching&&coachHint(q)===coachLessons[q.skill]){
+  [hint,example]=window.MQTeaching.strategy(q);
+  foundation='Use the same method with your own numbers.';
+ }
  const h=hundredths(q);
  if(h!==null){
   hint=Number(q.options[index])===h/10?'Check the place value. Are you counting tenths or hundredths?':'Check both digits after the decimal point. Count the hundredths again.';
@@ -716,6 +725,7 @@ function coachTry(q,index){
   example=pattern.example;
   foundation='Check each step against the corrected pattern.';
  }
+ if(!coachMisses)firstCoachChoice=q.options[index];
  coachMisses++;
  const step=coachMisses;
  const message=step===1?hint:step===2?'Look at this example, then try again.':'Let’s work through it. '+foundation;
@@ -744,7 +754,7 @@ function coachSolve(q){
  if(!showPatternLesson($('explain'),q)){
   const host=$('explain');
   const [hint,example]=coachHint(q);
-  host.textContent=workedSteps(q)||hint;
+  host.textContent=window.MQTeaching?.explain(q,workedSteps(q),firstCoachChoice)||workedSteps(q)||hint;
   if(host.textContent===hint&&example){
    const sample=document.createElement('p');
    sample.style.whiteSpace='pre-line';
@@ -819,7 +829,10 @@ function answer(selectedIndex) {
   $('points').textContent=String(score);
   $('feedback').textContent=message;
   $('feedback').className='feedback good';
-  if(!coachMisses||!showPatternLesson($('explain'),question))$('explain').textContent=workedSteps(question);
+  if(!coachMisses)$('explain').textContent=workedSteps(question);
+  else if(!showPatternLesson($('explain'),question)){
+    $('explain').textContent=window.MQTeaching?.explain(question,workedSteps(question),firstCoachChoice)||workedSteps(question);
+  }
   $("next").disabled = false;
 }
 
