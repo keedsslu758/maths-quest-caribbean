@@ -475,6 +475,8 @@ function selectRound() {
     if(mode!=='test')copy.answer=original.indexOf(q.answer);
     return copy;
   });
+  if(mode==='game')items=items.slice(0,window.MQAge?.roundLength()||items.length);
+  window.MQAge?.sync();
   pos = 0;
   score = 0;
   reviewTopics.clear();
@@ -772,6 +774,7 @@ function next() {
     if(review.length)$('roundSummary').textContent+=' · Try more practice in '+review[0][0]+' ('+review[0][1]+' first answers to revisit).';
   }
   if(!profile){$('feedback').textContent=correctCount+' of '+items.length+' correct.';$('explain').textContent='Guest round complete.';$('standardCode').textContent='Guest scores stay on this page.';return}
+  if(mode==='game'&&items.length<20){$('feedback').textContent=correctCount+' of '+items.length+' correct. Well done!';$('explain').textContent='Quick practice complete.';$('standardCode').textContent='Quick practice is not saved. Choose 20 questions to save your score.';return}
   saveRound();
 }
 
