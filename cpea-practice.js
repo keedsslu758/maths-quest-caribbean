@@ -258,6 +258,7 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
   alarm=setTimeout(()=>recheck(false),Math.max(250,Math.min(300000,validUntil-lastCheck)));
  }
  async function recheck(begin){
+  if(!state.paid&&!state.loading&&window.mqSection!=='cpea')return;
   if(state.loading||state.submitting){
    clearTimeout(alarm);alarm=setTimeout(()=>recheck(false),1000);return;
   }
@@ -281,6 +282,7 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
   }
  }
  async function refresh(known){
+  if(window.mqSection!=='cpea'&&!profile?.standalone&&!state.paid)return;
   reset();
   const id=generation;
   state.loading=true;set("cpeaStatus","Checking CPEA Practice access…");
@@ -332,7 +334,10 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
     if(state.paid)set("cpeaStatus",$("examMode").value==="mock"?"Full mock uses all four strands.":matching().length+" matching questions. Select Start new practice round.");
    });
   }
-  reset();refresh();
+  document.addEventListener('mq:section-change',()=>{
+   if(window.mqSection==='cpea'&&!state.loading&&!state.paid)refresh();
+  });
+  reset();
  }
  document.addEventListener("DOMContentLoaded",init);
 })();

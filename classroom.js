@@ -82,7 +82,7 @@
    count(strandNames[r.strand],r.correct,r.total);
    if(teacher)count('Grade '+r.grade+' • '+strandNames[r.strand]+' '+(r.substrand||'whole strand'),r.correct,r.total,r);
    if(r.total===20&&r.bloom_scores){
-    const entries=Object.entries(r.bloom_scores).map(([level,n])=>[level,+n,totals.get([r.mode,r.grade,r.strand,r.substrand||'',level].join('/'))]);
+    const entries=Object.entries(r.bloom_scores).map(([level,n])=>[level,+n,totals.get([r.mode,r.grade,r.strand,r.substrand||'',level].join('/'))??(['Remember','Understand','Apply','Analyse','Evaluate'].includes(level)?4:undefined)]);
     if(entries.every(([,n,total])=>total&&n>=0&&n<=total)&&entries.reduce((sum,x)=>sum+x[2],0)===20)
      for(const [level,n,total] of entries)count(level,n,total)
    }
