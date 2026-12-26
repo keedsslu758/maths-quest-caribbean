@@ -42,3 +42,9 @@ check('Each ■ stands for 2 votes. Guava has 6 blocks.','12','6 × 2 = 12','DR'
 check('Difference','11','11 + 6 = 17','MM',null,'17 − 6 = 11.');
 assert.equal(calculate({question:'Find 15% of 100.'},'25'),'');
 console.log({skills:skills.size,practice:practice.length,advanced:advanced.length,lab:lab.length,formal:formal.length,computed});
+
+check('Ava turns 50°. How many more degrees complete a full turn?','310','360° − 50° = 310°','UA');
+check('Find the 15% tax on EC$500. Give dollars.','75','15 × 5 = EC$75','MW');
+check('Ava faces north and turns a quarter turn left. Which way now?','west','north → west','DS');
+check('Which is longer?','Rope','Cord 2 m → Rope 4 m','LM','Rope   4 m\nCord   2 m','4 is the greatest measure.');
+check('Add 1/5 and 1/5.','2/5','1 + 1 = 2','OS');
