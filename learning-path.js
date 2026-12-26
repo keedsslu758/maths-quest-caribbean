@@ -266,7 +266,7 @@ function diagnosticPanel(panel){
     add(host,'h4',q.model?q.question.split('\n')[0]:q.question).className='path-prompt';
     renderQuestionVisual(q,add(host,'div'));
     add(host,'p','Your answer · '+q.options[item.choice]+' · Correct answer · '+q.options[q.answer]);
-    if(q.explanation)add(host,'p',q.explanation);
+    if(q.explanation)add(host,'p',window.MQTeaching?.explain(q,q.explanation,q.options[item.choice])||q.explanation);
    }
    host.scrollIntoView({block:'start'});
   }
@@ -348,7 +348,7 @@ function review(host){
    const right=i===q.answer;
    mark(q.qid,right);
    for(const other of choices.children)other.disabled=true;
-   note.textContent=(right?'Correct! ':'Not yet. The answer is '+q.options[q.answer]+'. ')+(q.explanation||'');
+   note.textContent=!right&&window.MQTeaching?window.MQTeaching.explain(q,q.explanation,option):(right?'Correct! ':'Not yet. The answer is '+q.options[q.answer]+'. ')+(q.explanation||'');
    button(host,'Continue',()=>{review(host);if(!Object.keys(readMissed()).length)render();});
   });
   if(/^[■□]+$/.test(option)){b.textContent='';renderQuestionVisual({model:option},add(b,'span'));}

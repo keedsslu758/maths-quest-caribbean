@@ -54,7 +54,7 @@
      add(row,"p",q.question);
      if(q.illustration)renderCpeaIllustration(q.illustration,add(row,"div",""));
      add(row,"p","Your answer: "+(q.options[pick]??"Blank"));
-     add(row,"p","Working: "+q.explanation);
+     add(row,"p",!ok&&window.MQTeaching?window.MQTeaching.explain(q,q.explanation,q.options[pick]):"Working: "+q.explanation);
      add(row,"strong","Answer: "+q.options[q.answer]);
    });
    record.weak=[...new Set([...record.weak,...topics.keys()])].filter(t=>!topics.get(t));
@@ -136,7 +136,7 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
   const box=$("cpeaFeedback");box.replaceChildren();
   const verdict=document.createElement("strong");verdict.className=correct?"cpea-result-good":"cpea-result-wrong";
   verdict.textContent=correct?"Correct!":"The correct choice is "+String.fromCharCode(65+q.answer)+".";
-  const explanation=document.createElement("p");explanation.textContent=window.MQC_formatNumberGroups(q.explanation||"Review this topic.");
+  const explanation=document.createElement("p");explanation.textContent=window.MQC_formatNumberGroups(!correct&&window.MQTeaching?window.MQTeaching.explain(q,q.explanation,q.options[choice]):q.explanation||"Review this topic.");
   box.append(verdict,explanation);
   set("cpeaScore",state.correct+" / "+(state.pos+1)+" correct");
   progress(state.pos+1,state.items.length);
