@@ -504,12 +504,15 @@ function showQuestionOnPhone() {
   requestAnimationFrame(()=>($('question').closest('.question-pair')||$('question')).scrollIntoView({block:'start'}));
 }
 
-function updateProgress(value) {
-  $("meterFill").style.width = value + "%";
-  const total=items.length,done=Math.round(total*value/100);
-  $('progressBar').setAttribute('aria-valuemax',String(total||1));
-  $('progressBar').setAttribute('aria-valuenow',String(done));
-  $('roundSummary').textContent=total?done+' completed · '+(total-done)+' remaining · '+Math.round(value)+'%':'';
+function updateProgress(done) {
+  const total=items.length;
+  const percent=total?100*done/total:0;
+  $("meterFill").style.width = percent + "%";
+  const bar=$('progressBar');
+  bar.setAttribute('aria-valuemax',String(total||1));
+  bar.setAttribute('aria-valuenow',String(done));
+  bar.setAttribute('aria-valuetext',done+' of '+total+' completed');
+  $('roundSummary').textContent=total?'Completed — '+done+' · Remaining — '+(total-done)+' · Progress — '+Math.round(percent)+'%':'';
 }
 
 function render() {
@@ -525,7 +528,7 @@ function render() {
   applyGameBackground();
   $("qMeta").textContent = grade + " • Question " + (pos + 1) + " of " + items.length;
   $("points").textContent = String(score);
-  updateProgress((pos / items.length) * 100);
+  updateProgress(pos);
   $("topic").textContent = question.topic;
   $("question").textContent = question.model ? question.question.split('\n')[0] : question.question;
   window.MQBook?.bind($('question'),question);
@@ -685,7 +688,6 @@ function coachSolve(q){
  $('explain').textContent=workedSteps(q);
  window.MQBook?.solution($('explain'),q);
  $('next').disabled=false;
- updateProgress((pos+1)/items.length*100);
 }
 async function coachControls(owner){
  formalReminder=false;
@@ -722,12 +724,15 @@ function answer(selectedIndex) {
   if (!question || !Array.isArray(question.options) || selectedIndex < 0 || selectedIndex >= question.options.length) return;
   locked = true;
 
-  if(!coachMisses)answersSelected[pos]={id:question.qid,choice:question.original[selectedIndex]};
+  if(!coachMisses){
+    answersSelected[pos]={id:question.qid,choice:question.original[selectedIndex]};
+    updateProgress(pos+1);
+  }
   if(mode==='test'){
     [...$('answers').children].forEach((b,i)=>{b.disabled=true;b.setAttribute('aria-pressed',String(i===selectedIndex));if(i===selectedIndex)b.style.outline='3px solid #087e75'});
     if(formalReminder&&pos===0)coachSpeak('reminder','Take your time. Check your work before choosing your next answer.');
     $('feedback').textContent='Answer recorded. Feedback follows the full round.';
-    $('next').disabled=false;updateProgress((pos+1)/items.length*100);return;
+    $('next').disabled=false;return;
   }
   const correct = selectedIndex === question.answer;
   const first=coachMisses===0;
@@ -750,7 +755,6 @@ function answer(selectedIndex) {
   $('feedback').className='feedback good';
   $('explain').textContent=workedSteps(question);
   $("next").disabled = false;
-  updateProgress(((pos + 1) / items.length) * 100);
 }
 
 function next() {
@@ -768,7 +772,7 @@ function next() {
   $('explain').textContent='Your final score is verified by the online classroom.';
   $('standardCode').textContent='Preparing submission...';
   $('next').disabled=true;$('next').textContent='Round completed';
-  updateProgress(100);
+  updateProgress(items.length);
   if(mode==='game'){
     const review=[...reviewTopics].filter(([,misses])=>misses>=2).sort((a,b)=>b[1]-a[1]);
     if(review.length)$('roundSummary').textContent+=' · Try more practice in '+review[0][0]+' ('+review[0][1]+' first answers to revisit).';

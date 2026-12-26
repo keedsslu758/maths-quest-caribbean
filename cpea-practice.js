@@ -90,7 +90,7 @@
   return state.questions.filter(q=>selected(q)&&(strand==="all"||q.strand===strand)&&(year==="all"||String(q.sourceYear)===year)&&(paper==="all"||q.sourceTitle===paper)&&(!keyword||(q.question+" "+q.topic+" "+q.sourceTitle).toLocaleLowerCase().includes(keyword)));
  }
  function progress(n,total){
-  set("cpeaCompletion",n+" completed · "+(total-n)+" remaining · "+Math.round(100*n/total)+"%");
+  set("cpeaCompletion","Completed — "+n+" · Remaining — "+(total-n)+" · Progress — "+Math.round(100*n/total)+"%");
   $("cpeaProgress").style.width=(100*n/total)+"%";
   $("cpeaProgressBar").setAttribute("aria-valuenow",String(Math.round(100*n/total)));
  }
