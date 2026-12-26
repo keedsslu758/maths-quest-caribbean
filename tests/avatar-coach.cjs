@@ -4,7 +4,7 @@ const src=fs.readFileSync('app.js','utf8');
 const node=()=>({children:[],set textContent(v){this.children=[];this.text=v},get textContent(){return this.text},append(...els){this.children.push(...els)},style:{},classList:{add(){}},setAttribute(){}});
 const marks=[],events=[],nodes={answers:node(),feedback:node(),explain:node(),points:node(),next:node()};
 const sample={question:'What is 3/4 of 20?',grade:'5',skill:'PR',topic:'Fractions',qid:'a',answer:1,original:[2,0,1],options:['10','15','5'],explanation:'20 ÷ 4 = 5. Three groups of 5 make 15.'};
-const ctx={document:{createElement:node,querySelectorAll:()=>nodes.answers.children},$:id=>nodes[id],profile:{role:'student'},pos:0,finished:false,items:[sample],score:0,correctCount:0,window:{MQPath:{mark:(...a)=>marks.push(a)},dispatchEvent:e=>events.push(e.detail)},CustomEvent:class{constructor(n,o){this.detail=o.detail}},updateProgress(){}};
+const ctx={document:{createElement:node,querySelectorAll:()=>nodes.answers.children},$:id=>nodes[id],profile:{role:'student'},pos:0,finished:false,items:[sample],score:0,correctCount:0,window:{MQPath:{mark:(...a)=>marks.push(a)},dispatchEvent:e=>events.push(e.detail)},CustomEvent:class{constructor(n,o){this.detail=o.detail}},checkpoint(){},updateProgress(){}};
 const run=s=>vm.runInNewContext(s,ctx);
 run(src.slice(src.indexOf('const coachLessons='),src.indexOf('function next()')));
 function reset(mode='game'){
