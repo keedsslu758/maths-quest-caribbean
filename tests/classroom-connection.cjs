@@ -25,7 +25,7 @@ async function exercise(){
   check(trace.length===0,'Unexpected preload');
   document.getElementById('guestPractice').click();
   await wait(()=>items.length>0);
-  check(trace.length===1&&trace[0].includes('3-number-a'),'Expected one selected set');
+  check(sessionStorage.offline?trace.length===0:trace.length===1&&trace[0].includes('3-number-a'),'Expected one selected set on first visit and none on reload');
   profile={role:'student',id:'simulated-pupil'};
   setMode('test');
   if(!sessionStorage.offline){
@@ -42,6 +42,21 @@ async function exercise(){
   check(pos===2&&JSON.stringify([items.map(q=>[q.qid,q.original]),answersSelected])===sessionStorage.expected,'Lost answers or order');
   check(items.every(q=>!('answer' in q)),'Formal answers leaked');
   check(trace.length===0,'Offline reload requested a cached set');
+  for(let i=2;i<20;i++){
+   answer(0);if(i<19)next();
+  }
+  let attempts=0;
+  MQC_API.submit=async(g,s,u,m,answers)=>{
+   attempts++;
+   check(answers.length===20,'Incomplete attempt');
+   if(attempts===1)throw Error('Simulated failed save');
+   return {correct:10,feedback:answers.map(()=>({right:true,why:'Test'}))};
+  };
+  dashboard=async()=>{};
+  next();await wait(()=>!saving);
+  check(!saved&&sessionStorage.getItem(draftKey)&&!document.getElementById('next').disabled,'Failed save lost draft');
+  next();await wait(()=>saved);
+  check(!sessionStorage.getItem(draftKey)&&attempts===2,'Retry did not clear submitted draft');
   await result('PASS');
  }catch(err){await result(String(err)+' '+JSON.stringify(trace))}
 }
