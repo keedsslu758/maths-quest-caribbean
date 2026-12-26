@@ -219,7 +219,7 @@ const MQPictures=(()=>{
  function context(host,story,decorate=true){
   const nouns=String(story).toLowerCase().match(/\b(?:coconuts?|mango(?:es|s)?|bananas?|pineapples?|shells?|flowers?|plums?|limes?|oranges?|guavas?|melons?|apples?|pears?|cherr(?:y|ies)|grapes?|papayas?|yams?|fish|crabs?|turtles?|parrots?|whales?|sharks?|birds?|dogs?|cats?|lizards?|peas?|flutes?|kites?|balls?|bears?|cups?|flags?|crayons?|beads?|buttons?|tickets?|chairs?|ribbons?|stones?|pebbles?|stickers?|pens?|plants?|notebooks?|pencils?|marbles?|books?|rice|beans?|baskets?|boats?|buses|bottles?|cakes?|seeds?|carrots?|tomatoes|pumpkins?|pizzas?|pigs?|goats?|chickens?|rabbits?|butterflies|trees?|bicycles?|cars?)\b/g);
   if(decorate)banner(host,story);
-  if(!nouns)return;
+  if(!nouns||/\brows?\s+of\s+\d/i.test(story))return;
   const subjects=[...new Set(nouns)];
   const box=document.createElement('span');
   box.setAttribute('aria-hidden','true');

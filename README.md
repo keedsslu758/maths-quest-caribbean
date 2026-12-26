@@ -1,27 +1,10 @@
-## Free CPEA pilot access (enabled 15 December 2026)
-**CPEA Practice is free to everyone during the pilot.** Guests can view questions, click choices and see a local round score without creating an account. Signed-in users can submit completed rounds to Supabase; classroom students' records remain visible to their teacher. No PayPal payment is needed for practice during the pilot. The subscription plans, payment URLs and verification workflow are retained but hidden from the public pricing section while pilot mode is active.
+## CPEA publication hold
 
-Pilot access is controlled in the **private** database table `mqc_private.cpea_access_settings` (`singleton=true`). The public, read-only `mqc_cpea_pilot_enabled()` RPC lets the site show the correct free/paid message. `mqc_cpea_questions()` and `mqc_cpea_entitled()` allow anonymous question access **only while free pilot is enabled**. Anonymous users cannot call the authenticated scoring RPC or directly read private question tables; no user data is exposed through the guest feature.
-
-**All teachers are capped at 35 enrolled students, with or without a paid subscription.** The `mqc_private.join_student` function now checks the total enrollment associated with the teacher and uses a transaction lock to prevent concurrent sign-ups bypassing that cap. Existing student accounts can update their own display name without taking an additional seat. The paid school 400-seat ceiling remains in the existing active-school path; it does not override the per-teacher cap.
-
-To reinforce the paid restriction **after the pilot**, a trusted operator can run the following in the Supabase SQL editor:
-
-```sql
-update mqc_private.cpea_access_settings
-set free_pilot_enabled = false, updated_at = now()
-where singleton = true;
-```
-
-After a page refresh, unauthenticated/unpaid users will no longer receive questions and the pricing/payment section will reappear. Existing active verified memberships will still work. No pilot end date or automated cutover is scheduled. The previous private question bank and subscription records remain intact. Because pilot questions are intentionally shared with guests, copies may remain in users' browser caches or prior session data even after pilot mode ends; this is practice, not a secure exam.
-
-# Math Quest Caribbean
-
-This K–6 pilot uses four OECS strands. Each of the 143 selectable sets has a game and a formal form of 20 items each. Each form comprises 560 whole-strand questions and 2,300 focused questions. Grade 1 includes proportional reasoning. Bloom labels are provisional and counts vary by task.
+On 26 December 2026 the January 1 cutoff was cleared. The pilot remains enabled without an end date. Publication is separately paused pending written permission. The question and submission RPCs are closed to anonymous and authenticated users. Preserve these access restrictions when deploying older migrations. Existing results remain available. Obtain approval before restoring access. Previously downloaded copies cannot be recalled.
 
 ## Access and scoring
 
-- Guests can explore games, Basic Math Skills, Discovery Lab and pilot CPEA practice without saving scores.
+- Guests can explore games, Basic Math Skills, Discovery Lab and other open activities without saving scores.
 - A school-verified teacher creates class nicknames. Class pupils sign in with a nickname, class code and password. Use fictional accounts until privacy and consent reviews are complete.
 - Game practice has public answers. Formal form B omits solutions and uses independently ordered options. An authenticated full round returns feedback after database scoring. These are repeatable practice tasks, unsuitable for high-stakes examinations.
 - Signed-in Discovery Lab, Basic Math Skills, Arcade and Advanced Challenge totals are labelled unverified. Reports show correct counts by provisional level. Lab missions vary by grade and include an EC dollar model.
