@@ -688,7 +688,6 @@ function coachSolve(q){
  $('explain').textContent=workedSteps(q);
  window.MQBook?.solution($('explain'),q);
  $('next').disabled=false;
- updateProgress(pos+1);
 }
 async function coachControls(owner){
  formalReminder=false;
@@ -725,12 +724,15 @@ function answer(selectedIndex) {
   if (!question || !Array.isArray(question.options) || selectedIndex < 0 || selectedIndex >= question.options.length) return;
   locked = true;
 
-  if(!coachMisses)answersSelected[pos]={id:question.qid,choice:question.original[selectedIndex]};
+  if(!coachMisses){
+    answersSelected[pos]={id:question.qid,choice:question.original[selectedIndex]};
+    updateProgress(pos+1);
+  }
   if(mode==='test'){
     [...$('answers').children].forEach((b,i)=>{b.disabled=true;b.setAttribute('aria-pressed',String(i===selectedIndex));if(i===selectedIndex)b.style.outline='3px solid #087e75'});
     if(formalReminder&&pos===0)coachSpeak('reminder','Take your time. Check your work before choosing your next answer.');
     $('feedback').textContent='Answer recorded. Feedback follows the full round.';
-    $('next').disabled=false;updateProgress(pos+1);return;
+    $('next').disabled=false;return;
   }
   const correct = selectedIndex === question.answer;
   const first=coachMisses===0;
@@ -753,7 +755,6 @@ function answer(selectedIndex) {
   $('feedback').className='feedback good';
   $('explain').textContent=workedSteps(question);
   $("next").disabled = false;
-  updateProgress(pos+1);
 }
 
 function next() {
