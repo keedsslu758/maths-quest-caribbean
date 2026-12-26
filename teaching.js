@@ -21,7 +21,31 @@ const lessons={
  DI:['Read the values for the named groups. Does the question ask for a total or a difference?','If 7 walk and 4 ride, 7 + 4 = 11 travel altogether. The difference is 7 − 4 = 3.'],
  MA:['Are you covering the inside or measuring the boundary?','A 3 cm by 4 cm mat covers 3 × 4 = 12 cm². Its boundary measures 3 + 4 + 3 + 4 = 14 cm.']
 };
+const topicLessons=[
+ [/working backwards|reverse operations|balancing totals/i,'Start at the final value. Undo the last operation first.','If doubling and then adding 3 gives 17, subtract 3 to get 14. Halve 14 to recover 7.'],
+ [/inverse fractions/i,'Divide the known amount by the number of parts it represents.','If 3/5 is 12, one fifth is 12 ÷ 3 = 4. Five fifths make 5 × 4 = 20.'],
+ [/combinations/i,'Fix the first choice and list every possible second choice.','Each of 3 shirts goes with 2 shorts. There are 3 × 2 = 6 outfits.'],
+ [/overlapping groups/i,'Which responses were counted in both groups?','If 6 like cricket and 5 like football, with 2 in both groups, count 6 + 5 − 2 = 9 different people.'],
+ [/profit/i,'Compare what was paid with the selling price.','Buy for EC$7 and sell for EC$10. The profit is EC$10 − EC$7 = EC$3.'],
+ [/comparing offers/i,'Find the price of one item for each offer.','Three for EC$9 costs EC$3 each. Two for EC$8 costs EC$4 each.'],
+ [/consecutive/i,'Write neighbouring numbers with the required gap.','Three consecutive whole numbers totalling 18 have middle number 18 ÷ 3 = 6. They are 5, 6 and 7.'],
+ [/triangle inequality/i,'Compare the two shorter lengths together with the longest length.','Lengths 2, 3 and 6 cannot close a triangle because 2 + 3 is less than 6.'],
+ [/tiling/i,'Look where the corners meet. Can they make a complete turn?','Four square corners meet without a gap because 4 × 90° = 360°.'],
+ [/shared edges/i,'Trace just the outside. A shared edge was counted twice.','Two unit squares have 8 sides in all. Join them along one side and the outside has 8 − 2 = 6 unit lengths.'],
+ [/nets/i,'Imagine folding one face at a time. Would any faces overlap?','A cube needs 6 squares. Four can wrap around the sides and two close the top and bottom.'],
+ [/missing votes|missing frequency|correcting records/i,'Add the known counts and compare them with the total.','For 20 votes with 9 and 6 recorded, 9 + 6 = 15 are known. The missing count is 20 − 15 = 5.'],
+ [/estimati/i,'Round to nearby friendly values. Is the result reasonable?','For 49 × 21, try 50 × 20 = 1 000 as a first estimate.'],
+ [/alternating/i,'Look for two changes that take turns.','In 2, 5, 4, 7, 6, the changes are +3, −1, +3, −1. Add 3 next to get 9.'],
+ [/^factors$/i,'Look for pairs of numbers whose product is the target.','For 12, the pairs are 1 × 12, 2 × 6 and 3 × 4.'],
+ [/multiples|time cycles/i,'List repeated jumps until the required values meet.','Jumps of 3 land on 3, 6, 9, 12. Jumps of 4 land on 4, 8, 12. Both reach 12.']
+];
 const special=[
+ [/L-shaped/i,'Find the area of the full rectangle. Which piece is missing?','From a 5 by 4 rectangle, remove a 2 by 3 corner. The remaining area is 20 − 6 = 14 square units.'],
+ [/kilometre|\bkm\b/i,'A kilometre is 1 000 metres. Are you changing to larger or smaller units?','2 km means 2 groups of 1 000 m, so 2 km = 2 000 m.'],
+ [/coin|cents/i,'Read the value on each coin. How many cents is it worth?','Two 10¢ coins are worth 10¢ + 10¢ = 20¢.'],
+ [/dimension.*(?:point|line|plane)/i,'Can you measure length, width or neither?','A point marks a position. A line has one dimension, length. A plane has two dimensions.'],
+ [/solve n|find n\b/i,'Undo the operation. Then put your number back in the equation.','For n + 4 = 10, subtract 4 to get 6. Check that 6 + 4 = 10.'],
+
  [/y\s*=\s*x/i,'Reflecting across y = x swaps the two coordinates.','The point (2, 5) moves to (5, 2). Swap again to check that you get back to (2, 5).'],
  [/\(\d+,\s*\d+\)|grid lines/i,'Track the horizontal and vertical moves separately.','Moving from (2, 3) to (5, 4) takes 3 steps right and 1 up, for 4 steps along grid lines.'],
  [/left of|right of|is on the (left|right)|in the middle/i,'Point to the middle item. Look at what is beside it.','In the row A B C, A is left of B and C is right of B.'],
@@ -72,7 +96,13 @@ function strategy(q){
   return ['Touch each item in the named group once. Say one number for each touch.','● ● ● and ● ● make 3 + 2 = 5. Count again from the other end to check.'];
  if(skill==='DS'&&q.model&&!/turn|north|south|east|west|grid|\(/i.test(prompt))return ['Read the row from left to right. Locate the named item first.','In A B C, A is first, B is in the middle and C is last.'];
  if(skill==='NP'&&/[◆♥●▲]/.test(q.model))return ['Find the shortest group of shapes that repeats.','In ▲ ● ▲ ● □ ●, each pair starts with ▲. The missing shape is ▲.'];
- const rule=special.find(([re])=>re.test(prompt));
+ const topic=q.topic||'';
+ const rule=topicLessons.find(([re])=>re.test(topic))||special.find(([re])=>re.test(prompt));
+ if(!rule&&!lessons[skill]){
+  const category=[[/clock|time|elapsed|days/i,'UT'],[/mass|weigh/i,'MM'],[/capacity|litre/i,'MC'],[/money|change|cost|price/i,'MW'],[/conversion|length/i,'LM'],[/turn|direction/i,'DS'],[/chart|scale|frequency|survey/i,'DR'],[/fraction|ratio/i,'PR'],[/group|operation|quantity|remainder/i,'OS'],[/solid|packing/i,'SS'],[/decimal|place value/i,'UN'],[/number line/i,'NP'],[/shape|polygon|geometry/i,'PS'],[/angle/i,'UA']];
+  const match=category.find(([re])=>re.test(topic));
+  if(match)return lessons[match[1]];
+ }
  if(rule)return rule.slice(1);
  if(skill==='OS'||skill==='UN'||!skill){
   if(/÷|share equally|divide/i.test(prompt))return ['How many equal groups are there?','Share 12 between 3 groups. Each gets 4 because 3 × 4 = 12.'];
@@ -86,8 +116,46 @@ const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 const num=x=>Number(String(x).replace(/\s/g,''));
 function calculate(q,answer){
  const stem=String(q.question||q.prompt||'').split('\n')[0];
+
+ const rows=String(q.model||'').split('\n').map(line=>line.match(/^(.+?)\s+(\d+)\s+([A-Za-z]+)$/));
+ if(rows.length>=2&&rows.every(r=>r&&r[3]===rows[0][3])&&['LM','MM','MC'].includes(q.skill)){
+  const sorted=rows.sort((a,b)=>a[2]-b[2]);
+  if(sorted.at(-1)[1]===answer&&sorted.at(-1)[2]!==sorted.at(-2)[2]&&/greatest measure/.test(q.explanation))
+   return 'The units match. Order the measurements from smallest to largest. '+sorted.map(r=>r[1]+' '+r[2]+' '+r[3]).join(' → ')+'. '+answer+' has the largest measurement.';
+ }
+ const angle=stem.match(/(\d+)°/);
+ if(q.skill==='UA'&&angle&&/type of angle/i.test(stem)){
+  const n=+angle[1],kind=n>0&&n<90?'acute':n===90?'right':n>90&&n<180?'obtuse':'';
+  if(kind&&String(answer).toLowerCase().startsWith(kind))return 'Use a square corner as a 90° guide. '+n+'° '+(n===90?'matches a square corner':n<90?'is smaller than 90°':'is greater than 90° but smaller than 180°')+'. That makes it a'+(kind==='right'?' ':'n ')+kind+' angle.';
+ }
+ const compass=stem.match(/faces (north|east|south|west).*?(quarter turn right|quarter turn left|half turn|whole turn)/i);
+ if(compass){
+  const dirs=['north','east','south','west'],turn=compass[2].toLowerCase(),start=dirs.indexOf(compass[1].toLowerCase());
+  const steps=turn.includes('half')?2:turn.includes('whole')?4:1;
+  const path=Array.from({length:steps+1},(_,i)=>dirs[(start+(turn.includes('left')?-i:i)+4)%4]);
+  if(path.at(-1)===String(answer).toLowerCase())return 'Point '+path[0]+'. Trace one quarter turn at a time '+(turn.includes('left')?'to the left':'to the right')+'. '+path.join(' → ')+'. You finish facing '+path.at(-1)+'.';
+ }
+ const fractions=stem.match(/^Add (\d+)\/(\d+) and (\d+)\/(\d+)/i);
+ if(fractions&&fractions[2]===fractions[4]&&answer===String(+fractions[1]+ +fractions[3])+'/'+fractions[2])
+  return 'The pieces are the same size, so keep the denominator '+fractions[2]+'. Add the counts of pieces. '+fractions[1]+' + '+fractions[3]+' = '+(+fractions[1]+ +fractions[3])+'. Together they make '+answer+'.';
  const value=num(String(answer).replace(/\s*(?:°|cm²|m²|cm|kg|mL|L|g|min|minutes|votes|m|cents|¢)$/i,''));
  if(!Number.isFinite(value))return '';
+
+ const solve=stem.match(/^Solve n \+ (\d+) = (\d+)/i);
+ if(solve&&solve[2]-solve[1]===value)return 'Undo the addition. '+solve[2]+' − '+solve[1]+' = '+value+'. Check by replacing n. '+value+' + '+solve[1]+' = '+solve[2]+'.';
+ const next=stem.match(/next in (\d+), (\d+), (\d+)/i);
+ if(next&&next[2]-next[1]===next[3]-next[2]&&value-Number(next[3])===next[2]-next[1]&&value>Number(next[3]))return 'Find the jump. '+next[2]+' − '+next[1]+' = '+(next[2]-next[1])+'. Add the same amount again. '+next[3]+' + '+(next[2]-next[1])+' = '+value+'.';
+ const pct=stem.match(/(\d+)% (?:tax|discount) on EC\$(\d+)/i)||stem.match(/interest on EC\$(\d+) at (\d+)% per year/i)?.reverse();
+ if(pct&&/one year|tax|discount/i.test(stem)){
+  const [rate,price]=/interest/i.test(stem)?[pct[0],pct[1]]:[pct[1],pct[2]];
+  if(rate*price/100===value)return 'Find 1% by dividing EC$'+price+' by 100. That gives EC$'+price/100+'. Multiply by '+rate+' to get '+rate+'%. '+rate+' × '+price/100+' = EC$'+value+'.';
+ }
+ if(q.skill==='UA'&&angle&&/complete a full turn/.test(stem)&&360-angle[1]===value)return 'One full turn is 360°. Subtract the angle already turned. 360° − '+angle[1]+'° = '+value+'°. Check that both angles together make 360°.';
+ if(q.skill==='UA'&&angle&&/two equal parts/.test(stem)&&angle[1]/2===value)return 'Two equal parts each have half the opening. '+angle[1]+'° ÷ 2 = '+value+'°. Check by adding '+value+'° + '+value+'°.';
+ const quarter=stem.match(/(\d+) (?:clockwise )?quarter turns/i);
+ if(quarter&&quarter[1]*90===value)return 'A quarter of 360° is 90°. Count '+quarter[1]+' quarter turns. '+quarter[1]+' × 90° = '+value+'°.';
+ const groups=stem.match(/two equal amounts and an extra (\d+) \w+ make (\d+)/i);
+ if(groups&&(groups[2]-groups[1])/2===value)return 'Remove the extra amount first. '+groups[2]+' − '+groups[1]+' = '+(groups[2]-groups[1])+'. Divide the rest into two equal amounts. '+(groups[2]-groups[1])+' ÷ 2 = '+value+'.';
  const parts=String(q.model||'').trim().split(/\s{2,}/);
  if(['NP','UN'].includes(q.skill)&&parts.length>=3&&parts.every(t=>t==='□'||/^\d[\d ]*$/.test(t))){
   const at=parts.indexOf('□');
