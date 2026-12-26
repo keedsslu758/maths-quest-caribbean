@@ -25,3 +25,9 @@ for(const step of [-10,5,10]){
   assert(host.children.at(-1).textContent.endsWith('A. '+wrong));
  }
 }
+
+const nodes={answers:element('div'),explain:element('div'),next:{disabled:true}};
+const solve=Function('$','showPatternLesson','let locked=false;'+src.slice(src.indexOf('function coachSolve'),src.indexOf('async function coachControls'))+';return coachSolve')(id=>nodes[id],show);
+solve(q);
+assert.equal(nodes.next.disabled,false);
+assert.equal(nodes.explain.children[1].tag,'table');
