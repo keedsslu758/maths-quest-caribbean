@@ -186,6 +186,8 @@ function model(source,raw=''){
   const object={'a door':'M106 160V12H214V160Z M186 88h7','a round plate':'M88 87a72 72 0 1 0 144 0a72 72 0 1 0 -144 0M104 87a56 56 0 1 0 112 0a56 56 0 1 0 -112 0','a square tile':'M90 17h140v140H90Z M100 27h120v120H100Z','a triangular flag':'M96 162V12L242 62L96 111'};
   if(Object.hasOwn(object,raw))return {kind:'geometry',values:['<path d="'+object[raw]+'" stroke="#134668" stroke-width="5" fill="#8de5d2"/>',174,raw]};
  }
+ const collection=!raw&&typeof MQPictures!=='undefined'&&(MQPictures.storyModel?.(s)||MQPictures.sharing?.(s));
+ if(collection)return collection;
  const figure=geometry(s);if(figure)return figure;
  const rows=raw.trim().split(/\n|\s+\|\s+/).map(v=>v.match(/^([A-Za-z ]+?)\s+(?:·\s*)?(\d+)\s+(blocks?|cubes?|cups?|cm|m|kg|g|ml|l|cents?)$/i));
  if(rows.length>=2&&rows.length<=6&&rows.every(Boolean)){
@@ -515,6 +517,7 @@ function illustrateOptions(grid){
 }
 function draw(host,{kind,values},dataPrompt,story=''){
  const art=add(host,'div','mq-art');art.dataset.model=kind;
+ if(kind==='collection'){MQPictures.collection(art,values);return art;}
  if(kind==='geometry'){
   const [ink,height,description]=values;
   art.innerHTML='<svg style="display:block;width:100%;max-width:420px;height:auto;margin:auto" viewBox="0 0 320 '+height+'" role="img" stroke-linejoin="round" stroke-linecap="round">'+ink+'</svg>';
@@ -550,7 +553,17 @@ function draw(host,{kind,values},dataPrompt,story=''){
   const strip=add(art,'div','mq-strip');
   for(let i=0;i<values[1];i++)add(strip,'i',i===0?'on':'');
  }else if(kind==='share'){
-  const n=values[0];
+  const [n,key,noun]=values;
+  if(key){
+   const unit=add(art,'div');unit.style.cssText='width:210px;max-width:100%;margin:auto';
+   MQPictures.draw(unit,[{key,label:'',marks:'●'}]);
+   add(art,'strong','','1 '+noun+' · '+n+' equal parts');
+   if(['sheet','loaf','banana','waffle'].includes(key)){
+    const strip=add(art,'div','mq-strip');
+    for(let i=0;i<n;i++)add(strip,'i','on');
+    return art;
+   }
+  }
   diagram('<circle cx="100" cy="80" r="70" fill="#ffd076" stroke="#794218" stroke-width="3"/>'+Array.from({length:n},(_,i)=>'<path transform="rotate('+i*360/n+' 100 80)" d="M100 80V10" stroke="#794218" stroke-width="2"/>').join(''),n+' equal shares');
  }else if(kind==='missing'){
   const [a,op,c]=values,total=op==='+'?c:a,known=op==='+'?a:c;

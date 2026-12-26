@@ -118,6 +118,11 @@ function infantQuestion(q){
 // Infant picture models. All artwork is local. The original item and scoring order stay intact.
 const MQPictures=(()=>{
  const art={
+  ticket:['tickets',['#713507','M1 7H39V16Q31 20 39 24V33H1V24Q9 20 1 16Z'],['#ffbd50','M3 9H37V15Q29 20 37 25V31H3V25Q11 20 3 15Z'],['#934209','M26 10H28V14H26ZM26 16H28V20H26ZM26 22H28V26H26ZM26 28H28V30H26Z'],['#83380b','M16 12L18 17L24 18L20 22L21 27L16 24L11 27L12 22L8 18L14 17Z']],
+  grapefruit:['grapefruits',['#ffc441','M20 1a19 19 0 1 0 .01 0Z'],['#fff1ca','M20 4a16 16 0 1 0 .01 0Z'],['#ea6572','M19 6A14 14 0 0 0 6 19H19ZM21 6A14 14 0 0 1 34 19H21ZM6 21A14 14 0 0 0 19 34V21ZM21 34A14 14 0 0 0 34 21H21Z']],
+  bun:['buns',['#994913','M2 23Q3 9 20 9Q37 9 38 23Q38 32 20 32Q2 32 2 23Z'],['#f6ab46','M3 22Q4 9 20 9Q36 9 37 22Q20 31 3 22Z'],['#fff1c5','M10 18Q15 10 17 13L13 19ZM19 18Q24 10 26 13L22 19Z']],
+  mark:['marks',['#085d83','M15 3H25V37H15Z']],
+  stamp:['stamps',['#165381','M4 2H36V38H4Z'],['#ebfaff','M6 4H34V36H6Z'],['#60cbde','M9 7H31V33H9Z'],['#ffc347','M24 10a4 4 0 1 0 .01 0Z'],['#087253','M9 26L15 15L24 26L28 20L31 26V32H9Z']],
   bag:['bags',['#663b21','M11 15V11a9 9 0 0 1 18 0v4h-4v-4a5 5 0 0 0-10 0v4Z'],['#984523','M5 12H35L38 37H2Z'],['#f9ae38','M7 14H32L30 35H5Z'],['#ffe17a','M7 14H32L31 18H7Z'],['#d05a25','M13 20a2 2 0 1 0 .01 0M26 20a2 2 0 1 0 .01 0']],
   hat:['hats',['#a95921','M1 27Q1 21 20 21Q39 21 39 27Q38 34 20 34Q1 34 1 27'],['#ffc44d','M2 26Q5 22 8 22L11 10Q20 4 29 10L32 22Q38 22 38 26Q22 34 2 26'],['#00847c','M9 18Q20 22 31 18L32 23Q20 27 8 23Z']],
   dot:['dots',['#1164ab','M20 5a15 15 0 1 0 .01 0Z']],
@@ -133,13 +138,14 @@ const MQPictures=(()=>{
  };
  const atlas='coconut mango banana pineapple shell star flower plum lime orange guava melon apple pear cherry grape turtle fish crab eel whale shark gull parrot dog cat bird lizard papaya yam pea flute'.split(' ');
  const icons={
-  box:'📦',ticket:'🎟️',chair:'🪑',ribbon:'🎀',stone:'🪨',pen:'🖊️',plant:'🪴',notebook:'📓',pencil:'✏️',marble:'🔮',book:'📘',rice:'🍚',bean:'🫘',basket:'🧺',boat:'⛵',bottle:'🍼',cake:'🎂',seed:'🌱',carrot:'🥕',tomato:'🍅',pumpkin:'🎃',pizza:'🍕',chicken:'🐓',butterfly:'🦋',tree:'🌴',bicycle:'🚲',
+  loaf:'🍞',pancake:'🥞',waffle:'🧇',tart:'🥧',sheet:'📄',box:'📦',chair:'🪑',ribbon:'🎀',stone:'🪨',pen:'🖊️',plant:'🪴',notebook:'📓',pencil:'✏️',marble:'🔮',book:'📘',rice:'🍚',bean:'🫘',basket:'🧺',boat:'⛵',bottle:'🍼',cake:'🎂',seed:'🌱',carrot:'🥕',tomato:'🍅',pumpkin:'🎃',pizza:'🍕',chicken:'🐓',butterfly:'🦋',tree:'🌴',bicycle:'🚲',
   pebble:'🪨',card:'🃏',crayon:'🖍️',cup:'🥤',flag:'🚩',sticker:'🌟',coin:'🪙',
   fish:'🐠',bird:'🐦',dog:'🐕',cow:'🐄',lizard:'🦎',whale:'🐋',owl:'🦉',rabbit:'🐇',dove:'🕊️',cat:'🐈',geese:'🪿',seal:'🦭',shark:'🦈',hen:'🐔',pig:'🐖',duck:'🦆',turtle:'🐢',bee:'🐝',snail:'🐌',crab:'🦀',gull:'🐦',frog:'🐸',bat:'🦇',goat:'🐐',horse:'🐎',mice:'🐁',lamb:'🐑',eel:'🌊',parrot:'🦜',sheep:'🐑',chick:'🐥',ant:'🐜',
   jump:'🤸',run:'🏃',swim:'🏊',sun:'☀️',cloud:'☁️',rain:'🌧️',blue:'🟦',red:'🟥',green:'🟩',bike:'🚲',bus:'🚌',flute:'🪈',bell:'🔔',drum:'🥁',corn:'🌽',pea:'🫛',yam:'🍠',doll:'🪆',milk:'🥛',tea:'🍵',cocoa:'☕',juice:'🧃',water:'💧',peach:'🍑',papaya:'🍈'
  };
  function identify(word){
   const name=word.toLowerCase();
+  if(name==='grapefruit')return 'grapefruit';
   if(name==='boxes')return 'box';
   const key=({buses:'bus',butterflies:'butterfly',tomatoes:'tomato',mangoes:'mango',cherries:'cherry',bananas:'banana'})[name]||
     (['geese','mice','bus','grass'].includes(name)?name:name.replace(/s$/,''));
@@ -155,6 +161,84 @@ const MQPictures=(()=>{
   if(amount&&identify(amount[1]))return identify(amount[1]);
   const nouns=[...new Set((stem.match(/[a-z]+/g)||[]).map(identify).filter(Boolean))];
   return nouns.length===1?nouns[0]:null;
+ }
+ // The noun belongs to a quantity, not necessarily to the first number.
+ // Represent a known part within its whole, never as a second collection.
+ function storyModel(stem){
+  const s=stem.replace(/(\d) (?=\d{3}\b)/g,'$1');
+  const make=(noun,total,part,action)=>{
+   const key=identify(noun);
+   if(!key||!Number.isSafeInteger(+total)||+total<1||+part<0||+part>+total)return null;
+   return {kind:'collection',values:[key,+total,+part,action,noun.toLowerCase()]};
+  };
+  let m=s.match(/^Got (\d+) more\. Now (\d+) (\w+)\b/i);
+  if(m)return make(m[3],m[2],m[1],'Added');
+  m=s.match(/ended with (\d+) (\w+) after gaining (\d+)/i);
+  if(m)return make(m[2],m[1],m[3],'Added');
+  m=s.match(/^Of (\d+) (\w+), (\d+) were sold\b/i);
+  if(m)return make(m[2],m[1],m[3],'Sold');
+  m=s.match(/^(?:Show )?(\d+) (\w+)\. (Give away|Lose|Hide|Take away) (\d+)/i);
+  if(m)return make(m[2],m[1],m[4],{lose:'Lost',hide:'Hidden','give away':'Given away','take away':'Taken away'}[m[3].toLowerCase()]);
+  m=s.match(/^(\d+) birds\. (\d+) stayed/i);
+  if(m)return make('birds',m[1],m[2],'Stayed');
+  m=s.match(/^(?:Show |\w+ picked )?(\d+) (\w+)(?: and(?: found)? |\. Put )(\d+) more/i);
+  if(m)return make(m[2],+m[1]+ +m[3],m[3],'More');
+  m=s.match(/^Two children share (\d+) (\w+) equally/i);
+  if(m)return make(m[2],m[1],0,'Share between 2 children');
+  m=s.match(/^\w+ wants (\d+) (\w+) and has (\d+)/i);
+  if(m)return make(m[2],m[1],m[3],'Already has');
+  return null;
+ }
+ function sharing(s){
+  const m=s.match(/^Split (?:a|an) (\w+) into (\d+) equal parts/i)
+   ||s.match(/^(?:A|An) (\w+) has (\d+) equal (?:pieces|slices)/i);
+  const f=s.match(/^(\d+) friends share (?:a|an|one) (\w+) equally/i);
+  if(!m&&!f)return null;
+  const noun=(m?m[1]:f[2]).toLowerCase(),n=Number(m?m[2]:f[1]);
+  const key=identify(noun);
+  return key&&n>=2&&n<=12?{kind:'share',values:[n,key,noun]}:null;
+ }
+ function collection(host,[key,total,part,action,noun]){
+  const added=action==='Added'||action==='More';
+  const remove=['Sold','Lost','Hidden','Given away','Taken away'].includes(action);
+  const label=document.createElement('strong');
+  const first=action==='More'?total-part:total;
+  label.textContent=(action==='Added'?'Now: ':action==='Already has'?'Goal: ':action==='Share between 2 children'?'':'Start: ')+first+' '+noun;
+  host.append(label);
+  const note=document.createElement('div');
+  note.textContent=action+(part?': '+part:'');
+  host.append(note);
+  if(total>40){
+   // Avoid an uncountable wall of tiny objects. Show a labelled unit instead.
+   const unit=document.createElement('div');host.append(unit);
+   unit.style.maxWidth='180px';unit.style.margin='auto';
+   draw(unit,[{key,label:'',marks:'●'}]);
+   unit.setAttribute('aria-label','Object: '+noun);
+   return;
+  }
+  const marked=remove?'crossed out':added?'outlined in blue':'outlined in green';
+  if(part)note.textContent+=' ('+marked+')';
+  const grid=document.createElement('div');
+  grid.style.cssText='display:grid;grid-template-columns:repeat('+Math.min(5,total)+',minmax(0,1fr));gap:5px;margin:10px auto;max-width:'+Math.min(5,total)*58+'px';
+  const ns='http://www.w3.org/2000/svg';
+  function shape(tag,attrs,parent,value){
+   const el=document.createElementNS(ns,tag);
+   for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+   if(value!==undefined)el.textContent=value;
+   parent.append(el);return el;
+  }
+  for(let i=0;i<total;i++){
+   const selected=i>=total-part;
+   const icon=shape('svg',{viewBox:'-4 -4 48 48',width:'100%',role:'img','aria-label':key+(selected?', '+action:''),'data-picture':key},grid);
+   if(selected){
+    icon.dataset.part=action;
+    shape('rect',{x:-3,y:-3,width:46,height:46,rx:8,fill:remove?'#fff0ef':added?'#e0efff':'#e0fbef',stroke:remove?'#ac233d':added?'#145abc':'#087954','stroke-width':2},icon);
+   }
+   paint(shape,icon,key);
+   if(selected&&remove)for(const [stroke,width] of [['white',6],['#ae1633',3]])
+    shape('path',{d:'M2 2L38 38M2 38L38 2',stroke,'stroke-width':width,'stroke-linecap':'round'},icon);
+  }
+  host.append(grid);
  }
  function prepare(q,originalPrompt=q.question){
   if(q.skill==='UN'&&q.options?.some(v=>/^[● ]+$/.test(v))){
@@ -321,7 +405,7 @@ const MQPictures=(()=>{
   svg.setAttribute('aria-label',alt.join('. '));
   host.append(svg);host.hidden=false;
  }
- return {subjectOf,sceneFor,banner,identify,prepare,draw,choice,context,student:q=>prepare(['K','1','2'].includes(q.grade)?{...infantQuestion(q),pictureSource:q.question}:q,q.question)};
+ return {sharing,storyModel,collection,subjectOf,sceneFor,banner,identify,prepare,draw,choice,context,student:q=>prepare(['K','1','2'].includes(q.grade)?{...infantQuestion(q),pictureSource:q.question}:q,q.question)};
 })();
 "use strict";
 // Accessible SVG diagrams drawn from question data; no external images required.
