@@ -63,7 +63,7 @@ function show(){
  const div=document.createElement('div');
  const numbers=q.prompt.match(/\d+/g).map(Number);
  if(art&&numbers.every(n=>n<=10)&&numbers.length<=2){
-  art.draw(div,numbers.map(n=>({key:['mango','banana','shell','flower'][i%4],label:String(n),marks:'●'.repeat(n)})));
+  art.draw(div,numbers.map(n=>({key:'counter',label:String(n),marks:'●'.repeat(n)})));
  }else{
   div.textContent=numbers.map(n=>n<10?String(n):n+' = '+Math.floor(n/10)+' tens + '+n%10+' ones').join('   •   ');
  }

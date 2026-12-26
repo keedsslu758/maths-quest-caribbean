@@ -118,6 +118,10 @@ function infantQuestion(q){
 // Infant picture models. All artwork is local. The original item and scoring order stay intact.
 const MQPictures=(()=>{
  const art={
+  bag:['bags',['#663b21','M11 15V11a9 9 0 0 1 18 0v4h-4v-4a5 5 0 0 0-10 0v4Z'],['#984523','M5 12H35L38 37H2Z'],['#f9ae38','M7 14H32L30 35H5Z'],['#ffe17a','M7 14H32L31 18H7Z'],['#d05a25','M13 20a2 2 0 1 0 .01 0M26 20a2 2 0 1 0 .01 0']],
+  hat:['hats',['#a95921','M1 27Q1 21 20 21Q39 21 39 27Q38 34 20 34Q1 34 1 27'],['#ffc44d','M2 26Q5 22 8 22L11 10Q20 4 29 10L32 22Q38 22 38 26Q22 34 2 26'],['#00847c','M9 18Q20 22 31 18L32 23Q20 27 8 23Z']],
+  dot:['dots',['#1164ab','M20 5a15 15 0 1 0 .01 0Z']],
+  counter:['counters',['#155886','M20 3a17 17 0 1 0 .01 0Z'],['#24a8be','M20 5a14 14 0 1 0 .01 0Z'],['#baf5ff','M9 18Q10 8 22 8Q13 12 9 18Z']],
   mango:['mangoes',['#ffb521','M5 30C11 24 5 11 19 7C36 3 41 25 28 33Q12 42 5 30Z'],['#fa6835','M6 30Q24 35 33 16Q39 34 18 36Q10 36 6 30'],['#178858','M19 8Q16 0 4 4Q10 13 19 8Z'],['#fff7ad','M12 21Q12 10 21 11Q15 14 12 21']],
   banana:['bananas',['#ffd440','M4 23Q29 31 29 5L34 4Q42 36 12 35Q4 33 4 23Z'],['#ed961d','M5 26Q19 41 35 19Q28 40 9 34Z'],['#735026','M28 3H35V7H28ZM2 22H7V27H2Z']],
   pineapple:['pineapples',['#17885b','M15 18L6 6L16 10L19 1L24 10L34 5L25 19Z'],['#ffbf28','M8 25Q8 12 20 12Q32 12 32 25Q33 38 20 38Q7 38 8 25Z'],['#b87313','M11 21l4 -4 4 4 -4 4ZM21 21l4 -4 4 4 -4 4ZM16 29l4 -4 4 4 -4 4ZM10 29l4 4 -3 1ZM30 29l-4 4 3 1Z']],
@@ -129,16 +133,28 @@ const MQPictures=(()=>{
  };
  const atlas='coconut mango banana pineapple shell star flower plum lime orange guava melon apple pear cherry grape turtle fish crab eel whale shark gull parrot dog cat bird lizard papaya yam pea flute'.split(' ');
  const icons={
-  ticket:'🎟️',chair:'🪑',ribbon:'🎀',stone:'🪨',pen:'🖊️',plant:'🪴',notebook:'📓',pencil:'✏️',marble:'🔮',book:'📘',rice:'🍚',bean:'🫘',basket:'🧺',boat:'⛵',bottle:'🍼',cake:'🎂',seed:'🌱',carrot:'🥕',tomato:'🍅',pumpkin:'🎃',pizza:'🍕',chicken:'🐓',butterfly:'🦋',tree:'🌴',bicycle:'🚲',
+  box:'📦',ticket:'🎟️',chair:'🪑',ribbon:'🎀',stone:'🪨',pen:'🖊️',plant:'🪴',notebook:'📓',pencil:'✏️',marble:'🔮',book:'📘',rice:'🍚',bean:'🫘',basket:'🧺',boat:'⛵',bottle:'🍼',cake:'🎂',seed:'🌱',carrot:'🥕',tomato:'🍅',pumpkin:'🎃',pizza:'🍕',chicken:'🐓',butterfly:'🦋',tree:'🌴',bicycle:'🚲',
   pebble:'🪨',card:'🃏',crayon:'🖍️',cup:'🥤',flag:'🚩',sticker:'🌟',coin:'🪙',
   fish:'🐠',bird:'🐦',dog:'🐕',cow:'🐄',lizard:'🦎',whale:'🐋',owl:'🦉',rabbit:'🐇',dove:'🕊️',cat:'🐈',geese:'🪿',seal:'🦭',shark:'🦈',hen:'🐔',pig:'🐖',duck:'🦆',turtle:'🐢',bee:'🐝',snail:'🐌',crab:'🦀',gull:'🐦',frog:'🐸',bat:'🦇',goat:'🐐',horse:'🐎',mice:'🐁',lamb:'🐑',eel:'🌊',parrot:'🦜',sheep:'🐑',chick:'🐥',ant:'🐜',
   jump:'🤸',run:'🏃',swim:'🏊',sun:'☀️',cloud:'☁️',rain:'🌧️',blue:'🟦',red:'🟥',green:'🟩',bike:'🚲',bus:'🚌',flute:'🪈',bell:'🔔',drum:'🥁',corn:'🌽',pea:'🫛',yam:'🍠',doll:'🪆',milk:'🥛',tea:'🍵',cocoa:'☕',juice:'🧃',water:'💧',peach:'🍑',papaya:'🍈'
  };
  function identify(word){
   const name=word.toLowerCase();
+  if(name==='boxes')return 'box';
   const key=({buses:'bus',butterflies:'butterfly',tomatoes:'tomato',mangoes:'mango',cherries:'cherry',bananas:'banana'})[name]||
     (['geese','mice','bus','grass'].includes(name)?name:name.replace(/s$/,''));
   return atlas.includes(key)||Object.hasOwn(icons,key)||Object.hasOwn(art,key)||['button','bead'].includes(key)?key:null;
+ }
+ // Count the requested object. A container mentioned later is not the unit.
+ function subjectOf(story){
+  const stem=String(story).split('\n')[0].toLowerCase();
+  const asked=stem.match(/\b(?:how many (?:more |fewer |full |empty |whole |complete )?|fewest |number of )([a-z]+)\b/);
+  if(asked&&identify(asked[1]))return identify(asked[1]);
+  if(asked&&!/^(?:in|are|do|does|did|will|remain|stay|should|left|now|altogether|is|can|were|would|have|has|to|go|make|on|of|at)$/.test(asked[1]))return null;
+  const amount=stem.match(/\b(?:\d+|one more|rows? of|set of|count the) ([a-z]+)\b/);
+  if(amount&&identify(amount[1]))return identify(amount[1]);
+  const nouns=[...new Set((stem.match(/[a-z]+/g)||[]).map(identify).filter(Boolean))];
+  return nouns.length===1?nouns[0]:null;
  }
  function prepare(q,originalPrompt=q.question){
   if(q.skill==='UN'&&q.options?.some(v=>/^[● ]+$/.test(v))){
@@ -149,17 +165,18 @@ const MQPictures=(()=>{
   const data=['DC','DR','DI'].includes(q.skill);
   const rows=q.model.trim().split('\n').map(s=>s.trim().match(/^([a-z]*)\s*([●○■□+ ]+)$/i));
   if(!rows.every(Boolean))return q;
-  const subject=originalPrompt.split('\n')[0].match(/\b(mango(?:es|s)?|bananas?|pineapples?|oranges?|apples?|pears?|guavas?|balls?|toys?|shells?|stars?|coconuts?|plums?|flowers?|stickers?|cups?|flags?|beads?|grapes?|pebbles?|buttons?|coins?|cards?|cherries|crayons?)\b/i);
+  const occupied=originalPrompt.match(/\bputs \d+ (\w+) in a box of \d+/i);
+  const subject=(occupied&&identify(occupied[1]))||subjectOf(originalPrompt)||'counter';
   const unit=Number(originalPrompt.match(/stands for (\d+) votes?/i)?.[1]||1);
   const vote=data&&rows.length===3?unit:0;
   const pictures=rows.map(([,label,marks])=>({
-   key:data?identify(label):subject?identify(subject[0]):'mango',label,vote,marks:marks.trim()
+   key:data?identify(label):subject,label,vote,marks:marks.trim()
   }));
   if(pictures.some(row=>!row.key))return q;
   const words=s=>data?s.replace(/Each ■ stands for \d+ votes?\.\s*/i,'')
    .replace(/longest bar/gi,'most pictures').replace(/\bbar(s?)\b/gi,'row$1')
    .replace(/\b(?:block|dot)(s?)\b/gi,'picture$1'):
-   s.replace(/\bdots\b/gi,'mangoes').replace(/each dot/gi,'each mango');
+   s.replace(/\bdots\b/gi,'pictures').replace(/each dot/gi,'each picture');
   const stem=q.question.endsWith(q.model)?q.question.slice(0,-q.model.length).trim():q.question;
   const out={...q,pictures,question:words(stem),pictureFeedback:words};
   if(q.explanation)out.explanation=words(q.explanation);
@@ -217,10 +234,13 @@ const MQPictures=(()=>{
   side.append(img);
  }
  function context(host,story,decorate=true){
-  const nouns=String(story).toLowerCase().match(/\b(?:coconuts?|mango(?:es|s)?|bananas?|pineapples?|shells?|flowers?|plums?|limes?|oranges?|guavas?|melons?|apples?|pears?|cherr(?:y|ies)|grapes?|papayas?|yams?|fish|crabs?|turtles?|parrots?|whales?|sharks?|birds?|dogs?|cats?|lizards?|peas?|flutes?|kites?|balls?|bears?|cups?|flags?|crayons?|beads?|buttons?|tickets?|chairs?|ribbons?|stones?|pebbles?|stickers?|pens?|plants?|notebooks?|pencils?|marbles?|books?|rice|beans?|baskets?|boats?|buses|bottles?|cakes?|seeds?|carrots?|tomatoes|pumpkins?|pizzas?|pigs?|goats?|chickens?|rabbits?|butterflies|trees?|bicycles?|cars?)\b/g);
+  const nouns=String(story).toLowerCase().match(/\b(?:bags?|box(?:es)?|hats?|drums?|coconuts?|mango(?:es|s)?|bananas?|pineapples?|shells?|flowers?|plums?|limes?|oranges?|guavas?|melons?|apples?|pears?|cherr(?:y|ies)|grapes?|papayas?|yams?|fish|crabs?|turtles?|parrots?|whales?|sharks?|birds?|dogs?|cats?|lizards?|peas?|flutes?|kites?|balls?|bears?|cups?|flags?|crayons?|beads?|buttons?|tickets?|chairs?|ribbons?|stones?|pebbles?|stickers?|pens?|plants?|notebooks?|pencils?|marbles?|books?|rice|beans?|baskets?|boats?|buses|bottles?|cakes?|seeds?|carrots?|tomatoes|pumpkins?|pizzas?|pigs?|goats?|chickens?|rabbits?|butterflies|trees?|bicycles?|cars?)\b/g);
   if(decorate)banner(host,story);
   if(!nouns||/\brows?\s+of\s+\d/i.test(story))return;
-  const subjects=[...new Set(nouns)];
+  if(/\b(?:pair of boxes|boxes needed|groups? of|per bag)\b/i.test(story))return;
+  const focus=subjectOf(story);
+  if(!focus||!nouns.some(noun=>identify(noun)===focus))return;
+  const subjects=[nouns.find(noun=>identify(noun)===focus)];
   const box=document.createElement('span');
   box.setAttribute('aria-hidden','true');
   box.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:8px auto;padding:8px;border-radius:18px;background:linear-gradient(105deg,#cff5ed,#fff1c7);max-width:520px';
@@ -301,7 +321,7 @@ const MQPictures=(()=>{
   svg.setAttribute('aria-label',alt.join('. '));
   host.append(svg);host.hidden=false;
  }
- return {sceneFor,banner,identify,prepare,draw,choice,context,student:q=>prepare(['K','1','2'].includes(q.grade)?{...infantQuestion(q),pictureSource:q.question}:q,q.question)};
+ return {subjectOf,sceneFor,banner,identify,prepare,draw,choice,context,student:q=>prepare(['K','1','2'].includes(q.grade)?{...infantQuestion(q),pictureSource:q.question}:q,q.question)};
 })();
 "use strict";
 // Accessible SVG diagrams drawn from question data; no external images required.
@@ -310,7 +330,8 @@ function renderQuestionVisual(question,target){
   if(!host)return;
   host.replaceChildren();
   host.hidden=true;
-  if(!question){MQPictures.banner(host,'');return;}
+  MQPictures.banner(host,'');
+  if(!question)return;
   const q=question;
   if(host.previousElementSibling?.classList.contains('path-prompt'))window.MQBook?.bind(host.previousElementSibling,q);
   if(q.question&&(q.pictures||q.coin||q.clock||q.tiles||q.line||q.options?.some(v=>/^[●■ ]+$/.test(v))))
@@ -318,7 +339,7 @@ function renderQuestionVisual(question,target){
   if(q.pictures)return MQPictures.draw(host,q.pictures);
   if(!q.coin&&!q.clock&&!q.tiles&&!q.line&&q.question&&!q.options?.some(v=>/^[●■ ]+$/.test(v))){
     if(window.MQBook?.model(q.question,q.model))MQPictures.banner(host,q.question);
-    else MQPictures.context(host,q.pictureSource||q.question);
+    else if(!q.model)MQPictures.context(host,q.question);
   }
   if(q.coin){
     const pair=/on the right|worth (?:less|more)|wants (?:five|ten) cents|belongs with/i.test(q.question);

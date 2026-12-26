@@ -308,7 +308,7 @@ function model(source,raw=''){
  d=s.match(/(?:has|of) (\d+) (?:shells|cards|beads)\. Jo has one (quarter|third|half) as many/i);
  if(d)return {kind:'part',values:[+d[1],({quarter:4,third:3,half:2})[d[2]]]};
  d=s.match(/(\d+) groups of (\d+)/i);
- if(d&&+d[2]<=12)return {kind:'facts',values:[+d[1],'×',+d[2]]};
+ if(d&&+d[1]<=12&&+d[2]<=12)return {kind:'facts',values:[+d[1],'×',+d[2]]};
  d=s.match(/(\d+) h (\d+) min\b/);
  if(d)return {kind:'sequence',values:[d[1]+' h','+',d[2]+' min']};
  d=s.match(/(\d+) by (\d+) rectangle with a (\d+) by (\d+) corner/i);
@@ -513,7 +513,7 @@ function illustrateOptions(grid){
   else box.textContent='—';
  });
 }
-function draw(host,{kind,values},dataPrompt){
+function draw(host,{kind,values},dataPrompt,story=''){
  const art=add(host,'div','mq-art');art.dataset.model=kind;
  if(kind==='geometry'){
   const [ink,height,description]=values;
@@ -664,8 +664,17 @@ function draw(host,{kind,values},dataPrompt){
   art.append(svg);
  }else if(kind==='facts'){
   const [a,op,b]=values;
-  const row=n=>{const r=add(art,'div','mq-row');r.setAttribute('role','img');r.setAttribute('aria-label',n+' counters');for(let i=0;i<n;i++)add(r,'i');return r};
-  if(op==='×'){add(art,'strong','',a+' groups of '+b);row(b)}
+  const key=typeof MQPictures!=='undefined'&&MQPictures.subjectOf?.(story);
+  const row=n=>{
+   const r=add(art,'div','mq-row');
+   if(key&&n>0)MQPictures.draw(r,[{key,label:'',marks:'●'.repeat(n)}]);
+   else{
+    r.setAttribute('role','img');r.setAttribute('aria-label',n+' counters');
+    for(let i=0;i<n;i++)add(r,'i');
+   }
+   return r;
+  };
+  if(op==='×'){add(art,'strong','',a+' groups of '+b);for(let i=0;i<a;i++)row(b)}
   else if(op==='+'){row(a);add(art,'strong','','+');row(b)}
   else {row(a);add(art,'strong','','Take away '+b)}
  }
@@ -772,7 +781,7 @@ function decorate(p){
  const rule=!original&&(!teacher||!picture)&&model(data,p.dataset.model||'');
  if(rule){
   const isData=/\bdata\b|\.DH\.|survey|statistics/i.test(name)||/\b(votes?|pupils were asked|responses)\b/i.test(data);
-  const art=draw(card,rule,isData?data:null);p.after(art);
+  const art=draw(card,rule,isData?data:null,data);p.after(art);
   if(p.dataset.model&&picture&&!original&&picture.firstElementChild?.textContent===p.dataset.model)picture.firstElementChild.hidden=true;
   picture=art;
  }
