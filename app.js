@@ -214,7 +214,7 @@ async function login(role){
       $('studentView').classList.add('hidden');
       $('signedIn').textContent=profile.name+' · Individual CPEA Practice account';
     }
-    if(role==='student'&&!p.standalone)selectRound();
+    if(role==='student'&&!p.standalone)refreshTopics();
     await dashboard();
     if(window.MQC_CPEA)window.MQC_CPEA.refresh().catch(error=>console.warn("CPEA access check:",error.message));
   }catch(error){
@@ -225,6 +225,9 @@ async function login(role){
   }finally{$('signIn').disabled=false;}
 }
 async function logout(){
+  ++loadSerial;draftKey='';roundKey='';items=[];answersSelected=[];syncState('');saving=false;
+  $('answers').replaceChildren();$('explain').replaceChildren();$('feedback').textContent='';$('question').textContent='Choose a question set.';
+  mode='game';
   coachSeries.clear();coachAwards.clear();formalReminder=false;coachSpeak('reset');
   window.mqPortal?.(null,[]);window.MQPath?.update(null,[]);profile=null;locked=true;$('loginName').value='';$('loginEmail').value='';$('practiceHistory').replaceChildren();$('processBadges').textContent='';
   if(window.MQC_CPEA)window.MQC_CPEA.reset();
@@ -373,11 +376,15 @@ function exportReport(){
 }
 async function saveRound(){
   if(saved||saving||!profile||profile.role!=='student')return;
+  const owner=profile,round=items,key=draftKey;
+  syncState('Sending answers…');
   saving=true;$('next').disabled=true;$('standardCode').textContent='Saving assessment to the online classroom...';
   try{
-    const owner=profile,round=items;
+
     const result=await MQC_API.submit(gradeCode(grade),strand,sub,mode,answersSelected);
+    discard(key);
     if(owner!==profile||items!==round)return;
+    saved=true;syncState('Saved to your class');
     const verified=mode==='test'?result.correct:result;
     if(mode==='test')result.feedback.forEach((f,i)=>window.MQPath?.mark(round[i].qid,f.right));
     if(mode==='test'){
@@ -401,58 +408,102 @@ async function saveRound(){
     saved=true;
     try{await dashboard();}catch(error){$('standardCode').textContent='Score saved online. The progress panel could not refresh: '+error.message;}
   }catch(error){
+    if(owner!==profile||items!==round)return;
+    if(saved){$('standardCode').textContent='Saved. Refresh your class history to see the score.';return;}
+    syncState('Save not confirmed · check class history before retrying');
     $('standardCode').textContent='Save failed: '+error.message;
     $('next').disabled=false;$('next').textContent='Retry saving →';
-  }finally{saving=false;}
+  }finally{if(items===round)saving=false;}
 }
 
 const loadedBanks=new Map();
-let loadingBanks=false;
-async function init(){
- if(loadingBanks)return;
- loadingBanks=true;
+let loadSerial=0,roundKey='',draftState='',draftKey='';
+const setVersion='56796a1a9e';
+function connection(){
+ const el=$('connectionStatus');
+ if(el)el.textContent=(navigator.onLine===false?'Offline · downloaded sets only':'Online')+(draftState?' · '+draftState:'');
+}
+function syncState(text){draftState=text;connection()}
+function init(){
+ groups={"number":[["UN","Understanding Numbers",0],["OS","Operational Sense",0],["PR","Proportional Reasoning",1],["NP","Number Pattern",0]],"measurement":[["LM","Linear Measurement",0],["MA","Measuring Area",4],["MC","Measuring Capacity",0],["MM","Measuring Mass",0],["UT","Understanding Time",0],["MW","Money Works",0]],"geometry":[["PL","Points and Lines",3],["UA","Understanding Angles",3],["PS","Plane Shapes",0],["SS","Solid Shapes",0],["DS","Directional Sense",0]],"data":[["DC","Data Collection",0],["DR","Data Representation",0],["DI","Data Interpretation",0]]};
+ refreshTopics();connection();
+ window.addEventListener('offline',connection);
+ window.addEventListener('online',connection);
+}
+async function loadSet(code,area,formal){
+ const key=code+'-'+area+'-'+(formal?'b':'a');
+ if(loadedBanks.has(key))return loadedBanks.get(key);
+ const allowed=['',...groups[area].filter(([,name,min])=>Number(code==='K'?0:code)>=min).map(([id])=>id)];
+ const data=await MQSets.read('sets/'+key+'.json?v='+setVersion,rows=>Array.isArray(rows)&&
+  rows.length===20*allowed.length&&allowed.every(id=>rows.filter(q=>(q.substrand||'')===id).length===20)&&
+  rows.every(q=>q.grade===code&&q.strand===area&&q.question&&Array.isArray(q.options)&&q.options.length>=2&&
+   (formal?!('answer' in q||'explanation' in q):Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length)));
+ const rows=decorateQuestions(data);
+ if(!loadedBanks.has(key)){
+  loadedBanks.set(key,rows);
+  if(!formal){
+   bank.push(...rows.filter(q=>!q.substrand));
+   focused.push(...rows.filter(q=>q.substrand));
+  }
+ }
+ return loadedBanks.get(key);
+}
+function checkpoint(){
+ if(!draftKey||saved||!answersSelected.length)return;
+ try{
+  sessionStorage.setItem(draftKey,JSON.stringify({order:items.map(q=>({id:q.qid,original:q.original})),answers:answersSelected}));
+  syncState('Answers kept in this tab · awaiting submission');
+ }catch{syncState('Answers in memory only · keep this page open')}
+}
+function discard(key){
+ if(key)try{sessionStorage.removeItem(key)}catch{}
+}
+function resumeDraft(){
+ if(!draftKey)return;
+ let data;
+ try{data=MQSets.restore(sessionStorage.getItem(draftKey),items)}catch{}
+ if(!data)return;
+ items=data.items;answersSelected=data.answers;
+ pos=Math.min(answersSelected.length,items.length-1);
+ syncState('Resumed '+answersSelected.length+' answers · awaiting submission');
+}
+function selectRound(restart=false){
+ const code=gradeCode(grade),area=strand,formal=mode==='test';
+ const key=[setVersion,profile?.id||'guest',code,area,sub,mode].join('/');
+ const serial=++loadSerial;
  const status=$('bankStatus');
- status.textContent='Loading practice…';
- async function load(name){
-  if(loadedBanks.has(name))return loadedBanks.get(name);
-  const response=await fetch('data/'+name+'.json?v=review4',{cache:'no-cache',signal:AbortSignal.timeout?.(18000)});
-  if(!response.ok)throw Error(name);
-  const data=await response.json();
-  if(!Array.isArray(data.questions)||!data.questions.length||data.questions.length!==data.questionCount)throw Error(name);
-  if(name==='substrand-bank'&&!data.groups)throw Error(name);
-  const questions=decorateQuestions(data.questions);
-  const formal=name.endsWith('-b');
-  if(questions.some(q=>!q.question||!Array.isArray(q.options)||!q.options.length||
-    (formal?('answer' in q||'explanation' in q):!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.options.length)))throw Error(name);
-  const result={questions,groups:data.groups};
-  loadedBanks.set(name,result);
-  return result;
- }
- async function pair(name){
-  const [a,b]=await Promise.allSettled([load(name),load(name+'-b')]);
-  if(a.status==='rejected')throw a.reason;
-  const base=a.value.questions,alt=b.value?.questions;
-  const paired=alt&&base.length===alt.length&&base.every((q,i)=>q.qid===alt[i].qid&&q.standard===alt[i].standard&&q.bloomLevel===alt[i].bloomLevel);
-  const rows=paired?base.map((q,i)=>({...q,alternate:alt[i]})):base;
-  if(name==='question-bank')bank=rows;
-  else{focused=rows;groups=a.value.groups;refreshTopics()}
-  if(!items.length&&Boolean(sub)===(name==='substrand-bank'))selectRound();
-  if(!paired){loadedBanks.delete(name+'-b');throw Error(name+'-b')}
- }
- const results=await Promise.allSettled([pair('question-bank'),pair('substrand-bank')]);
- loadingBanks=false;
- const missing=['whole strand','sub-strands'].filter((_,i)=>results[i].status==='rejected');
- status.replaceChildren();
- if(missing.length){
-  status.textContent='Some rounds unavailable ('+missing.join(', ')+'). ';
-  const retry=document.createElement('button');retry.textContent='Retry loading';retry.onclick=init;status.append(retry);
- }
+ if(formal&&key===roundKey&&items.length&&!restart&&!saved)return;
+ if(saving&&key===roundKey)return;
+ if(restart&&formal&&answersSelected.length&&!saved&&!confirm('Start again and clear your answers for this assessment?'))return;
+ if(restart&&formal)discard('mq-draft/'+key);
+ items=[];answersSelected=[];locked=true;finished=false;roundKey='';draftKey='';
+ syncState('');
+ for(const id of ['answers','questionVisual','feedback','explain','qMeta','topic','standardCode'])$(id).replaceChildren();
+ $('next').disabled=true;updateProgress(0);
+ const label=grade+' · '+strandNames[area]+' · '+(formal?'Formal Practice':'Game Practice');
+ $('question').textContent='Loading questions…';
+ status.textContent='Loading '+label+'…';
+ const owner=profile;
+ return loadSet(code,area,formal).then(rows=>{
+  if(serial!==loadSerial||owner!==profile)return;
+  status.replaceChildren();
+  roundKey=key;
+  if(formal&&owner?.id)draftKey='mq-draft/'+key;
+  prepareRound(rows);
+ }).catch(()=>{
+  if(serial!==loadSerial||owner!==profile)return;
+  roundKey='';items=[];locked=true;
+  $('question').textContent='Choose another set or try this one again.';
+  status.textContent='Could not load '+label+'. ';
+  const retry=document.createElement('button');retry.type='button';retry.textContent='Retry '+label;
+  retry.onclick=()=>selectRound();status.append(retry);
+ });
 }
 function gradeCode(value) {
   return value === "Kindergarten" ? "K" : value.replace("Grade ", "");
 }
 
-function selectRound() {
+function prepareRound(rows) {
   coachSpeak('reset');
   if(mode==='test'&&profile?.role==='student'){
     const owner=profile;
@@ -462,18 +513,8 @@ function selectRound() {
     }).catch(()=>{});
   }
   applyGameBackground();
-  const source=sub?focused:bank;
-  if(!source.length||(mode==='test'&&!source[0].alternate)){
-    items=[];locked=true;
-    $('question').textContent=mode==='test'?'Formal practice is not ready.':'Waiting for practice questions…';
-    for(const id of ['answers','questionVisual','feedback','explain','qMeta','topic','standardCode'])$(id).replaceChildren();
-    $('next').disabled=true;updateProgress(0);return;
-  }
-  const code = gradeCode(grade);
-  items = (sub ? focused : bank).filter((question) => question.grade === code && question.strand === strand && (!sub || question.substrand === sub));
-  items=MQPractice.shuffled(items).map(pair=>{
-    const {alternate,...game}=pair;
-    const q=MQPictures.student(mode==='test'?alternate:game);
+  items=MQPractice.shuffled(rows.filter(q=>(q.substrand||'')===sub)).map(raw=>{
+    const q=MQPictures.student(raw);
     const original=MQPractice.shuffled(q.options.map((_,i)=>i));
     const copy={...q,original,options:original.map(i=>q.options[i])};
     if(mode!=='test')copy.answer=original.indexOf(q.answer);
@@ -499,7 +540,17 @@ function selectRound() {
     updateProgress(0);
     return;
   }
+  resumeDraft();
   render();
+  if(mode==='test'&&answersSelected.length===items.length){
+   locked=true;updateProgress(items.length);
+   [...$('answers').children].forEach((b,i)=>{
+    b.disabled=true;
+    b.setAttribute('aria-pressed',String(items[pos].original[i]===answersSelected[pos].choice));
+   });
+   $('feedback').textContent='All answers restored. Check your class history if a previous save was interrupted.';
+   $('next').disabled=false;$('next').textContent='Submit restored assessment';
+  }
 }
 
 // On phones, bring the question card to the top so the answers are on screen.
@@ -802,6 +853,7 @@ function answer(selectedIndex) {
 
   if(!coachMisses){
     answersSelected[pos]={id:question.qid,choice:question.original[selectedIndex]};
+    if(mode==='test')checkpoint();
     updateProgress(pos+1);
   }
   if(mode==='test'){
@@ -883,11 +935,12 @@ function bindEvents() {
   $('refreshReport').addEventListener('click',async()=>{try{await dashboard();$('assignmentNotice').textContent='Class results updated.';}catch(error){$('assignmentNotice').textContent='Could not refresh: '+error.message;}});
   $('copyClassCode').addEventListener('click',async()=>{if(profile?.role!=='teacher')return;try{await navigator.clipboard.writeText(profile.classCode);$('copyNotice').textContent='Class code copied.'}catch{$('copyNotice').textContent='Select and copy the displayed code manually.'}});
   $('signIn').addEventListener('click',()=>login($('accountRole').value==='teacher'?'teacher':'student'));$('logout').addEventListener('click',logout);$('toolChoice').addEventListener('change',visualTools);$('exportReport').addEventListener('click',exportReport);$('cpeaExportReport').addEventListener('click',exportCpeaReport);visualTools();
-  $("substrand").addEventListener("change",event=>{sub=event.target.value;selectRound();});
+  $("substrand").addEventListener("change",event=>{sub=event.target.value;if(!window.mqSection||['game','test'].includes(window.mqSection))selectRound();});
   $("next").addEventListener("click", next);
-  $("restart").addEventListener("click", ()=>{selectRound();showQuestionOnPhone();});
+  $("restart").addEventListener("click", ()=>{selectRound(true);showQuestionOnPhone();});
   $("grade").addEventListener("change", (event) => {
     grade = event.target.value; sub=""; refreshTopics();
+    if(window.mqSection && !['game','test'].includes(window.mqSection))return;
     selectRound();
   });
   document.querySelectorAll(".strand").forEach((button) => {
@@ -896,6 +949,7 @@ function bindEvents() {
       button.setAttribute("aria-pressed","true");
       button.classList.add("active");
       strand = button.dataset.strand; sub=""; refreshTopics();
+      if(window.mqSection==='advanced')return;
       selectRound();
       showQuestionOnPhone();
     });

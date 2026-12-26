@@ -13,15 +13,26 @@ function answer(i){if(selected)return;selected=true;const q=round[n],correct=i==
 window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"correct":"incorrect",source:"advanced-challenge.js"}}));[...$("advChoices").children].forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add("correct");if(j===i&&!correct)b.classList.add("wrong");});$("advScore").textContent=score+" correct";$("advFeedback").textContent=correct?"Correct!":"Try learning from the explanation below.";$("advExplanation").textContent=correct?q.explanation:(window.MQTeaching?.explain(q,q.explanation,q.options[i])||q.explanation);$("advNext").disabled=false;}
 function finish(){$("advGame").hidden=true;$("advResults").hidden=false;$("advResultText").textContent="You scored "+score+" of "+round.length+" ("+Math.round(score/round.length*100)+"%). Practice score · unverified.";mqSave('Advanced','Advanced Challenge · '+names[round[0].strand],score,round.length,{grade:round[0].grade});}
 function init(){if(!$("advMode"))return;
- $("advStart").disabled=true;
- const files=["5","6"].flatMap(g=>["number","measurement","geometry","data"].map(strand=>"data/advanced/grade"+g+"-"+strand+".json"));
- Promise.all(files.map(async path=>{const response=await fetch(path+"?v=review2",{cache:"no-cache"});if(!response.ok)throw Error(path+" returned "+response.status);return response.json();}))
- .then(banks=>{const questions=banks.flatMap(b=>b.questions||[]);if(questions.length!==150)throw Error("Expected 150 advanced questions");for(const q of questions){if(!["5","6"].includes(q.grade)||q.answer<0||q.answer>=q.options.length)throw Error("Invalid question bank item");}window.MQC_ADVANCED_QUESTION_COUNT=questions.length;all.splice(0,all.length,...questions.map(window.MQC_formatQuestion));$("advLoadNotice").textContent="150 advanced questions available. Choose a strand to begin.";$("advStart").disabled=false;})
- .catch(error=>{$("advLoadNotice").textContent="Please refresh to load the challenge questions. "+error.message;$("advStart").disabled=true;});
-
+ let serial=0;
+ async function openChallenge(){
+  const g=$('grade').value.replace('Grade ',''),area=$('advStrand').value;
+  if(!['5','6'].includes(g)||!Object.hasOwn(limit,area))return;
+  const ticket=++serial;
+  $('advStart').disabled=true;$('advLoadNotice').textContent='Loading '+names[area]+'…';
+  try{
+   const data=await MQSets.read('data/advanced/grade'+g+'-'+area+'.json?v=review2',data=>
+    data.questions?.length===limit[area]&&data.questions.every(q=>q.grade===g&&q.strand===area&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length));
+   if(ticket!==serial||$('grade').value!=='Grade '+g||$('advStrand').value!==area)return;
+   all.splice(0,all.length,...data.questions.map(window.MQC_formatQuestion));
+   $('advLoadNotice').textContent=all.length+' questions ready.';start();
+  }catch{
+   if(ticket===serial)$('advLoadNotice').textContent='Could not load this challenge. Select Start to retry.';
+  }finally{if(ticket===serial)$('advStart').disabled=false}
+ }
+ $('advStart').disabled=false;
  const refresh=()=>{const valid=/^Grade [56]$/.test($("grade").value);$("advMode").disabled=!valid;if(!valid&&$("advMode").checked){$("advStandard").checked=true;toggle();}$("advGradeHelp").hidden=valid;document.querySelector(".advance-mode-choice").hidden=!valid;};
  const toggle=()=>{const use=$("advMode").checked;document.querySelector(".practice-panel").classList.toggle("hidden",use);$("advanceChallengePanel").classList.toggle("hidden",!use);$("advStrand").value=document.querySelector(".strand.active")?.dataset.strand||"number";$("advGame").hidden=true;$("advResults").hidden=true;};
- $("grade").addEventListener("change",refresh);$("advMode").onchange=toggle;$("advStandard").onchange=toggle;$("advStart").onclick=start;$("advNext").onclick=()=>{n++;render()};$("advRestart").onclick=start;
+ $("grade").addEventListener("change",refresh);$("advMode").onchange=toggle;$("advStandard").onchange=toggle;$("advStart").onclick=openChallenge;$("advNext").onclick=()=>{n++;render()};$("advRestart").onclick=openChallenge;
  document.querySelectorAll(".strand").forEach(b=>b.addEventListener("click",()=>{if($("advMode").checked){$("advStrand").value=b.dataset.strand;$("advGame").hidden=true;$("advResults").hidden=true;}}));
  refresh();toggle();
 }

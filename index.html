@@ -13,14 +13,15 @@
   <script defer src="practice-quality.js?v=1"></script>
   <script defer src="teaching.js?v=1"></script>
   <style>#explain,#advExplanation,#discoveryFeedback p,#cpeaFeedback p,#learningPath [role=status]{white-space:pre-line;overflow-wrap:anywhere;line-height:1.5}</style>
-  <script defer src="learning-path.js?v=teach3"></script><script src="age-bands.js?v=1"></script>
-  <script src="app.js?v=teach3" defer></script>
-  <script src="discovery-lab.js?v=teach3" defer></script>
+  <script defer src="learning-path.js?v=sets1"></script><script src="age-bands.js?v=1"></script>
+  <script src="set-loader.js?v=sets1" defer></script>
+  <script src="app.js?v=sets1" defer></script>
+  <script type="application/json" data-activity="lab" data-src="discovery-lab.js?v=sets1"></script>
   <script src="cpea-diagrams.js?v=6" defer></script>
   <script defer src="cpea-codes.js"></script>
-  <script src="cpea-practice.js?v=teach3" defer></script>
-  <script src="basic-math-skill.js?v=review25" defer></script>
-  <script src="advanced-challenge.js?v=teach3" defer></script>
+  <script src="cpea-practice.js?v=sets1" defer></script>
+  <script type="application/json" data-activity="basic" data-src="basic-math-skill.js?v=sets1"></script>
+  <script src="advanced-challenge.js?v=sets1" defer></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap');
 #loginView:not(.hidden){display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,4vw,44px);max-width:1200px;width:100%;box-sizing:border-box;margin:24px auto;padding:clamp(16px,3vw,36px);align-items:start;background:#f1fbf7;color:#183e46;font-family:Nunito,system-ui,sans-serif}
@@ -41,10 +42,10 @@
 #loginView:not(.hidden):not(.guest-open) ~ #cpeaPractice,#loginView:not(.hidden):not(.guest-open) ~ #basicMathSkill{display:none}
 @media(max-width:760px){#loginView:not(.hidden){grid-template-columns:1fr}.welcome-auth{grid-row:1}}
 </style>
-<script src="validation/arcade-validator.js?v=6" defer></script>
-<script src="arcade-art.js?v=6" defer></script>
-<script src="math-arcade.js?v=status1" defer></script>
-<script src="section-tabs.js?v=dash1" defer></script>
+<script type="application/json" data-activity="arcade" data-src="validation/arcade-validator.js?v=6"></script>
+<script type="application/json" data-activity="arcade" data-src="arcade-art.js?v=6"></script>
+<script type="application/json" data-activity="arcade" data-src="math-arcade.js?v=status1"></script>
+<script src="section-tabs.js?v=sets1" defer></script>
 <script defer src="codes.js?v=6"></script><script defer src="missions.js?v=membership26"></script><script defer src="pilot.js?v=read1"></script>
 <style>
 #loginView [hidden],#basicMathSkill [hidden]{display:none!important}
@@ -59,14 +60,14 @@ body:has(#loginView:not(.hidden)) .site-header{display:none}
 #loginView.guest-open~#workspace :is(.session-bar,#testMode,#advMode,#advGradeHelp,.journey-panel,#teacherView,#advMode:checked){display:none!important}
 #loginView.guest-open~#workspace label:has(#advMode){display:none!important}
 #labModel svg,#answers svg,#questionVisual svg{max-width:100%;height:auto}
-.bloom-builder{background:#edf9f4;border:1px solid #93cdbd;border-radius:14px;padding:12px;margin:12px 0}.bloom-builder>summary{font-size:1.1rem}.bloom-tasks article{padding:12px 0;border-top:1px solid #b8d9d6;overflow-wrap:anywhere}.bloom-tasks summary{cursor:pointer;font-weight:700;padding:10px;color:#065e60}.bloom-tasks label{display:block;margin:10px 0}.bloom-tasks button{margin:5px}.bloom-tasks textarea,.bloom-tasks select{max-width:100%;font:inherit;padding:8px}.bloom-tasks textarea{width:100%;min-height:75px}.bloom-tasks fieldset{min-width:0}.bloom-model{white-space:pre-wrap;text-align:center;font-size:clamp(17px,4vw,24px);background:#edf9f4;border-radius:12px;padding:10px;margin:10px auto;overflow:auto}.bloom-tasks input[type=checkbox]{width:22px;height:22px;vertical-align:middle}</style><script defer src="bloom.js?v=status1"></script><script defer src="classroom.js?v=dash1"></script><style>#learningPath label{display:block}#learningPath button{margin:4px 8px 4px 0}#learningPath li{margin:8px 0}#learningPath li p{margin:2px 0}#learningPath progress{width:100%;max-width:360px;height:18px}</style><link rel="stylesheet" href="activity-book.css?v=phone1">
+.bloom-builder{background:#edf9f4;border:1px solid #93cdbd;border-radius:14px;padding:12px;margin:12px 0}.bloom-builder>summary{font-size:1.1rem}.bloom-tasks article{padding:12px 0;border-top:1px solid #b8d9d6;overflow-wrap:anywhere}.bloom-tasks summary{cursor:pointer;font-weight:700;padding:10px;color:#065e60}.bloom-tasks label{display:block;margin:10px 0}.bloom-tasks button{margin:5px}.bloom-tasks textarea,.bloom-tasks select{max-width:100%;font:inherit;padding:8px}.bloom-tasks textarea{width:100%;min-height:75px}.bloom-tasks fieldset{min-width:0}.bloom-model{white-space:pre-wrap;text-align:center;font-size:clamp(17px,4vw,24px);background:#edf9f4;border-radius:12px;padding:10px;margin:10px auto;overflow:auto}.bloom-tasks input[type=checkbox]{width:22px;height:22px;vertical-align:middle}</style><script defer src="bloom.js?v=status1"></script><script defer src="classroom.js?v=sets1"></script><style>#learningPath label{display:block}#learningPath button{margin:4px 8px 4px 0}#learningPath li{margin:8px 0}#learningPath li p{margin:2px 0}#learningPath progress{width:100%;max-width:360px;height:18px}</style><link rel="stylesheet" href="activity-book.css?v=phone1">
 <style>.advance-mode-choice[hidden]{display:none!important}
 .strand .strand-picture{display:block;height:auto;aspect-ratio:1;margin:0;background-image:none!important}
 .mission-map{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:10px}
 #journeyStops .mission-map{margin-bottom:6px}
 @media(max-width:760px){#journeyStops{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .picture-number{background-color:#bfead9!important}.picture-measurement{background-color:#ffe9a8!important}.picture-geometry{background-color:#cfe3ff!important}.picture-data{background-color:#ffd6c2!important}</style>
-<script defer src="activity-book.js?v=answered1"></script>
+<script defer src="activity-book.js?v=sets1"></script>
 <style>
 #mqWelcome::backdrop,#mqWelcome{background:#062d2c}
 #mqWelcome{padding:0;border:0;margin:auto;width:100%;max-width:none;max-height:none}
@@ -307,7 +308,7 @@ html:has(#mqWelcome[open]){overflow:hidden}
         <div class="practice-top"><div><p class="eyebrow" id="modeKicker">GAME MODE</p><h2 id="strandTitle">Number Sense</h2></div><div class="score-pill">⭐ <span id="points">0</span> <small id="scoreUnit">stars</small></div></div>
         <p id="gameSceneCaption" class="game-scene-caption" aria-live="polite" hidden></p>
         <div class="progress-track" role="progressbar" aria-label="Question progress" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="progressBar"><div id="meterFill"></div></div>
-        <div id="bankStatus" role="status"></div><span id="roundSummary" aria-live="polite"></span><p class="question-meta" id="qMeta">Grade 3 • Question 1 of 20 • Remember</p>
+        <div id="connectionStatus" role="status" aria-live="polite"></div><div id="bankStatus" role="status"></div><span id="roundSummary" aria-live="polite"></span><p class="question-meta" id="qMeta">Grade 3 • Question 1 of 20 • Remember</p>
         <h3 id="topic">Your question will appear here</h3>
     <div class="question-pair"><div class="question-copy">
         <p class="question-text" id="question" aria-live="polite">Loading your math mission…</p>

@@ -285,13 +285,21 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:right?"corr
   $("discoveryReset").addEventListener("click",()=>{state=JSON.parse(JSON.stringify(presets[tool]));if(["K","1"].includes(gradeNow())&&tool==="clock")state.minute=0;controls();draw();});
   $("discoveryRestart").addEventListener("click",restart);
   $("discoveryNext").addEventListener("click",()=>{if(!answered)return;index++;nextQuestion();});
-  try{
-   const response=await fetch("data/discovery-missions.json?v=grade3",{cache:"no-cache"});
-   if(!response.ok)throw Error("Question bank unavailable.");
-   bank=await response.json();
-   if(bank.tools?.length!==13||bank.tools.some(t=>Object.values(t.grades).some(qs=>qs.length!==10)))throw Error('Invalid Lab bank');
-   refresh();
-  }catch(e){$("discoveryQuestion").textContent="Unable to start Discovery Lab: "+e.message;}
+  let busy=false;
+  async function openLab(){
+   if(bank||busy||window.mqSection!=='lab')return;
+   busy=true;$('discoveryQuestion').textContent='Loading Discovery Lab…';
+   try{
+    bank=await MQSets.read('data/discovery-missions.json?v=grade3',data=>data.tools?.length===13&&data.tools.every(t=>Object.values(t.grades).every(qs=>qs.length===10)));
+    refresh();
+   }catch{
+    bank=null;const host=$('discoveryQuestion');host.textContent='Discovery Lab could not load. ';
+    const retry=document.createElement('button');retry.textContent='Retry Discovery Lab';retry.onclick=openLab;host.append(retry);
+   }finally{busy=false}
+  }
+  document.addEventListener('mq:section-change',openLab);
+  openLab();
+
  }
- document.addEventListener("DOMContentLoaded",init);
+ if(["interactive","complete"].includes(document.readyState))init();else document.addEventListener("DOMContentLoaded",init);
 })();

@@ -359,6 +359,22 @@ function render(){
  if(!panel)return;
  panel.replaceChildren();
  add(panel,'h2','My Learning Path');
+ if(owner&&window.mqSection==='path'&&typeof loadSet==='function'){
+  const code=gradeOf(grade);
+  const missing=Object.keys(STRANDS).filter(area=>!loadedBanks.has(code+'-'+area+'-a'));
+  if(missing.length){
+   const box=add(panel,'div','Loading this grade for your learning path…');
+   function get(area){
+    const note=add(box,'p',area+'…');
+    loadSet(code,area,false).then(()=>{
+     if(!box.isConnected)return;
+     note.remove();
+     if(missing.every(s=>loadedBanks.has(code+'-'+s+'-a')))render();
+    }).catch(()=>{note.textContent='Could not load '+area+'. ';button(note,'Retry '+area,()=>{note.remove();get(area)})});
+   }
+   missing.forEach(get);return;
+  }
+ }
  if(!owner||!bank.length){add(panel,'p','Sign in as a class pupil to see your path.');return;}
  const label=add(panel,'label','Grade ');
  const pick=$('grade').cloneNode(true);pick.id='pathGrade';pick.value=grade;label.append(pick);
