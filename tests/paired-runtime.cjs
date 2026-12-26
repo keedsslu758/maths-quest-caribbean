@@ -1,14 +1,14 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const nodes=new Map();
 class Element{
- children=[];classList={add(){},toggle(){},contains(c){return c==='guest-open'}};
- style={};append(...c){this.children.push(...c)} add(){} setAttribute(){} addEventListener(){}
+ children=[];classList={add(){},remove(){},toggle(){},contains(c){return c==='guest-open'}};
+ style={setProperty(){},removeProperty(){}};dataset={};append(...c){this.children.push(...c)} add(){} setAttribute(){} addEventListener(){}
  appendChild(c){this.append(c)} replaceChildren(...c){this.children=c}
 }
 const element=id=>{if(!nodes.has(id))nodes.set(id,new Element());return nodes.get(id)};
 let submissions=0;
-const ctx=vm.createContext({assert,console,Option:class{},CustomEvent:class{},dispatchEvent(){},
- document:{getElementById:element,querySelector:()=>null,querySelectorAll:()=>[],createElement:()=>new Element(),createElementNS:()=>new Element(),addEventListener(){}},
+const ctx=vm.createContext({assert,console,AbortSignal,Option:class{},CustomEvent:class{},dispatchEvent(){},
+ document:{getElementById:element,querySelector:s=>s==='.practice-panel'?element(s):null,querySelectorAll:()=>[],createElement:()=>new Element(),createElementNS:()=>new Element(),addEventListener(){}},
  fetch:async url=>({ok:true,json:()=>JSON.parse(fs.readFileSync(url.split('?')[0]))}),
  mqMoney:()=>'',MQC_API:{submit:async(g,s,sub,m,answers)=>{
   assert.equal(m,'test');assert.equal(new Set(answers.map(a=>a.id)).size,20);submissions++;
