@@ -290,7 +290,7 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:right?"corr
    if(bank||busy||window.mqSection!=='lab')return;
    busy=true;$('discoveryQuestion').textContent='Loading Discovery Lab…';
    try{
-    bank=await MQSets.read('data/discovery-missions.json?v=grade3',data=>data.tools?.length===13&&data.tools.every(t=>Object.values(t.grades).every(qs=>qs.length===10)));
+    bank=await MQSets.read('data/discovery-missions.json?v=grade26b',data=>data.tools?.length===13&&data.tools.every(t=>Object.values(t.grades).every(qs=>qs.length===10)));
     refresh();
    }catch{
     bank=null;const host=$('discoveryQuestion');host.textContent='Discovery Lab could not load. ';
