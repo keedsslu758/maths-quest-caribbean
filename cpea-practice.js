@@ -282,7 +282,6 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
   }
  }
  async function refresh(known){
-  if(window.mqSection!=='cpea'&&!profile?.standalone&&!state.paid)return;
   reset();
   const id=generation;
   state.loading=true;set("cpeaStatus","Checking CPEA Practice access…");
@@ -294,6 +293,8 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
     set('cpeaStatus',!profile?'Sign in with an active membership to start CPEA Practice.':profile.role==='student'&&!profile.standalone?'Ask your teacher to check class membership.':'Choose a membership to start or renew CPEA Practice.');
     return;
    }
+   // Membership notices also appear on the login and account pages.
+   if(window.mqSection!=='cpea'&&!profile?.standalone)return;
    const questions=await MQC_API.cpeaQuestions(Boolean(profile));
    if(id!==generation)return;
    if(!Array.isArray(questions)||!questions.length)throw Error("No questions available.");
@@ -337,7 +338,7 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:correct?"co
   document.addEventListener('mq:section-change',()=>{
    if(window.mqSection==='cpea'&&!state.loading&&!state.paid)refresh();
   });
-  reset();
+  reset();refresh();
  }
  document.addEventListener("DOMContentLoaded",init);
 })();

@@ -7,8 +7,12 @@ if(spawnSync('google-chrome',['--version']).status!==0){
 async function exercise(){
  const trace=[];
  const real=window.fetch;
- let fail=true;
+ let fail=true,labLoads=0;
+ const labFile='data/discovery-missions.json';
  window.fetch=async (url,opts)=>{
+  if(typeof url==='string'&&url.startsWith(labFile)){
+   if(++labLoads===1)throw Error('Lab unavailable');
+  }
   if(typeof url==='string'&&url.startsWith('sets/')){
    trace.push(url);
    if(sessionStorage.offline||fail&&url.includes('-b.json'))throw Error('Simulated disconnect');
@@ -57,6 +61,12 @@ async function exercise(){
   check(!saved&&sessionStorage.getItem(draftKey)&&!document.getElementById('next').disabled,'Failed save lost draft');
   next();await wait(()=>saved);
   check(!sessionStorage.getItem(draftKey)&&attempts===2,'Retry did not clear submitted draft');
+  check(labLoads===0,'Lab fetched before selection');
+  window.mqOpenSection('lab');
+  await wait(()=>document.querySelector('#discoveryQuestion button'));
+  document.querySelector('#discoveryQuestion button').click();
+  await wait(()=>document.getElementById('discoveryTool').options.length>0);
+  check(labLoads===2,'Lab retry failed');
   await result('PASS');
  }catch(err){await result(String(err)+' '+JSON.stringify(trace))}
 }
@@ -73,7 +83,7 @@ const server=http.createServer((req,res)=>{
   let msg='';req.on('data',x=>msg+=x);req.on('end',()=>{res.end('ok');finish(msg)});return;
  }
  if(!path){res.setHeader('Content-Type','text/html');return res.end(root)}
- if(!/^(?:sets\/|validation\/)?[\w.-]+\.(js|css|json)$/.test(path)||!fs.existsSync(path)){res.writeHead(404);return res.end()}
+ if(!/^(?:sets\/|validation\/|data\/)?[\w.-]+\.(js|css|json)$/.test(path)||!fs.existsSync(path)){res.writeHead(404);return res.end()}
  res.setHeader('Content-Type',path.endsWith('.js')?'application/javascript':path.endsWith('.css')?'text/css':'application/json');
  res.end(fs.readFileSync(path));
 });
