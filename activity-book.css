@@ -94,3 +94,16 @@ body .mq-card .mq-tools .mq-more{display:none}
  .mq-card .mq-grid:not([hidden]){gap:8px;margin:6px auto}
  body .mq-card .mq-grid button{min-height:52px;padding:8px 12px}
 }
+
+.mq-count-label{font-weight:750;margin:8px auto 4px;color:#123852}
+.mq-count-grid{display:grid;gap:4px;margin:6px auto 12px;justify-items:center}
+.mq-count-disc,.mq-fraction-disc{display:grid;place-items:center;box-sizing:border-box;width:100%;aspect-ratio:1;border:2px solid #07595d;border-radius:50%;background:#10837b;color:white;font:bold clamp(11px,3vw,16px) system-ui}
+.mq-count-disc.mq-square{border-radius:4px}
+.mq-count-disc.mq-open{background:white;border-color:#52677b}
+.mq-places .mq-count-disc[data-weight="10"]{background:#18599b;border-color:#103c6a}
+.mq-places .mq-count-disc[data-weight="100"]{background:#8b3c13;border-color:#652a0a}
+.mq-places .mq-count-disc[data-weight="1000"]{background:#593899;border-color:#382259}
+.mq-fraction-pair{display:flex;gap:20px;justify-content:center;text-align:center}
+.mq-fraction-pair>div{width:min(40%,125px)}
+.mq-fraction-disc{margin:6px auto}
+.mq-count-disc.mq-cross{background:linear-gradient(45deg,transparent 43%,#a01933 44% 56%,transparent 57%),linear-gradient(-45deg,transparent 43%,#a01933 44% 56%,transparent 57%),#ffe2df;border-color:#a01933}

@@ -465,7 +465,9 @@ function renderQuestionVisual(question,target){
       h=rows.length*44+6;
       rows.forEach(([,name,str],i)=>{
         if(name.trim())label(46,30+i*44,name.trim());
-        [...str].forEach((c,j)=>add('rect',{x:left+j*step,y:7+i*44,width:step-3,height:32,rx:2,fill:c==='■'?'#1964ae':'white',stroke:'#12416a'}));
+        const counters=q.tiles&&q.strand==='number'&&/^(K|[123])$/.test(q.grade);
+        const size=counters?Math.min(32,step-6):32;
+        [...str].forEach((c,j)=>add('rect',{x:left+j*step+(counters?(step-size)/2:0),y:7+i*44+(32-size)/2,width:counters?size:step-3,height:size,rx:counters?4:2,fill:c==='■'?'#1964ae':'white',stroke:'#12416a'}));
       });alt=rows.map(([,name,str])=>name.trim()+' '+[...str].filter(c=>c==='■').length+' filled out of '+str.length).join(', ');
     }
     svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('width',w);svg.setAttribute('role','img');svg.setAttribute('aria-label',alt);
