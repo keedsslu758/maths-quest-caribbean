@@ -7,11 +7,11 @@
   <meta name="description" content="Math Quest Caribbean: primary mathematics practice for Kindergarten to Grade 6.">
   <title>Math Quest Caribbean</title>
   <link rel="stylesheet" href="styles.css?v=18">
-  <script src="online.js?v=membership26" defer></script>
+  <script src="curriculum-status.js?v=1"></script><script src="online.js?v=membership26" defer></script>
   <script src="number-display-format.js?v=6" defer></script>
   <script src="question-visuals.js?v=book1" defer></script>
   <script defer src="practice-quality.js?v=1"></script>
-  <script defer src="learning-path.js?v=diag1"></script><script src="app.js?v=membership26" defer></script>
+  <script defer src="learning-path.js?v=diag1"></script><script src="app.js?v=status1" defer></script>
   <script src="discovery-lab.js?v=book1" defer></script>
   <script src="cpea-diagrams.js?v=6" defer></script>
   <script defer src="cpea-codes.js"></script>
@@ -40,7 +40,7 @@
 </style>
 <script src="validation/arcade-validator.js?v=6" defer></script>
 <script src="arcade-art.js?v=6" defer></script>
-<script src="math-arcade.js?v=book1" defer></script>
+<script src="math-arcade.js?v=status1" defer></script>
 <script src="section-tabs.js?v=path1" defer></script>
 <script defer src="codes.js?v=6"></script><script defer src="missions.js?v=membership26"></script><script defer src="pilot.js?v=3"></script>
 <style>
@@ -56,7 +56,7 @@ body:has(#loginView:not(.hidden)) .site-header{display:none}
 #loginView.guest-open~#workspace :is(.session-bar,#testMode,#advMode,#advGradeHelp,.journey-panel,#teacherView,#advMode:checked){display:none!important}
 #loginView.guest-open~#workspace label:has(#advMode){display:none!important}
 #labModel svg,#answers svg,#questionVisual svg{max-width:100%;height:auto}
-.bloom-builder{background:#edf9f4;border:1px solid #93cdbd;border-radius:14px;padding:12px;margin:12px 0}.bloom-builder>summary{font-size:1.1rem}.bloom-tasks article{padding:12px 0;border-top:1px solid #b8d9d6;overflow-wrap:anywhere}.bloom-tasks summary{cursor:pointer;font-weight:700;padding:10px;color:#065e60}.bloom-tasks label{display:block;margin:10px 0}.bloom-tasks button{margin:5px}.bloom-tasks textarea,.bloom-tasks select{max-width:100%;font:inherit;padding:8px}.bloom-tasks textarea{width:100%;min-height:75px}.bloom-tasks fieldset{min-width:0}.bloom-model{white-space:pre-wrap;text-align:center;font-size:clamp(17px,4vw,24px);background:#edf9f4;border-radius:12px;padding:10px;margin:10px auto;overflow:auto}.bloom-tasks input[type=checkbox]{width:22px;height:22px;vertical-align:middle}</style><script defer src="bloom.js?v=book1"></script><script defer src="classroom.js?v=review25"></script><style>#learningPath label{display:block}#learningPath button{margin:4px 8px 4px 0}#learningPath li{margin:8px 0}#learningPath li p{margin:2px 0}#learningPath progress{width:100%;max-width:360px;height:18px}</style><link rel="stylesheet" href="activity-book.css?v=phone1">
+.bloom-builder{background:#edf9f4;border:1px solid #93cdbd;border-radius:14px;padding:12px;margin:12px 0}.bloom-builder>summary{font-size:1.1rem}.bloom-tasks article{padding:12px 0;border-top:1px solid #b8d9d6;overflow-wrap:anywhere}.bloom-tasks summary{cursor:pointer;font-weight:700;padding:10px;color:#065e60}.bloom-tasks label{display:block;margin:10px 0}.bloom-tasks button{margin:5px}.bloom-tasks textarea,.bloom-tasks select{max-width:100%;font:inherit;padding:8px}.bloom-tasks textarea{width:100%;min-height:75px}.bloom-tasks fieldset{min-width:0}.bloom-model{white-space:pre-wrap;text-align:center;font-size:clamp(17px,4vw,24px);background:#edf9f4;border-radius:12px;padding:10px;margin:10px auto;overflow:auto}.bloom-tasks input[type=checkbox]{width:22px;height:22px;vertical-align:middle}</style><script defer src="bloom.js?v=status1"></script><script defer src="classroom.js?v=review25"></script><style>#learningPath label{display:block}#learningPath button{margin:4px 8px 4px 0}#learningPath li{margin:8px 0}#learningPath li p{margin:2px 0}#learningPath progress{width:100%;max-width:360px;height:18px}</style><link rel="stylesheet" href="activity-book.css?v=phone1">
 <style>.advance-mode-choice[hidden]{display:none!important}
 .strand .strand-picture{display:block;height:auto;aspect-ratio:1;margin:0;background-image:none!important}
 .mission-map{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:10px}
@@ -156,7 +156,7 @@ html:has(#mqWelcome[open]){overflow:hidden}
     <label>Round<select id="examMode"><option value="practice">Untimed practice</option><option value="timed">Timed selection</option><option value="mock">Full mixed mock · ignores filters</option></select></label>
     <label>Time limit (minutes)<input type="number" id="examMinutes" min="1" max="180" value="75" disabled></label>
     <label>Topic<select id="examTopic"></select></label>
-    <label>OECS standard (provisional)<select id="examCode"></select></label>
+    <label hidden>OECS standard<select id="examCode"></select></label>
     <label>Revision list<select id="examList"><option value="">All questions</option><option value="marks">Bookmarks</option><option value="weak">Topics to revisit</option></select></label>
     <label for="cpeaStrand">Mathematics strand
       <select id="cpeaStrand"><option value="all">All strands</option><option value="number">Number Sense</option><option value="measurement">Understanding Measurement</option><option value="geometry">Geometric Thinking</option><option value="data">Data Handling</option></select>
@@ -278,7 +278,7 @@ html:has(#mqWelcome[open]){overflow:hidden}
   <p class="eyebrow">FOR ADVANCED GRADE 5–6 LEARNERS</p>
   <h2 id="advanceChallengeHeading">🏆 Advanced Challenge</h2>
   <p>Try original, competition-style problems in number sense, measurement, geometry and data handling. Each round contains up to 20 questions, with 15 in Geometric Thinking or Data Handling. All questions include worked explanations.</p>
-  <p class="advanced-note">Strand and grade assignments are provisional pending curriculum officer review. Completed student rounds are submitted as unverified practice scores.</p>
+  <p class="advanced-note">🔵 Extension: optional challenge for Grades 5–6. Scores from these rounds are practice scores and are not checked by the server.</p>
   <div class="advanced-actions">
     <label for="advStrand">Choose a content strand
       <select id="advStrand"><option value="number">Number Sense</option><option value="measurement">Understanding Measurement</option><option value="geometry">Geometric Thinking</option><option value="data">Data Handling</option></select>
@@ -376,10 +376,10 @@ html:has(#mqWelcome[open]){overflow:hidden}
       <label>Focus<select id="taskSub"></select></label><label>Mode<select id="taskMode"><option value="test">Formal</option><option value="game">Game</option></select></label><label>Due date (optional)<input id="taskDue" type="date"></label><button id="publishTask" class="primary-button">Publish to class</button>
       <button id="previewAssessment" class="primary-button" type="button">Preview activity</button>
       <p id="assignmentNotice" class="feedback" aria-live="polite"></p>
-      <section class="local-report"><h3>Online class performance report</h3><button id="refreshReport" class="secondary-button" type="button">Refresh class results</button><p id="reportSummary"></p><div id="report"></div><h3>Student assessment records</h3><p id="studentCounts"></p><div class="report-scroll"><table class="assessment-table"><thead><tr><th>Student name</th><th>Grade</th><th>Assessment</th><th>Mode</th><th>Score</th><th>Percentage</th><th>Correct by provisional Bloom level</th><th>Date</th></tr></thead><tbody id="assessmentRows"></tbody></table></div><button id="exportReport" class="secondary-button" type="button">Download CSV report</button><section class="cpea-teacher-results"><h3>CPEA Practice results</h3><p id="cpeaReportSummary" aria-live="polite">Loading completed practice results…</p><div class="report-scroll"><table class="assessment-table"><thead><tr><th>Student</th><th>Strand</th><th>Correct</th><th>Percentage</th><th>Date</th></tr></thead><tbody id="cpeaAssessmentRows"></tbody></table></div><button id="cpeaExportReport" class="secondary-button" type="button">Download CPEA CSV</button></section></section><div class="notice"><strong>Prototype limitation</strong><p>Online results are stored in Supabase. Classroom students use a nickname, class code and private password. Teacher self-registration is available for pilot testing only. Do not enrol real children until school approval and privacy review.</p></div>
+      <section class="local-report"><h3>Online class performance report</h3><p id="curriculumLegend"></p><button id="refreshReport" class="secondary-button" type="button">Refresh class results</button><p id="reportSummary"></p><div id="report"></div><h3>Student assessment records</h3><p id="studentCounts"></p><div class="report-scroll"><table class="assessment-table"><thead><tr><th>Student name</th><th>Grade</th><th>Assessment</th><th>Mode</th><th>Score</th><th>Percentage</th><th>Correct by provisional Bloom level</th><th>Date</th></tr></thead><tbody id="assessmentRows"></tbody></table></div><button id="exportReport" class="secondary-button" type="button">Download CSV report</button><section class="cpea-teacher-results"><h3>CPEA Practice results</h3><p id="cpeaReportSummary" aria-live="polite">Loading completed practice results…</p><div class="report-scroll"><table class="assessment-table"><thead><tr><th>Student</th><th>Strand</th><th>Correct</th><th>Percentage</th><th>Date</th></tr></thead><tbody id="cpeaAssessmentRows"></tbody></table></div><button id="cpeaExportReport" class="secondary-button" type="button">Download CPEA CSV</button></section></section><div class="notice"><strong>Prototype limitation</strong><p>Online results are stored in Supabase. Classroom students use a nickname, class code and private password. Teacher self-registration is available for pilot testing only. Do not enrol real children until school approval and privacy review.</p></div>
     </section>
   </div></main>
-  <footer><p>Math Quest Caribbean · OECS Mathematics · Kindergarten–Grade 6</p><p>Four content strands supported by five mathematical processes.</p><p>Release 2026.12.24.18</p></footer>
+  <footer><p>Math Quest Caribbean · OECS Mathematics · Kindergarten–Grade 6</p><p>Four content strands supported by five mathematical processes.</p><p>Release 2026.12.26.1</p></footer>
 <script src="avatar-builder.js?v=coach1" data-brand="Math Quest" data-storage="mqc-avatar-v1"></script>
 <script>document.getElementById('guestPractice').addEventListener('click',function(){document.getElementById('loginView').classList.add('guest-open');document.getElementById('workspace').classList.remove('hidden');document.getElementById('studentView').classList.remove('hidden');document.getElementById('gameMode').click();document.querySelector('.mq-tabs').scrollIntoView();});document.getElementById('logout').addEventListener('click',function(){document.getElementById('loginView').classList.remove('guest-open');});</script>
 </body>

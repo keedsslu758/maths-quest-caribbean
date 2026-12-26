@@ -528,7 +528,7 @@ window.mountBloom=function(root,owner){
    if(!items?.length)throw Error('No questions found for this standard.');
    if(!active()||rev!==revision)return;
    choices.replaceChildren();
-   add(choices,'h4',items[0].standard+' · '+gradeName(g));
+   add(choices,'h4',(items[0].standard.startsWith('Island Stories')?items[0].standard:MQCurriculum.tag(items[0].standard))+' · '+gradeName(g));
    const draft=!!items[0].slot;
    if(draft){
     add(choices,'p',items[0].description);
@@ -646,14 +646,14 @@ window.mountBloom=function(root,owner){
    add(used,'summary','Assigned standards ('+covered.length+')');
    add(unused,'summary','Standards still to assign ('+(standards.length-covered.length)+')');
    for(const s of standards){
-    const title=s.code+' · '+(s.description||'');
+    const title=MQCurriculum.tag(s.code)+' · '+(s.description||'');
     if(!s.tasks){add(unused,'p',title);continue}
     add(used,'strong',title);
     add(used,'p',s.tasks+' assigned activities · '+s.questions+' questions · '+s.submitted+' submitted · '+s.marked+' marked · '+(s.possible?Math.round(s.points*100/s.possible)+'% ('+s.points+'/'+s.possible+')':'No separate mark yet'));
    }
    button(report,'Download coverage CSV',()=>{
     const cell=x=>'"'+String(x).replace(/^[\s]*[=+@-]/,m=>"'"+m).replace(/"/g,'""')+'"';
-    const rows=[['Grade','Standard','Assignments','Questions','Submissions','Marked','Single-standard points','Possible points'],...standards.map(s=>[grade,s.code,s.tasks,s.questions,s.submitted,s.marked,s.points,s.possible])];
+    const rows=[['Grade','Standard','Curriculum status','Assignments','Questions','Submissions','Marked','Single-standard points','Possible points'],...standards.map(s=>[grade,s.code,MQCurriculum.label(s.code),s.tasks,s.questions,s.submitted,s.marked,s.points,s.possible])];
     const a=document.createElement('a');a.download='coverage-'+grade+'.csv';
     a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
     a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);

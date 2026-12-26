@@ -30,6 +30,7 @@ context.MQC_API.bloomReview=async req=>{
 const saved=new Map();
 context.localStorage={getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)};
 context.window=context;
+vm.runInNewContext(fs.readFileSync('curriculum-status.js','utf8'),context);
 vm.runInNewContext(fs.readFileSync('bloom.js','utf8'),context);
 async function mount(role,id=1){
  const root=new Node('section');context.profile={role,id};context.mountBloom(root,context.profile);

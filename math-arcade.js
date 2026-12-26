@@ -21,9 +21,7 @@ function showCode(){
  topics.options[1].disabled=g<1;
  if(topics.disabled||topics.selectedOptions[0]?.disabled)topics.selectedIndex=0;
  if(topics.selectedIndex>0){$('maTitle').textContent=game[0]+' · '+topics.value;return}
- const code={odd:'3.NS.UN.6',space:'6.NS.UN.5',blast:'5.NS.OS.1',shop:[null,null,'2.M.MW.5','3.M.MW.4','4.UM.MW.4','5.UM.MW.2','6.UM.MW.6'][g]}[game[2]];
- const ref=code||(['K','1','2','3','4','5','6'][g]+'.NS.OS.'+[3,5,1,1,1,1,1][g]);
- $('maTitle').textContent=game[0]+' · '+(g?'Grade '+g:'Kindergarten')+' · '+(game[2]==='shop'&&!code?'Select Grade 2 or higher':'Provisional MT.'+ref);
+ $('maTitle').textContent=game[0]+' · '+(g?'Grade '+g:'Kindergarten')+' · '+(game[2]==='shop'&&g<2?'Select Grade 2 or higher':{odd:'Understanding Numbers',space:'Understanding Numbers',blast:'Operations',shop:'Money'}[game[2]]||'Operations');
 }
 $('maGrade').onchange=()=>{stop();showCode()};
 $('grade').addEventListener('change',()=>{stop();if(!$('maGrade').disabled)$('maGrade').value=$('grade').selectedIndex;showCode()});

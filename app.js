@@ -319,7 +319,7 @@ async function dashboard(){
         if(tr.children.length===2){
           const group=x.grade+':'+x.strand+':'+(x.substrand||'all');
           const note=document.createElement('small');note.style.display='block';
-          note.textContent=x.standard ? "Curriculum reference (pending review) · "+x.standard : window.mqCodes?.[group]||(x.points!=null?x.points+' points':'');
+          note.textContent=x.standard ? "Curriculum reference · "+MQCurriculum.tag(x.standard) : window.mqCandidates?.[group]?[...new Set(window.mqCandidates[group])].map(MQCurriculum.tag).join("; "):(x.points!=null?x.points+' points':'');
           td.append(note);
         }tr.append(td);
       }tbody.append(tr);
