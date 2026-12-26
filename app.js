@@ -589,6 +589,65 @@ let coachMisses=0,coachSeries=new Map(),coachAwards=new Set(),formalReminder=fal
 function coachSpeak(type,message){
  window.dispatchEvent(new CustomEvent('mq:avatar-react',{detail:{source:'app.js',type,message}}));
 }
+function patternLesson(q){
+ if(!/breaks the equal[- ]step rule/i.test(q.question))return null;
+ const raw=String(q.model||q.question.split('?').pop()).trim().replace(/−/g,'-');
+ const tokens=raw.split(/(?:\s*[,;→]\s*|\s{2,}|\n)/).filter(Boolean);
+ const parts=tokens.length>=4?tokens:raw.split(/\s+/);
+ const number=x=>/^-?(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)$/.test(x)?Number(x.replace(/\s/g,'')):NaN;
+ const a=parts.map(number);
+ if(a.length<4||!a.every(Number.isSafeInteger))return null;
+ // At most one of the first three terms is wrong. Try each pair independently.
+ for(const [i,j] of [[0,1],[1,2],[0,2]]){
+  const d=(a[j]-a[i])/(j-i);
+  if(!Number.isSafeInteger(d)||!d)continue;
+  const expected=a.map((_,k)=>a[i]+(k-i)*d);
+  const bad=expected.findIndex((v,k)=>v!==a[k]);
+  if(bad<0||!expected.every((v,k)=>Number.isSafeInteger(v)&&(k===bad||v===a[k])))continue;
+  if(number(String(q.options[q.answer]))!==a[bad])continue;
+  const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  const change=v=>(v>0?'+':'−')+fmt(Math.abs(v));
+  const pair=a.findIndex((_,k)=>k+1<a.length&&k!==bad&&k+1!==bad);
+  const sum=(v,delta)=>fmt(v)+' '+change(delta)[0]+' '+fmt(Math.abs(delta));
+  const equation=sum(bad?a[bad-1]:a[1],bad?d:-d)+' = '+fmt(expected[bad]);
+  const rule='The numbers '+(d>0?'increase':'decrease')+' by '+fmt(Math.abs(d))+' each time.';
+  const why=fmt(a[bad])+' does not belong because it should be '+fmt(expected[bad])+'.';
+  return {rows:expected.map(fmt),bad,change:change(d),rule,equation,why,
+   hint:'Look at '+fmt(a[pair])+' and '+fmt(a[pair+1])+'. '+sum(a[pair],d)+' = '+fmt(a[pair+1])+'. Which number breaks that pattern?',
+   example:rule+'\n'+expected.map((v,k)=>k===bad?'□':fmt(v)).join(' → ')+'\nWhat number fits in the box?'};
+ }
+ return null;
+}
+function showPatternLesson(host,q){
+ const lesson=patternLesson(q);
+ if(!lesson)return false;
+ host.textContent='';
+ function add(parent,tag,value){
+  const el=document.createElement(tag);
+  el.textContent=value;
+  parent.append(el);
+  return el;
+ }
+ add(host,'strong','Let’s solve it together!');
+ const table=add(host,'table','');
+ table.style.cssText='margin:10px auto;border-collapse:collapse;width:100%;max-width:22rem;color:#143f48;background:white';
+ function row(a,b,highlight,tag='td'){
+  const tr=add(table,'tr','');
+  if(highlight)tr.style.cssText='background:#cef6e6;font-weight:800';
+  for(const value of [a,b]){
+   const cell=add(tr,tag,value);
+   if(tag==='th')cell.scope='col';
+   cell.style.cssText='border:1px solid #8ababa;padding:5px;text-align:center';
+  }
+ }
+ row('Number','Change',false,'th');
+ lesson.rows.forEach((value,k)=>row(value,k?lesson.change:'Start',k===lesson.bad));
+ add(host,'p',lesson.rule);
+ add(host,'strong',lesson.equation);
+ add(host,'p',lesson.why);
+ add(host,'strong','✅ Correct answer — '+String.fromCharCode(65+q.answer)+'. '+q.options[q.answer]);
+ return true;
+}
 function coachHint(q){
  const s=q.question+' '+(q.model||'');
  if(/\b\d+\s*\/\s*\d+\s+of\s+\d+/i.test(s))return ['Divide into as many equal groups as the bottom number. Then count the groups named by the top number.',...coachLessons.PR.slice(1)];
@@ -634,13 +693,8 @@ function workedSteps(q){
  const fallback=q.explanation||'';
  const num=s=>Number(String(s).replaceAll(' ',''));
  const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
- if(/breaks the equal-step rule/i.test(q.question)){
-  const a=String(q.model||'').trim().split(/\s{2,}/).map(num);
-  const step=a[1]-a[0],target=a[1]+step;
-  if(a.length===5&&step>0&&a[2]===num(q.options[q.answer])&&a[2]!==target&&a[3]===target+step&&a[4]===target+2*step){
-   return 'Add '+fmt(step)+' each time. '+fmt(a[1])+' + '+fmt(step)+' = '+fmt(target)+', so replace '+fmt(a[2])+' with '+fmt(target)+'. Check the pattern: '+a.map((v,i)=>fmt(i===2?target:v)).join(' → ')+'.';
-  }
- }
+ const pattern=patternLesson(q);
+ if(pattern)return [pattern.rule,pattern.equation,pattern.why].join(' ');
  const m=q.question.match(/^(\d+)\s*\+\s*(\d+)\s*=\s*\?/);
  if(m){
   const a=+m[1],b=+m[2],ones=a%10+b%10;
@@ -656,9 +710,11 @@ function coachTry(q,index){
   hint=Number(q.options[index])===h/10?'Check the place value. Are you counting tenths or hundredths?':'Check both digits after the decimal point. Count the hundredths again.';
   example='7 hundredths = 7/100 = 0.07. One tenth is 0.10.';
  }
- if(/breaks the equal-step rule/i.test(q.question)){
-  hint='Find the change from the first number to the second. Use that same change for the next number.';
-  example='In 2, 5, 9, 11 the step is +3. Replace 9 with 8 because 5 + 3 = 8.';
+ const pattern=patternLesson(q);
+ if(pattern){
+  hint=pattern.hint;
+  example=pattern.example;
+  foundation='Check each step against the corrected pattern.';
  }
  coachMisses++;
  const step=coachMisses;
@@ -685,6 +741,7 @@ function coachTry(q,index){
 function coachSolve(q){
  locked=true;
  [...$('answers').children].forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add('correct')});
+ if(showPatternLesson($('explain'),q))return;
  $('explain').textContent=workedSteps(q);
  window.MQBook?.solution($('explain'),q);
  $('next').disabled=false;
@@ -753,7 +810,7 @@ function answer(selectedIndex) {
   $('points').textContent=String(score);
   $('feedback').textContent=message;
   $('feedback').className='feedback good';
-  $('explain').textContent=workedSteps(question);
+  if(!coachMisses||!showPatternLesson($('explain'),question))$('explain').textContent=workedSteps(question);
   $("next").disabled = false;
 }
 
