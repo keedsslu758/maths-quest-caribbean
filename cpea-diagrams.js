@@ -59,6 +59,11 @@ function renderCpeaIllustration(spec,host){
  }else if(kind==="rectArea"){
   box(210,45,300,120,"#f1f8d5");label(360,32,spec.length+" m");
   label(360,104,"Area = "+spec.area+" m²",22);label(523,108,"?",20);
+ }else if(kind==="rhombus"){
+  node("polygon",{points:"360,21 420,111 360,201 300,111",fill:"#e4f4eb",stroke:"#216476","stroke-width":4});
+  line(300,111,420,111);line(360,21,360,201);
+  label(360,15,"B");label(435,116,"C");label(360,221,"D");label(285,116,"A");
+  label(205,116,"AC = "+spec.ac+" cm",18);label(515,116,"BD = "+spec.bd+" cm",18);
  }else if(kind==="kite"){
   node("polygon",{points:"360,20 470,99 360,202 250,99",fill:"#e4f4eb",stroke:"#216476","stroke-width":4});
   line(360,20,360,202);line(250,99,470,99);
