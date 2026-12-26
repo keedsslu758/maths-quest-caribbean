@@ -30,7 +30,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   const p=el(prompt);if(!p)continue;
   const read=document.createElement('button');
   read.type='button';read.className='secondary-button';read.textContent='🔊 Read aloud';
-  p.after(read);
+  // Use one button: replace the toolbar's own Read aloud when it already exists.
+  const own=[...((p.closest('.question-pair')||p.parentElement).querySelectorAll('.mq-tools button'))].find(b=>b.textContent.includes('Read aloud'));
+  if(own){read.classList.add(...own.classList);own.replaceWith(read)}else p.after(read);
   new MutationObserver(stop).observe(p,{childList:true,characterData:true,subtree:true});
   read.onclick=()=>{
    if(speech.speaking||speech.pending){stop();return}

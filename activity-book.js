@@ -780,8 +780,8 @@ function decorate(p){
   button(tools,'Enlarge',()=>zoom(picture));
  }
  if(teacher&&grid){card.append(grid);grid.classList.add('mq-grid')}
- const existing=p.parentElement.querySelector('button.secondary-button');
- if(existing?.textContent.includes('Read aloud'))tools.append(existing);
+ const existing=[...p.parentElement.querySelectorAll('button.secondary-button')].find(b=>b.textContent.includes('Read aloud'));
+ if(existing)tools.append(existing);
  else if(window.speechSynthesis&&window.SpeechSynthesisUtterance){
   button(tools,'Read aloud',()=>{
    const synth=window.speechSynthesis;if(synth.speaking||synth.pending){synth.cancel();return}
@@ -809,7 +809,7 @@ function refresh(p){
  if(!card)return;
  if(p.id!=='maBookPrompt'||p.textContent)window.speechSynthesis?.cancel();
  const old=card.querySelector(':scope > .mq-tools');
- const read=old?.querySelector('.secondary-button');if(read)p.after(read);
+ const read=old&&[...old.querySelectorAll('button')].find(b=>b.textContent.includes('Read aloud'));if(read)p.after(read);
  card.querySelectorAll(':scope > .mq-head,:scope > .mq-tools,:scope > .mq-pad,:scope > .mq-hint,.mq-art').forEach(e=>e.remove());
  decorate(p);
 }
