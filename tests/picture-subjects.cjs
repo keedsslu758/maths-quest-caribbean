@@ -34,3 +34,13 @@ for(const grade of [5,6])for(const area of ['number','measurement','geometry','d
  require('../data/advanced/grade'+grade+'-'+area+'.json').questions.forEach(audit);
 assert(checked>=6560&&models>=515&&bags>=2);
 console.log({checked,models,bags});
+
+for(const [prompt,key,total,part,action] of [
+ ['Got 7 more. Now 12 beads. How many before?','bead',12,7,'Added'],
+ ['Of 19 tickets, 7 were sold. How many remain?','ticket',19,7,'Sold'],
+ ['11 birds. 4 stayed. How many flew away?','bird',11,4,'Stayed'],
+ ['11 stamps and 2 more. How many now?','stamp',13,2,'More'],
+ ['14 flags. Give away 12. How many left?','flag',14,12,'Given away']
+])assert.deepEqual(Array.from(api.storyModel(prompt).values).slice(0,4),[key,total,part,action]);
+assert.equal(api.storyModel('Of 3 tickets, 9 were sold.'),null);
+assert.equal(api.sharing('Split a loaf into 4 equal parts.').values[1],'loaf');
