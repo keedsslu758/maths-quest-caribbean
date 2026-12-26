@@ -741,9 +741,18 @@ function coachTry(q,index){
 function coachSolve(q){
  locked=true;
  [...$('answers').children].forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add('correct')});
- if(showPatternLesson($('explain'),q))return;
- $('explain').textContent=workedSteps(q);
- window.MQBook?.solution($('explain'),q);
+ if(!showPatternLesson($('explain'),q)){
+  const host=$('explain');
+  const [hint,example]=coachHint(q);
+  host.textContent=workedSteps(q)||hint;
+  if(host.textContent===hint&&example){
+   const sample=document.createElement('p');
+   sample.style.whiteSpace='pre-line';
+   sample.textContent='Example\n'+example;
+   host.append(sample);
+  }
+  window.MQBook?.solution(host,q);
+ }
  $('next').disabled=false;
 }
 async function coachControls(owner){
