@@ -141,5 +141,5 @@ function init(){
  el("basicCategory").addEventListener("change",()=>{const c=el("basicCategory").value;el("basicTableRow").hidden=["K","1","2"].includes(el("skillGrade").value)||!["multiply","divide","mixed"].includes(c);el("basicSumRow").hidden=el("skillGrade").value==="K"||!["add","subtract","mixed"].includes(c);if(active)stop();});
  ["basicTable","basicSum","basicCount"].forEach(id=>el(id).addEventListener("change",()=>{if(active)stop();}));
 }
-document.addEventListener("DOMContentLoaded",init);
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();

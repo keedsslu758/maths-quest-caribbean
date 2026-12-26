@@ -67,6 +67,14 @@ async function exercise(){
   document.querySelector('#discoveryQuestion button').click();
   await wait(()=>document.getElementById('discoveryTool').options.length>0);
   check(labLoads===2,'Lab retry failed');
+  window.mqOpenSection('basic');
+  await wait(()=>document.getElementById('reasonChoices'));
+  document.getElementById('loginView').classList.remove('guest-open');
+  document.getElementById('loginView').classList.add('hidden');
+  document.getElementById('teacherView').classList.add('hidden');
+  await new Promise(r=>setTimeout(r,50));
+  window.mqOpenSection('arcade');
+  await wait(()=>document.getElementById('mathArcade')&&!document.getElementById('mathArcade').classList.contains('mq-tab-off'));
   await result('PASS');
  }catch(err){await result(String(err)+' '+JSON.stringify(trace))}
 }

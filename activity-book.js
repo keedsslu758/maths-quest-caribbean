@@ -814,12 +814,16 @@ function refresh(p){
  decorate(p);
 }
 document.addEventListener('DOMContentLoaded',()=>{
- for(const id of Object.keys(sources)){
-  const p=by(id);if(!p)continue;
+ const observed=new WeakSet();
+ function attach(id){
+  const p=by(id);if(!p||observed.has(p))return;
+  observed.add(p);
   const watch=new MutationObserver(()=>{watch.disconnect();refresh(p);observe()});
   function observe(){watch.observe(p,{childList:true})}
   refresh(p);observe();
  }
+ Object.keys(sources).forEach(attach);
+ document.addEventListener('mq:arcade-ready',()=>attach('maBookPrompt'));
  const selector='.bq .question-copy>strong,.path-prompt';
  function scan(root){
   const nodes=root.matches?.(selector)?[root]:root.querySelectorAll(selector);

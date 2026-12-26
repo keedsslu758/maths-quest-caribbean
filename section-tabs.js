@@ -33,3 +33,38 @@ const allowed=state==='student'?defs.map(d=>d[0]).filter(x=>x!=='teacher'&&(grad
 const gradeLabel=document.createElement('label');gradeLabel.htmlFor='homeGrade';gradeLabel.textContent='Choose your grade ';home.querySelector('.mq-tiles').before(gradeLabel,pick);
 pick.onchange=()=>{$('#grade').value=pick.value;$('#grade').dispatchEvent(new Event('change',{bubbles:true}))};
 $('#grade').addEventListener('change',()=>{pick.value=$('#grade').value;render()});render()})();
+;(()=>{
+ const status=document.createElement('div');
+ status.setAttribute('role','status');
+ document.querySelector('.mq-tabs').after(status);
+ const scripts=new Map();
+ function load(src){
+  if(!scripts.has(src))scripts.set(src,new Promise((resolve,reject)=>{
+   const script=document.createElement('script');script.src=src;
+   script.onload=resolve;
+   script.onerror=()=>{script.remove();scripts.delete(src);reject(Error('Unavailable'))};
+   document.head.append(script);
+  }));
+  return scripts.get(src);
+ }
+ async function open(){
+  const id=window.mqSection;
+  status.replaceChildren();
+  const assets=[...document.querySelectorAll('script[data-activity]')].filter(s=>s.dataset.activity===id);
+  if(!assets.length)return;
+  status.textContent='Opening activity…';
+  try{
+   for(const asset of assets)await load(asset.dataset.src);
+   if(id==='arcade'){
+    document.dispatchEvent(new Event('mq:arcade-ready'));
+    document.getElementById('mathArcade')?.classList.toggle('mq-tab-off',window.mqSection!==id);
+   }
+   if(id===window.mqSection)status.replaceChildren();
+  }catch{
+   if(id!==window.mqSection)return;
+   status.textContent='This activity could not load. ';
+   const retry=document.createElement('button');retry.type='button';retry.textContent='Retry activity';retry.onclick=open;status.append(retry);
+  }
+ }
+ document.addEventListener('mq:section-change',open);
+})();
