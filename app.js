@@ -418,7 +418,7 @@ async function saveRound(){
 
 const loadedBanks=new Map();
 let loadSerial=0,roundKey='',draftState='',draftKey='';
-const setVersion='practice26b';
+const setVersion='practice26c';
 function connection(){
  const el=$('connectionStatus');
  if(el)el.textContent=(navigator.onLine===false?'Offline · downloaded sets only':'Connection: online')+(draftState?' · '+draftState:'');
