@@ -173,21 +173,22 @@ function decorateQuestions(questions) {
     return {...q,qid:k+":"+index};
   });
 }
-async function login(role){
+async function login(role,picture=null){
   let email=$('loginEmail').value.trim(),password=$('loginPassword').value;
   const name=$('loginName').value.trim(),code=$('loginCode').value.trim().toUpperCase();
   const notice=$('loginNotice');
   notice.textContent='';
-  if(role==='student'&&$('accountRole').value==='class'){
+  if(!picture&&role==='student'&&$('accountRole').value==='class'){
     if(!/^[A-Z0-9]{6}$/.test(code)||!/^[a-z0-9_-]{3,24}$/i.test(name)||!password){notice.textContent='Enter your class code, nickname and private password.';return;}
     if($('authAction').value==='signup'){notice.textContent='Ask your teacher to create your nickname first.';return;}
     email='mq.'+code.toLowerCase()+'.'+name.toLowerCase()+'@students.example.invalid';
   }
-  if(!email||!password){notice.textContent='Enter your account email and password.';return;}
+  if(!picture&&(!email||!password)){notice.textContent='Enter your account email and password.';return;}
   if(role==='student'&&code&&!/^[A-Z0-9]{6}$/.test(code)){notice.textContent='Enter a valid six-character class code, or leave it empty for an individual account.';return;}
   $('signIn').disabled=true;
   try{
-    if($('authAction').value==='signup'){
+    if(picture)await MQC_API.pictureLogin(code,picture.tag,picture.pin);
+    else if($('authAction').value==='signup'){
       if(!name)throw Error('Enter a display name when creating an account.');
       const authenticated=await MQC_API.register(email,password);
       if(!authenticated){notice.textContent='Account created. Verify your email, then select Sign in and enter your details again.';return;}
@@ -202,6 +203,7 @@ async function login(role){
     if(role==='student' && !p.standalone && !(await MQC_API.verifyStudentCode(code))){
       throw Error('This class code does not match your student account.');
     }
+    $('logout').textContent=role==='student'?'Switch Student / Sign out':'Sign out';
     profile=p;$('loginView').classList.remove('guest-open');
     $('loginView').classList.add('hidden');
     $('workspace').classList.remove('hidden');
@@ -216,6 +218,7 @@ async function login(role){
     if(role==='student'&&!p.standalone)refreshTopics();
     await dashboard();
   }catch(error){
+    if(picture&&MQC_API.hasSession())await MQC_API.signOut().catch(()=>{});
     notice.textContent=error.message;
     profile=null;
     $('workspace').classList.add('hidden');$('loginView').classList.remove('hidden');
@@ -230,7 +233,9 @@ async function logout(){
   $('workspace').classList.add('hidden');$('loginView').classList.remove('hidden');
   $('studentView').classList.add('hidden');$('teacherView').classList.add('hidden');
   $('loginPassword').value='';$('loginCode').value='';$('loginNotice').textContent='';
+  $('loginView').inert=true;
   try{await MQC_API.signOut();}catch(error){$('loginNotice').textContent='Local session cleared. '+error.message;}
+  finally{$('loginView').inert=false;}
 }
 function visualTools(){
   const v=$('visualTool');v.replaceChildren();

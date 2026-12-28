@@ -6,10 +6,11 @@ const MQC_API = (() => {
   const sessionKey = "mqc-v5-auth-session";
   let session = null;
   try { session = JSON.parse(localStorage.getItem(sessionKey) || "null"); } catch { session = null; }
+  let classroomSession=false;
   function remember(next) {
     session = next && next.access_token ? next : null;
     try {
-      if (session) localStorage.setItem(sessionKey, JSON.stringify(session));
+      if (session && !classroomSession) localStorage.setItem(sessionKey, JSON.stringify(session));
       else localStorage.removeItem(sessionKey);
     } catch {}
   }
@@ -54,7 +55,7 @@ const MQC_API = (() => {
   async function user() { return request("/auth/v1/user", { auth: true }); }
   async function signOut() {
     try { await request("/auth/v1/logout", { method: "POST", auth: true }); }
-    finally { remember(null); }
+    finally { remember(null); classroomSession=false; }
   }
   async function get(path) { return request("/rest/v1/" + path, { auth: true }); }
   async function rpc(name, data) {
@@ -112,6 +113,14 @@ const MQC_API = (() => {
     });
   }
   return {
+    pictureManage:req=>rpc('mqc_picture_manage',{req}),
+    pictureList:code=>request('/functions/v1/mqc-picture',{method:'POST',body:{action:'list',code}}),
+    async pictureLogin(code,tag,pin){
+      const next=await request('/functions/v1/mqc-picture',{method:'POST',body:{action:'login',code,tag,pin}});
+      if(!next?.access_token)throw Error('Ask your teacher for help.');
+      classroomSession=true;
+      remember(next);
+    },
     diagnostic:req=>rpc('mqc_diagnostic',{req}),
     coachSettings:(enabled=null)=>rpc('mqc_coach_settings',{enabled}),
     bloom:req=>rpc('mqc_bloom',{req}),

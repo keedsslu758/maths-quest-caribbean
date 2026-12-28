@@ -1,0 +1,21 @@
+#pictureStart button,.pictureAdmin button,.pictureAdmin select{min-height:48px;margin:4px;padding:9px 12px;border:1px solid #acd7d4;border-radius:15px;background:#edf9fa;color:#123d63;font:inherit;font-weight:750;cursor:pointer}
+#pictureStart .route{display:block;width:100%;margin:12px 0;min-height:64px;font-size:1.3rem;box-shadow:0 4px 0 #13375028}
+#pictureStart .green{background:#007455;color:white}
+#pictureStart .blue{background:#135e9e;color:white}
+#pictureStart .gold{background:#ffce60;color:#453109}
+#pictureStart .guide{font-weight:bold}
+#pictureStart .roomCode{font-size:1.6rem;text-align:center;letter-spacing:.18em;text-transform:uppercase}
+#pictureStart :is(.symbols,.names){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:10px 0}
+#pictureStart .names{grid-template-columns:repeat(auto-fit,minmax(min(104px,100%),1fr))}
+#pictureStart :is(.symbols,.names) button{margin:0;padding:5px;min-height:56px;white-space:pre-line;overflow-wrap:anywhere}
+#pictureStart .symbols button,#pictureStart .names button::first-line,.dots{font-size:1.75rem}
+#pictureStart button:active{transform:translateY(2px);background:#fbd273;color:#163957}
+.pictureAdmin summary{font-weight:bold;cursor:pointer;padding:14px}
+.pupilLine{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-bottom:1px solid #bdded9}
+.secretCard{padding:16px;border:2px dashed #08755b;text-align:center;background:white;color:#123d63}
+.pictureAdmin textarea{width:100%;font:inherit}
+@media print{
+ body:has(.secretCard) *{visibility:hidden!important}
+ body:has(.secretCard) .secretCard,body:has(.secretCard) .secretCard *{visibility:visible!important}
+ .secretCard{position:fixed;top:0;left:0}
+}
