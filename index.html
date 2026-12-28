@@ -44,7 +44,7 @@
 <script type="application/json" data-activity="arcade" data-src="arcade-art.js?v=6"></script>
 <script type="application/json" data-activity="arcade" data-src="math-arcade.js?v=journey27"></script>
 <script defer src="journey-rewards.js?v=1"></script>
-<script src="section-tabs.js?v=cpeareview2" defer></script><script src="cpea-review.js?v=2" defer></script>
+<script src="section-tabs.js?v=workblue1" defer></script><script src="cpea-review.js?v=2" defer></script>
 <script defer src="codes.js?v=6"></script><script defer src="missions.js?v=cpeareview2"></script><script defer src="pilot.js?v=read1"></script>
 <style>
 #loginView [hidden],#basicMathSkill [hidden]{display:none!important}
@@ -91,6 +91,10 @@ html:has(#mqWelcome[open]){overflow:hidden}
 .round-options .grade-label{margin:0;flex:1 1 180px;min-width:0}
 .mq-tabs button,.round-options select{min-height:44px}
 #topic:has(+ .question-pair .mq-head){display:none!important}
+body :is(.mq-tabs,.mq-tiles) button[data-section="work"]{background:#075dc1;border-color:#034692;color:#fff}
+body :is(.mq-tabs,.mq-tiles) button[data-section="work"]:is(:hover,[aria-current="page"]){background:#034692}
+.mq-tiles button[data-section="work"] :is(strong,small){color:#fff}
+#cpeaReview select,#cpeaReview select option{color:#000;background-color:#fff;color-scheme:light}
 #pupilReset label{display:grid;gap:4px;margin:10px 0;max-width:22rem}
 #pupilReset input{padding:12px;font:inherit}
 </style><script defer src="pupil-reset.js?v=1"></script><link rel="stylesheet" href="pictures.css"><script defer src="pictures.js?v=2"></script></head>
