@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d63">
+  <meta name="description" content="Math Quest Caribbean: primary mathematics practice for Kindergarten to Grade 6.">
+  <title>Math Quest Caribbean</title>
+  <link rel="stylesheet" href="styles.css?v=journey27">
+  <script src="curriculum-status.js?v=1"></script><script src="online.js?v=cpeareview2" defer></script>
+  <script src="number-display-format.js?v=6" defer></script>
+  <script src="question-visuals.js?v=counters3" defer></script>
+  <script defer src="practice-quality.js?v=1"></script>
+  <script defer src="teaching.js?v=1"></script>
+  <style>#explain,#advExplanation,#discoveryFeedback p,#learningPath [role=status]{white-space:pre-line;overflow-wrap:anywhere;line-height:1.5}</style>
+  <script defer src="learning-path.js?v=sets1"></script><script src="age-bands.js?v=1"></script>
+  <script src="set-loader.js?v=sets1" defer></script>
+  <script src="app.js?v=cpeareview2" defer></script>
+  <script type="application/json" data-activity="lab" data-src="discovery-lab.js?v=practice26c"></script>
+  
+  <script type="application/json" data-activity="basic" data-src="basic-math-skill.js?v=subjects1"></script>
+  <script src="advanced-challenge.js?v=sets1" defer></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap');
+#loginView:not(.hidden){display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,4vw,44px);max-width:1200px;width:100%;box-sizing:border-box;margin:24px auto;padding:clamp(16px,3vw,36px);align-items:start;background:#f1fbf7;color:#183e46;font-family:Nunito,system-ui,sans-serif}
+#loginView h1,#loginView h2{font-family:Fredoka,system-ui,sans-serif;color:#08665d;line-height:1.15}
+#loginView h1{font-size:clamp(1.8rem,4vw,2.7rem);margin:0 0 16px}
+.welcome-copy{line-height:1.65;min-width:0}
+.welcome-features{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.welcome-features span{background:#d8f1e6;border-radius:20px;padding:6px 12px;font-weight:700;font-size:.9rem}
+.welcome-oecs{background:#e0f3ff;border-left:4px solid #087e75;border-radius:8px;padding:12px 16px}
+.welcome-oecs p{margin:0}
+.welcome-copy ul{list-style:none;padding:0}
+.welcome-copy li{padding:4px 0 4px 26px;position:relative}
+.welcome-copy li::before{content:'✓';position:absolute;left:0;color:#087e75;font-weight:800}
+.welcome-motto{font-family:Fredoka,system-ui,sans-serif;font-size:1.35rem;color:#08665d}
+.welcome-auth{background:white;border:1px solid #c9e5dc;border-radius:20px;padding:clamp(16px,3vw,28px);box-shadow:0 8px 24px #123d6314;min-width:0}
+.welcome-auth [hidden]{display:none!important}.welcome-auth input[type=checkbox]{height:auto;min-height:1em}.welcome-auth input,.welcome-auth select{width:100%;box-sizing:border-box}
+#guestPractice{margin-top:12px;width:100%}
+#loginView:not(.hidden):not(.guest-open) ~ #cpeaReview,#loginView:not(.hidden):not(.guest-open) ~ #basicMathSkill{display:none}
+@media(max-width:760px){#loginView:not(.hidden){grid-template-columns:1fr}.welcome-auth{grid-row:1}}
+</style>
+<script type="application/json" data-activity="arcade" data-src="validation/arcade-validator.js?v=6"></script>
+<script type="application/json" data-activity="arcade" data-src="arcade-art.js?v=6"></script>
+<script type="application/json" data-activity="arcade" data-src="math-arcade.js?v=journey27"></script>
+<script defer src="journey-rewards.js?v=1"></script>
+<script src="section-tabs.js?v=cpeareview2" defer></script><script src="cpea-review.js?v=1" defer></script>
+<script defer src="codes.js?v=6"></script><script defer src="missions.js?v=cpeareview2"></script><script defer src="pilot.js?v=read1"></script>
+<style>
+#loginView [hidden],#basicMathSkill [hidden]{display:none!important}
+body:has(#loginView:not(.hidden)) .site-header{display:none}
+#loginView:not(.hidden){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:start;padding:14px}
+#loginView .welcome-auth{grid-row:1;grid-column:1;padding:14px}
+#loginView .welcome-auth p{margin:6px 0;font-size:.94rem}
+#loginView .welcome-auth h2{margin:0}
+#loginView .welcome-auth details{margin:10px 0}
+#loginView summary{cursor:pointer;color:#075b60;font-weight:bold}
+@media(max-width:760px){#loginView:not(.hidden){grid-template-columns:minmax(0,1fr);padding:6px}}
+#loginView.guest-open~#workspace :is(.session-bar,#testMode,#advMode,#advGradeHelp,.journey-panel,#teacherView,#advMode:checked){display:none!important}
+#loginView.guest-open~#workspace label:has(#advMode){display:none!important}
+#labModel svg,#answers svg,#questionVisual svg{max-width:100%;height:auto}
+.bloom-builder{background:#edf9f4;border:1px solid #93cdbd;border-radius:14px;padding:12px;margin:12px 0}.bloom-builder>summary{font-size:1.1rem}.bloom-tasks article{padding:12px 0;border-top:1px solid #b8d9d6;overflow-wrap:anywhere}.bloom-tasks summary{cursor:pointer;font-weight:700;padding:10px;color:#065e60}.bloom-tasks label{display:block;margin:10px 0}.bloom-tasks button{margin:5px}.bloom-tasks textarea,.bloom-tasks select{max-width:100%;font:inherit;padding:8px}.bloom-tasks textarea{width:100%;min-height:75px}.bloom-tasks fieldset{min-width:0}.bloom-model{white-space:pre-wrap;text-align:center;font-size:clamp(17px,4vw,24px);background:#edf9f4;border-radius:12px;padding:10px;margin:10px auto;overflow:auto}.bloom-tasks input[type=checkbox]{width:22px;height:22px;vertical-align:middle}</style><script defer src="bloom.js?v=status1"></script><script defer src="classroom.js?v=register1"></script><style>#learningPath label{display:block}#learningPath button{margin:4px 8px 4px 0}#learningPath li{margin:8px 0}#learningPath li p{margin:2px 0}#learningPath progress{width:100%;max-width:360px;height:18px}</style><link rel="stylesheet" href="activity-book.css?v=counters3">
+<style>.advance-mode-choice[hidden]{display:none!important}
+.strand .strand-picture{display:block;height:auto;aspect-ratio:1;margin:0;background-image:none!important}
+.mission-map{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:10px}
+#journeyStops .mission-map{margin-bottom:6px}
+@media(max-width:760px){#journeyStops{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.picture-number{background-color:#bfead9!important}.picture-measurement{background-color:#ffe9a8!important}.picture-geometry{background-color:#cfe3ff!important}.picture-data{background-color:#ffd6c2!important}</style>
+<script defer src="activity-book.js?v=counters3"></script>
+<style>
+#mqWelcome::backdrop,#mqWelcome{background:#062d2c}
+#mqWelcome{padding:0;border:0;margin:auto;width:100%;max-width:none;max-height:none}
+#mqWelcome[open]{display:grid;justify-items:center;gap:12px}
+#mqWelcome video{width:100%;max-height:calc(100dvh - 86px);aspect-ratio:16/9;object-fit:contain}
+#mqWelcome div{display:flex;gap:12px;padding-bottom:10px}
+#mqWelcome button{background:#ffdf62;color:#123d63;border-radius:24px;min-height:44px;padding:8px 16px}
+#mqWelcome button[hidden]{display:none}
+html:has(#mqWelcome[open]){overflow:hidden}
+</style>
+<style>
+#returnLogin,#loginView.guest-open,#loginView.guest-open~#annualPricing{display:none!important}
+#loginView.guest-open~#returnLogin{display:inline-flex!important;margin:8px}
+.practice-panel[data-band] #question.mq-stem{font-size:var(--mq-font,clamp(1.35rem,3vw,1.65rem))!important;line-height:1.5}
+.practice-panel[data-band="early"] #question.mq-stem{font-size:var(--mq-font,clamp(1.55rem,4vw,2rem))!important}
+.practice-panel[data-band="early"] .answer{min-height:64px;font-size:1.4rem}
+.practice-panel[data-band="middle"] .answer{min-height:54px}
+.practice-panel[data-band="upper"] .answer{min-height:46px}
+#roundSummary{display:block;text-align:center;font-weight:700;color:#fff;background:#113e50;padding:8px;border-radius:10px}
+</style>  <link rel="stylesheet" href="age-bands.css?v=1"><style>
+.round-options{display:flex;align-items:end;gap:12px;flex-wrap:wrap;grid-column:1/-1}
+.round-options .grade-label{margin:0;flex:1 1 180px;min-width:0}
+.mq-tabs button,.round-options select{min-height:44px}
+#topic:has(+ .question-pair .mq-head){display:none!important}
+#pupilReset label{display:grid;gap:4px;margin:10px 0;max-width:22rem}
+#pupilReset input{padding:12px;font:inherit}
+</style><script defer src="pupil-reset.js?v=1"></script></head>
+<body>
+  <dialog id="mqWelcome" aria-label="Welcome to Math Quest Caribbean">
+    <video playsinline preload="auto" aria-label="A parrot lands and says Welcome to Math Quest Caribbean" src="assets/welcome.mp4"></video>
+    <div><button type="button" hidden>Turn on sound</button><button type="button">Skip intro</button></div>
+  </dialog>
+  <script>
+  (() => {
+    const intro = document.getElementById('mqWelcome');
+    const video = intro.querySelector('video');
+    const [sound, skip] = intro.querySelectorAll('button');
+    if (!intro.showModal || /access_token=|type=recovery|[?&]code=/.test(location.href)) {
+      intro.remove();
+      return;
+    }
+    intro.showModal();
+    const timeout = setTimeout(finish, 15000);
+    function finish() {
+      clearTimeout(timeout);
+      video.pause();
+      intro.close();
+      intro.remove();
+    }
+    skip.onclick = finish;
+    intro.oncancel = finish;
+    video.onended = video.onerror = finish;
+    sound.onclick = () => {
+      video.muted = false;
+      sound.hidden = true;
+      video.play().catch(finish);
+    };
+    video.play().catch(async error => {
+      if (!intro.open || error.name !== 'NotAllowedError') return finish();
+      video.muted = true;
+      sound.hidden = false;
+      try { await video.play(); }
+      catch {
+        sound.textContent = 'Play welcome';
+      }
+    });
+  })();
+  </script>
+  <header class="site-header">
+    <div class="section-banner homepage-banner" role="img" aria-label="Math Quest Caribbean homepage banner"><img src="assets/banners/math-quest-caribbean.webp?v=2" alt="Math Quest Caribbean: tropical island mathematics learning across the Eastern Caribbean" width="2048" height="768" fetchpriority="high"></div>
+  </header>
+  <main><section id="loginView" class="panel login-panel"><article class="welcome-copy"><h1>Welcome to Math Quest Caribbean!</h1><p>Math Quest Caribbean is an exciting, interactive online learning platform designed to make mathematics fun, meaningful and engaging for primary school students from Kindergarten to Grade 6.</p><div class="welcome-features" aria-label="Learning activities"><span>🎮 Interactive games</span><span>📝 Formal practice</span><span>🔍 Math Discovery Lab</span><span>⚡ Basic Math Skills</span><span>🏝️ Caribbean Learning Journeys</span><span>🏆 Advanced Challenges</span><span>😊 Avatar Coach</span></div><div class="welcome-oecs"><p>We are reviewing questions, grade levels and alignment with the OECS Mathematics Learning Standards. The platform also incorporates familiar Caribbean settings, culture and everyday experiences, making mathematics more relatable to our students.</p></div><details><summary>What Math Quest Caribbean aims to do</summary>
+<ul><li>Make mathematics enjoyable and accessible.</li><li>Build students’ confidence and mathematical skills.</li><li>Develop critical thinking, reasoning and problem-solving abilities.</li><li>Encourage independent learning at each student’s own pace.</li><li>Reinforce concepts taught in the classroom.</li><li>Support teachers in monitoring student performance and progress.</li></ul><p>Whether at home or in the classroom, Math Quest Caribbean provides an engaging environment where students can practise, explore, discover and grow.</p></details>
+<p class="welcome-motto"><strong>Explore. Practise. Discover. Achieve!</strong></p><p>Let the mathematical adventure begin!</p></article><div class="welcome-auth"><h2>Sign in to Math Quest</h2><p>Use your classroom nickname.</p><label for="accountRole">Choose your sign-in</label><select id="accountRole"><option value="class">Class student</option><option value="individual">Student with email</option><option value="teacher">Teacher</option></select><label for="authAction">Account action</label><select id="authAction"><option value="signin">Sign in</option><option value="signup">Create account</option></select><label for="loginName">Student nickname or teacher display name</label><input id="loginName" maxlength="80" autocomplete="nickname" placeholder="e.g. BlueParrot7"><label for="loginEmail" hidden>Email address</label><input hidden id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"><label for="loginCode">Class code</label><input id="loginCode" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="e.g. SL7K29"><p id="roleHelp"></p><div class="mode-buttons"><button id="signIn" class="primary-button" type="button">Sign in</button></div><details><summary>Privacy and parent information</summary><p>Use test accounts only. The service stores login identifiers, nicknames, class membership, activity scores and progress in Supabase. Teachers see their class records and authorised operators can manage records. This pilot shares database infrastructure with another application. This browser also remembers practice settings.</p><p>Records remain until removed. Automatic deletion is not configured. A parent or school can request access, correction or deletion at keedsslu@gmail.com. Give the account nickname and class code only, never a password. Obtain school and parent permission before any pupil enrolment.</p><p>Use these activities for practice only. Game answers are public. Formal practice and CPEA scores are checked by the server. Arcade, Discovery Lab, Basic Math Skill and Advanced Challenge totals come from the browser and are unverified.</p></details><p id="loginNotice" aria-live="polite"></p><p>Guests can try Game practice. Formal practice needs a sign-in.</p>
+<button type="button" class="secondary-button" id="guestPractice">Explore guest practice</button></div></section>
+<button id="returnLogin" type="button" class="secondary-button" onclick="location.reload()">Back to sign in</button>
+<section id="annualPricing" class="panel subscription-pricing" aria-labelledby="pricingHeading" hidden>
+  <div class="pricing-heading">
+    <p class="eyebrow">MATH QUEST CARIBBEAN MEMBERSHIP</p>
+    <h2 id="pricingHeading">Choose a membership</h2>
+<p>One-time payments in US dollars. Individual students use an email account. Class students receive access through their teacher or school.</p></div>
+<div id="plans"></div><div id="paymentButtons"></div><p id="paymentStatus" role="status"></p>
+</section>
+<section id="cpeaReview" class="panel cpea-practice" aria-labelledby="reviewHeading">
+  <h2 id="reviewHeading">CPEA Review Questions</h2>
+  <p>Grades 5 and 6 revision with three answer choices. This is practice material, not an official CPEA examination. Scores are not saved.</p>
+  <div class="cpea-controls">
+    <label>Strand<select id="reviewStrand"><option value="all">All strands</option><option value="Number Sense">Number Sense</option><option value="Understanding Measurement">Understanding Measurement</option><option value="Geometric Thinking">Geometric Thinking</option><option value="Data Handling">Data Handling</option></select></label>
+    <label>Grade<select id="reviewGrade"><option value="all">Grades 5 and 6</option><option value="5">Grade 5</option><option value="6">Grade 6</option></select></label>
+    <label>Round length<select id="reviewLength"><option value="20">20 questions</option><option value="10">10 questions</option><option value="all">All matching questions</option></select></label>
+  </div>
+  <div class="cpea-action-row"><button id="reviewStart" class="primary-button" type="button" disabled>Start review</button><p id="reviewStatus" role="status">Loading questions…</p></div>
+  <div id="reviewQuiz" class="cpea-quiz" hidden>
+    <div class="cpea-quiz-top"><p id="reviewMeta" class="question-meta"></p><strong id="reviewScore" class="cpea-score" aria-live="polite"></strong></div>
+    <h3 id="reviewPrompt" class="cpea-prompt"></h3>
+    <div id="reviewChoices" class="cpea-choices" role="group" aria-label="Answer options"></div>
+    <p id="reviewFeedback" class="cpea-feedback" aria-live="polite"></p>
+    <button id="reviewNext" class="primary-button" type="button" hidden>Next question</button>
+  </div>
+</section>
+<section id="basicMathSkill" class="panel basic-math-skill" aria-labelledby="basicMathHeading">
+  <p class="eyebrow">FAST FACTS • MENTAL MATH • NUMBER PATTERNS</p>
+  <h2 id="basicMathHeading">⚡ Basic Math Skill</h2>
+  <p>Build fluency with addition and subtraction fact families, times tables <strong>2–12</strong>, their related and alternative division facts, and growing or shrinking number patterns. Fluency tracks accuracy at your pace. Reasoning asks you to explain addition by making ten. Timed practice is optional from Grade 3.</p>
+  <div class="basic-settings">
+<label>Grade<select id="skillGrade"><option>K</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<label>Mode<select id="skillMode"><option>Fluency</option><option>Reasoning</option><option hidden disabled>Timed</option></select></label>
+    <label for="basicCategory">Choose a skill
+      <select id="basicCategory">
+        <option value="mixed">Mixed mental math challenge</option>
+        <option value="multiply">Multiplication tables (2–12)</option>
+        <option value="divide">Division facts (2–12)</option>
+        <option value="families">Multiplication and division fact families</option>
+        <option value="add">Addition facts</option>
+        <option value="subtract">Subtraction facts</option>
+        <option value="patterns">Growing and shrinking number patterns</option>
+      </select>
+    </label>
+    <label id="basicTableRow" for="basicTable">Times table
+      <select id="basicTable"><option value="0">Mixed 2–12</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select>
+    </label>
+    <label id="basicSumRow" for="basicSum">Addition/subtraction sum limit
+      <select id="basicSum"><option value="10">Up to 10</option><option value="18" selected>Up to 18</option></select>
+    </label>
+    <label for="basicCount">Questions per round
+      <select id="basicCount"><option value="10" selected>10 questions</option><option value="20">20 questions</option><option value="30">30 questions</option></select>
+    </label>
+  </div>
+  <p class="basic-help">Try these skills without signing in. Guest scores appear for this round only. Sign in to track your practice.</p>
+  <button id="basicStart" class="primary-button" type="button">Start practice</button>
+  <div id="basicPlay" class="basic-play" hidden>
+    <div class="basic-stats"><strong id="basicQuestionNumber">1 / 10</strong><strong id="basicScore">0 correct</strong><strong id="basicMissed">0 missed</strong><strong id="basicTimer" aria-label="Time remaining">Untimed</strong></div>
+    <div class="basic-timer-track" aria-hidden="true"><div id="basicTimerFill"></div></div>
+    <p id="basicTopic" class="basic-topic"></p>
+    <p id="basicPrompt" class="basic-prompt" aria-live="polite"></p>
+    <div class="basic-answer"><label for="basicInput">Your answer</label><input id="basicInput" type="number" min="0" step="1" inputmode="numeric" autocomplete="off" placeholder="Type number" aria-describedby="basicFeedback"><button id="basicSubmit" class="primary-button" type="button">Submit ↵</button></div>
+    <p id="basicFeedback" class="basic-feedback" role="status" aria-live="polite"></p>
+    <button id="basicStop" class="secondary-button" type="button">End practice</button>
+  </div>
+  <div id="basicResults" class="basic-results" hidden>
+    <h3>Round complete!</h3><p id="basicFinishSummary" role="status"></p>
+    <details><summary>Review questions and answers</summary><ol id="basicReview"></ol></details>
+  </div>
+</section>
+<div id="workspace" class="hidden"><div class="session-bar"><strong id="signedIn"></strong><button id="logout" class="secondary-button" type="button">Log out</button></div>
+    <nav hidden class="role-switch" aria-label="Choose workspace">
+      <button id="roleStudent" class="role-button active" type="button">Student practice</button>
+      <button id="roleTeacher" class="role-button" type="button">Teacher corner</button>
+    </nav>
+
+    <div id="studentView">
+      <section class="panel setup-panel">
+        <div class="section-banner"><img src="assets/banners/math-adventure.webp?v=2" alt="Math Adventure: learn, explore and succeed with island math missions" width="2048" height="768" loading="lazy"></div>
+        <div><p class="eyebrow">PICK YOUR NEXT ISLAND MISSION</p><h2>Choose your math adventure</h2><p class="muted">Select your grade, a math strand and an island-themed practice mission. Guest games start with 10 questions in K–2, 15 in Grades 3–4 and 20 in Grades 5–6. Signed-in games start with 20. Shorter games are practice only. Formal rounds have 20 questions. Formal feedback follows submission.</p></div>
+        <div class="round-options"><label class="grade-label" for="grade">Select grade
+          <select id="grade">
+            <option value="Kindergarten">Kindergarten</option><option value="Grade 1">Grade 1</option><option value="Grade 2">Grade 2</option><option value="Grade 3" selected>Grade 3</option><option value="Grade 4">Grade 4</option><option value="Grade 5">Grade 5</option><option value="Grade 6">Grade 6</option>
+          </select>
+        </label>
+        </div><div class="strand-heading"><h3>🧭 Explore four island missions</h3><span class="muted">Four OECS mathematics strands</span></div>
+        <div class="strands">
+          <button class="strand active" data-strand="number" type="button" aria-pressed="true"><span class="strand-picture picture-number" aria-hidden="true"><img class="mission-map" src="assets/islands/st-lucia.webp" alt="" width="1254" height="1254" loading="lazy"></span><span class="strand-place">🇱🇨 SAINT LUCIA MISSION</span><b>Number Sense</b><small>Explore numbers, operations and patterns.</small><span class="island-mission-badge">Start exploring <span aria-hidden="true">↗</span></span></button>
+          <button class="strand" data-strand="measurement" type="button" aria-pressed="false"><span class="strand-picture picture-measurement" aria-hidden="true"><img class="mission-map" src="assets/islands/dominica.webp" alt="" width="1254" height="1254" loading="lazy"></span><span class="strand-place">🏝️ DOMINICA MISSION</span><b>Understanding Measurement</b><small>Discover time, length, mass, area and money.</small><span class="island-mission-badge">Start exploring <span aria-hidden="true">↗</span></span></button>
+          <button class="strand" data-strand="geometry" type="button" aria-pressed="false"><span class="strand-picture picture-geometry" aria-hidden="true"><img class="mission-map" src="assets/islands/st-vincent.webp" alt="" width="1254" height="1254" loading="lazy"></span><span class="strand-place">🏝️ ST. VINCENT MISSION</span><b>Geometric Thinking</b><small>Navigate shapes, angles and direction.</small><span class="island-mission-badge">Start exploring <span aria-hidden="true">↗</span></span></button>
+          <button class="strand" data-strand="data" type="button" aria-pressed="false"><span class="strand-picture picture-data" aria-hidden="true"><img class="mission-map" src="assets/islands/grenada.webp" alt="" width="1254" height="1254" loading="lazy"></span><span class="strand-place">🏝️ GRENADA MISSION</span><b>Data Handling</b><small>Collect, display and interpret information.</small><span class="island-mission-badge">Start exploring <span aria-hidden="true">↗</span></span></button>
+        </div>
+        <div class="substrand-panel"><label for="substrand"><strong>Choose a sub-strand or whole-strand practice</strong></label><select id="substrand"><option value="">Whole-strand practice</option></select><p class="muted">Explore the whole strand or focus on one sub-strand.</p></div><div class="advance-mode-choice" role="group" aria-label="Question difficulty">
+  <strong>Question difficulty (Grades 5–6)</strong>
+  <label><input id="advStandard" type="radio" name="advancedDifficulty" checked> Standard Practice</label>
+  <label><input id="advMode" type="radio" name="advancedDifficulty"> Advanced Challenge</label>
+  <small id="advGradeHelp">Advanced Challenge becomes available when Grade 5 or Grade 6 is selected.</small>
+  <small>The advanced round is optional and does not replace existing OECS practice assessments.</small>
+</div><div class="mode-row"><h3>Practice style</h3><div class="mode-buttons"><button id="gameMode" class="mode-button active" type="button">⭐ Game practice</button><button id="testMode" class="mode-button" type="button">✍️ Formal practice</button></div></div>
+      </section>
+
+      <section id="advanceChallengePanel" class="panel advance-challenge-panel hidden" aria-labelledby="advanceChallengeHeading">
+  <p class="eyebrow">FOR ADVANCED GRADE 5–6 LEARNERS</p>
+  <h2 id="advanceChallengeHeading">🏆 Advanced Challenge</h2>
+  <p>Try original, competition-style problems in number sense, measurement, geometry and data handling. Each round contains up to 20 questions, with 15 in Geometric Thinking or Data Handling. All questions include worked explanations.</p>
+  <p class="advanced-note">🔵 Extension: optional challenge for Grades 5–6. Scores from these rounds are practice scores and are not checked by the server.</p>
+  <div class="advanced-actions">
+    <label for="advStrand">Choose a content strand
+      <select id="advStrand"><option value="number">Number Sense</option><option value="measurement">Understanding Measurement</option><option value="geometry">Geometric Thinking</option><option value="data">Data Handling</option></select>
+    </label>
+    <button id="advStart" class="primary-button" type="button" disabled>Start advanced round</button>
+  </div>
+  <p id="advLoadNotice" class="advanced-note" role="status">Loading Advanced Challenge question bank…</p>
+  <div id="advGame" hidden>
+    <div class="advanced-progress"><strong id="advProgress"></strong><strong id="advScore">0 correct</strong></div>
+    <p id="advTopic" class="muted"></p>
+    <div class="question-pair"><div class="question-copy">
+    <h3 id="advQuestion" aria-live="polite"></h3>
+    </div>
+    <div id="advChoices" class="answers" role="group" aria-label="Answer choices"></div>
+    <div class="scene-after" aria-hidden="true"></div></div>
+    <p id="advFeedback" class="feedback" role="status" aria-live="polite"></p>
+    <p id="advExplanation" class="explanation"></p>
+    <button id="advNext" class="primary-button" type="button" disabled>Next question</button>
+  </div>
+  <div id="advResults" hidden><h3>Round complete</h3><p id="advResultText" role="status"></p><button id="advRestart" class="secondary-button" type="button">Try another round</button></div>
+</section>
+      <section class="panel practice-panel" aria-labelledby="topic">
+        <div class="practice-top"><div><p class="eyebrow" id="modeKicker">GAME MODE</p><h2 id="strandTitle">Number Sense</h2></div><div class="score-pill">⭐ <span id="points">0</span> <small id="scoreUnit">stars</small></div></div>
+        <p id="gameSceneCaption" class="game-scene-caption" aria-live="polite" hidden></p>
+        <div class="progress-track" role="progressbar" aria-label="Question progress" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="progressBar"><div id="meterFill"></div></div>
+        <div id="connectionStatus" role="status" aria-live="polite"></div><div id="bankStatus" role="status"></div><span id="roundSummary" aria-live="polite"></span><p class="question-meta" id="qMeta">Grade 3 • Question 1 of 20 • Remember</p>
+        <h3 id="topic">Your question will appear here</h3>
+    <div class="question-pair"><div class="question-copy">
+        <p class="question-text" id="question" aria-live="polite">Loading your math mission…</p>
+        <div id="questionVisual" class="question-visual" hidden></div>
+    </div>
+        <div id="answers" class="answers"></div>
+    <div class="scene-after" aria-hidden="true"></div></div>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+        <div id="explain" class="explanation"></div>
+        <p id="standardCode" class="standard-code"></p>
+        <div class="action-row"><button id="next" class="primary-button" type="button" disabled>Next question →</button><button id="restart" class="secondary-button" type="button">Restart round</button></div>
+      </section>
+      <section class="panel journey-panel" aria-labelledby="journeyHeading">
+        <div class="section-banner journey-section-banner"><img src="assets/banners/caribbean-learning-journey.webp?v=2" width="2048" height="768" loading="eager" decoding="async" alt="Caribbean Learning Journey: explore, learn, and succeed across the Eastern Caribbean islands"></div>
+        <div class="journey-heading"><div><p class="eyebrow">COLLECT ISLAND STAMPS</p><h2 id="journeyHeading">Caribbean Learning Journey</h2><p class="muted">Each completed round moves your island adventure forward. Perfect rounds earn star badges!</p></div><span class="journey-passport">🏝️ ISLAND PASSPORT</span></div>
+        <div class="journey-map-art" hidden role="img" aria-label="Map of the Lesser Antilles including Saint Lucia and neighbouring eastern Caribbean islands"><div class="journey-map-label">Adventure awaits across the islands</div></div>
+        <section class="weekly-voyage" aria-labelledby="weeklyTitle">
+          <h3 id="weeklyTitle">This week’s island challenge</h3>
+          <p id="weekDate"></p>
+          <div class="weekly-goals"><div id="weekSolo"></div><div id="weekClass" aria-live="polite"></div></div>
+          <button id="journeyRefresh" type="button" class="secondary-button">Refresh progress</button>
+          <p>Save three rounds this week. For the class badge, work together to finish two rounds per pupil on average.</p>
+        </section>
+        <h3 id="landmarkCount">Collect island landmarks</h3>
+        <div id="journeyPrizes"></div>
+        <p class="muted">Finish ten arcade questions correctly for Arcade Ace. Get a perfect score on ten or more questions for Perfect Ten. Try three activity types for All-Rounder. Collect all nine landmarks for Island Champion.</p>
+        <ol class="journey-stops" id="journeyStops" aria-label="Island progress milestones">
+          <li class="journey-stop completed" data-milestone="0"><img class="mission-map" src="assets/islands/st-lucia.webp" alt="" width="1254" height="1254" loading="lazy"><strong>Saint Lucia</strong><small>Start here</small></li>
+          <li class="journey-stop" data-milestone="1"><img class="mission-map" src="assets/islands/dominica.webp" alt="" width="1254" height="1254" loading="lazy"><strong>Dominica</strong><small>1 round</small></li>
+          <li class="journey-stop" data-milestone="3"><img class="mission-map" src="assets/islands/grenada.webp" alt="" width="1254" height="1254" loading="lazy"><strong>Grenada</strong><small>3 rounds</small></li>
+          <li class="journey-stop" data-milestone="5"><img class="mission-map" src="assets/islands/st-vincent.webp" alt="" width="1254" height="1254" loading="lazy"><strong>St. Vincent</strong><small>5 rounds</small></li>
+          <li class="journey-stop" data-milestone="8"><img class="mission-map" src="assets/islands/antigua-barbuda.webp" alt="" width="1254" height="1254" loading="lazy"><strong>Antigua &amp; Barbuda</strong><small>8 rounds</small></li>
+<li class="journey-stop" data-milestone="10"><img class="mission-map" src="assets/islands/st-kitts-nevis.webp" alt="" width="1254" height="1254" loading="lazy"><strong>St. Kitts & Nevis</strong><small>10 rounds</small></li><li class="journey-stop" data-milestone="12"><img class="mission-map" src="assets/islands/montserrat.webp" alt="" width="1254" height="1254" loading="lazy"><strong>Montserrat</strong><small>12 rounds</small></li><li class="journey-stop" data-milestone="15"><img class="mission-map" src="assets/islands/anguilla.webp" alt="" width="1254" height="1254" loading="lazy"><strong>Anguilla</strong><small>15 rounds</small></li><li class="journey-stop" data-milestone="18"><img class="mission-map" src="assets/islands/british-virgin-islands.webp" alt="" width="1254" height="1254" loading="lazy"><strong>British Virgin Islands</strong><small>18 rounds</small></li></ol>
+        <div class="journey-summary" aria-label="Your learning progress">
+          <div class="summary-card"><span aria-hidden="true">🧭</span><div><small>Completed rounds</small><strong id="completedRounds">0</strong></div></div>
+          <div class="summary-card"><span aria-hidden="true">✅</span><div><small>Correct answers</small><strong id="correctAnswers">0</strong></div></div>
+          <div class="summary-card"><span aria-hidden="true">⭐</span><div><small>Perfect-round badges</small><strong id="badgesEarned">0</strong></div></div>
+        </div>
+        <p id="processBadges"></p><details><summary>Recent practice scores</summary><ol id="practiceHistory"></ol></details><p id="journey" class="journey-announcement" role="status" aria-live="polite">Your island adventure begins here!</p>
+      </section>
+      <section id="discoveryLab2" class="panel visual-lab discovery-lab" aria-labelledby="discoveryHeading">
+  <p class="eyebrow">DISCOVER · BUILD · REASON</p>
+  <h2 id="discoveryHeading">🔎 Math Discovery Lab 2.0</h2>
+  <p>Choose your grade and a tool. Explore the model, then try a 10-question mission.</p>
+  <div class="discovery-toolbar">
+    <label for="discoveryTool">Choose a mathematics tool</label>
+      <select id="discoveryTool" aria-label="Discovery tool"></select>
+    <button id="discoveryReset" type="button" class="secondary-button">Reset model</button>
+  </div>
+  <div id="discoveryControls" class="discovery-controls" aria-label="Manipulative controls"></div>
+  <div id="discoveryStage" class="discovery-stage" aria-live="off"></div>
+  <div class="discovery-mission">
+    <div class="discovery-mission-heading"><h3>Ten-question discovery mission</h3><strong id="discoveryScore">0 / 0 correct</strong></div>
+    <p id="discoveryTaxonomy" class="discovery-taxonomy">Remember · Question 1 of 10</p>
+    <div class="question-pair"><div class="question-copy">
+    <p id="discoveryQuestion" class="discovery-question">Loading mission…</p>
+    </div>
+    <div id="discoveryAnswers" class="discovery-answers" role="group" aria-label="Choose your answer"></div>
+    <div class="scene-after" aria-hidden="true"></div></div>
+    <div id="discoveryFeedback" class="discovery-feedback" role="status" aria-live="polite"></div>
+    <div class="discovery-action-row">
+      <button id="discoveryNext" type="button" class="primary-button" hidden>Next question</button>
+      <button id="discoveryRestart" type="button" class="secondary-button">Restart mission</button>
+    </div>
+    <p class="discovery-footnote">Independently created for Math Quest Caribbean. Complete a mission to earn Passport progress.</p>
+  </div>
+  <div hidden aria-hidden="true"><label for="toolChoice">Legacy models</label><select id="toolChoice"><option value="clock">Clock</option><option value="fraction">Fraction strip</option><option value="money">EC dollar model</option><option value="count">Counters</option></select><div id="visualTool"></div></div>
+</section><aside class="process-note"><strong>Math is more than getting an answer!</strong><span>Problem Solving • Reasoning • Communicating • Connecting • Representing</span></aside>
+    </div>
+
+    <section id="teacherView" class="panel teacher-panel hidden">
+      <p class="eyebrow">YOUR CARIBBEAN CLASSROOM</p><h2>🏝️ Teacher island headquarters</h2><div class="class-code-box"><p>Your class code</p><strong id="classCodeDisplay"></strong><button id="copyClassCode" class="secondary-button" type="button">Copy class code</button><details><summary>Reset a class pupil’s password</summary>
+<form id="pupilReset">
+<label>Pupil nickname<input name="nickname" required pattern="[A-Za-z0-9_\-]{3,24}" autocomplete="off"></label>
+<label>New password (8–64 characters)<input type="password" name="newPassword" required minlength="8" maxlength="64" autocomplete="new-password"></label>
+<button class="secondary-button" type="submit">Reset password</button>
+<p role="status"></p></form></details><p id="copyNotice" aria-live="polite"></p><p>Share this code with students so they can join your class from any supported device.</p></div>
+      <p class="muted">Preview an activity or publish it to your class. A matching round finished after publication counts as completion. Completed rounds are saved to the online classroom database and linked to authenticated student accounts.</p>
+      <div class="teacher-grid">
+        <label>Assessment title<input id="assessTitle" type="text" value="Mathematics practice" maxlength="80"></label>
+        <label>Grade<select id="assessGrade"><option>Kindergarten</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option></select></label>
+        <label>Content strand<select id="assessStrand"><option>Number Sense</option><option>Understanding Measurement</option><option>Geometric Thinking</option><option>Data Handling</option></select></label>
+      </div>
+      <label>Focus<select id="taskSub"></select></label><label>Mode<select id="taskMode"><option value="test">Formal</option><option value="game">Game</option></select></label><label>Due date (optional)<input id="taskDue" type="date"></label><button id="publishTask" class="primary-button">Publish to class</button>
+      <button id="previewAssessment" class="primary-button" type="button">Preview activity</button>
+      <p id="assignmentNotice" class="feedback" aria-live="polite"></p>
+      <section class="local-report"><h3>Online class performance report</h3><p id="curriculumLegend"></p><button id="refreshReport" class="secondary-button" type="button">Refresh class results</button><p id="reportSummary"></p><div id="report"></div><h3>Student assessment records</h3><p id="studentCounts"></p><div class="report-scroll"><table class="assessment-table"><thead><tr><th>Student name</th><th>Grade</th><th>Assessment</th><th>Mode</th><th>Score</th><th>Percentage</th><th>Correct by provisional Bloom level</th><th>Date</th></tr></thead><tbody id="assessmentRows"></tbody></table></div><button id="exportReport" class="secondary-button" type="button">Download CSV report</button></section><div class="notice"><strong>Prototype limitation</strong><p>Online results are stored in Supabase. Classroom students use a nickname, class code and private password. New teachers must receive administrator approval before setting up a class. Do not enrol real children until school approval, parent consent and privacy review.</p></div>
+    </section>
+  </div></main>
+  <footer><p>Math Quest Caribbean · OECS Mathematics · Kindergarten–Grade 6</p><p>Four content strands supported by five mathematical processes.</p><p>Release 2026.12.28.2</p></footer>
+<script src="avatar-builder.js?v=coach1" data-brand="Math Quest" data-storage="mqc-avatar-v1"></script>
+<script>document.getElementById('guestPractice').addEventListener('click',function(){document.getElementById('loginView').classList.add('guest-open');document.getElementById('workspace').classList.remove('hidden');document.getElementById('studentView').classList.remove('hidden');document.getElementById('gameMode').click();document.querySelector('.mq-tabs').scrollIntoView();});document.getElementById('logout').addEventListener('click',function(){document.getElementById('loginView').classList.remove('guest-open');});</script>
+</body>
+</html>

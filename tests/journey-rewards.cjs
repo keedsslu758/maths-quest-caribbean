@@ -1,0 +1,23 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const element=()=>({children:[],append(el){this.children.push(el)},replaceChildren(...items){this.children=items},addEventListener(){},setAttribute(){}});
+const nodes={},stops=Array.from({length:9},element);
+const document={getElementById:id=>nodes[id]??=element(),createElement:element,querySelectorAll:s=>s.includes('journeyStops')?stops:[]};
+const window={},MQC_API={weeklyJourney:async()=>({rounds:8,goal:8})};
+vm.runInNewContext(fs.readFileSync('journey-rewards.js','utf8'),{window,document,MQC_API});
+const {weekStart,update,reset}=window.MQRewards;
+const monday=Date.parse('2026-12-28T04:00:00Z');
+assert.equal(weekStart(monday),monday);
+assert.equal(weekStart(monday-1),monday-7*86400000);
+(async()=>{
+ const student={role:'student',classId:'fixture'};
+ const rows=Array.from({length:18},(_,i)=>({completed_at:new Date(Date.now()-(i<3?0:8*86400000)).toISOString(),correct:10,total:10,mode:['Arcade','Lab','test'][i%3]}));
+ await update(student,rows);
+ assert.equal(stops.filter(s=>s.children[0].className.includes('earned')).length,9);
+ assert.equal(nodes.journeyPrizes.children.filter(x=>x.className==='earned').length,4);
+ assert.equal(nodes.weekSolo.children[1].value,3);
+ assert.match(nodes.weekClass.children[2].textContent,/Island Crew earned/);
+ MQC_API.weeklyJourney=()=>new Promise(resolve=>{MQC_API.finish=resolve});
+ const task=update(student,rows);reset();MQC_API.finish({rounds:1,goal:2});await task;
+ assert.equal(nodes.weekClass.children.length,0);
+ console.log('Monday cutoff, nine landmarks, four awards, weekly progress and logout passed');
+})().catch(e=>{console.error(e);process.exitCode=1});

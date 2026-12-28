@@ -1,0 +1,348 @@
+{
+  "grade": "5",
+  "strand": "measurement",
+  "source": "Original competition-style Grade 5 pilot questions",
+  "reviewStatus": "Teacher and curriculum officer review required",
+  "questions": [
+    {
+      "id": "ADV-5-measurement-1",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Time cycles",
+      "question": "Two buses leave a terminal together and return every 12 and 18 minutes respectively. After how many minutes do they next leave together?",
+      "options": [
+        "40",
+        "48",
+        "31",
+        "36"
+      ],
+      "answer": 3,
+      "explanation": "The least common multiple of 12 and 18 is 36.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-2",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Composite area",
+      "question": "A 12 m by 8 m garden has a path 1 m wide built outside all four sides. What is the area of the path in square metres?",
+      "options": [
+        "57",
+        "58",
+        "44",
+        "49"
+      ],
+      "answer": 2,
+      "explanation": "Outer area 140 minus 96 = 44.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-3",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Capacity conversion",
+      "question": "A 5-litre container is full. 1000 mL is poured out. How many complete 500-mL bottles can be filled from the rest?",
+      "options": [
+        "1",
+        "8",
+        "6",
+        "7"
+      ],
+      "answer": 1,
+      "explanation": "(5000 − 1000) ÷ 500 = 8.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-4",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Money reasoning",
+      "question": "At a school book fair, 3 books cost EC$12 each. A buyer pays EC$150. What change in EC dollars is owed?",
+      "options": [
+        "114",
+        "121",
+        "129",
+        "109"
+      ],
+      "answer": 0,
+      "explanation": "150 − 3 × 12 = 114.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-5",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Mass reasoning",
+      "question": "4 cartons weigh 6 kg each with packaging. Removing 2 kg of total packaging leaves how many kilograms?",
+      "options": [
+        "30",
+        "38",
+        "39",
+        "22"
+      ],
+      "answer": 3,
+      "explanation": "4 × 6 − 2 = 22.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-6",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Unit conversion",
+      "question": "8 bottles each hold 750 mL. How many full litres can be poured from them?",
+      "options": [
+        "8",
+        "60",
+        "7",
+        "6"
+      ],
+      "answer": 3,
+      "explanation": "Multiply the volumes and count complete groups of 1 000 mL. The answer is 6.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-7",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Elapsed time",
+      "question": "A ferry leaves at 9:38 am and arrives at 11:15 am. How many minutes is the crossing?",
+      "options": [
+        "95",
+        "67",
+        "97",
+        "96"
+      ],
+      "answer": 2,
+      "explanation": "Count to 10:00, add one hour and then 15 minutes. The answer is 97.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-8",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Change",
+      "question": "A customer gives EC$50 for 3 juices at EC$2.50 each and a snack costing EC$3.50. What change is due in whole dollars?",
+      "options": [
+        "41",
+        "44",
+        "38",
+        "39"
+      ],
+      "answer": 3,
+      "explanation": "Multiply the juice price by the quantity and subtract both purchases. The answer is 39.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-9",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Scale",
+      "question": "On a map 2 cm represents 5 km. A route is 16 cm long and includes a 3 km stretch already walked. How many km remain?",
+      "options": [
+        "35",
+        "37",
+        "36",
+        "13"
+      ],
+      "answer": 1,
+      "explanation": "Convert pairs of centimetres to kilometres before subtracting three. The answer is 37.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-10",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Mass",
+      "question": "A basket with 8 packs of 250 g weighs 2650 g. What is the empty basket mass in grams?",
+      "options": [
+        "650",
+        "900",
+        "2000",
+        "2400"
+      ],
+      "answer": 0,
+      "explanation": "Subtract the combined mass of the packs. The answer is 650.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-11",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Perimeter",
+      "question": "A square field has area 64 m². How many metres of fencing are needed if a 2 m opening is left?",
+      "options": [
+        "30",
+        "32",
+        "62",
+        "14"
+      ],
+      "answer": 0,
+      "explanation": "Find the side, multiply by four and subtract the opening. The answer is 30.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-12",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Elapsed days",
+      "question": "A project starts on Monday and lasts 15 days, counting Monday as day one. How many days pass before the last day starts?",
+      "options": [
+        "8",
+        "13",
+        "14",
+        "15"
+      ],
+      "answer": 2,
+      "explanation": "Day one starts with zero days elapsed. The answer is 14.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-13",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Cutting lengths",
+      "question": "A 8 m rope is cut into as many 60 cm lengths as possible. How many centimetres remain?",
+      "options": [
+        "20",
+        "18",
+        "13",
+        "19"
+      ],
+      "answer": 0,
+      "explanation": "Divide the centimetres by 60 and use the remainder. The answer is 20.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-14",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Area",
+      "question": "An 11 m by 8 m yard has a shed covering one quarter of the area. How many square metres remain open?",
+      "options": [
+        "66",
+        "38",
+        "88",
+        "22"
+      ],
+      "answer": 0,
+      "explanation": "Three quarters of the area remain. The answer is 66.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-15",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Capacity",
+      "question": "A tank holds 132 L when full. It is half full and loses 3 L. How many litres will fill it now?",
+      "options": [
+        "69",
+        "63",
+        "129",
+        "66"
+      ],
+      "answer": 0,
+      "explanation": "Replace the missing half and the water lost. The answer is 69.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-16",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Travel",
+      "question": "A walker covers 3 km every hour at a steady pace. How many metres in 90 minutes?",
+      "options": [
+        "3000",
+        "4500",
+        "2700",
+        "6000"
+      ],
+      "answer": 1,
+      "explanation": "Allow one and a half hours and convert kilometres to metres. The answer is 4500.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-17",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Time intervals",
+      "question": "A bell rings every 3 minutes starting at noon. How many rings from noon through 1 pm, including both endpoints?",
+      "options": [
+        "20",
+        "57",
+        "21",
+        "19"
+      ],
+      "answer": 2,
+      "explanation": "Include the first ring before the intervals begin. The answer is 21.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-18",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Tiling",
+      "question": "A 8 m by 2 m floor is covered with square tiles of side 50 cm. How many tiles?",
+      "options": [
+        "16",
+        "64",
+        "128",
+        "32"
+      ],
+      "answer": 1,
+      "explanation": "Four tiles fit each square metre. The answer is 64.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-19",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Packing",
+      "question": "A driver can carry 100 kg. The empty trolley weighs 8 kg. How many full 6 kg sacks can be added?",
+      "options": [
+        "16",
+        "92",
+        "15",
+        "14"
+      ],
+      "answer": 2,
+      "explanation": "Subtract the trolley mass and count complete groups of six. The answer is 15.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-measurement-20",
+      "grade": "5",
+      "strand": "measurement",
+      "topic": "Money",
+      "question": "8 notebooks cost EC$1.75 each. How many cents are needed in addition to EC$8?",
+      "options": [
+        "600",
+        "1400",
+        "75",
+        "200"
+      ],
+      "answer": 0,
+      "explanation": "Each notebook costs 75 cents above one dollar. The answer is 600.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    }
+  ]
+}

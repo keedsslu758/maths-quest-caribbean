@@ -1,0 +1,10 @@
+const {diagnosticSet}=require('../learning-path.js'),assert=require('node:assert/strict');
+const groups=['number','measurement','geometry','data'];
+const pool=groups.flatMap(strand=>Array.from({length:10},(_,i)=>({strand,grade:'3',qid:strand+i,substrand:i%5,options:['a','b'],answer:1})));
+const select=rows=>diagnosticSet(rows,'3',v=>v);
+const set=select(pool.concat(pool));assert.equal(set.length,20);
+assert.equal(new Set(set.map(q=>q.qid)).size,20);
+for(const s of groups)assert.equal(new Set(set.filter(q=>q.strand===s).map(q=>q.substrand)).size,5);
+assert.equal(select(pool.slice(0,32)).length,0);
+assert.equal(diagnosticSet(pool,'K',v=>v).length,0);
+console.log('Diagnostic selection passed');

@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const context={};context.window=context;
+vm.runInNewContext(fs.readFileSync('curriculum-status.js','utf8'),context);
+const c=context.MQCurriculum,code='MT.3.NS.NP.1';
+assert.equal(c.status(code),'pending');
+assert.equal(c.tag(code),code+' · 🟡 Pending review');
+c.records[code]={status:'verified'};
+assert.equal(c.status(code),'pending','Verified needs a named reviewer and date');
+c.records[code]={status:'verified',by:'Test reviewer',date:'2027-01-01'};
+assert.equal(c.status(code),'verified');
+c.records[code]={status:'failed'};
+assert.equal(c.status(code),'failed');
+console.log('Curriculum status tests passed');

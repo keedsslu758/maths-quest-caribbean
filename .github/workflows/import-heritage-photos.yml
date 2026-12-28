@@ -1,0 +1,95 @@
+name: Import Maths Quest heritage photographs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "maths-quest-caribbean-heritage-photos-v5.3*.zip"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: heritage-photo-import
+  cancel-in-progress: false
+
+jobs:
+  import-photos:
+    if: github.repository == 'keedsslu758/maths-quest-caribbean'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Verify uploaded archive and import images
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, pathlib, re, shutil, zipfile
+
+          root = pathlib.Path.cwd()
+          candidates = sorted(root.glob("maths-quest-caribbean-heritage-photos-v5.3*.zip"))
+          if not candidates:
+              print("No archive remains to import.")
+              raise SystemExit(0)
+          if len(candidates) > 1:
+              raise SystemExit("Multiple archives found; remove extras and retry.")
+
+          archive = candidates[0]
+          app_source = (root / "app.js").read_text(encoding="utf-8")
+          match = re.search(r"const gameBackgrounds = (\{.*?\});", app_source, re.S)
+          if not match:
+              raise SystemExit("Cannot locate background manifest in app.js")
+          backgrounds = json.loads(match.group(1))
+          expected = {
+              scene["photo"]
+              for strand in backgrounds.values()
+              for scene in strand.values()
+          }
+          if len(expected) != 18:
+              raise SystemExit(f"Expected 18 unique photos, got {len(expected)}")
+          optional = "assets/sites/photos/pigeon-island-alternative.webp"
+          allowed = expected | {optional, "README.txt", "photo-manifest.json"}
+          photo_map = {}
+          with zipfile.ZipFile(archive) as z:
+              for entry in z.infolist():
+                  name = entry.filename
+                  if entry.is_dir():
+                      continue
+                  if pathlib.PurePosixPath(name).is_absolute() or ".." in pathlib.PurePosixPath(name).parts:
+                      raise SystemExit(f"Unsafe archive entry: {name}")
+                  if name not in allowed:
+                      raise SystemExit(f"Unexpected archive entry: {name}")
+                  if entry.file_size > 8_000_000:
+                      raise SystemExit(f"Photo too large: {name}")
+                  if name.endswith(".webp"):
+                      payload = z.read(entry)
+                      if not (payload.startswith(b"RIFF") and payload[8:12] == b"WEBP"):
+                          raise SystemExit(f"Invalid WebP file: {name}")
+                      photo_map[name] = payload
+              if not expected.issubset(photo_map):
+                  raise SystemExit(f"Missing photographs: {sorted(expected - photo_map)}")
+
+          for path, content in photo_map.items():
+              destination = root / path
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              destination.write_bytes(content)
+          archive.unlink()
+          print(f"Installed {len(photo_map)} photographs; removed uploaded ZIP.")
+          PY
+
+      - name: Commit photographs to the website
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/sites/photos/
+          git add -u -- 'maths-quest-caribbean-heritage-photos-v5.3*.zip'
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Add supplied Caribbean heritage photographs for all sub-strands"
+            git push
+          fi

@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+const {classify,plan}=require('../learning-path.js');
+const r=(correct,mode='game',day='01',extra={})=>({grade:'3',strand:'number',substrand:'UN',correct,total:20,mode,completed_at:'2026-12-'+day,...extra});
+for(const [c,key] of [[7,'intervention'],[8,'developing'],[11,'developing'],[12,'progressing'],[15,'proficient'],[17,'proficient']])assert.equal(classify([r(c)]).key,key);
+assert.equal(classify([r(20)]).key,'proficient');
+assert.match(classify([r(20)]).need,/2 more rounds, including Formal/);
+assert.equal(classify([r(20),r(20),r(20)]).key,'proficient');
+assert.equal(classify([r(20),r(19,'test'),r(18)]).key,'mastery');
+assert.equal(classify([r(0,'game','01'),r(20,'test','02'),r(20,'game','03'),r(20,'game','04')]).key,'mastery');
+const skills=[{strand:'number',sub:'UN',name:'Understanding Numbers'},{strand:'number',sub:'OS',name:'Operational Sense'}];
+let p=plan({grade:'3',skills,results:[]});
+assert.equal(p.steps[0].mode,'test');assert.equal(p.diagnostic.filter(d=>d.done).length,0);
+p=plan({grade:'3',skills,results:[r(5)],missed:2,now:Date.parse('2026-12-02T12:00:00')});
+assert.equal(p.weak.length,1);assert(p.steps[1].lab);assert(p.steps[2].review);assert.equal(p.target,4);
+assert.equal(plan({grade:'4',skills,results:[r(5)]}).tried.length,0);
+console.log('Learning path rules passed');

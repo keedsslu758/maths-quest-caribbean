@@ -1,0 +1,35 @@
+name: OECS Standards Validation
+on:
+  pull_request:
+  push: {}
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: node validation/core.test.cjs
+      - name: Run every regression suite
+        if: ${{ !cancelled() }}
+        run: |
+          status=0
+          for file in tests/*.cjs; do
+            echo "::group::$file"
+            node "$file" || { echo "::error file=$file::Regression suite failed"; status=1; }
+            echo "::endgroup::"
+          done
+          exit "$status"
+      - name: Generate curriculum report
+        if: ${{ !cancelled() }}
+        run: node validation/run.cjs
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: oecs-validation-report
+          path: validation-report.json

@@ -1,0 +1,62 @@
+name: Install Caribbean Learning Journey banner
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "assets/caribbean-learning-journey-upload.zip"
+      - ".github/workflows/install-learning-journey-banner.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: caribbean-learning-journey-banner
+  cancel-in-progress: false
+
+jobs:
+  install-banner:
+    if: github.repository == 'keedsslu758/maths-quest-caribbean'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Validate and install uploaded banner
+        run: |
+          python3 - <<'PY'
+          import pathlib, zipfile
+          archive=pathlib.Path("assets/caribbean-learning-journey-upload.zip")
+          if not archive.exists():
+              print("Banner ZIP is not uploaded yet or has already been installed.")
+              raise SystemExit(0)
+          name="assets/banners/caribbean-learning-journey.webp"
+          with zipfile.ZipFile(archive) as z:
+              names=[i.filename for i in z.infolist() if not i.is_dir()]
+              if names != [name]:
+                  raise SystemExit(f"Unexpected archive content: {names}")
+              if z.getinfo(name).file_size > 2_000_000:
+                  raise SystemExit("Banner exceeds the image size limit.")
+              payload=z.read(name)
+              if not (payload[:4]==b"RIFF" and payload[8:12]==b"WEBP"):
+                  raise SystemExit("Banner is not valid WebP.")
+          target=pathlib.Path(name)
+          target.parent.mkdir(parents=True,exist_ok=True)
+          target.write_bytes(payload)
+          archive.unlink()
+          print(f"Installed {name}: {len(payload)} bytes")
+          PY
+      - name: Commit installed banner
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/banners/caribbean-learning-journey.webp
+          git add -u -- assets/caribbean-learning-journey-upload.zip
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Install Caribbean Learning Journey image"
+            git push
+          fi

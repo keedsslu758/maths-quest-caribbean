@@ -1,0 +1,433 @@
+{
+  "grade": "5",
+  "strand": "number",
+  "source": "Original competition-style Grade 5 pilot questions",
+  "reviewStatus": "Teacher and curriculum officer review required",
+  "questions": [
+    {
+      "id": "ADV-5-number-1",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Remainder clues",
+      "question": "A number lies between 233 and 252. It leaves remainder 2 when divided by 8, 10 and 12. Find it.",
+      "options": [
+        "246",
+        "254",
+        "255",
+        "242"
+      ],
+      "answer": 3,
+      "explanation": "Subtracting 2 gives a multiple of 120, divisible by 8, 10 and 12.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-2",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Grouping reasoning",
+      "question": "23 pupils sit at full desks. 4 desks seat 2 pupils each; all remaining desks seat 3. How many three-seat desks are full?",
+      "options": [
+        "4",
+        "0",
+        "5",
+        "3"
+      ],
+      "answer": 2,
+      "explanation": "(23 − 8) ÷ 3 = 5.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-3",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Reverse operations",
+      "question": "A secret number is increased by 4, multiplied by 3, then reduced by 4. The result is 53. Find the original number.",
+      "options": [
+        "8",
+        "15",
+        "21",
+        "29"
+      ],
+      "answer": 1,
+      "explanation": "Undo the operations: (53 + 4) ÷ 3 − 4 = 15.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-4",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Alternating patterns",
+      "question": "Find the next number in 11, 13, 17, 19, __. The steps alternate.",
+      "options": [
+        "23",
+        "30",
+        "38",
+        "39"
+      ],
+      "answer": 0,
+      "explanation": "The steps alternate +2 and +4; next is 23.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-5",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Two-step quantity reasoning",
+      "question": "A community group gives away 5 full baskets of 7 mangoes each and keeps 3 extra mangoes. If it began with 38 mangoes, how many mangoes did it give away?",
+      "options": [
+        "33",
+        "34",
+        "29",
+        "35"
+      ],
+      "answer": 3,
+      "explanation": "5 × 7 = 35 mangoes; the 3 kept mangoes are not given away.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-6",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Inverse fractions",
+      "question": "After giving away one third of her beads, Ava has 16 left. How many did she start with?",
+      "options": [
+        "24",
+        "32",
+        "17",
+        "8"
+      ],
+      "answer": 0,
+      "explanation": "The remainder represents two equal parts. Find one part, then take three. The answer is 24.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-7",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Equal groups",
+      "question": "11 teams each need 8 flags. Flags come in bags of 3. What is the minimum number of bags?",
+      "options": [
+        "29",
+        "88",
+        "30",
+        "19"
+      ],
+      "answer": 2,
+      "explanation": "Multiply first, then round the number of bags up. The answer is 30.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-8",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Comparing offers",
+      "question": "One shop sells 3 pens for EC$9. Another sells 4 for EC$10. How many dollars are saved buying 12 pens at the cheaper shop?",
+      "options": [
+        "4",
+        "2",
+        "8",
+        "6"
+      ],
+      "answer": 3,
+      "explanation": "Compare four packs of three with three packs of four. The answer is 6.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-9",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Remainders",
+      "question": "A farmer packs 59 limes in bags of 7. How many more limes would fill the last bag?",
+      "options": [
+        "7",
+        "4",
+        "8",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "Three limes are left. Find the complement to seven. The answer is 4.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-10",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Missing factor",
+      "question": "What whole number fits both gaps in □ × □ + 3 = 67?",
+      "options": [
+        "65",
+        "11",
+        "64",
+        "8"
+      ],
+      "answer": 3,
+      "explanation": "Remove the extra amount, then find the square root. The answer is 8.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-11",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Working backwards",
+      "question": "Kai spends half his money, then EC$3. He has EC$8 left. How many dollars did he have at first?",
+      "options": [
+        "11",
+        "22",
+        "19",
+        "13"
+      ],
+      "answer": 1,
+      "explanation": "Undo the spending in reverse order. The answer is 22.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-12",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Place value",
+      "question": "A two-digit number has a tens digit 3 greater than its ones digit. Its digits sum to 7. What is the number?",
+      "options": [
+        "52",
+        "43",
+        "25",
+        "61"
+      ],
+      "answer": 0,
+      "explanation": "Subtract the digit difference from the sum and halve the remainder for the ones digit. The answer is 52.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-13",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Equivalent amounts",
+      "question": "A club saves EC$8 on Monday and twice that on Tuesday. How much more must it save to reach EC$42?",
+      "options": [
+        "24",
+        "18",
+        "16",
+        "34"
+      ],
+      "answer": 1,
+      "explanation": "The club has saved three Monday amounts. Subtract these from the target. The answer is 18.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-14",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Successive changes",
+      "question": "A shop sells half of 64 buns, then a quarter of the remainder. How many buns are left?",
+      "options": [
+        "16",
+        "8",
+        "24",
+        "32"
+      ],
+      "answer": 2,
+      "explanation": "Three quarters of the unsold half remain. The answer is 24.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-15",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Number line",
+      "question": "On a number line, 8 and 26 are six equal jumps apart. What number is two jumps from the larger number towards the smaller?",
+      "options": [
+        "20",
+        "12",
+        "14",
+        "23"
+      ],
+      "answer": 0,
+      "explanation": "Divide the difference by six and go back two jumps. The answer is 20.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-16",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Sequences",
+      "question": "The first row has 8 chairs. Each new row has 3 more than the one before. How many chairs in the first three rows combined?",
+      "options": [
+        "30",
+        "33",
+        "14",
+        "42"
+      ],
+      "answer": 1,
+      "explanation": "Add the first three terms, including zero, one and two increases. The answer is 33.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-17",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Decimals",
+      "question": "Four boxes each hold 2.75 kg of bananas. A vendor sells 3.5 kg. How many grams remain?",
+      "options": [
+        "750",
+        "8500",
+        "11000",
+        "7500"
+      ],
+      "answer": 3,
+      "explanation": "11 kg less 3.5 kg leaves 7.5 kg or 7 500 g.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-18",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Equivalent fractions",
+      "question": "A baker uses 3/4 of a bag of flour on Friday and 1/8 of the same full bag on Saturday. How many eighths are left?",
+      "options": [
+        "2",
+        "3",
+        "7",
+        "1"
+      ],
+      "answer": 3,
+      "explanation": "Six eighths plus one eighth leaves one eighth.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-19",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Multiples",
+      "question": "What is the smallest whole number greater than 48 divisible by both 3 and 6?",
+      "options": [
+        "54",
+        "51",
+        "60",
+        "48"
+      ],
+      "answer": 0,
+      "explanation": "Take the next multiple of six. The answer is 54.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-20",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Balancing totals",
+      "question": "Two classes collect 22 and 10 books. How many must move from the larger collection to the smaller to make them equal?",
+      "options": [
+        "4",
+        "6",
+        "3",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "Each transfer reduces the difference by two. The answer is 6.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-21",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Fraction of a set",
+      "question": "Of 96 seeds, one third sprout on Monday and one quarter of the original set on Tuesday. How many have not sprouted?",
+      "options": [
+        "56",
+        "48",
+        "32",
+        "40"
+      ],
+      "answer": 3,
+      "explanation": "Seven twelfths sprouted. Five twelfths remain. The answer is 40.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-22",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Estimation",
+      "question": "Which multiple of 100 is nearest to 836 + 328?",
+      "options": [
+        "1200",
+        "1300",
+        "1000",
+        "1100"
+      ],
+      "answer": 0,
+      "explanation": "Add before rounding. The last two digits sum to 64. The answer is 1200.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-23",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Combinations",
+      "question": "A stall offers 3 juices and 8 snacks. Two juice-and-snack pairings are sold out. How many different pairs remain?",
+      "options": [
+        "9",
+        "18",
+        "24",
+        "22"
+      ],
+      "answer": 3,
+      "explanation": "Multiply the choices, then remove just two pairs. The answer is 22.",
+      "bloomLevel": "Analyse",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-24",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Profit",
+      "question": "8 notebooks cost EC$24 altogether. All sell for EC$5 each. What is the total profit in dollars?",
+      "options": [
+        "24",
+        "16",
+        "40",
+        "41"
+      ],
+      "answer": 1,
+      "explanation": "Subtract the total cost from total sales. The answer is 16.",
+      "bloomLevel": "Evaluate",
+      "difficulty": "Advanced"
+    },
+    {
+      "id": "ADV-5-number-25",
+      "grade": "5",
+      "strand": "number",
+      "topic": "Consecutive numbers",
+      "question": "Three consecutive whole numbers total 33. What is the largest?",
+      "options": [
+        "13",
+        "10",
+        "12",
+        "11"
+      ],
+      "answer": 2,
+      "explanation": "The mean is the middle number. Add one. The answer is 12.",
+      "bloomLevel": "Apply",
+      "difficulty": "Advanced"
+    }
+  ]
+}
