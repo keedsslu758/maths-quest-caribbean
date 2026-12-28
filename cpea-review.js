@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  function show(){
   const q=round[index];
   el('reviewMeta').textContent='Question '+(index+1)+' of '+round.length+' · Grade '+q.grade+' · '+q.strand+': '+q.substrand;
+  MQRef.show(el('reviewMeta'),MQRef.review(q));
   el('reviewScore').textContent='Score: '+score;
   el('reviewPrompt').textContent=q.question;
   el('reviewFeedback').textContent='';

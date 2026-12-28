@@ -54,7 +54,7 @@ function status(){el("basicQuestionNumber").textContent=(i+1)+" / "+qs.length;el
 function show(){
  stopClocks();
  if(i>=qs.length){finish();return;}
- active=true;locked=false;const q=qs[i];el("basicPrompt").textContent=window.MQC_formatNumberGroups(q.prompt);el("basicTopic").textContent=q.topic;el("basicFeedback").textContent="";el("basicFeedback").className="basic-feedback";
+ active=true;locked=false;const q=qs[i];el("basicPrompt").dataset.reference=MQRef.generated(level,"BS",q.prompt);el("basicPrompt").textContent=window.MQC_formatNumberGroups(q.prompt);el("basicTopic").textContent=q.topic;el("basicFeedback").textContent="";el("basicFeedback").className="basic-feedback";
  el("basicInput").value="";el("basicInput").disabled=false;el("basicSubmit").disabled=false;el("basicTimer").textContent="10.0 s";el("basicTimerFill").style.width="100%";status();
  el('reasonChoices').replaceChildren();
  const art=typeof MQPictures!=='undefined'?MQPictures:null;
@@ -93,7 +93,7 @@ function grade(value,expired,reason){
  if(ok)correct++;else wrong++;
 window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:ok?"correct":"incorrect",source:"basic-math-skill.js"}}));
  const reasonText=ok?q.why:explainFact(q,value);
- log.push({why:reasonText,q:q.prompt,a:q.answer,value:value,ok:ok,expired:!!expired});
+ log.push({reference:el("basicPrompt").dataset.reference,why:reasonText,q:q.prompt,a:q.answer,value:value,ok:ok,expired:!!expired});
  el("basicFeedback").textContent=(ok?"✅ Correct! ":expired?"⏱ Time is up. ":"Not quite. ")+window.MQC_formatNumberGroups(reasonText);el("basicFeedback").className="basic-feedback "+(ok?"basic-good":"basic-try");
  el("basicInput").disabled=true;el("basicSubmit").disabled=true;el("basicTimerFill").style.width="0%";el("basicTimer").textContent=practice==="Timed"?"0.0 s":"Untimed";stopClocks();status();i++;nextTimer=setTimeout(show,practice==="Reasoning"?3000:950);
 }
@@ -102,7 +102,7 @@ function finish(){
  mqSave(practice==='Timed'?'Fluency':practice,practice+' · '+qs[0].topic,correct,qs.length,{grade:level,seconds,badge:practice==='Reasoning'&&correct>=qs.length*.8?'Reasoning':null});
  active=false;locked=true;stopClocks();el("basicPlay").hidden=true;el("basicResults").hidden=false;el("basicStart").disabled=false;el("basicStart").textContent="Play another round";
  el("basicFinishSummary").textContent="Score: "+correct+" / "+qs.length+" ("+Math.round(correct/qs.length*100)+"%). Missed: "+wrong+" · "+seconds+" seconds.";
- const list=el("basicReview");list.replaceChildren();log.forEach(x=>{const li=document.createElement("li");li.textContent=(x.ok?"✓ ":"✗ ")+x.q+" Answer: "+x.a+(x.expired?" (time expired)":x.ok?"":" (you entered "+(x.value===null?"nothing":x.value)+")");if(!x.ok)li.textContent+=" · "+x.why;li.textContent=window.MQC_formatNumberGroups(li.textContent);list.append(li);});
+ const list=el("basicReview");list.replaceChildren();log.forEach(x=>{const li=document.createElement("li");li.textContent=(x.ok?"✓ ":"✗ ")+x.q+" Answer: "+x.a+(x.expired?" (time expired)":x.ok?"":" (you entered "+(x.value===null?"nothing":x.value)+")");if(!x.ok)li.textContent+=" · "+x.why;li.textContent=window.MQC_formatNumberGroups(li.textContent);MQRef.show(li,x.reference);list.append(li);});
 }
 function stop(){active=false;locked=true;stopClocks();el("basicPlay").hidden=true;el("basicResults").hidden=true;el("basicStart").disabled=false;el("basicStart").textContent="Start practice";}
 function start(){

@@ -97,7 +97,7 @@ function choices(){
  const book=$('maBook'),prompt=$('maBookPrompt');
  if(book&&prompt&&prompt.dataset){
   book.hidden=false;book.append(controls);
-  prompt.dataset.topic=game[0];prompt.dataset.position=(round+1)+' of 10';prompt.textContent=q.t;
+  prompt.dataset.reference=MQRef.generated(+$('maGrade').value||'K','AR',game[2]+'|'+q.t);prompt.dataset.topic=game[0];prompt.dataset.position=(round+1)+' of 10';prompt.textContent=q.t;
  }
  controls.replaceChildren();controls.hidden=false;controls.style.display='flex';
  q.opts.forEach(n=>{const b=document.createElement('button');b.textContent=display(n);b.onclick=()=>{if(!paused&&running&&controls.children.length)hit(n===q.ans)};controls.append(b)});

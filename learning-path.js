@@ -263,7 +263,8 @@ function diagnosticPanel(panel){
    }
    for(const item of miss){
     const q=item.q;
-    add(host,'h4',q.model?q.question.split('\n')[0]:q.question).className='path-prompt';
+    const prompt=add(host,'h4',q.model?q.question.split('\n')[0]:q.question);
+    prompt.dataset.reference=q.reference||'';prompt.className='path-prompt';
     renderQuestionVisual(q,add(host,'div'));
     add(host,'p','Your answer · '+q.options[item.choice]+' · Correct answer · '+q.options[q.answer]);
     if(q.explanation)add(host,'p',window.MQTeaching?.explain(q,q.explanation,q.options[item.choice])||q.explanation);
@@ -277,7 +278,7 @@ function diagnosticPanel(panel){
    const {alternate,...plain}=set[i],q=MQPractice.options(MQPictures.student(plain));
    add(host,'p',(i+1)+' of '+set.length+' · '+STRANDS[q.strand]);
    const title=add(host,'h3',q.model?q.question.split('\n')[0]:q.question);
-   title.className='path-prompt';title.tabIndex=-1;title.style.whiteSpace='pre-line';
+   title.dataset.reference=q.reference||'';title.className='path-prompt';title.tabIndex=-1;title.style.whiteSpace='pre-line';
    renderQuestionVisual(q,add(host,'div'));
    const actions=add(host,'div');actions.style.cssText='display:grid;gap:10px';
    let selected=-1;
@@ -340,7 +341,8 @@ function review(host){
  const {alternate,...plain}=list[0];
  const q=MQPractice.options(MQPictures.student(plain));
  add(host,'p',list.length+' left').className='kicker';
- add(host,'h4',q.model?q.question.split('\n')[0]:q.question).className='path-prompt';
+ const prompt=add(host,'h4',q.model?q.question.split('\n')[0]:q.question);
+    prompt.dataset.reference=q.reference||'';prompt.className='path-prompt';
  const picture=add(host,'div');renderQuestionVisual(q,picture);
  const choices=add(host,'div'),note=add(host,'p');note.setAttribute('role','status');
  q.options.forEach((option,i)=>{

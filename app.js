@@ -165,12 +165,12 @@ let profile=null;
 let reportCache={students:[],results:[]};
 let answersSelected=[];
 let saved=false,saving=false;
-function decorateQuestions(questions) {
+function decorateQuestions(questions,formal=false) {
   const counters=new Map();
   return questions.map(raw=>{const q=window.MQC_formatQuestion(raw);
     const k=q.grade+":"+q.strand+":"+(q.substrand||"all");
     const index=counters.get(k)||0;counters.set(k,index+1);
-    return {...q,qid:k+":"+index};
+    return {...q,reference:MQRef.bank(q,index,formal),qid:k+":"+index};
   });
 }
 async function login(role,picture=null){
@@ -226,6 +226,7 @@ async function login(role,picture=null){
 }
 async function logout(){
   ++loadSerial;draftKey='';roundKey='';items=[];answersSelected=[];syncState('');saving=false;
+  delete $('question').dataset.reference;
   $('answers').replaceChildren();$('explain').replaceChildren();$('feedback').textContent='';$('question').textContent='Choose a question set.';
   mode='game';
   coachSeries.clear();coachAwards.clear();formalReminder=false;coachSpeak('reset');
@@ -368,6 +369,7 @@ async function saveRound(){
           li.textContent=round[i].question+'\n'+window.MQTeaching.explain(round[i],why,null,true);
         }
         if(round[i].pictures)MQPictures.draw(li,round[i].pictures);
+        MQRef.show(li,round[i].reference);
         review.append(li);
       });
       $('explain').replaceChildren(review);
@@ -409,7 +411,7 @@ async function loadSet(code,area,formal){
   rows.length===20*allowed.length&&allowed.every(id=>rows.filter(q=>(q.substrand||'')===id).length===20)&&
   rows.every(q=>q.grade===code&&q.strand===area&&q.question&&Array.isArray(q.options)&&q.options.length>=2&&
    (formal?!('answer' in q||'explanation' in q):Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length)));
- const rows=decorateQuestions(data);
+ const rows=decorateQuestions(data,formal);
  if(!loadedBanks.has(key)){
   loadedBanks.set(key,rows);
   if(!formal){
@@ -452,6 +454,7 @@ function selectRound(restart=false){
  for(const id of ['answers','questionVisual','feedback','explain','qMeta','topic','standardCode'])$(id).replaceChildren();
  $('next').disabled=true;updateProgress(0);
  const label=grade+' · '+strandNames[area]+' · '+(formal?'Formal Practice':'Game Practice');
+ delete $('question').dataset.reference;
  $('question').textContent='Loading questions…';
  status.textContent='Loading '+label+'…';
  const owner=profile;
@@ -557,6 +560,7 @@ function render() {
   updateProgress(pos);
   $("topic").textContent = question.topic;
   $("question").textContent = question.model ? question.question.split('\n')[0] : question.question;
+  $('question').dataset.reference=question.reference||'';
   window.MQBook?.bind($('question'),question);
   renderQuestionVisual(question);
   if(question.skill==='MW'&&question.grade!=='K'){
@@ -865,6 +869,7 @@ function next() {
   if(!locked)return;
   if(pos < items.length-1){pos+=1;render();showQuestionOnPhone();return;}
   finished=true;coachSpeak('reset');
+  delete $('question').dataset.reference;
   $('topic').textContent='Round complete!';
   $('question').textContent='You have completed all '+items.length+' questions in '+roundTitle()+'.';
   $('answers').replaceChildren();

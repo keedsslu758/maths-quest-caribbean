@@ -835,6 +835,7 @@ function decorate(p){
  card.classList.add('mq-card');card.dataset.tone=tone;p.classList.add('mq-stem');
  const head=add(card,'div','mq-head');card.prepend(head);
  add(head,'span','',formal?'Formal assessment':p.dataset.topic||({question:by('topic')?.textContent,basicPrompt:'Basic Math Skills',advQuestion:by('advTopic')?.textContent,discoveryQuestion:'Discovery Lab'})[p.id]||(teacher?'Teacher assignment':'Learning journey'));
+ if(p.dataset.reference)MQRef.show(head,p.dataset.reference);
  const count=(p.dataset.position||info).match(/(\d+)\s*(?:of|\/)\s*(\d+)/i);
  if(p.id!=='question'&&count&&+count[2]){
 

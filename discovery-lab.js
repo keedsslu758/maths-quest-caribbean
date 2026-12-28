@@ -212,6 +212,7 @@ function addDefs(s) {
  function questions(){return mission;}
  function nextQuestion(){
   const q=questions()[index];if(!q){finish();return;}answered=false;
+  $("discoveryQuestion").dataset.reference=q.reference;
   $("discoveryTaxonomy").textContent="Question "+(index+1)+" of 10";
   $("discoveryQuestion").textContent=window.MQC_formatNumberGroups(q.question.split("\n")[0]);window.MQBook?.bind($("discoveryQuestion"),q);renderQuestionVisual(MQPictures.prepare(q),$("labModel"));$("discoveryScore").textContent=score+" / "+index+" correct";
   $("discoveryNext").hidden=true;$("discoveryFeedback").replaceChildren();
@@ -224,7 +225,7 @@ function addDefs(s) {
    geoboard:g>=4&&["Plot a rectangle of area 12 square units.",()=>{const m=measure(state.pts);return m?.rectangle&&m.area===12}]
   };
   if(index===0&&tasks[tool]){
-   const [prompt,check]=tasks[tool];$("labModel").replaceChildren();$("discoveryQuestion").textContent=prompt;window.MQBook?.bind($("discoveryQuestion"),{});MQPictures.banner($("labModel"),prompt);
+   const [prompt,check]=tasks[tool];$("discoveryQuestion").dataset.reference=MQRef.lab(gradeNow(),tool,19);$("labModel").replaceChildren();$("discoveryQuestion").textContent=prompt;window.MQBook?.bind($("discoveryQuestion"),{});MQPictures.banner($("labModel"),prompt);
    holder.append(B("Check my model",()=>{
     if(answered)return;answered=true;const right=check();if(right)score++;
     marks.push({level:"Apply",right});holder.replaceChildren();
@@ -255,6 +256,7 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:right?"corr
   mqSave('Lab',names[tool],score,marks.length,{grade:gradeNow()});renderQuestionVisual(null,$('labModel'));
   $("discoveryAnswers").replaceChildren();$("discoveryNext").hidden=true;
   $("discoveryTaxonomy").textContent="Practice results";
+  delete $("discoveryQuestion").dataset.reference;
   $("discoveryQuestion").textContent="Mission complete: "+score+"/10 ("+(score*10)+"%).";
   $("discoveryScore").textContent=score+" / 10 correct";
   $("discoveryFeedback").textContent=bloom.filter(x=>marks.some(m=>m.level===x)).map(x=>x+": "+marks.filter(m=>m.level===x&&m.right).length +"/"+marks.filter(m=>m.level===x).length).join(" · ")+"";
@@ -262,7 +264,7 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:right?"corr
  function restart(){
   const source=bank?.tools.find(t=>t.id===tool)?.grades[gradeNow()];
   if(!source)return;
-  mission=MQPractice.shuffled(source);
+  mission=MQPractice.shuffled(source.map((q,i)=>({...q,reference:MQRef.lab(gradeNow(),tool,i)})));
   index=0;score=0;marks=[];answered=false;nextQuestion();}
  function choose(){tool=$("discoveryTool").value;state=JSON.parse(JSON.stringify(presets[tool]));if(["K","1"].includes(gradeNow())&&tool==="clock")state.minute=0;controls();draw();restart();}
  async function init(){

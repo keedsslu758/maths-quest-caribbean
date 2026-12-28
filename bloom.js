@@ -425,7 +425,7 @@ window.mountBloom=function(root,owner){
    menu.onchange();
   };
  }
- function question(p,q,key){
+ function question(p,q,key,grade){
   const s=q.picture||'';
   p.className='bq'+(/¢|\$|coin|money/i.test(s+q.stem)?' cash':/garden|triangle|Model:|Circle|angle|grid/i.test(s+q.stem)?' shape':'');
   const splitParts=value=>value.replace(/\?\s+(?=[A-Z])/g,'?\n');
@@ -434,6 +434,7 @@ window.mountBloom=function(root,owner){
   const copy=add(pair,'div');copy.className='question-copy';
   const prompt=add(copy,'strong',q.num+'. '+splitParts(inPicture?s:q.stem));
   if(prompt.dataset){
+   prompt.dataset.reference=MQRef.teacher(grade,q);
    prompt.dataset.strand=q.standard||'';
    prompt.dataset.topic=q.topic||'';
   }
@@ -564,7 +565,7 @@ window.mountBloom=function(root,owner){
     if(level!==q.bloom)add(choices,'h4',level=q.bloom);
     const row=add(choices,'article');
     const box=field(row,'Include question '+q.num);box.type='checkbox';box.value=q.slot??q.num;box.onchange=update;checks.push(box);
-    question(row,q,true);
+    question(row,q,true,g);
     const signature=promptKey(q);
     if(firstPrompt.has(signature))add(row,'small','Similar wording to question '+firstPrompt.get(signature)+'. Compare the examples before assigning both.');
     else firstPrompt.set(signature,q.num);
@@ -682,7 +683,7 @@ window.mountBloom=function(root,owner){
       const review=add(body,'details');const summary=add(review,'summary',w.name+' · '+(w.score??'Unmarked'));
       let correct=0,checked=0;
       items.forEach((q,i)=>{
-       const card=add(review,'article');question(card,q,true);
+       const card=add(review,'article');question(card,q,true,a.grade);
        const value=w.responses[i]||'',sketch=readSketch(value);
        add(card,'p','Pupil answer — '+(sketch?sketch.note||'Drawing':value));
        if(sketch)board(card,value,null);
@@ -706,7 +707,7 @@ window.mountBloom=function(root,owner){
     add(form,'legend','Your work');
     add(form,'p','Type your answers. Use the drawing grid when offered. For spoken answers, tell your teacher and type “Done”.');
     const fields=items.map((q,i)=>{
-     const card=add(form,'article');question(card,q,false);
+     const card=add(form,'article');question(card,q,false,a.grade);
      const prompt=card.querySelector?.('.question-copy>strong');
      if(prompt?.dataset)prompt.dataset.position=(i+1)+' of '+items.length;
      const input=field(card,'Answer '+q.num,q.options.length?'select':'textarea');
