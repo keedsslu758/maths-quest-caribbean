@@ -91,6 +91,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    }
   },'route green');
  }
+ const forgot=notice.previousElementSibling;if(forgot?.textContent==='Forgot password?')el('traditional').append(forgot);
  home();
  const panel=add(el('teacherView'),'details','','local-report pictureAdmin');
  el('classCodeDisplay').closest('.class-code-box').after(panel);
