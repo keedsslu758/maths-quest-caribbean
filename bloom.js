@@ -710,16 +710,13 @@ window.mountBloom=function(root,owner){
      const card=add(form,'article');question(card,q,false,a.grade);
      const prompt=card.querySelector?.('.question-copy>strong');
      if(prompt?.dataset)prompt.dataset.position=(i+1)+' of '+items.length;
-     const input=field(card,'Answer '+q.num,q.options.length?'select':'textarea');
-     if(q.options.length){input.add(new Option('Choose an answer',''));q.options.forEach(x=>input.add(new Option(x,x)))}
-     else input.maxLength=2000;
-     const val=work?.responses[i]||'',sketch=readSketch(val);
-     input.value=sketch?sketch.note:val;
-     if(q.options.length)tiles(card,q,input);
-     else if(sketch||/\b(draw|sketch|plot|illustrate)\b/i.test(q.stem+' '+(q.picture||''))){
-      if(work?.submitted)board(card,val,null);
-      else board(card,val,input);
-     }
+     const input=field(card,'Answer '+q.num,'select');
+     input.add(new Option('Choose an answer',''));
+     q.options.forEach(x=>input.add(new Option(x,x)));
+     const val=work?.responses[i]||'';
+     if(val&&!q.options.includes(val))add(card,'p','Previous response • '+val);
+     input.value=q.options.includes(val)?val:'';
+     tiles(card,q,input);
      showScene(card,q,false);
      return input;
     });

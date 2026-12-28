@@ -55,6 +55,14 @@ function show(){
  stopClocks();
  if(i>=qs.length){finish();return;}
  active=true;locked=false;const q=qs[i];el("basicPrompt").dataset.reference=MQRef.generated(level,"BS",q.prompt);el("basicPrompt").textContent=window.MQC_formatNumberGroups(q.prompt);el("basicTopic").textContent=q.topic;el("basicFeedback").textContent="";el("basicFeedback").className="basic-feedback";
+ const input=el('basicInput');
+ const offsets=[-1,1,-2,2,-10,10].filter(d=>q.answer+d>=0 && (level!=='K'||q.answer+d<=9));
+ const choices=[q.answer];
+ while(choices.length<(level==='K'?3:4))choices.push(q.answer+offsets.splice(rand(0,offsets.length-1),1)[0]);
+ for(let j=choices.length-1;j>0;j--){
+  const k=rand(0,j);[choices[j],choices[k]]=[choices[k],choices[j]];
+ }
+ input.replaceChildren(new Option('Choose an answer',''),...choices.map(x=>new Option(String(x),String(x))));
  el("basicInput").value="";el("basicInput").disabled=false;el("basicSubmit").disabled=false;el("basicTimer").textContent="10.0 s";el("basicTimerFill").style.width="100%";status();
  el('reasonChoices').replaceChildren();
  const art=typeof MQPictures!=='undefined'?MQPictures:null;
@@ -102,7 +110,7 @@ function finish(){
  mqSave(practice==='Timed'?'Fluency':practice,practice+' · '+qs[0].topic,correct,qs.length,{grade:level,seconds,badge:practice==='Reasoning'&&correct>=qs.length*.8?'Reasoning':null});
  active=false;locked=true;stopClocks();el("basicPlay").hidden=true;el("basicResults").hidden=false;el("basicStart").disabled=false;el("basicStart").textContent="Play another round";
  el("basicFinishSummary").textContent="Score: "+correct+" / "+qs.length+" ("+Math.round(correct/qs.length*100)+"%). Missed: "+wrong+" · "+seconds+" seconds.";
- const list=el("basicReview");list.replaceChildren();log.forEach(x=>{const li=document.createElement("li");li.textContent=(x.ok?"✓ ":"✗ ")+x.q+" Answer: "+x.a+(x.expired?" (time expired)":x.ok?"":" (you entered "+(x.value===null?"nothing":x.value)+")");if(!x.ok)li.textContent+=" · "+x.why;li.textContent=window.MQC_formatNumberGroups(li.textContent);MQRef.show(li,x.reference);list.append(li);});
+ const list=el("basicReview");list.replaceChildren();log.forEach(x=>{const li=document.createElement("li");li.textContent=(x.ok?"✓ ":"✗ ")+x.q+" Answer: "+x.a+(x.expired?" (time expired)":x.ok?"":" (you chose "+(x.value===null?"nothing":x.value)+")");if(!x.ok)li.textContent+=" · "+x.why;li.textContent=window.MQC_formatNumberGroups(li.textContent);MQRef.show(li,x.reference);list.append(li);});
 }
 function stop(){active=false;locked=true;stopClocks();el("basicPlay").hidden=true;el("basicResults").hidden=true;el("basicStart").disabled=false;el("basicStart").textContent="Start practice";}
 function start(){
@@ -136,7 +144,7 @@ function init(){
  el('grade').addEventListener('change',()=>{el('skillGrade').value=gradeCode(el('grade').value);configure()});
  el('basicCount').insertAdjacentHTML('afterend','<small>Short skill sets end when all different questions have been used.</small>');
  el("basicStart").addEventListener("click",start);el("basicStop").addEventListener("click",stop);
- el("basicSubmit").addEventListener("click",()=>{const v=el("basicInput").value.trim();if(!/^\d+$/.test(v)){el("basicFeedback").textContent="Enter a whole number.";return;}grade(Number(v),false);});
+ el("basicSubmit").addEventListener("click",()=>{const v=el("basicInput").value.trim();if(!/^\d+$/.test(v)){el("basicFeedback").textContent="Choose an answer.";return;}grade(Number(v),false);});
  el("basicInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();el("basicSubmit").click();}});
  el("basicCategory").addEventListener("change",()=>{const c=el("basicCategory").value;el("basicTableRow").hidden=["K","1","2"].includes(el("skillGrade").value)||!["multiply","divide","mixed"].includes(c);el("basicSumRow").hidden=el("skillGrade").value==="K"||!["add","subtract","mixed"].includes(c);if(active)stop();});
  ["basicTable","basicSum","basicCount"].forEach(id=>el(id).addEventListener("change",()=>{if(active)stop();}));

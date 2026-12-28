@@ -16,10 +16,10 @@
   <style>#explain,#advExplanation,#discoveryFeedback p,#learningPath [role=status]{white-space:pre-line;overflow-wrap:anywhere;line-height:1.5}</style>
   <script defer src="learning-path.js?v=refs1"></script><script src="age-bands.js?v=1"></script>
   <script src="set-loader.js?v=sets1" defer></script>
-  <script src="app.js?v=refs1" defer></script>
+  <script src="app.js?v=choice1" defer></script>
   <script type="application/json" data-activity="lab" data-src="discovery-lab.js?v=refs1"></script>
   
-  <script type="application/json" data-activity="basic" data-src="basic-math-skill.js?v=refs1"></script>
+  <script type="application/json" data-activity="basic" data-src="basic-math-skill.js?v=choice1"></script>
   <script src="advanced-challenge.js?v=refs1" defer></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap');
@@ -60,7 +60,7 @@ body:has(#loginView:not(.hidden)) .site-header{display:none}
 #loginView.guest-open~#workspace :is(.session-bar,#testMode,#advMode,#advGradeHelp,.journey-panel,#teacherView,#advMode:checked){display:none!important}
 #loginView.guest-open~#workspace label:has(#advMode){display:none!important}
 #labModel svg,#answers svg,#questionVisual svg{max-width:100%;height:auto}
-.bloom-builder{background:#edf9f4;border:1px solid #93cdbd;border-radius:14px;padding:12px;margin:12px 0}.bloom-builder>summary{font-size:1.1rem}.bloom-tasks article{padding:12px 0;border-top:1px solid #b8d9d6;overflow-wrap:anywhere}.bloom-tasks summary{cursor:pointer;font-weight:700;padding:10px;color:#065e60}.bloom-tasks label{display:block;margin:10px 0}.bloom-tasks button{margin:5px}.bloom-tasks textarea,.bloom-tasks select{max-width:100%;font:inherit;padding:8px}.bloom-tasks textarea{width:100%;min-height:75px}.bloom-tasks fieldset{min-width:0}.bloom-model{white-space:pre-wrap;text-align:center;font-size:clamp(17px,4vw,24px);background:#edf9f4;border-radius:12px;padding:10px;margin:10px auto;overflow:auto}.bloom-tasks input[type=checkbox]{width:22px;height:22px;vertical-align:middle}</style><script defer src="bloom.js?v=refs1"></script><script defer src="classroom.js?v=register1"></script><style>#learningPath label{display:block}#learningPath button{margin:4px 8px 4px 0}#learningPath li{margin:8px 0}#learningPath li p{margin:2px 0}#learningPath progress{width:100%;max-width:360px;height:18px}</style><link rel="stylesheet" href="activity-book.css?v=counters3">
+.bloom-builder{background:#edf9f4;border:1px solid #93cdbd;border-radius:14px;padding:12px;margin:12px 0}.bloom-builder>summary{font-size:1.1rem}.bloom-tasks article{padding:12px 0;border-top:1px solid #b8d9d6;overflow-wrap:anywhere}.bloom-tasks summary{cursor:pointer;font-weight:700;padding:10px;color:#065e60}.bloom-tasks label{display:block;margin:10px 0}.bloom-tasks button{margin:5px}.bloom-tasks textarea,.bloom-tasks select{max-width:100%;font:inherit;padding:8px}.bloom-tasks textarea{width:100%;min-height:75px}.bloom-tasks fieldset{min-width:0}.bloom-model{white-space:pre-wrap;text-align:center;font-size:clamp(17px,4vw,24px);background:#edf9f4;border-radius:12px;padding:10px;margin:10px auto;overflow:auto}.bloom-tasks input[type=checkbox]{width:22px;height:22px;vertical-align:middle}</style><script defer src="bloom.js?v=choice1"></script><script defer src="classroom.js?v=register1"></script><style>#learningPath label{display:block}#learningPath button{margin:4px 8px 4px 0}#learningPath li{margin:8px 0}#learningPath li p{margin:2px 0}#learningPath progress{width:100%;max-width:360px;height:18px}</style><link rel="stylesheet" href="activity-book.css?v=counters3">
 <style>.advance-mode-choice[hidden]{display:none!important}
 .strand .strand-picture{display:block;height:auto;aspect-ratio:1;margin:0;background-image:none!important}
 .mission-map{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:10px}
@@ -179,7 +179,7 @@ body small.mq-reference{display:inline-block;margin-inline-start:.6em;font:norma
 <section id="basicMathSkill" class="panel basic-math-skill" aria-labelledby="basicMathHeading">
   <p class="eyebrow">FAST FACTS • MENTAL MATH • NUMBER PATTERNS</p>
   <h2 id="basicMathHeading">⚡ Basic Math Skill</h2>
-  <p>Build fluency with addition and subtraction fact families, times tables <strong>2–12</strong>, their related and alternative division facts, and growing or shrinking number patterns. Fluency tracks accuracy at your pace. Reasoning asks you to explain addition by making ten. Timed practice is optional from Grade 3.</p>
+  <p>Build fluency with addition and subtraction fact families, times tables <strong>2–12</strong>, their related and alternative division facts, and growing or shrinking number patterns. Fluency tracks accuracy at your pace. Reasoning asks you to choose an explanation for addition by making ten. Timed practice is optional from Grade 3.</p>
   <div class="basic-settings">
 <label>Grade<select id="skillGrade"><option>K</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
 <label>Mode<select id="skillMode"><option>Fluency</option><option>Reasoning</option><option hidden disabled>Timed</option></select></label>
@@ -211,7 +211,7 @@ body small.mq-reference{display:inline-block;margin-inline-start:.6em;font:norma
     <div class="basic-timer-track" aria-hidden="true"><div id="basicTimerFill"></div></div>
     <p id="basicTopic" class="basic-topic"></p>
     <p id="basicPrompt" class="basic-prompt" aria-live="polite"></p>
-    <div class="basic-answer"><label for="basicInput">Your answer</label><input id="basicInput" type="number" min="0" step="1" inputmode="numeric" autocomplete="off" placeholder="Type number" aria-describedby="basicFeedback"><button id="basicSubmit" class="primary-button" type="button">Submit ↵</button></div>
+    <div class="basic-answer"><label for="basicInput">Your answer</label><select id="basicInput" aria-describedby="basicFeedback"></select><button id="basicSubmit" class="primary-button" type="button">Submit ↵</button></div>
     <p id="basicFeedback" class="basic-feedback" role="status" aria-live="polite"></p>
     <button id="basicStop" class="secondary-button" type="button">End practice</button>
   </div>

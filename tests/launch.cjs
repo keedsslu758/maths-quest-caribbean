@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const read=f=>fs.readFileSync(f,'utf8');
 const elements={},callbacks=[];
-class Element{
+class Element{ dataset={};
  selectedOptions=[{}];children=[];style={};options=[{},{},{}];value='';hidden=false;set textContent(v){this.children=[];this.txt=v}get textContent(){return this.txt||''}
  set innerHTML(v){this.textContent=v.replace(/<[^>]+>/g,'');this.children=[]}
  setAttribute(){} insertAdjacentHTML(){} focus(){} addEventListener(key,f){this[key]=f}
@@ -14,9 +14,9 @@ class Element{
 Element.prototype.addEventListener=function(k,f){if(k==='click')this.listener=f}
 const el=id=>elements[id]??=new Element();
 const logs=[];
-const ctx=vm.createContext({console,crypto,performance,clearTimeout,clearInterval,setTimeout:()=>0,setInterval:()=>{throw Error('Timer enabled')},document:{getElementById:el,createElement:()=>new Element(),createElementNS:()=>new Element(),addEventListener:(k,f)=>callbacks.push(f)},CustomEvent:class{},dispatchEvent(){},profile:{role:'student',id:'mock'},MQC_API:{activity:async x=>logs.push(x)},dashboard(){},grade:'Grade 2',gradeCode:()=> '2'});
+const ctx=vm.createContext({Option:class{constructor(text,value){Object.assign(this,{text,value})}},console,crypto,performance,clearTimeout,clearInterval,setTimeout:()=>0,setInterval:()=>{throw Error('Timer enabled')},document:{getElementById:el,createElement:()=>new Element(),createElementNS:()=>new Element(),addEventListener:(k,f)=>callbacks.push(f)},CustomEvent:class{},dispatchEvent(){},profile:{role:'student',id:'mock'},MQC_API:{activity:async x=>logs.push(x)},dashboard(){},grade:'Grade 2',gradeCode:()=> '2'});
 ctx.window=ctx;
-for(const file of ['number-display-format','question-visuals','codes','missions','basic-math-skill'])vm.runInContext(read(file+'.js'),ctx);
+for(const file of ['question-refs','number-display-format','question-visuals','codes','missions','basic-math-skill'])vm.runInContext(read(file+'.js'),ctx);
 callbacks.at(-1)();
 const total={};
 for(const f of ['question','substrand']){
@@ -37,6 +37,6 @@ for(const g of ['K','1','2','3','4','5','6']){
 }
 el('skillGrade').value='1';el('skillMode').value='Reasoning';el('basicCount').value='10';
 el('basicStart').click();assert.equal(el('basicTimer').textContent,'Untimed');
-el('basicInput').value='13';el('basicSubmit').click();
+const choices=el('basicInput').children.slice(1).map(o=>o.value);assert.equal(new Set(choices).size,4);assert(choices.includes(String(el('basicPrompt').textContent.match(/\d+/g).reduce((a,b)=>a+Number(b),0))));el('basicInput').value=choices[0];el('basicSubmit').click();
 assert.equal(el('reasonChoices').children.length,4);
 console.log('Visual renders',total,'Lab, grade controls, reasoning and mappings passed');

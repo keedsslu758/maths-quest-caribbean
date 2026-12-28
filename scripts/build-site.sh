@@ -5,6 +5,6 @@ cd "$(dirname "$0")/.."
 rm -rf dist
 mkdir -p dist/validation
 cp ./*.html ./*.js ./*.css "caribbean map.jpg" dist/
-cp -R assets data ec dist/
+cp -R assets data ec sets dist/
 cp validation/arcade-validator.js dist/validation/
 echo "Built $(find dist -type f | wc -l) files into dist/"

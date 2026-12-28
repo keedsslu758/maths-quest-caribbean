@@ -15,7 +15,7 @@ const ctx=vm.createContext({assert,console,AbortSignal,AbortController,setTimeou
   return {correct:12,feedback:answers.map(()=>({right:true,why:'example'}))};
  }}});
 ctx.window=ctx;
-for(const file of ['number-display-format','question-visuals','practice-quality','set-loader','app'])vm.runInContext(fs.readFileSync(file+'.js','utf8'),ctx);
+for(const file of ['question-refs','number-display-format','question-visuals','practice-quality','set-loader','app'])vm.runInContext(fs.readFileSync(file+'.js','utf8'),ctx);
 vm.runInContext(`(async()=>{
  dashboard=async()=>{};
  await init();
