@@ -48,7 +48,7 @@ function review(q){
  if(grade>=3&&q.skill==='UT'&&/what day is tomorrow/i.test(text))violation('time-demand','Use a schedule or duration');
  if(q.standard==='MT.4.NS.OS.5'&&!/fraction|halves|quarters|eighths|\d\/\d/i.test(text))flag('equivalence','Check the fraction learning objective');
  if(q.standard==='MT.4.NS.PR.5'&&!/odd|even/i.test(text))flag('parity','Check the odd and even investigation');
- if(['Analyse','Evaluate'].includes(q.bloomLevel)&&!/(?:reason|explain|which|why|compare|mistake|error|justify|trend|graph|claim|method)/i.test(text))flag('demand','Confirm the reasoning required');
+ if(['Analyse','Evaluate','Analyzing','Evaluating'].includes(q.bloomLevel)&&!/(?:reason|explain|missing|why|compare|mistake|error|justify|trend|graph|claim|method|rule|pattern|gap|continues|□|relationship|next term|effect of|consecutive vertices)/i.test(text))flag('demand','Confirm the reasoning required');
  const unitsShort={cm:3,mm:5,km:5,kg:2,g:3,mL:4,ml:4,L:2,m:2};
  for(const m of text.matchAll(/(?:^|\b|(?<=\d))(cm|mm|km|kg|g|mL|ml|L|m)\b/g)){
    if(grade<unitsShort[m[1]]&&q.strand!=='geometry')flag('measurement-unit','Unit beyond grade range');

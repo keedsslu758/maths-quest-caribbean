@@ -134,18 +134,13 @@
   function count(label,correct,total,task){
    const v=stats.get(label)||{correct:0,total:0,task};v.correct+=correct;v.total+=total;stats.set(label,v)
   }
-  const totals=new Map();
-  for(const item of [...bank,...focused])for(const [mode,q] of [['game',item],['test',item.alternate]]){
-   if(!q)continue;
-   const k=[mode,q.grade,q.strand,q.substrand||'',q.bloomLevel].join('/');
-   totals.set(k,(totals.get(k)||0)+1)
-  }
+  const totals=window.MQDemandCounts||{};
   for(const r of rows){
    if(!strandNames[r.strand])continue;
    count(strandNames[r.strand],r.correct,r.total);
    if(teacher)count('Grade '+r.grade+' • '+strandNames[r.strand]+' '+(r.substrand||'whole strand'),r.correct,r.total,r);
    if(r.total===20&&r.bloom_scores){
-    const entries=Object.entries(r.bloom_scores).map(([level,n])=>[level,+n,totals.get([r.mode,r.grade,r.strand,r.substrand||'',level].join('/'))??(['Remember','Understand','Apply','Analyse','Evaluate'].includes(level)?4:undefined)]);
+    const entries=Object.entries(r.bloom_scores).map(([level,n])=>[level,+n,totals[[r.mode,r.grade,r.strand,r.substrand||'',level].join('/')]??(['Remember','Understand','Apply','Analyse','Evaluate'].includes(level)?4:undefined)]);
     if(entries.every(([,n,total])=>total&&n>=0&&n<=total)&&entries.reduce((sum,x)=>sum+x[2],0)===20)
      for(const [level,n,total] of entries)count(level,n,total)
    }

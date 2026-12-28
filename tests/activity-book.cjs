@@ -23,7 +23,7 @@ for(const family of ['question','substrand']){
  const b=require('../data/'+family+'-bank-b.json').questions;
  assert.equal(a.length,b.length);
  a.forEach((q,i)=>{
-  for(const k of ['standard','bloomLevel','grade','strand','substrand'])assert.equal(q[k],b[i][k],family+' '+i+' '+k);
+  for(const k of ['standard','blueprintLevel','grade','strand','substrand'])assert.equal(q[k],b[i][k],family+' '+i+' '+k);
   assert(!('answer' in b[i]||'explanation' in b[i]));
   for(const item of [q,b[i]]){
    total++;

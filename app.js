@@ -288,10 +288,11 @@ function updateJourneySummary(results) {
     '🏆 Island champion! You reached every journey milestone. Keep practising!';
   $('journey').textContent=message+' '+badges+' perfect-round star badge'+(badges===1?'':'s')+' earned.';
 }
-const BLOOM_SCORE_LEVELS=["Remember","Understand","Apply","Analyse","Evaluate"];
+const MATH_LEVELS=["Knowing","Organizing","Applying","Analyzing","Evaluating"];
+const BLOOM_SCORE_LEVELS=[...MATH_LEVELS,...["Remember","Understand","Apply","Analyse","Evaluate"]];
 function bloomDetail(scores){
   if(!scores)return "Not recorded (earlier assessment)";
-  return BLOOM_SCORE_LEVELS.map(level=>level+": "+(Number(scores[level])||0)).join(" · ");
+  return BLOOM_SCORE_LEVELS.filter(level=>Object.hasOwn(scores,level)).map(level=>level+": "+(Number(scores[level])||0)).join(" · ");
 }
 async function dashboard(){
   if(!profile)return;
@@ -340,7 +341,7 @@ async function dashboard(){
 function exportReport(){
   if(profile?.role!=='teacher')return;
   const names=new Map(reportCache.students.map(x=>[x.id,x.display_name]));
-  const rows=[['Class code','Student','Date','Grade','Strand','Assessment','Mode','Correct','Total','Percentage','Remember correct','Understand correct','Apply correct','Analyse correct','Evaluate correct'],
+  const rows=[['Class code','Student','Date','Grade','Strand','Assessment','Mode','Correct','Total','Percentage',...BLOOM_SCORE_LEVELS.map(k=>k+' correct')],
     ...reportCache.results.map(x=>[profile.classCode,names.get(x.student_id)||'Student',x.completed_at,x.grade,x.strand,x.topic,x.mode,x.correct,x.total,Math.round(100*x.correct/x.total),...BLOOM_SCORE_LEVELS.map(level=>x.bloom_scores?.[level]??"")])];
   const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/^[=+@-]/,m=>"'"+m).replaceAll('"','""')+'"').join(',')).join('\n');
   const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
@@ -391,7 +392,7 @@ async function saveRound(){
 
 const loadedBanks=new Map();
 let loadSerial=0,roundKey='',draftState='',draftKey='';
-const setVersion='practice26e';
+const setVersion='mathstems1';
 function connection(){
  const el=$('connectionStatus');
  if(el)el.textContent=(navigator.onLine===false?'Offline · downloaded sets only':'Connection: online')+(draftState?' · '+draftState:'');

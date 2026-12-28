@@ -16,7 +16,7 @@
       ],
       "answer": 2,
       "explanation": "110 − 88 = 22.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Knowing",
       "difficulty": "Advanced"
     },
     {
@@ -32,7 +32,7 @@
       ],
       "answer": 1,
       "explanation": "Total required is 90. Subtract known total 64 to get 26.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Analyzing",
       "difficulty": "Advanced"
     },
     {
@@ -48,7 +48,7 @@
       ],
       "answer": 2,
       "explanation": "16 + 23 − 34 = 5.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -64,7 +64,7 @@
       ],
       "answer": 1,
       "explanation": "Three-fifths of 60 = 36.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Knowing",
       "difficulty": "Advanced"
     },
     {
@@ -80,7 +80,7 @@
       ],
       "answer": 1,
       "explanation": "Arrange the values in increasing order; the middle value is 14.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -96,7 +96,7 @@
       ],
       "answer": 1,
       "explanation": "Spread the ten extra points across all five games. The answer is 13.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -112,7 +112,7 @@
       ],
       "answer": 0,
       "explanation": "Subtract the blue votes from the remaining half. The answer is 10.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Knowing",
       "difficulty": "Advanced"
     },
     {
@@ -128,7 +128,7 @@
       ],
       "answer": 1,
       "explanation": "Two pictures separate the rows. Multiply by the scale. The answer is 16.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -144,7 +144,7 @@
       ],
       "answer": 2,
       "explanation": "The minimum stays fixed and the maximum rises by four. The answer is 15.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Analyzing",
       "difficulty": "Advanced"
     },
     {
@@ -160,7 +160,7 @@
       ],
       "answer": 2,
       "explanation": "Remove those who do both from all swimmers. The answer is 12.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Knowing",
       "difficulty": "Advanced"
     },
     {
@@ -176,7 +176,7 @@
       ],
       "answer": 1,
       "explanation": "Multiply each frequency by its pet count before adding. The answer is 25.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -192,7 +192,7 @@
       ],
       "answer": 0,
       "explanation": "The third entry is the median. Subtract the first entry. The answer is 5.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Analyzing",
       "difficulty": "Advanced"
     },
     {
@@ -208,7 +208,7 @@
       ],
       "answer": 0,
       "explanation": "Remove the wrong value, then add the correct one. The answer is 75.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -224,7 +224,7 @@
       ],
       "answer": 2,
       "explanation": "Match the number of red and blue counters. The answer is 2.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -240,7 +240,7 @@
       ],
       "answer": 0,
       "explanation": "Divide each total by its own game count before comparing. The answer is 2.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     }
   ]

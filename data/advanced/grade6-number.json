@@ -16,7 +16,7 @@
       ],
       "answer": 1,
       "explanation": "Subtracting 2 gives a multiple of 120, divisible by 8, 10 and 12.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -32,7 +32,7 @@
       ],
       "answer": 0,
       "explanation": "(28 − 10) ÷ 3 = 6.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -48,7 +48,7 @@
       ],
       "answer": 2,
       "explanation": "Undo the operations: (76 + 5) ÷ 3 − 5 = 22.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -64,7 +64,7 @@
       ],
       "answer": 1,
       "explanation": "The steps alternate +2 and +5; next is 32.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -80,7 +80,7 @@
       ],
       "answer": 0,
       "explanation": "6 × 8 = 48 mangoes; the 4 kept mangoes are not given away.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Knowing",
       "difficulty": "Advanced"
     },
     {
@@ -96,7 +96,7 @@
       ],
       "answer": 1,
       "explanation": "The remainder represents two equal parts. Find one part, then take three. The answer is 39.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -112,7 +112,7 @@
       ],
       "answer": 1,
       "explanation": "Multiply first, then round the number of bags up. The answer is 42.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -128,7 +128,7 @@
       ],
       "answer": 1,
       "explanation": "Compare four packs of three with three packs of four. The answer is 6.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -144,7 +144,7 @@
       ],
       "answer": 0,
       "explanation": "Three limes are left. Find the complement to seven. The answer is 4.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -160,7 +160,7 @@
       ],
       "answer": 1,
       "explanation": "Remove the extra amount, then find the square root. The answer is 13.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Analyzing",
       "difficulty": "Advanced"
     },
     {
@@ -176,7 +176,7 @@
       ],
       "answer": 0,
       "explanation": "Undo the spending in reverse order. The answer is 36.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -192,7 +192,7 @@
       ],
       "answer": 2,
       "explanation": "Subtract the digit difference from the sum and halve the remainder for the ones digit. The answer is 72.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Organizing",
       "difficulty": "Advanced"
     },
     {
@@ -208,7 +208,7 @@
       ],
       "answer": 2,
       "explanation": "The club has saved three Monday amounts. Subtract these from the target. The answer is 28.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -224,7 +224,7 @@
       ],
       "answer": 0,
       "explanation": "Three quarters of the unsold half remain. The answer is 39.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -240,7 +240,7 @@
       ],
       "answer": 1,
       "explanation": "Divide the difference by six and go back two jumps. The answer is 33.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Analyzing",
       "difficulty": "Advanced"
     },
     {
@@ -256,7 +256,7 @@
       ],
       "answer": 0,
       "explanation": "Add the first three terms, including zero, one and two increases. The answer is 54.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -272,7 +272,7 @@
       ],
       "answer": 0,
       "explanation": "Find the greatest common factor of both counts. The answer is 13.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Knowing",
       "difficulty": "Advanced"
     },
     {
@@ -288,7 +288,7 @@
       ],
       "answer": 0,
       "explanation": "The difference is one of five equal parts. The answer is 16.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -304,7 +304,7 @@
       ],
       "answer": 2,
       "explanation": "Take the next multiple of six. The answer is 84.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Organizing",
       "difficulty": "Advanced"
     },
     {
@@ -320,7 +320,7 @@
       ],
       "answer": 0,
       "explanation": "Each transfer reduces the difference by two. The answer is 6.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -336,7 +336,7 @@
       ],
       "answer": 2,
       "explanation": "Seven twelfths sprouted. Five twelfths remain. The answer is 65.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Knowing",
       "difficulty": "Advanced"
     },
     {
@@ -352,7 +352,7 @@
       ],
       "answer": 0,
       "explanation": "Add before rounding. The last two digits sum to 64. The answer is 1900.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -368,7 +368,7 @@
       ],
       "answer": 1,
       "explanation": "Multiply the choices, then remove just two pairs. The answer is 63.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -384,7 +384,7 @@
       ],
       "answer": 1,
       "explanation": "Subtract the total cost from total sales. The answer is 26.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -400,7 +400,7 @@
       ],
       "answer": 1,
       "explanation": "The mean is the middle number. Add one. The answer is 17.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     }
   ]

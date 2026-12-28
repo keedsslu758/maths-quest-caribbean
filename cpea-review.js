@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   el('reviewQuiz').hidden=true;status('Round complete: '+score+' out of '+round.length+'.');
  };
  for(const id of ['reviewStrand','reviewGrade'])el(id).onchange=count;
- fetch('data/cpea-review.json?v=2').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(data=>{
+ fetch('data/cpea-review.json?v=mathstems1').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(data=>{
   bank=data;el('reviewStart').disabled=false;count();
  }).catch(()=>status('The questions could not be loaded. Please refresh the page.'));
 });

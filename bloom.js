@@ -548,8 +548,8 @@ window.mountBloom=function(root,owner){
    const levels=new Map();
    for(const q of items)levels.set(q.bloom,(levels.get(q.bloom)||0)+1);
    add(choices,'p','Thinking levels • '+Array.from(levels,([k,n])=>k+' '+n).join(' · '));
-   if(items.length===20&&(levels.size!==5||Array.from(levels.values()).some(n=>n!==4)))
-    add(choices,'p','Check the distribution of thinking levels before assigning.');
+   if(items.length>=10&&levels.size<2)
+    add(choices,'p','These questions focus on one thinking level. Check that it fits your lesson.');
 
    button(choices,'Choose varied questions',()=>{
     const seen=new Set();

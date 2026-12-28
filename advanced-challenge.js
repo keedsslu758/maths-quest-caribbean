@@ -20,7 +20,7 @@ function init(){if(!$("advMode"))return;
   const ticket=++serial;
   $('advStart').disabled=true;$('advLoadNotice').textContent='Loading '+names[area]+'…';
   try{
-   const data=await MQSets.read('data/advanced/grade'+g+'-'+area+'.json?v=three1',data=>
+   const data=await MQSets.read('data/advanced/grade'+g+'-'+area+'.json?v=mathstems1',data=>
     data.questions?.length===limit[area]&&data.questions.every(q=>q.grade===g&&q.strand===area&&q.options.length===3&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length));
    if(ticket!==serial||$('grade').value!=='Grade '+g||$('advStrand').value!==area)return;
    all.splice(0,all.length,...data.questions.map(window.MQC_formatQuestion));

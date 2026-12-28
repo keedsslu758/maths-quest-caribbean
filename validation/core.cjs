@@ -2,7 +2,7 @@
 // OECS Maths Validator v1.0.0 — shared, dependency-free core.
 const strands={number:"NS",measurement:"UM",geometry:"GT",data:"DH",NS:"NS",UM:"UM",GT:"GT",DH:"DH"};
 const subs={UN:"NS",OS:"NS",PR:"NS",NP:"NS",LM:"UM",MA:"UM",MC:"UM",MM:"UM",UT:"UM",MW:"UM",PL:"GT",UA:"GT",PS:"GT",SS:"GT",DS:"GT",DC:"DH",DR:"DH",DI:"DH"};
-const levels=["Remember","Understand","Apply","Analyse","Evaluate","Create"];
+const levels=[...["Knowing","Organizing","Applying","Analyzing","Evaluating"],"Remember","Understand","Apply","Analyse","Evaluate","Create"];
 function validate(q,standards,{formal=false}={}){
  const issues=[]; const add=(severity,code)=>issues.push({severity,code});
  const prompt=q.question??q.prompt, choices=q.options??q.choices, grade=String(q.grade??""), strand=strands[q.strand], sub=q.substrand??q.sub;

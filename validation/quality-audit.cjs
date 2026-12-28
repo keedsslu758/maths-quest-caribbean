@@ -5,15 +5,16 @@
 const fs=require('fs'), path=require('path');
 const {review}=require('./curriculum-rules.cjs');
 const root=path.join(__dirname,'..');
+const legacyLevel=l=>({Knowing:'Remember',Organizing:'Understand',Applying:'Apply',Analyzing:'Analyse',Evaluating:'Evaluate'})[l]||l;
 const LEVELS=['Remember','Understand','Apply','Analyse','Evaluate','Create'];
 const TARGET={'multiple choice':35,'short numerical':20,'interactive visual':15,'drag-and-drop / matching':10,'reasoning':10,'extended / investigative':10};
 const CUES=[
  ['Create',/\b(create|design|invent|make up|plan an?)\b/i],
  ['Evaluate',/\b(do you agree|is .* (correct|right)|who is (correct|right)|justify|which (method|claim|explanation)|check the)\b/i],
- ['Analyse',/\b(compare|what is the (mistake|error)|why|pattern|sort|which does not belong|explain how)\b/i],
- ['Apply',/\b(solve|calculate|how many|how much|change|altogether|left|total)\b|\d\s*[+−×÷]\s*\d/i],
- ['Understand',/\b(which (number|shape|picture|label) (matches|shows)|match|describe|means|represents)\b/i],
- ['Remember',/\b(name|what is this|which (number|shape|coin) is|missing)\b/i]];
+ ['Analyse',/\b(what is the (mistake|error|effect)|why|pattern|which does not belong|missing|what rule|if .* continues|best estimate|which could|explain how)\b/i],
+ ['Apply',/\b(solve|calculate|evaluate|estimate|find the (sum|product|difference|quotient)|how many more|how much change|altogether|left|total)\b|\d\s*[+−×÷]\s*\d/i],
+ ['Understand',/\b(which (number|shape|picture|label) (matches|shows)|compare|classify|sort|in order|same as|express .* as|match|describe|means|represents)\b/i],
+ ['Remember',/\b(name|what is this|which (number|shape|coin) is|illustrates|word form|standard form)\b/i]];
 const stem=q=>String(q.stem??q.question??q.prompt??'');
 const picture=q=>String(q.picture??q.model??'');
 const norm=s=>s.toLowerCase().replace(/\s+/g,' ').trim();
@@ -33,7 +34,7 @@ function cue(q){return CUES.find(([,re])=>re.test(stem(q)))?.[0]??'';}
 function demand(q){
  const text=stem(q)+' '+picture(q);
  const biggest=Math.max(0,...(text.replace(/(\d) (?=\d{3}\b)/g,'$1').match(/\d+/g)??[]).map(Number));
- return Math.log10(biggest+1)+(text.match(/[+−×÷]/g)?.length??0)+text.split(/\s+/).length/15+Math.max(0,LEVELS.indexOf(q.bloom??q.bloomLevel));
+ return Math.log10(biggest+1)+(text.match(/[+−×÷]/g)?.length??0)+text.split(/\s+/).length/15+Math.max(0,LEVELS.indexOf(legacyLevel(q.bloom??q.bloomLevel)));
 }
 // Misconception distractors for plain "a op b = ?" items only.
 function distractors(q){
@@ -102,7 +103,7 @@ function summary(rows){
   out[g]={questions:x.length,wordings:new Set(x.map(r=>norm(r.stem))).size,templates:new Set(x.map(r=>template(r.stem))).size,
    exact:x.filter(r=>r.exactDuplicateOf).length,near:x.filter(r=>r.nearDuplicateOf).length,
    multipleChoice:x.filter(r=>r.format==='multiple choice').length,
-   bloomToCheck:x.filter(r=>r.cueBloom&&Math.abs(LEVELS.indexOf(r.cueBloom)-LEVELS.indexOf(r.bloom))>1).length};
+   bloomToCheck:x.filter(r=>r.cueBloom&&Math.abs(LEVELS.indexOf(r.cueBloom)-LEVELS.indexOf(legacyLevel(r.bloom)))>1).length};
  }
  const formats={};
  for(const name of new Set([...Object.keys(TARGET),...rows.map(r=>r.format)]))

@@ -13,7 +13,7 @@ for(const name of ['question-bank','substrand-bank']){
   rows.forEach((q,i)=>{
    const at=name+' form '+(form?'B':'A')+' item '+(i+1);
    const key=[q.grade,q.strand,q.substrand].join('/');
-   for(const k of ['grade','strand','substrand','standard','skill','bloomLevel'])assert.equal(q[k],a[i][k],at+' '+k);
+   for(const k of ['grade','strand','substrand','standard','skill','blueprintLevel'])assert.equal(q[k],a[i][k],at+' '+k);
    assert(q.standard&&q.question.trim()&&q.options.length>=2,at);
    const choices=q.options.map(normalize);
    assert(choices.every(Boolean)&&new Set(choices).size===choices.length,at+' options');
@@ -24,7 +24,7 @@ for(const name of ['question-bank','substrand-bank']){
    assert(Number.isInteger(q.answer)&&q.options[q.answer]&&q.explanation.trim(),at);
    if(!levels.has(key))levels.set(key,{});
    const counts=levels.get(key);
-   counts[q.bloomLevel]=(counts[q.bloomLevel]||0)+1;
+   counts[q.blueprintLevel]=(counts[q.blueprintLevel]||0)+1;
    let expected;
    const calc=q.question.match(/^(\d+)\s*([+−×÷-])\s*(\d+)\s*=\s*\?$/m);
    const decimal=q.question.match(/^Which decimal means (\d+) hundredths\?$/);

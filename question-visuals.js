@@ -108,7 +108,7 @@ function infantQuestion(q){
  for(const [pattern,replacement] of rules)s=s.replace(pattern,replacement);
  // Keep a brief check for judgement tasks when it fits on the same short stem.
  const claim=text.match(/(?:says|chose) “([^”]+)”/);
- if(q.bloomLevel==='Evaluate' && claim && !/[●■]/.test(q.model||'') &&
+ if(['Evaluate','Evaluating'].includes(q.bloomLevel) && claim && !/[●■]/.test(q.model||'') &&
     !s.includes('Check') && /^\d+(?:[.:/]\d+)?$/.test(claim[1]) &&
     s.split(/\s+/).length <= (q.grade==='K'?5:8)){
   s+=' Is '+claim[1]+' right?';

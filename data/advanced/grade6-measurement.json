@@ -16,7 +16,7 @@
       ],
       "answer": 0,
       "explanation": "The least common multiple of 25 and 31 is 775.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -32,7 +32,7 @@
       ],
       "answer": 0,
       "explanation": "Outer area 425 minus 345 = 80.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -48,7 +48,7 @@
       ],
       "answer": 2,
       "explanation": "(7000 − 1000) ÷ 500 = 12.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -64,7 +64,7 @@
       ],
       "answer": 2,
       "explanation": "200 − 3 × 15 = 155.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -80,7 +80,7 @@
       ],
       "answer": 1,
       "explanation": "5 × 7 − 2 = 33.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -96,7 +96,7 @@
       ],
       "answer": 0,
       "explanation": "Multiply the volumes and count complete groups of 1 000 mL. The answer is 9.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -112,7 +112,7 @@
       ],
       "answer": 0,
       "explanation": "Count to 10:00, add one hour and then 15 minutes. The answer is 92.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -128,7 +128,7 @@
       ],
       "answer": 2,
       "explanation": "Multiply the juice price by the quantity and subtract both purchases. The answer is 34.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -144,7 +144,7 @@
       ],
       "answer": 1,
       "explanation": "Convert pairs of centimetres to kilometres before subtracting three. The answer is 62.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -160,7 +160,7 @@
       ],
       "answer": 1,
       "explanation": "Subtract the combined mass of the packs. The answer is 650.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -176,7 +176,7 @@
       ],
       "answer": 2,
       "explanation": "Find the side, multiply by four and subtract the opening. The answer is 50.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -192,7 +192,7 @@
       ],
       "answer": 0,
       "explanation": "Day one starts with zero days elapsed. The answer is 19.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -208,7 +208,7 @@
       ],
       "answer": 2,
       "explanation": "Divide the centimetres by 60 and use the remainder. The answer is 40.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -224,7 +224,7 @@
       ],
       "answer": 0,
       "explanation": "Three quarters of the area remain. The answer is 156.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -240,7 +240,7 @@
       ],
       "answer": 1,
       "explanation": "Replace the missing half and the water lost. The answer is 101.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -256,7 +256,7 @@
       ],
       "answer": 1,
       "explanation": "Allow one and a half hours and convert kilometres to metres. The answer is 7500.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -272,7 +272,7 @@
       ],
       "answer": 1,
       "explanation": "Include the first ring before the intervals begin. The answer is 13.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -288,7 +288,7 @@
       ],
       "answer": 0,
       "explanation": "Four tiles fit each square metre. The answer is 104.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -304,7 +304,7 @@
       ],
       "answer": 0,
       "explanation": "Subtract the trolley mass and count complete groups of six. The answer is 14.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -320,7 +320,7 @@
       ],
       "answer": 1,
       "explanation": "Each notebook costs 75 cents above one dollar. The answer is 975.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     }
   ]

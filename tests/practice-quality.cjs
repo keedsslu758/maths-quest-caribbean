@@ -20,7 +20,7 @@ for(const type of ['question','substrand']){
   const key=[q.grade,q.strand,q.substrand||'all'].join(':');
   const list=sets.get(key)||[];
   if(ctx.mqCandidates[key][list.length]!==q.standard)report('Candidate code mismatch',key+' #'+i);
-  for(const field of ['grade','strand','substrand','bloomLevel','standard'])if(q[field]!==b[i][field])report('A/B mismatch '+field,key+' #'+i);
+  for(const field of ['grade','strand','substrand','blueprintLevel','standard'])if(q[field]!==b[i][field])report('A/B mismatch '+field,key+' #'+i);
   assert(Number.isInteger(q.answer)&&q.options[q.answer]&&q.explanation, `Missing practice key: ${key} #${i}`);
   assert(!('answer' in b[i])&&!('explanation' in b[i]), `Formal key exposed: ${key} #${i}`);
   for(const v of [q,b[i]]){
@@ -40,7 +40,7 @@ assert.equal(sets.size,143);
 for(const [key,list] of sets){
  assert.equal(list.length,20);
  for(const level of ['Remember','Understand','Apply','Analyse','Evaluate'])for(const form of ['a','b']){
-  if(list.filter(q=>(form==='a'?q:q.alternate).bloomLevel===level).length!==4)report('Bloom distribution '+form,key+' '+level);
+  if(list.filter(q=>(form==='a'?q:q.alternate).blueprintLevel===level).length!==4)report('Original blueprint distribution '+form,key+' '+level);
  }
  for(const form of ['a','b','a']){
   const round=api.round(list,key);api.remember(round[0]);

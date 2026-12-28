@@ -17,7 +17,7 @@
       ],
       "answer": 0,
       "explanation": "Subtracting 2 gives a multiple of 120, divisible by 8, 10 and 12.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -33,7 +33,7 @@
       ],
       "answer": 1,
       "explanation": "(23 − 8) ÷ 3 = 5.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -49,7 +49,7 @@
       ],
       "answer": 2,
       "explanation": "Undo the operations: (53 + 4) ÷ 3 − 4 = 15.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -65,7 +65,7 @@
       ],
       "answer": 1,
       "explanation": "The steps alternate +2 and +4; next is 23.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -81,7 +81,7 @@
       ],
       "answer": 2,
       "explanation": "5 × 7 = 35 mangoes; the 3 kept mangoes are not given away.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Knowing",
       "difficulty": "Advanced"
     },
     {
@@ -97,7 +97,7 @@
       ],
       "answer": 2,
       "explanation": "The remainder represents two equal parts. Find one part, then take three. The answer is 24.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -113,7 +113,7 @@
       ],
       "answer": 2,
       "explanation": "Multiply first, then round the number of bags up. The answer is 30.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -129,7 +129,7 @@
       ],
       "answer": 0,
       "explanation": "Compare four packs of three with three packs of four. The answer is 6.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -145,7 +145,7 @@
       ],
       "answer": 2,
       "explanation": "Three limes are left. Find the complement to seven. The answer is 4.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -161,7 +161,7 @@
       ],
       "answer": 0,
       "explanation": "Remove the extra amount, then find the square root. The answer is 8.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Analyzing",
       "difficulty": "Advanced"
     },
     {
@@ -177,7 +177,7 @@
       ],
       "answer": 0,
       "explanation": "Undo the spending in reverse order. The answer is 22.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -193,7 +193,7 @@
       ],
       "answer": 2,
       "explanation": "Subtract the digit difference from the sum and halve the remainder for the ones digit. The answer is 52.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Organizing",
       "difficulty": "Advanced"
     },
     {
@@ -209,7 +209,7 @@
       ],
       "answer": 2,
       "explanation": "The club has saved three Monday amounts. Subtract these from the target. The answer is 18.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -225,7 +225,7 @@
       ],
       "answer": 0,
       "explanation": "Three quarters of the unsold half remain. The answer is 24.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -241,7 +241,7 @@
       ],
       "answer": 1,
       "explanation": "Divide the difference by six and go back two jumps. The answer is 20.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Analyzing",
       "difficulty": "Advanced"
     },
     {
@@ -257,7 +257,7 @@
       ],
       "answer": 2,
       "explanation": "Add the first three terms, including zero, one and two increases. The answer is 33.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -273,7 +273,7 @@
       ],
       "answer": 0,
       "explanation": "11 kg less 3.5 kg leaves 7.5 kg or 7 500 g.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -289,7 +289,7 @@
       ],
       "answer": 0,
       "explanation": "Six eighths plus one eighth leaves one eighth.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -305,7 +305,7 @@
       ],
       "answer": 2,
       "explanation": "Take the next multiple of six. The answer is 54.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Organizing",
       "difficulty": "Advanced"
     },
     {
@@ -321,7 +321,7 @@
       ],
       "answer": 2,
       "explanation": "Each transfer reduces the difference by two. The answer is 6.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -337,7 +337,7 @@
       ],
       "answer": 1,
       "explanation": "Seven twelfths sprouted. Five twelfths remain. The answer is 40.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Knowing",
       "difficulty": "Advanced"
     },
     {
@@ -353,7 +353,7 @@
       ],
       "answer": 1,
       "explanation": "Add before rounding. The last two digits sum to 64. The answer is 1200.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -369,7 +369,7 @@
       ],
       "answer": 2,
       "explanation": "Multiply the choices, then remove just two pairs. The answer is 22.",
-      "bloomLevel": "Analyse",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -385,7 +385,7 @@
       ],
       "answer": 0,
       "explanation": "Subtract the total cost from total sales. The answer is 16.",
-      "bloomLevel": "Evaluate",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     },
     {
@@ -401,7 +401,7 @@
       ],
       "answer": 0,
       "explanation": "The mean is the middle number. Add one. The answer is 12.",
-      "bloomLevel": "Apply",
+      "bloomLevel": "Applying",
       "difficulty": "Advanced"
     }
   ]

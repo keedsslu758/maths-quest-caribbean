@@ -3,7 +3,7 @@
 (()=>{
  const $=id=>document.getElementById(id),ns="http://www.w3.org/2000/svg";
  const names={money:"EC Dollar Model",fractions:"Fraction Studio",geoboard:"Pegboard Geometry",clock:"Time Explorer",vocabulary:"Math Word Cards",chart:"Number Chart",frames:"Ten-Frame Builder",line:"Number Line",pieces:"Base-Ten Builder",rack:"Bead Rack",products:"Array Multiplication",shapes:"Pattern Tiles",whiteboard:"Math Whiteboard"};
- const bloom=["Remember","Understand","Apply","Analyse","Evaluate"];
+ const bloom=["Knowing","Organizing","Applying","Analyzing","Evaluating"];
  let bank,tool="fractions",state={},index=0,score=0,answered=false,marks=[];
  function E(tag,attributes={},parent){const e=document.createElementNS(ns,tag);Object.entries(attributes).forEach(([k,v])=>e.setAttribute(k,String(v)));if(parent)parent.append(e);return e;}
  function T(svg,x,y,value,size=16){const e=E("text",{x,y,"text-anchor":"middle","font-size":size,"font-weight":600,fill:"#204958"},svg);e.textContent=value;return e;}
@@ -228,7 +228,7 @@ function addDefs(s) {
    const [prompt,check]=tasks[tool];$("discoveryQuestion").dataset.reference=MQRef.lab(gradeNow(),tool,19);$("labModel").replaceChildren();$("discoveryQuestion").textContent=prompt;window.MQBook?.bind($("discoveryQuestion"),{});MQPictures.banner($("labModel"),prompt);
    holder.append(B("Check my model",()=>{
     if(answered)return;answered=true;const right=check();if(right)score++;
-    marks.push({level:"Apply",right});holder.replaceChildren();
+    marks.push({level:"Applying",right});holder.replaceChildren();
     $("discoveryFeedback").textContent=right?"Correct!":({clock:"Check both hands. Each number represents five minutes for the long hand.",pieces:"Read hundreds, tens and ones from left to right.",fractions:"The denominator counts equal parts. The numerator counts shaded parts.",geoboard:"Try joining the four corners of a 3 by 4 rectangle in order."})[tool];
     $("discoveryScore").textContent=score+" / 1 correct";$("discoveryNext").hidden=false;$("discoveryNext").textContent="Next question";
    }));return
@@ -292,7 +292,7 @@ window.dispatchEvent(new CustomEvent("mq:avatar-react",{detail:{type:right?"corr
    if(bank||busy||window.mqSection!=='lab')return;
    busy=true;$('discoveryQuestion').textContent='Loading Discovery Lab…';
    try{
-    bank=await MQSets.read('data/discovery-missions.json?v=grade26b',data=>data.tools?.length===13&&data.tools.every(t=>Object.values(t.grades).every(qs=>qs.length===10)));
+    bank=await MQSets.read('data/discovery-missions.json?v=mathstems1',data=>data.tools?.length===13&&data.tools.every(t=>Object.values(t.grades).every(qs=>qs.length===10)));
     refresh();
    }catch{
     bank=null;const host=$('discoveryQuestion');host.textContent='Discovery Lab could not load. ';
