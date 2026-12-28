@@ -12,11 +12,10 @@
       "question": "Two buses leave a terminal together and return every 12 and 18 minutes respectively. After how many minutes do they next leave together?",
       "options": [
         "40",
-        "48",
         "31",
         "36"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The least common multiple of 12 and 18 is 36.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
@@ -28,10 +27,9 @@
       "topic": "Composite area",
       "question": "A 12 m by 8 m garden has a path 1 m wide built outside all four sides. What is the area of the path in square metres?",
       "options": [
+        "49",
         "57",
-        "58",
-        "44",
-        "49"
+        "44"
       ],
       "answer": 2,
       "explanation": "Outer area 140 minus 96 = 44.",
@@ -45,12 +43,11 @@
       "topic": "Capacity conversion",
       "question": "A 5-litre container is full. 1000 mL is poured out. How many complete 500-mL bottles can be filled from the rest?",
       "options": [
-        "1",
         "8",
-        "6",
-        "7"
+        "7",
+        "6"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "(5000 − 1000) ÷ 500 = 8.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
@@ -62,12 +59,11 @@
       "topic": "Money reasoning",
       "question": "At a school book fair, 3 books cost EC$12 each. A buyer pays EC$150. What change in EC dollars is owed?",
       "options": [
-        "114",
         "121",
-        "129",
+        "114",
         "109"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "150 − 3 × 12 = 114.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
@@ -81,10 +77,9 @@
       "options": [
         "30",
         "38",
-        "39",
         "22"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "4 × 6 − 2 = 22.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
@@ -96,12 +91,11 @@
       "topic": "Unit conversion",
       "question": "8 bottles each hold 750 mL. How many full litres can be poured from them?",
       "options": [
-        "8",
-        "60",
         "7",
+        "8",
         "6"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Multiply the volumes and count complete groups of 1 000 mL. The answer is 6.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
@@ -114,9 +108,8 @@
       "question": "A ferry leaves at 9:38 am and arrives at 11:15 am. How many minutes is the crossing?",
       "options": [
         "95",
-        "67",
-        "97",
-        "96"
+        "96",
+        "97"
       ],
       "answer": 2,
       "explanation": "Count to 10:00, add one hour and then 15 minutes. The answer is 97.",
@@ -130,12 +123,11 @@
       "topic": "Change",
       "question": "A customer gives EC$50 for 3 juices at EC$2.50 each and a snack costing EC$3.50. What change is due in whole dollars?",
       "options": [
+        "39",
         "41",
-        "44",
-        "38",
-        "39"
+        "38"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Multiply the juice price by the quantity and subtract both purchases. The answer is 39.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
@@ -147,10 +139,9 @@
       "topic": "Scale",
       "question": "On a map 2 cm represents 5 km. A route is 16 cm long and includes a 3 km stretch already walked. How many km remain?",
       "options": [
-        "35",
-        "37",
         "36",
-        "13"
+        "37",
+        "35"
       ],
       "answer": 1,
       "explanation": "Convert pairs of centimetres to kilometres before subtracting three. The answer is 37.",
@@ -165,9 +156,8 @@
       "question": "A basket with 8 packs of 250 g weighs 2650 g. What is the empty basket mass in grams?",
       "options": [
         "650",
-        "900",
         "2000",
-        "2400"
+        "900"
       ],
       "answer": 0,
       "explanation": "Subtract the combined mass of the packs. The answer is 650.",
@@ -181,12 +171,11 @@
       "topic": "Perimeter",
       "question": "A square field has area 64 m². How many metres of fencing are needed if a 2 m opening is left?",
       "options": [
-        "30",
         "32",
         "62",
-        "14"
+        "30"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Find the side, multiply by four and subtract the opening. The answer is 30.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
@@ -198,12 +187,11 @@
       "topic": "Elapsed days",
       "question": "A project starts on Monday and lasts 15 days, counting Monday as day one. How many days pass before the last day starts?",
       "options": [
-        "8",
         "13",
         "14",
-        "15"
+        "8"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Day one starts with zero days elapsed. The answer is 14.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
@@ -215,12 +203,11 @@
       "topic": "Cutting lengths",
       "question": "A 8 m rope is cut into as many 60 cm lengths as possible. How many centimetres remain?",
       "options": [
+        "19",
         "20",
-        "18",
-        "13",
-        "19"
+        "18"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Divide the centimetres by 60 and use the remainder. The answer is 20.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
@@ -232,12 +219,11 @@
       "topic": "Area",
       "question": "An 11 m by 8 m yard has a shed covering one quarter of the area. How many square metres remain open?",
       "options": [
-        "66",
-        "38",
         "88",
-        "22"
+        "66",
+        "38"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Three quarters of the area remain. The answer is 66.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
@@ -249,12 +235,11 @@
       "topic": "Capacity",
       "question": "A tank holds 132 L when full. It is half full and loses 3 L. How many litres will fill it now?",
       "options": [
+        "66",
         "69",
-        "63",
-        "129",
-        "66"
+        "129"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Replace the missing half and the water lost. The answer is 69.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
@@ -266,12 +251,11 @@
       "topic": "Travel",
       "question": "A walker covers 3 km every hour at a steady pace. How many metres in 90 minutes?",
       "options": [
-        "3000",
         "4500",
-        "2700",
+        "3000",
         "6000"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Allow one and a half hours and convert kilometres to metres. The answer is 4500.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
@@ -285,8 +269,7 @@
       "options": [
         "20",
         "57",
-        "21",
-        "19"
+        "21"
       ],
       "answer": 2,
       "explanation": "Include the first ring before the intervals begin. The answer is 21.",
@@ -300,12 +283,11 @@
       "topic": "Tiling",
       "question": "A 8 m by 2 m floor is covered with square tiles of side 50 cm. How many tiles?",
       "options": [
-        "16",
-        "64",
+        "32",
         "128",
-        "32"
+        "64"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Four tiles fit each square metre. The answer is 64.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
@@ -317,12 +299,11 @@
       "topic": "Packing",
       "question": "A driver can carry 100 kg. The empty trolley weighs 8 kg. How many full 6 kg sacks can be added?",
       "options": [
-        "16",
-        "92",
         "15",
+        "16",
         "14"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Subtract the trolley mass and count complete groups of six. The answer is 15.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
@@ -334,12 +315,11 @@
       "topic": "Money",
       "question": "8 notebooks cost EC$1.75 each. How many cents are needed in addition to EC$8?",
       "options": [
+        "200",
         "600",
-        "1400",
-        "75",
-        "200"
+        "75"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Each notebook costs 75 cents above one dollar. The answer is 600.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"

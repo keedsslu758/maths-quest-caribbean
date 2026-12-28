@@ -37,6 +37,6 @@ for(const g of ['K','1','2','3','4','5','6']){
 }
 el('skillGrade').value='1';el('skillMode').value='Reasoning';el('basicCount').value='10';
 el('basicStart').click();assert.equal(el('basicTimer').textContent,'Untimed');
-const choices=el('basicInput').children.slice(1).map(o=>o.value);assert.equal(new Set(choices).size,4);assert(choices.includes(String(el('basicPrompt').textContent.match(/\d+/g).reduce((a,b)=>a+Number(b),0))));el('basicInput').value=choices[0];el('basicSubmit').click();
+const choices=el('basicInput').children.slice(1).map(o=>o.value);assert.equal(new Set(choices).size,3);assert(choices.includes(String(el('basicPrompt').textContent.match(/\d+/g).reduce((a,b)=>a+Number(b),0))));el('basicInput').value=choices[0];el('basicSubmit').click();
 assert.equal(el('reasonChoices').children.length,4);
 console.log('Visual renders',total,'Lab, grade controls, reasoning and mappings passed');

@@ -10,12 +10,11 @@
       "topic": "Missing frequency",
       "question": "Five classes collected 110 bottles. Four collected 16, 20, 24, 28. How many did the fifth collect?",
       "options": [
-        "26",
         "34",
-        "35",
+        "26",
         "22"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "110 − 88 = 22.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
@@ -28,11 +27,10 @@
       "question": "The mean of five survey counts is 18. Four counts are 10, 14, 18, 22. What is the missing fifth count?",
       "options": [
         "25",
-        "20",
         "26",
         "31"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Total required is 90. Subtract known total 64 to get 26.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
@@ -44,12 +42,11 @@
       "topic": "Combining chart categories",
       "question": "A school survey recorded 34 votes for cricket, 16 for football and 23 for netball. How many more votes did football and netball together receive than cricket?",
       "options": [
-        "0",
-        "5",
+        "4",
         "3",
-        "4"
+        "5"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "16 + 23 − 34 = 5.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
@@ -61,12 +58,11 @@
       "topic": "Fractional survey data",
       "question": "Two-fifths of 60 pupils chose cocoa tea. How many chose other drinks?",
       "options": [
-        "36",
         "43",
-        "51",
+        "36",
         "31"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Three-fifths of 60 = 36.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
@@ -78,12 +74,11 @@
       "topic": "Ordering data to find median",
       "question": "A library recorded 17, 8, 20, 11, 14 visits on five days, in that order. After arranging the values, what is the median?",
       "options": [
-        "22",
         "30",
-        "31",
-        "14"
+        "14",
+        "22"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Arrange the values in increasing order; the middle value is 14.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
@@ -96,11 +91,10 @@
       "question": "The mean score for four games is 11. A fifth score is 21. What is the new mean?",
       "options": [
         "12",
-        "11",
-        "16",
-        "13"
+        "13",
+        "11"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Spread the ten extra points across all five games. The answer is 13.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
@@ -112,12 +106,11 @@
       "topic": "Missing votes",
       "question": "Of 32 voters, half chose red and 6 chose blue. The others chose green. How many chose green?",
       "options": [
-        "9",
         "10",
-        "6",
-        "8"
+        "8",
+        "9"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Subtract the blue votes from the remaining half. The answer is 10.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
@@ -129,12 +122,11 @@
       "topic": "Graph scale",
       "question": "Each picture stands for 8 books. A class has five full pictures and another has three. How many books separate the classes?",
       "options": [
-        "2",
         "64",
         "16",
         "40"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Two pictures separate the rows. Multiply by the scale. The answer is 16.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
@@ -147,9 +139,8 @@
       "question": "The lowest reading is 8 and the range is 11. A new reading is 4 above the old maximum. What is the new range?",
       "options": [
         "11",
-        "23",
-        "15",
-        "12"
+        "12",
+        "15"
       ],
       "answer": 2,
       "explanation": "The minimum stays fixed and the maximum rises by four. The answer is 15.",
@@ -163,12 +154,11 @@
       "topic": "Overlapping groups",
       "question": "In a group of 24 pupils, 16 swim, 12 run and 4 do both. How many swim only?",
       "options": [
-        "12",
         "20",
-        "21",
-        "16"
+        "16",
+        "12"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Remove those who do both from all swimmers. The answer is 12.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
@@ -181,11 +171,10 @@
       "question": "On a survey, 8 families report 2 pets each and 3 families report 3 each. How many pets altogether?",
       "options": [
         "19",
-        "55",
         "25",
-        "11"
+        "55"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Multiply each frequency by its pet count before adding. The answer is 25.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
@@ -197,12 +186,11 @@
       "topic": "Median",
       "question": "The sorted results are 6, 8, □, 14, 17. The median is 11. What is the gap between the missing score and the lowest?",
       "options": [
-        "3",
         "5",
-        "11",
-        "4"
+        "4",
+        "3"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The third entry is the median. Subtract the first entry. The answer is 5.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
@@ -214,12 +202,11 @@
       "topic": "Correcting records",
       "question": "A total of 80 was recorded using 11 instead of 6. What is the corrected total?",
       "options": [
-        "69",
         "75",
         "73",
         "74"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Remove the wrong value, then add the correct one. The answer is 75.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
@@ -231,12 +218,11 @@
       "topic": "Probability",
       "question": "A bag contains 8 red counters, 6 blue and 3 yellow. How many blue counters must be added to make red and blue equally likely?",
       "options": [
-        "2",
-        "8",
         "6",
-        "3"
+        "3",
+        "2"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Match the number of red and blue counters. The answer is 2.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
@@ -248,12 +234,11 @@
       "topic": "Comparing groups",
       "question": "Class A scored 24 points in 3 games. Class B scored 40 in 4 games. How much greater was B’s mean score?",
       "options": [
+        "2",
         "8",
-        "10",
-        "16",
-        "2"
+        "10"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Divide each total by its own game count before comparing. The answer is 2.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"

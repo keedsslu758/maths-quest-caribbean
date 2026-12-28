@@ -10,12 +10,11 @@
       "topic": "Reverse perimeter",
       "question": "A rectangle has perimeter 42 m and width 8 m. What is its length in metres?",
       "options": [
-        "17",
         "25",
-        "8",
+        "17",
         "13"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "42 ÷ 2 − 8 = 13.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
@@ -28,11 +27,10 @@
       "question": "A solid 4 × 4 × 4 array of unit cubes is painted on every outside face. How many unit cubes have paint on them?",
       "options": [
         "55",
-        "50",
         "56",
         "54"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "64 total cubes minus 8 inner cubes = 56.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
@@ -44,10 +42,9 @@
       "topic": "Angle deduction",
       "question": "Two triangle angles are 45° and 65°. Find the third angle in degrees.",
       "options": [
-        "63",
-        "70",
         "76",
-        "84"
+        "70",
+        "63"
       ],
       "answer": 1,
       "explanation": "180 − 45 − 65 = 70.",
@@ -61,12 +58,11 @@
       "topic": "Polygon deduction",
       "question": "A regular hexagonal garden has perimeter 54 cm on a model. Two sides need no fencing because they meet a wall. How many centimetres of fencing are needed for the other four sides?",
       "options": [
-        "36",
         "34",
         "35",
-        "31"
+        "36"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Each side is 9 cm, so four sides require 36 cm.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
@@ -79,11 +75,10 @@
       "question": "From a 9 cm by 7 cm rectangle, a 2 cm by 2 cm square is cut out. What area remains in square centimetres?",
       "options": [
         "67",
-        "75",
         "53",
         "59"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "63 − 4 = 59.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
@@ -96,11 +91,10 @@
       "question": "A robot turns right 8 quarter turns. How many more right quarter turns complete its current cycle of four? Choose 0 if the cycle is complete.",
       "options": [
         "1",
-        "0",
         "2",
-        "3"
+        "0"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "A full turn is four quarter turns. Find the distance to the next multiple of four. The answer is 0.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
@@ -113,9 +107,8 @@
       "question": "Two equal angles and a 16° angle form a straight line. How many degrees is each equal angle?",
       "options": [
         "82",
-        "98",
-        "74",
-        "81"
+        "81",
+        "98"
       ],
       "answer": 0,
       "explanation": "Subtract the known angle from 180° and halve the rest. The answer is 82.",
@@ -130,11 +123,10 @@
       "question": "From (8, 4) move 3 left, 5 up and 2 right. What is the sum of the final coordinates?",
       "options": [
         "12",
-        "16",
-        "7",
-        "17"
+        "17",
+        "16"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The first coordinate falls by one and the second becomes nine. The answer is 16.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
@@ -146,12 +138,11 @@
       "topic": "Symmetry",
       "question": "3 identical squares are placed in a single straight row, edge to edge. How many lines of symmetry does the resulting rectangular outline have?",
       "options": [
-        "3",
-        "4",
+        "1",
         "2",
-        "1"
+        "3"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The rectangle is longer than it is wide. Its two midlines work. The answer is 2.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
@@ -163,12 +154,11 @@
       "topic": "Nets",
       "question": "8 separate closed cubes are made from paper. How many square faces are needed if two faces have already been cut?",
       "options": [
-        "36",
         "46",
-        "30",
-        "48"
+        "48",
+        "36"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Each cube requires six faces. Remove only two faces. The answer is 46.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
@@ -180,12 +170,11 @@
       "topic": "Turns",
       "question": "A path makes three quarter turns right and one half turn left. How many degrees is the net turn to the right?",
       "options": [
-        "180",
-        "270",
         "90",
-        "450"
+        "270",
+        "180"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Three quarter turns make 270°. Subtract 180°.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
@@ -197,12 +186,11 @@
       "topic": "Shared edges",
       "question": "8 equal squares are joined in one row using matchsticks. Neighbours share a side. How many sticks are needed?",
       "options": [
-        "25",
         "18",
-        "32",
+        "25",
         "24"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The first square takes four sticks. Each additional square uses three. The answer is 25.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
@@ -216,8 +204,7 @@
       "options": [
         "9",
         "12",
-        "8",
-        "18"
+        "8"
       ],
       "answer": 2,
       "explanation": "Half the perimeter is 27 m. Subtract 3 m and divide by 3.",
@@ -231,12 +218,11 @@
       "topic": "Rectangles",
       "question": "A rectangle is 11 cm by 6 cm. Its length increases by 3 cm and width decreases by 3 cm. How much does the perimeter change in cm?",
       "options": [
-        "12",
         "3",
         "0",
         "6"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The increase and decrease cancel in the sum of adjacent sides. The answer is 0.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
@@ -248,12 +234,11 @@
       "topic": "Solid shapes",
       "question": "A prism has two 8-sided bases. How many edges does it have altogether?",
       "options": [
-        "10",
         "18",
-        "16",
-        "24"
+        "24",
+        "16"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Count two sets of base edges and one set joining the bases. The answer is 24.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"

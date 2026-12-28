@@ -58,7 +58,7 @@ function show(){
  const input=el('basicInput');
  const offsets=[-1,1,-2,2,-10,10].filter(d=>q.answer+d>=0 && (level!=='K'||q.answer+d<=9));
  const choices=[q.answer];
- while(choices.length<(level==='K'?3:4))choices.push(q.answer+offsets.splice(rand(0,offsets.length-1),1)[0]);
+ while(choices.length<3)choices.push(q.answer+offsets.splice(rand(0,offsets.length-1),1)[0]);
  for(let j=choices.length-1;j>0;j--){
   const k=rand(0,j);[choices[j],choices[k]]=[choices[k],choices[j]];
  }

@@ -59,7 +59,7 @@ for(const grade of [5,6])for(const strand of ['number','measurement','geometry',
  const rows=read('data/advanced/grade'+grade+'-'+strand+'.json');
  assert.equal(rows.length,{number:25,measurement:20,geometry:15,data:15}[strand]);
  assert.equal(new Set(rows.map(q=>q.question.replace(/\d+/g,'#'))).size,rows.length);
- for(const q of rows){assert.equal(new Set(q.options).size,4);assert(q.options[q.answer]);}
+ for(const q of rows){assert.equal(new Set(q.options).size,3);assert(q.options[q.answer]);}
 }
 for(const [rule,locations] of issues)console.error(rule,locations.length,locations.slice(0,4));
 if(issues.size)process.exitCode=1;

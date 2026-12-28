@@ -14,14 +14,14 @@ assert.equal(require("./core.cjs").version,"1.3.0");
 console.log("Curriculum review tests passed");
 
 const codes=require('./learning-codes.json');
-const counts=[0,0,0,0];
+const counts=[0,0,0];
 for(const g of ['5','6'])for(const s of ['measurement','number','geometry','data']){
  for(const item of require('../data/advanced/grade'+g+'-'+s+'.json').questions){
-  const value=Number(item.options[item.answer]);
-  counts[item.options.filter(x=>Number(x)<value).length]++;
+  const value=Number(item.options[item.answer].replace(/[$ ]/g,""));
+  counts[item.options.filter(x=>Number(x.replace(/[$ ]/g,""))<value).length]++;
  }
 }
-assert(counts.every(n=>n>=30&&n<=45),'Advanced numeric rank imbalance');
+assert(counts.every(n=>n===50),'Advanced numeric rank imbalance');
 for(const bank of ['question-bank','substrand-bank','question-bank-b','substrand-bank-b']){
  const questions=require('../data/'+bank+'.json').questions;
  const seen=new Set();

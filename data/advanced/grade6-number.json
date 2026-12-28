@@ -10,12 +10,11 @@
       "topic": "Remainder clues",
       "question": "A number lies between 353 and 372. It leaves remainder 2 when divided by 8, 10 and 12. Find it.",
       "options": [
-        "361",
-        "357",
+        "360",
         "362",
-        "360"
+        "361"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Subtracting 2 gives a multiple of 120, divisible by 8, 10 and 12.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
@@ -27,12 +26,11 @@
       "topic": "Grouping reasoning",
       "question": "28 pupils sit at full desks. 5 desks seat 2 pupils each; all remaining desks seat 3. How many three-seat desks are full?",
       "options": [
-        "0",
         "6",
         "11",
-        "19"
+        "0"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "(28 − 10) ÷ 3 = 6.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
@@ -44,12 +42,11 @@
       "topic": "Reverse operations",
       "question": "A secret number is increased by 5, multiplied by 3, then reduced by 5. The result is 76. Find the original number.",
       "options": [
-        "22",
-        "20",
         "21",
-        "15"
+        "20",
+        "22"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Undo the operations: (76 + 5) ÷ 3 − 5 = 22.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
@@ -61,12 +58,11 @@
       "topic": "Alternating patterns",
       "question": "Find the next number in 18, 20, 25, 27, __. The steps alternate.",
       "options": [
-        "39",
         "47",
-        "27",
-        "32"
+        "32",
+        "39"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The steps alternate +2 and +5; next is 32.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
@@ -78,12 +74,11 @@
       "topic": "Two-step quantity reasoning",
       "question": "A community group gives away 6 full baskets of 8 mangoes each and keeps 4 extra mangoes. If it began with 52 mangoes, how many mangoes did it give away?",
       "options": [
-        "64",
-        "65",
         "48",
+        "64",
         "56"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "6 × 8 = 48 mangoes; the 4 kept mangoes are not given away.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
@@ -95,10 +90,9 @@
       "topic": "Inverse fractions",
       "question": "After giving away one third of her beads, Ava has 26 left. How many did she start with?",
       "options": [
-        "27",
+        "38",
         "39",
-        "13",
-        "38"
+        "27"
       ],
       "answer": 1,
       "explanation": "The remainder represents two equal parts. Find one part, then take three. The answer is 39.",
@@ -112,12 +106,11 @@
       "topic": "Equal groups",
       "question": "16 teams each need 13 flags. Flags come in bags of 5. What is the minimum number of bags?",
       "options": [
-        "42",
         "208",
-        "209",
-        "210"
+        "42",
+        "209"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Multiply first, then round the number of bags up. The answer is 42.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
@@ -130,11 +123,10 @@
       "question": "One shop sells 3 pens for EC$15. Another sells 4 for EC$18. How much do you save by buying 12 pens at the cheaper shop?",
       "options": [
         "$8",
-        "$4",
         "$6",
-        "$9"
+        "$4"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Compare four packs of three with three packs of four. The answer is 6.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
@@ -146,12 +138,11 @@
       "topic": "Remainders",
       "question": "A farmer packs 94 limes in bags of 7. How many more limes would fill the last bag?",
       "options": [
-        "1",
-        "2",
         "4",
+        "2",
         "3"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Three limes are left. Find the complement to seven. The answer is 4.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
@@ -163,12 +154,11 @@
       "topic": "Missing factor",
       "question": "What whole number fits both gaps in □ × □ + 5 = 174?",
       "options": [
-        "12",
         "18",
-        "169",
-        "13"
+        "13",
+        "12"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Remove the extra amount, then find the square root. The answer is 13.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
@@ -180,12 +170,11 @@
       "topic": "Working backwards",
       "question": "Kai spends half his money, then EC$5. He has EC$13 left. How much did he have at first?",
       "options": [
-        "$21",
         "$36",
-        "$31",
-        "$18"
+        "$21",
+        "$31"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Undo the spending in reverse order. The answer is 36.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
@@ -198,9 +187,8 @@
       "question": "A two-digit number has a tens digit 5 greater than its ones digit. Its digits sum to 9. What is the number?",
       "options": [
         "82",
-        "83",
-        "72",
-        "81"
+        "81",
+        "72"
       ],
       "answer": 2,
       "explanation": "Subtract the digit difference from the sum and halve the remainder for the ones digit. The answer is 72.",
@@ -215,11 +203,10 @@
       "question": "A club saves EC$13 on Monday and twice that on Tuesday. How much more must it save to reach EC$67?",
       "options": [
         "54",
-        "28",
         "39",
-        "55"
+        "28"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The club has saved three Monday amounts. Subtract these from the target. The answer is 28.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
@@ -231,12 +218,11 @@
       "topic": "Successive changes",
       "question": "A shop sells half of 104 buns, then a quarter of the remainder. How many buns are left?",
       "options": [
-        "53",
-        "52",
         "39",
+        "52",
         "26"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Three quarters of the unsold half remain. The answer is 39.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
@@ -248,12 +234,11 @@
       "topic": "Number line",
       "question": "On a number line, 13 and 43 are six equal jumps apart. What number is two jumps from the larger number towards the smaller?",
       "options": [
-        "20",
         "32",
-        "23",
-        "33"
+        "33",
+        "23"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Divide the difference by six and go back two jumps. The answer is 33.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
@@ -265,12 +250,11 @@
       "topic": "Sequences",
       "question": "The first row has 13 chairs. Each new row has 5 more than the one before. How many chairs in the first three rows combined?",
       "options": [
-        "69",
-        "70",
         "54",
-        "71"
+        "70",
+        "69"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Add the first three terms, including zero, one and two increases. The answer is 54.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
@@ -282,12 +266,11 @@
       "topic": "Factors",
       "question": "A coach wants the greatest possible number of identical groups using all 39 red and 65 blue bibs. How many groups?",
       "options": [
-        "105",
         "13",
-        "5",
-        "104"
+        "104",
+        "5"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Find the greatest common factor of both counts. The answer is 13.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
@@ -299,12 +282,11 @@
       "topic": "Ratios",
       "question": "For every 2 green flags there are 3 gold flags. There are 80 flags. How many more gold flags than green?",
       "options": [
-        "32",
         "16",
-        "48",
-        "80"
+        "32",
+        "48"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The difference is one of five equal parts. The answer is 16.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
@@ -317,11 +299,10 @@
       "question": "What is the smallest whole number greater than 78 divisible by both 3 and 6?",
       "options": [
         "83",
-        "84",
-        "78",
-        "81"
+        "81",
+        "84"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Take the next multiple of six. The answer is 84.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
@@ -333,12 +314,11 @@
       "topic": "Balancing totals",
       "question": "Two classes collect 32 and 20 books. How many must move from the larger collection to the smaller to make them equal?",
       "options": [
-        "26",
         "6",
         "12",
         "3"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Each transfer reduces the difference by two. The answer is 6.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
@@ -350,12 +330,11 @@
       "topic": "Fraction of a set",
       "question": "Of 156 seeds, one third sprout on Monday and one quarter of the original set on Tuesday. How many have not sprouted?",
       "options": [
-        "65",
-        "52",
         "64",
-        "63"
+        "63",
+        "65"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Seven twelfths sprouted. Five twelfths remain. The answer is 65.",
       "bloomLevel": "Evaluate",
       "difficulty": "Advanced"
@@ -367,12 +346,11 @@
       "topic": "Estimation",
       "question": "Which multiple of 100 is nearest to 1336 + 528?",
       "options": [
-        "2002",
-        "2000",
+        "1900",
         "2001",
-        "1900"
+        "2000"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Add before rounding. The last two digits sum to 64. The answer is 1900.",
       "bloomLevel": "Apply",
       "difficulty": "Advanced"
@@ -384,12 +362,11 @@
       "topic": "Combinations",
       "question": "A stall offers 5 juices and 13 snacks. Two juice-and-snack pairings are sold out. How many different pairs remain?",
       "options": [
-        "55",
-        "66",
+        "65",
         "63",
-        "65"
+        "66"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Multiply the choices, then remove just two pairs. The answer is 63.",
       "bloomLevel": "Analyse",
       "difficulty": "Advanced"
@@ -403,8 +380,7 @@
       "options": [
         "2",
         "26",
-        "65",
-        "91"
+        "65"
       ],
       "answer": 1,
       "explanation": "Subtract the total cost from total sales. The answer is 26.",
@@ -418,10 +394,9 @@
       "topic": "Consecutive numbers",
       "question": "Three consecutive whole numbers total 48. What is the largest?",
       "options": [
-        "14",
+        "15",
         "17",
-        "16",
-        "15"
+        "16"
       ],
       "answer": 1,
       "explanation": "The mean is the middle number. Add one. The answer is 17.",
