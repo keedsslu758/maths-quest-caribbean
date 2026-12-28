@@ -405,7 +405,7 @@ async function loadSet(code,area,formal){
  const key=code+'-'+area+'-'+(formal?'b':'a');
  if(loadedBanks.has(key))return loadedBanks.get(key);
  const allowed=['',...groups[area].filter(([,name,min])=>Number(code==='K'?0:code)>=min).map(([id])=>id)];
- const data=await MQSets.read('sets/'+key+'.json?v='+setVersion,rows=>Array.isArray(rows)&&
+ const data=await MQSets.read('sets/'+key+'.json?v=money1-'+setVersion,rows=>Array.isArray(rows)&&
   rows.length===20*allowed.length&&allowed.every(id=>rows.filter(q=>(q.substrand||'')===id).length===20)&&
   rows.every(q=>q.grade===code&&q.strand===area&&q.question&&Array.isArray(q.options)&&q.options.length>=2&&
    (formal?!('answer' in q||'explanation' in q):Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length)));

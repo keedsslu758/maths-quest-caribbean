@@ -128,12 +128,12 @@
       "grade": "5",
       "strand": "number",
       "topic": "Comparing offers",
-      "question": "One shop sells 3 pens for EC$9. Another sells 4 for EC$10. How many dollars are saved buying 12 pens at the cheaper shop?",
+      "question": "One shop sells 3 pens for EC$9. Another sells 4 for EC$10. How much do you save by buying 12 pens at the cheaper shop?",
       "options": [
-        "4",
-        "2",
-        "8",
-        "6"
+        "$4",
+        "$2",
+        "$8",
+        "$6"
       ],
       "answer": 3,
       "explanation": "Compare four packs of three with three packs of four. The answer is 6.",
@@ -179,12 +179,12 @@
       "grade": "5",
       "strand": "number",
       "topic": "Working backwards",
-      "question": "Kai spends half his money, then EC$3. He has EC$8 left. How many dollars did he have at first?",
+      "question": "Kai spends half his money, then EC$3. He has EC$8 left. How much did he have at first?",
       "options": [
-        "11",
-        "22",
-        "19",
-        "13"
+        "$11",
+        "$22",
+        "$19",
+        "$13"
       ],
       "answer": 1,
       "explanation": "Undo the spending in reverse order. The answer is 22.",
