@@ -4,11 +4,16 @@ document.addEventListener('DOMContentLoaded',()=>{
  const el=id=>document.getElementById(id);
  let bank=[],round=[],index=0,score=0;
  const status=text=>{el('reviewStatus').textContent=text};
+ let access='',generation=0;
+ function permitted(){
+  return access && access===window.mqReviewGrade && window.mqSection==='review';
+ }
  function matches(){
-  const strand=el('reviewStrand').value,grade=el('reviewGrade').value;
+  if(!permitted())return [];
+  const strand=el('reviewStrand').value,grade=access==='preview'?el('reviewGrade').value:access;
   return bank.filter(q=>(strand==='all'||q.strand===strand)&&(grade==='all'||q.grade===grade));
  }
- function count(){status(matches().length+' questions available.');el('reviewQuiz').hidden=true}
+ function count(){el('reviewStart').disabled=!matches().length;status(matches().length+' questions available.');el('reviewQuiz').hidden=true}
  function show(){
   const q=round[index];
   el('reviewMeta').textContent='Question '+(index+1)+' of '+round.length+' · Grade '+q.grade+' · '+q.strand+': '+q.substrand;
@@ -26,6 +31,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   }));
  }
  function answer(choice){
+  if(!permitted()||!round[index])return;
   const q=round[index],buttons=[...el('reviewChoices').children],right=choice===q.answer;
   if(right)score++;
   buttons.forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add('is-correct');else if(i===choice)b.classList.add('is-incorrect')});
@@ -35,17 +41,41 @@ document.addEventListener('DOMContentLoaded',()=>{
   el('reviewNext').hidden=false;
  }
  el('reviewStart').onclick=()=>{
-  round=matches();
+  round=matches();if(!round.length)return;
   for(let i=round.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[round[i],round[j]]=[round[j],round[i]]}
   if(el('reviewLength').value!=='all')round=round.slice(0,Number(el('reviewLength').value));
   index=score=0;el('reviewQuiz').hidden=false;status('');show();
  };
  el('reviewNext').onclick=()=>{
+  if(!permitted()||!round.length)return;
   if(++index<round.length){show();return}
   el('reviewQuiz').hidden=true;status('Round complete: '+score+' out of '+round.length+'.');
  };
  for(const id of ['reviewStrand','reviewGrade'])el(id).onchange=count;
- fetch('data/cpea-review.json?v=mathstems1').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(data=>{
-  bank=data;el('reviewStart').disabled=false;count();
- }).catch(()=>status('The questions could not be loaded. Please refresh the page.'));
+ document.addEventListener('mq:review-access',async event=>{
+  const next=event.detail;
+  if(next===access)return;
+  access=next;
+  const ticket=++generation;
+  bank=[];round=[];index=score=0;
+  el('reviewStart').disabled=true;
+  el('reviewQuiz').hidden=true;
+  for(const id of ['reviewMeta','reviewScore','reviewPrompt','reviewChoices','reviewFeedback','reviewFigure'])el(id).replaceChildren();
+  status('');
+  if(!permitted())return;
+  const selector=el('reviewGrade');
+  selector.disabled=access!=='preview';
+  selector.value=selector.disabled?access:'all';
+  status('Loading questions…');
+  try{
+   const response=await fetch('data/cpea-review.json?v=mathstems1');
+   if(!response.ok)throw Error();
+   const data=await response.json();
+   if(ticket!==generation||!permitted())return;
+   bank=data.filter(q=>['5','6'].includes(q.grade)&&(access==='preview'||access===q.grade));
+   count();
+  }catch{
+   if(ticket===generation)status('Questions could not load. Reopen CPEA Review to retry.');
+  }
+ });
 });
